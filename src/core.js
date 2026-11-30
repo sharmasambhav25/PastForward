@@ -1433,7 +1433,7 @@ function render(opt = {}) {
   else if (seg[0] === 'search') out = viewSearch(params);
   else if (seg[0] === 'cart') out = viewCart();
   else if (seg[0] === 'wall') out = viewWall();
-  else if (seg[0] === 'build-your-wall') { replaceUrl('/'); return render(opt); }   // Build Your Wall is switched off for now
+  else if (seg[0] === 'build-your-wall') out = viewBuildWall();
   else if (seg[0] === 'bundles') out = viewBundles();
   else if (seg[0] === 'policies' && SITE.policies[seg[1]]) out = viewPolicy(seg[1]);
   else { out = view404(); m = { title: 'Page not found | PastForward', desc: (M['/'] || {}).desc || '' }; noindex = true; canonical = ORIGIN + '/'; seg = ['404']; }

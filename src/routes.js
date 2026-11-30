@@ -2321,6 +2321,7 @@ const WALL_PIECE = {
   polaroid: { w: 102, h: 165, one: 'polaroid', a: 'a polaroid' }
 };
 const WALL_KEY = 'pf_wall_v1';
+const WALL_COLOURS = [['#E9E2D6', 'Plaster'], ['#AEB8A2', 'Sage'], ['#C08566', 'Clay'], ['#2B2728', 'Charcoal']];
 function viewBuildWall() {
   return `<div class="bw">
   <div class="wrap" style="padding-top:calc(var(--nav-h) + 48px)">
