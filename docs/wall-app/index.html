@@ -33,7 +33,7 @@
         <div class="ref" id="ref" aria-hidden="true"></div>
         <div class="recs" id="recs"></div>
         <p class="scalechip" id="scaleChip" hidden>Record = 30 cm</p>
-        <button type="button" class="viewbtn" id="zoomBtn">Whole wall</button>
+        <button type="button" class="viewbtn" id="zoomBtn">See whole wall</button>
         <div class="emptywall" id="emptyWall" hidden><p>Nothing on the wall yet.</p><button type="button" class="btnline" id="emptyAdd">Add a record</button></div>
       </div>
       <div class="floor" id="floor" aria-hidden="true"></div>
@@ -43,7 +43,7 @@
     <div class="ctx" id="ctx">
       <div class="ctx__idle" id="ctxIdle">
         <p class="ctx__cap" id="caption"></p>
-        <button type="button" class="ulink" id="wallBtn">Change wall</button>
+        <button type="button" class="ulink" id="wallBtn">Wall size and colour</button>
       </div>
       <div class="ctx__sel" id="ctxSel" hidden>
         <div class="ctx__t"><b id="selTitle"></b><span id="selMeta"></span></div>
@@ -71,7 +71,7 @@
 
     <!-- your wall: what's under it sets a sensible size in one tap -->
     <div class="block block--wall">
-      <div class="block__h"><h2>Your wall</h2><button type="button" class="ulink" id="wallMore">Colour and exact size</button></div>
+      <div class="block__h"><h2>Your wall</h2><button type="button" class="ulink" id="wallMore">Wall size and colour</button></div>
       <div class="under" id="under"></div>
     </div>
 
@@ -95,9 +95,9 @@
           <p class="helper" id="fmtHelp" hidden></p>
 
           <div class="src is-on" data-srcpane="cat">
-            <div class="search"><input id="q" type="search" placeholder="Search an artist or album" aria-label="Search our designs" autocomplete="off"></div>
             <div class="chips" id="filters"></div>
             <p class="helper" id="colLine" hidden></p>
+            <div class="search"><input id="q" type="search" placeholder="Search an artist or album" aria-label="Search our designs" autocomplete="off"></div>
             <div class="grid" id="gallery"></div>
           </div>
 
@@ -170,7 +170,7 @@
 <footer class="bar" id="bar">
   <button type="button" class="bar__l" id="barL" aria-expanded="false" aria-controls="receipt">
     <b class="bar__total num" id="pbTotal">₹0</b>
-    <span class="bar__line"><span id="pbLine">Nothing on the wall yet</span> <u class="bar__det" id="pbDet">Details</u></span>
+    <span class="bar__line"><span id="pbLine">Nothing on the wall yet</span><u class="bar__det" id="pbDet">Details</u></span><span class="sr" id="pbSr">, show price breakdown</span>
   </button>
   <button type="button" class="cta" id="cartBtn" disabled>Add to cart</button>
 </footer>
