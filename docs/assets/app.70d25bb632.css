@@ -3213,6 +3213,25 @@ html.is-zoom,html.is-zoom body{overflow:hidden}
   body:has(.buybar.is-on) .wafab{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 }
 @media print{.wafab{display:none}}
+/* Make your wall: a spinning record stacked above the WhatsApp button */
+.wallfab{position:fixed; z-index:175; right:calc(16px + env(safe-area-inset-right, 0px)); bottom:calc(82px + env(safe-area-inset-bottom, 0px));
+  width:52px; height:52px; border-radius:50%; display:block; box-shadow:0 6px 22px rgba(0,0,0,.35), 0 0 0 1.5px rgba(232,176,74,.55);
+  transition:transform .25s var(--e-out-expo), bottom .3s var(--e-out-expo)}
+.wallfab__disc{display:block; border-radius:50%; animation:wallspin 6s linear infinite}
+.wallfab:hover{transform:translateY(-2px) scale(1.04)}
+.wallfab:hover .wallfab__disc{animation-duration:1.8s}
+.wallfab:focus-visible{outline:2px solid var(--cream); outline-offset:3px}
+.wallfab__tip{position:absolute; right:calc(100% + 10px); top:50%; transform:translate(6px,-50%); white-space:nowrap; pointer-events:none;
+  padding:7px 12px; border-radius:999px; background:var(--cream); color:#0b0a0b; font:600 13px/1 var(--body);
+  opacity:0; transition:opacity .2s, transform .2s var(--e-out-expo)}
+.wallfab:hover .wallfab__tip, .wallfab:focus-visible .wallfab__tip{opacity:1; transform:translate(0,-50%)}
+@keyframes wallspin{to{transform:rotate(360deg)}}
+@media(max-width:1023px){
+  body.has-cratebar .wallfab,
+  body:has(.buybar.is-on) .wallfab{bottom:calc(156px + env(safe-area-inset-bottom, 0px))}
+}
+@media (prefers-reduced-motion:reduce){.wallfab__disc{animation:none}}
+@media print{.wallfab{display:none}}
 /* per-record photo gallery on the product page */
 .pdp__thumb--gal img{object-fit:cover}
 .stagephoto--gal{max-width:min(460px,86%); border:0; border-radius:12px}
@@ -3531,3 +3550,7 @@ p,.body-l,.body-s,.measure{text-wrap:pretty}
   .bhero2__h{font-size:clamp(3.2rem,17vw,5rem)}
 }
 @media(prefers-reduced-motion:reduce){ .bhero2__shot img{transition:none; transform:none} }
+/* Make Your Wall page: the designer fills the screen under the header */
+.makewall{padding-top:var(--nav-h); background:#060506}
+.makewall__frame{display:block; width:100%; height:calc(100vh - var(--nav-h)); height:calc(100dvh - var(--nav-h)); border:0; background:#060506}
+body.on-makewall .wallfab, body.on-makewall .wafab{display:none}

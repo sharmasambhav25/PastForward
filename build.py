@@ -939,10 +939,14 @@ def build_site():
         body=fb_simple('Bundles.', [esc(M['/bundles']['desc'])],
                        ''.join(f"<h2>{esc(b['name'])}: ₹{b['price']:,}</h2><p>{esc(b['blurb'])} Save ₹{b['off']:,}.</p>" for b in BL)),
         ld=graph(crumbs(('Home', '/'), ('Bundles', '/bundles'))))
-    # Build Your Wall is switched off (src/core.js sends /build-your-wall home), so this page must
-    # stay out of the sitemap and out of the index: its copy still describes an interactive wall
-    # builder, and a searcher who clicked it would be redirected to the home page instead. Drop the
-    # noindex when the route is switched back on.
+    add('/make-your-wall', 'make-your-wall.html', title=M['/make-your-wall']['title'], desc=M['/make-your-wall']['desc'],
+        body=fb_simple('Make your wall.', [
+            esc(M['/make-your-wall']['desc']),
+            "Every record is drawn to scale, a real 12-inch record, 30.5 cm across, so you can see how the wall will look before you order. Pick a wall colour or use a photo of your own wall, choose a layout, fill it with records and add the whole wall to your cart in one go.",
+        ], '<h2>Bundle price</h2><p>Any 3 records are ₹2,499, ₹498 off. Delivery is free and every record comes with a wall hook.</p>'),
+        ld=graph(crumbs(('Home', '/'), ('Make your wall', '/make-your-wall'))))
+    # The old Build Your Wall route now forwards to /make-your-wall (src/core.js), so this page
+    # stays out of the sitemap and the index.
     add('/build-your-wall', 'build-your-wall.html', noindex=True, title=M['/build-your-wall']['title'], desc=M['/build-your-wall']['desc'],
         body=fb_simple('Build your own wall.', [
             esc(M['/build-your-wall']['desc']),

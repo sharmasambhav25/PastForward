@@ -300,7 +300,7 @@ function syncCrateBar(bump) {
   const seg = (parseHash().path.split('/')[1] || '');
   const small = window.matchMedia('(max-width:1023px)').matches;
   // pages with their own bottom bar or a form keep the space; the home hero stays clean until you scroll
-  const blocked = ['product', 'cart', 'build-your-wall', 'custom'].includes(seg) || (!seg && scrollY < innerHeight * .55);
+  const blocked = ['product', 'cart', 'make-your-wall', 'custom'].includes(seg) || (!seg && scrollY < innerHeight * .55);
   const on = small && cartCount() > 0 && !blocked;
   if (on) el.innerHTML = crateBarHTML();
   el.classList.toggle('is-on', on); el.setAttribute('aria-hidden', String(!on));
@@ -605,6 +605,7 @@ function chromeHTML() {
   <div id="field" aria-hidden="true"></div>
   <div id="corners" aria-hidden="false">
   </div>
+  <a class="wallfab" href="/make-your-wall" aria-label="Make your wall: plan a record wall to scale"><svg class="wallfab__disc" viewBox="0 0 52 52" width="52" height="52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#0b0a0b"/><g fill="none" stroke="#fff" stroke-opacity=".13"><circle cx="26" cy="26" r="21"/><circle cx="26" cy="26" r="18"/><circle cx="26" cy="26" r="15"/><circle cx="26" cy="26" r="12.5"/></g><path d="M9 17a19 19 0 0 1 9-8" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="26" cy="26" r="8.5" fill="#e8b04a"/><circle cx="26" cy="26" r="1.6" fill="#0b0a0b"/></svg><span class="wallfab__tip">Make your wall</span></a>
   ${SITE.whatsapp ? `<a class="wafab" href="${waLink('Hi PastForward, I have a question: ')}" target="_blank" rel="noopener" aria-label="Questions? Message us on WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5.1 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg></a>` : ''}`;
 }
 
@@ -1433,7 +1434,8 @@ function render(opt = {}) {
   else if (seg[0] === 'search') out = viewSearch(params);
   else if (seg[0] === 'cart') out = viewCart();
   else if (seg[0] === 'wall') out = viewWall();
-  else if (seg[0] === 'build-your-wall') { replaceUrl('/'); return render(opt); }   // Build Your Wall is switched off for now
+  else if (seg[0] === 'build-your-wall') { replaceUrl('/make-your-wall'); return render(opt); }   // old wall builder; the designer now lives at /make-your-wall
+  else if (seg[0] === 'make-your-wall') out = viewMakeWall();
   else if (seg[0] === 'bundles') out = viewBundles();
   else if (seg[0] === 'policies' && SITE.policies[seg[1]]) out = viewPolicy(seg[1]);
   else { out = view404(); m = { title: 'Page not found | PastForward', desc: (M['/'] || {}).desc || '' }; noindex = true; canonical = ORIGIN + '/'; seg = ['404']; }
@@ -1442,6 +1444,7 @@ function render(opt = {}) {
   if (!firstRender && !opt.quiet) { const ld = document.getElementById('route-schema'); if (ld) ld.remove(); }
   // tear down the page we're leaving: WebGL contexts, frame loops, observers
   (window.__unmounts || []).splice(0).forEach(f => { try { f(); } catch (e) {} });
+  document.body.classList.toggle('on-makewall', seg[0] === 'make-your-wall');
   main.innerHTML = withPhotoSets(out);
   bindEffects(main);
   $$('.hdr__nav [data-nav]').forEach(a => {
@@ -1621,7 +1624,7 @@ function anyAlbumHTML(q = '', fmt = 'vinyl', close = false) {
 const MK_CACHE = new Map();
 let mkTimer = 0;
 function makeItLink(o) {
-  const qs = new URLSearchParams(o.artist ? { artist: o.artist, album: o.album, format: 'vinyl' } : { q: o.album, format: 'vinyl' });
+  const qs = new URLSearchParams(o.artist ? { artist: o.artist, album: o.album, ...(o.track ? { track: o.track } : {}), format: 'vinyl' } : { q: o.album, format: 'vinyl' });
   return `/custom?${qs}`;
 }
 function makeItItem(o) {
@@ -1664,7 +1667,9 @@ function lookupSongs(q) {
       const hay = norm(title + ' ' + (x.trackName || '') + ' ' + x.artistName);   // the song they typed still finds its album
       if (!words.every(w => hay.split(' ').some(h => h.startsWith(w) || (w.length > 4 && lev(h, w) <= 1)))) continue;
       const k = norm(title + '|' + artist); if (seen.has(k)) continue; seen.add(k);
-      out.push({ album: title, artist, art: x.artworkUrl100.replace(/\/\d+x\d+bb\./, '/600x600bb.') });
+      // the song they typed ("viva" → Viva La Vida) goes to the Track field; an artist search doesn't
+      const tn = clean(x.trackName || ''), tnn = norm(tn);
+      out.push({ album: title, artist, track: words.every(w => tnn.includes(w)) ? tn : '', art: x.artworkUrl100.replace(/\/\d+x\d+bb\./, '/600x600bb.') });
       if (out.length === 10) break;
     }
     // they typed an artist ("coldplay"): only that artist's own albums, not every collab they're on

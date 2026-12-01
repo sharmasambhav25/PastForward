@@ -1141,7 +1141,7 @@ function viewCustom() {
             <label class="field"><span>Album <i class="req">*</i></span><input name="album" required placeholder="e.g. Utopia" autocomplete="off"></label>
           </div>
           <div class="frow">
-            <label class="field"><span>Track <i class="req">*</i></span><input name="track" required placeholder="e.g. My Eyes" autocomplete="off"></label>
+            <label class="field"><span>Track (optional)</span><input name="track" placeholder="e.g. My Eyes" autocomplete="off"></label>
             <label class="field"><span>Format <i class="req">*</i></span><select name="format" id="customformat" required><option value="" selected disabled>Choose a format</option>${Object.entries(FMT).map(([k, f]) => `<option value="${k}">${esc(f.label)} · ${money(f.price)}</option>`).join('')}</select></label>
           </div>
           <div class="frow">
@@ -1212,6 +1212,7 @@ function mountCustom() {
     const a = (params.get('artist') || '').trim().slice(0, 80), al = (params.get('album') || '').trim().slice(0, 80);
     if (a && artistInput && !artistInput.value) artistInput.value = a;
     if (al && titleInput && !titleInput.value) titleInput.value = al;
+    { const tr = (params.get('track') || '').trim().slice(0, 80), ti = form.querySelector('[name="track"]'); if (tr && ti && !ti.value) ti.value = tr; }
     if (q && titleInput && !titleInput.value) titleInput.value = q;
     if (f && fs && fs.querySelector(`option[value="${CSS.escape(f)}"]`) && !fs.value) fs.value = f; }
   if (host && window.mountVinylLabel) {
@@ -2231,6 +2232,17 @@ function bundleStripHTML() {
       <span class="bchip__n">${esc(b.name)}</span><span class="bchip__p num">${money(b.price)} <s>${money(b.price + b.off)}</s></span></a>`).join('')}
       <!-- build-your-wall chip off for now --></div>
   </div></section>`;
+}
+/* Make Your Wall: the wall designer (pastforward-wall.vercel.app) embedded full height under the
+   header. In a frame the app hides its own header, and "Add wall to cart" posts to the Shopify cart
+   with target _top, so checkout opens in the main window. */
+const WALL_APP = 'https://pastforward-wall.vercel.app/?embed=1';
+function viewMakeWall() {
+  const h = location.hash && location.hash.length > 1 && !location.hash.startsWith('#/') ? location.hash : '';
+  return `<section class="makewall" aria-label="Make your wall">
+    <h1 class="sr-only">Make your wall</h1>
+    <iframe class="makewall__frame" src="${WALL_APP}${h}" title="Make your wall: plan a record wall to scale and add it to your cart" allow="clipboard-write; web-share" loading="eager"></iframe>
+  </section>`;
 }
 function viewBundles() {
   const best = LIVE_BUNDLES.reduce((m, b) => Math.max(m, pctOff(b)), 0);
