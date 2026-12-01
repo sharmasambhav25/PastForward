@@ -2233,10 +2233,10 @@ function bundleStripHTML() {
       <!-- build-your-wall chip off for now --></div>
   </div></section>`;
 }
-/* Make Your Wall: the wall designer (pastforward-wall.vercel.app) embedded full height under the
+/* Make Your Wall: the wall designer (wall-app/, first built at pastforward-wall.vercel.app) embedded full height under the
    header. In a frame the app hides its own header, and "Add wall to cart" posts to the Shopify cart
    with target _top, so checkout opens in the main window. */
-const WALL_APP = 'https://pastforward-wall.vercel.app/?embed=1';
+const WALL_APP = '/wall-app/?embed=1';   // our own copy of pastforward-wall.vercel.app, restyled to match the site
 function viewMakeWall() {
   const h = location.hash && location.hash.length > 1 && !location.hash.startsWith('#/') ? location.hash : '';
   return `<section class="makewall" aria-label="Make your wall">

@@ -725,6 +725,37 @@ def photo_sizes(k, path):
 def collection_products(slug, fmts=None):
     return [p for p in P if slug in p['tags'] and (not fmts or any(v['format'] in fmts for v in p['variants']))]
 
+def build_wall_data():
+    """wall-app/data.js and wall-app/pimg/: every catalogue design in every format it is sold in."""
+    FMTS = ('vinyl', 'poster-a3', 'poster-a5', 'print-10', 'polaroid')
+    pimg = f'{ROOT}/wall-app/pimg'
+    os.makedirs(pimg, exist_ok=True)
+    items = []
+    for p in CAT['products']:
+        fm = {}
+        for v in p['variants']:
+            f = v['format']
+            if f not in FMTS or v['sku'] not in SHOPIFY_VARIANTS:
+                continue
+            fm[f] = SHOPIFY_VARIANTS[v['sku']]
+            if f != 'vinyl':
+                src = os.path.join(IMG, v['image'])
+                if os.path.exists(src):
+                    shutil.copy2(src, os.path.join(pimg, f"{p['slug']}--{f}.webp"))
+                else:
+                    fm.pop(f)
+        if not fm:
+            continue
+        vin = next((v for v in p['variants'] if v['format'] == 'vinyl'), None)
+        items.append({'s': p['slug'], 'a': p['artist'], 't': p['album'], 'v': fm.get('vinyl'), 'sku': vin['sku'] if vin else '',
+                      'c': p.get('tags', []), 'f': 1 if p.get('featured') else 0, 'fm': fm})
+    fmts = {k: {'n': CAT['formats'][k]['label'], 'price': CAT['formats'][k]['price']} for k in FMTS if k in CAT['formats']}
+    custom = {k: SHOPIFY_VARIANTS.get(f'PF-CUSTOM-{k.upper()}') for k in FMTS}
+    bundles = [{k: b.get(k) for k in ('code', 'name', 'need', 'pair', 'off')} for b in SITE.get('bundles', {}).get('list', []) if b.get('live')]
+    data = {'items': items, 'collections': [{'s': c['slug'], 'n': c['name']} for c in CAT['collections']],
+            'formats': fmts, 'custom': custom, 'bundles': bundles}
+    write(f'{ROOT}/wall-app/data.js', 'window.PF_DATA=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';')
+
 def build_site():
     global ASSET_CSS, ASSET_JS
     today = datetime.date.today().isoformat()
@@ -754,6 +785,10 @@ def build_site():
     shutil.copy2(f'{ROOT}/brand/wordmark.webp', os.path.join(DOCS, 'photos', 'wordmark.webp'))
     shutil.copy2(f'{ROOT}/brand/wordmark-900.webp', os.path.join(DOCS, 'photos', 'wordmark-900.webp'))   # phones: same mark, 35 KB instead of 85
     shutil.copy2(f'{ROOT}/brand/build-your-wall-btn.webp', os.path.join(DOCS, 'photos', 'build-your-wall-btn.webp'))   # floating Build your wall button
+    # Make Your Wall designer: a self-contained app in wall-app/, served at /wall-app/ and framed by /make-your-wall.
+    # Its design list, formats, prices and bundles are written from catalogue.json + site.json on every build.
+    build_wall_data()
+    shutil.copytree(f'{ROOT}/wall-app', os.path.join(DOCS, 'wall-app'), dirs_exist_ok=True)
     shutil.copy2(f'{ROOT}/vendor/three.module.min.js', os.path.join(DOCS, 'vendor', 'three.module.min.js'))
     for fn, *_ in FONT_FACES:
         shutil.copy2(os.path.join(ROOT, 'fonts', fn), os.path.join(DOCS, 'fonts', fn))
@@ -943,8 +978,8 @@ def build_site():
     add('/make-your-wall', 'make-your-wall.html', title=M['/make-your-wall']['title'], desc=M['/make-your-wall']['desc'],
         body=fb_simple('Make your wall.', [
             esc(M['/make-your-wall']['desc']),
-            "Every record is drawn to scale, a real 12-inch record, 30.5 cm across, so you can see how the wall will look before you order. Pick a wall colour or use a photo of your own wall, choose a layout, fill it with records and add the whole wall to your cart in one go.",
-        ], '<h2>Bundle price</h2><p>Any 3 records are ₹2,499, ₹498 off. Delivery is free and every record comes with a wall hook.</p>'),
+            "Every record is drawn to scale, a real 12-inch record, 30.5 cm across, so you can see how the wall will look before you order. Pick a wall colour or use a photo of your own wall, choose a layout, then hang records, A3 and A5 posters, 10×10 prints and polaroids, drag them where you want and add the whole wall to your cart in one go.",
+        ], '<h2>Bundle prices</h2><p>The best bundle on your wall comes off at checkout: any 3 records for ₹2,499, 3 A3 posters for ₹749, 5 A5 posters for ₹799, 10 polaroids for ₹699, or ₹149 off a 10×10 print with a record. Every record comes with a wall hook.</p>'),
         ld=graph(crumbs(('Home', '/'), ('Make your wall', '/make-your-wall'))))
     # The old Build Your Wall route now forwards to /make-your-wall (src/core.js), so this page
     # stays out of the sitemap and the index.

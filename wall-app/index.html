@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Make Your Wall | PastForward</title>
+<meta name="description" content="Plan your music wall before you order. Pick your wall, hang real 12-inch PastForward records, posters, prints and polaroids to scale, and see the total price.">
+<meta name="theme-color" content="#060506">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://pastforward.shop/make-your-wall">
+<meta property="og:title" content="Make Your Wall | PastForward">
+<meta property="og:description" content="Plan your record wall to scale, pick your albums and see the price before you add to cart.">
+<link rel="icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://pastforward.shop/" target="_top" aria-label="PastForward home"><img src="wordmark.webp" alt="PastForward" width="700" height="84"></a>
+  <span class="top__t">Make your wall</span>
+</header>
+
+<main class="app">
+  <!-- the wall: sticky on phones, the left column on desktop -->
+  <section class="stagewrap" id="stagewrap" aria-label="Your wall">
+    <div class="stagebox" id="stagebox">
+      <div class="rule rule--w"><span id="ruleW">8 ft</span></div>
+      <div class="rule rule--h"><span id="ruleH">9 ft</span></div>
+      <div class="stage" id="stage">
+        <div class="skirt" id="skirt" aria-hidden="true"></div>
+        <div class="ref" id="ref" aria-hidden="true"></div>
+        <div class="recs" id="recs"></div>
+        <p class="scalechip" id="scaleChip" hidden>Record = 30 cm</p>
+        <button type="button" class="viewbtn" id="zoomBtn">Whole wall</button>
+        <div class="emptywall" id="emptyWall" hidden><p>Nothing on the wall yet.</p><button type="button" class="btnline" id="emptyAdd">Add a record</button></div>
+      </div>
+      <div class="floor" id="floor" aria-hidden="true"></div>
+    </div>
+
+    <!-- one 48px slot under the wall: a caption, or the selected piece's actions, or the move pad -->
+    <div class="ctx" id="ctx">
+      <div class="ctx__idle" id="ctxIdle">
+        <p class="ctx__cap" id="caption"></p>
+        <button type="button" class="ulink" id="wallBtn">Change wall</button>
+      </div>
+      <div class="ctx__sel" id="ctxSel" hidden>
+        <div class="ctx__t"><b id="selTitle"></b><span id="selMeta"></span></div>
+        <div class="ctx__a">
+          <button type="button" id="actChange">Change</button>
+          <button type="button" id="actMove">Move</button>
+          <button type="button" id="actRemove">Remove</button>
+          <button type="button" id="actEdit" hidden>Edit photo</button>
+          <button type="button" class="ctx__x" id="actClose" aria-label="Done">×</button>
+        </div>
+      </div>
+      <div class="ctx__move" id="ctxMove" hidden>
+        <button type="button" data-mv="-1,0" aria-label="Move left 5 cm">←</button>
+        <button type="button" data-mv="0,-1" aria-label="Move up 5 cm">↑</button>
+        <button type="button" data-mv="0,1" aria-label="Move down 5 cm">↓</button>
+        <button type="button" data-mv="1,0" aria-label="Move right 5 cm">→</button>
+        <button type="button" class="ctx__w" id="mvCentre">Centre it</button>
+        <button type="button" class="ctx__w" id="mvDone">Done</button>
+      </div>
+    </div>
+    <p class="sr" id="live" aria-live="polite"></p>
+  </section>
+
+  <section class="panel" id="panel">
+
+    <!-- your wall: what's under it sets a sensible size in one tap -->
+    <div class="block block--wall">
+      <div class="block__h"><h2>Your wall</h2><button type="button" class="ulink" id="wallMore">Colour and exact size</button></div>
+      <div class="under" id="under"></div>
+    </div>
+
+    <!-- add: the peek row (phones). On desktop the full picker sits here instead. -->
+    <div class="block block--add" id="addBlock">
+      <div class="block__h"><h2>Tap a cover to add it</h2><button type="button" class="ulink" id="seeAll">See all designs</button></div>
+      <div class="fmts" id="fmtPeek" role="tablist" aria-label="What to hang"></div>
+      <div class="peek" id="peek"></div>
+    </div>
+
+    <!-- the picker: a bottom sheet on phones, docked in the column on desktop -->
+    <div class="sheet" id="sheet" hidden role="region" aria-labelledby="sheetTitle">
+      <div class="sheet__h">
+        <h2 id="sheetTitle">Add a piece</h2>
+        <button type="button" class="ulink sheet__done" id="sheetDone">Done</button>
+      </div>
+      <div class="sheet__b" id="sheetBody">
+        <div class="mode mode--pick" id="modePick">
+          <p class="lockline" id="lockLine" hidden><span class="num" id="lockFmt">Record · ₹999</span> <button type="button" class="ulink" id="unlockFmt">Change the format</button></p>
+          <div class="fmts" id="fmtSheet" role="tablist" aria-label="What to hang"></div>
+          <p class="helper" id="fmtHelp" hidden></p>
+
+          <div class="src is-on" data-srcpane="cat">
+            <div class="search"><input id="q" type="search" placeholder="Search an artist or album" aria-label="Search our designs" autocomplete="off"></div>
+            <div class="chips" id="filters"></div>
+            <p class="helper" id="colLine" hidden></p>
+            <div class="grid" id="gallery"></div>
+          </div>
+
+          <div class="src" data-srcpane="music">
+            <button type="button" class="ulink backlink" data-back>Back to our designs</button>
+            <div class="search"><input id="mq" type="search" placeholder="Any artist or album" aria-label="Search any artist or album" autocomplete="off" enterkeyhint="search"></div>
+            <div class="chips" id="mchips"></div>
+            <p class="helper" id="mstatus">Type an artist or album. Bollywood, Punjabi, K-pop, anything.</p>
+            <div class="grid" id="mgrid"></div>
+            <p class="helper">Can't find it? <button type="button" class="ulink" id="describeBtn">Tell us the album</button> and we'll find the cover after you order.</p>
+          </div>
+
+          <div class="src" data-srcpane="photo">
+            <button type="button" class="ulink backlink" data-back>Back to our designs</button>
+            <p class="body">Your photo goes on the centre label of a record.</p>
+            <label class="btnline upload"><input id="photoPick" type="file" accept="image/*" hidden>Choose a photo</label>
+            <p class="helper">Up to 25 MB. It reaches us only when you add to cart. Share links don't include it.</p>
+            <div class="grid" id="photoLib"></div>
+          </div>
+
+          <div class="customform" id="customForm" hidden>
+            <label class="lbl" for="customText">Which album?</label>
+            <textarea id="customText" rows="2" maxlength="300" placeholder="Artist and album name"></textarea>
+          </div>
+        </div>
+
+        <div class="mode mode--wall" id="modeWall" hidden>
+          <h3 class="lbl">What's under it?</h3>
+          <div class="under under--sheet" id="underSheet"></div>
+          <h3 class="lbl">Wall colour</h3>
+          <div class="colours" id="colours"></div>
+          <div class="colours colours--more" id="coloursMore" hidden></div>
+          <p class="links"><button type="button" class="ulink" id="moreColours">More colours</button>
+            <label class="ulink"><input id="photoIn" type="file" accept="image/*" hidden>Use a photo of my wall</label>
+            <button type="button" class="ulink" id="photoClear" hidden>Remove photo</button></p>
+          <p class="helper" id="photoNote" hidden>Stand straight in front of the wall, then set its real width and height below. Your photo stays on your phone.</p>
+          <details class="exact" id="exact">
+            <summary>Exact size</summary>
+            <div class="exact__row">
+              <label class="field"><span>Width</span><input id="inW" type="number" inputmode="decimal" min="1" step="0.5"></label>
+              <label class="field"><span>Height</span><input id="inH" type="number" inputmode="decimal" min="1" step="0.5"></label>
+              <div class="units" id="unitSeg" role="group" aria-label="Units"><button type="button" data-u="ft" class="is-on">ft</button><button type="button" data-u="cm">cm</button></div>
+            </div>
+            <p class="helper" id="sizeMsg"></p>
+          </details>
+          <button type="button" class="btnline" id="wallBack">Back to designs</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- start from another wall -->
+    <div class="block block--rail">
+      <div class="block__h"><h2>Or start from another wall</h2></div>
+      <div class="rail" id="rail"></div>
+    </div>
+
+    <div class="share" id="share">
+      <button type="button" class="ulink" id="waShare">Ask a friend on WhatsApp</button>
+      <button type="button" class="ulink" id="dlPng">Save as picture</button>
+      <button type="button" class="ulink" id="copyLink">Copy link</button>
+      <button type="button" class="ulink" id="startOver">Start over</button>
+    </div>
+    <p class="copyfall" id="copyFall" hidden><span>Copy it from here.</span><input type="text" id="copyInput" readonly></p>
+    <p class="trust">Real 12-inch records, upcycled. A hook comes with every record. <button type="button" class="ulink" id="realBtn">See a real one</button></p>
+  </section>
+</main>
+
+<div class="nudge" id="nudge" hidden></div>
+<div class="receipt" id="receipt" hidden></div>
+<footer class="bar" id="bar">
+  <button type="button" class="bar__l" id="barL" aria-expanded="false" aria-controls="receipt">
+    <b class="bar__total num" id="pbTotal">₹0</b>
+    <span class="bar__line"><span id="pbLine">Nothing on the wall yet</span> <u class="bar__det" id="pbDet">Details</u></span>
+  </button>
+  <button type="button" class="cta" id="cartBtn" disabled>Add to cart</button>
+</footer>
+
+<div class="modal" id="photoModal" hidden role="dialog" aria-modal="true" aria-labelledby="pmT">
+  <div class="dialog">
+    <h2 class="dialog__t" id="pmT">Fit it on the label</h2>
+    <div class="cropwrap"><canvas id="cropCv"></canvas><canvas id="discPrev" width="96" height="96"></canvas></div>
+    <p class="helper center">Drag to move. Pinch to zoom.</p>
+    <label class="sl"><span>Zoom</span><input type="range" id="zoom" min="1" max="5" step="0.01" value="1"></label>
+    <label class="sl"><span>Turn</span><input type="range" id="rot" min="-180" max="180" step="1" value="0"><button type="button" class="ulink" id="rot90">Turn 90°</button></label>
+    <p class="helper" id="photoQ"></p>
+    <label class="consent"><input type="checkbox" id="consent"><span>This is my photo, or I have permission to use it.</span></label>
+    <div class="dialog__a">
+      <button type="button" class="btnline" id="photoCancel">Cancel</button>
+      <button type="button" class="cta" id="photoUse" disabled>Use this</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="realModal" hidden role="dialog" aria-modal="true" aria-labelledby="realT">
+  <div class="dialog dialog--photo">
+    <img id="realImg" alt="A PastForward record held over a wooden floor" width="983" height="1300">
+    <p class="helper" id="realT">A PastForward record. The art is printed on the centre label.</p>
+    <button type="button" class="btnline" id="realClose">Close</button>
+  </div>
+</div>
+
+<div class="snack" id="snack" role="status" aria-live="polite" hidden><span id="snackT"></span><button type="button" id="snackUndo">Undo</button></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
