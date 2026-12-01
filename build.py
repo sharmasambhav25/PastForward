@@ -753,6 +753,7 @@ def build_site():
             photo_sets[site_photos[k]] = sizes
     shutil.copy2(f'{ROOT}/brand/wordmark.webp', os.path.join(DOCS, 'photos', 'wordmark.webp'))
     shutil.copy2(f'{ROOT}/brand/wordmark-900.webp', os.path.join(DOCS, 'photos', 'wordmark-900.webp'))   # phones: same mark, 35 KB instead of 85
+    shutil.copy2(f'{ROOT}/brand/build-your-wall-btn.webp', os.path.join(DOCS, 'photos', 'build-your-wall-btn.webp'))   # floating Build your wall button
     shutil.copy2(f'{ROOT}/vendor/three.module.min.js', os.path.join(DOCS, 'vendor', 'three.module.min.js'))
     for fn, *_ in FONT_FACES:
         shutil.copy2(os.path.join(ROOT, 'fonts', fn), os.path.join(DOCS, 'fonts', fn))

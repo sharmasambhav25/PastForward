@@ -3213,24 +3213,19 @@ html.is-zoom,html.is-zoom body{overflow:hidden}
   body:has(.buybar.is-on) .wafab{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 }
 @media print{.wafab{display:none}}
-/* Make your wall: a spinning record stacked above the WhatsApp button */
-.wallfab{position:fixed; z-index:175; right:calc(16px + env(safe-area-inset-right, 0px)); bottom:calc(82px + env(safe-area-inset-bottom, 0px));
-  width:52px; height:52px; border-radius:50%; display:block; box-shadow:0 6px 22px rgba(0,0,0,.35), 0 0 0 1.5px rgba(232,176,74,.55);
-  transition:transform .25s var(--e-out-expo), bottom .3s var(--e-out-expo)}
-.wallfab__disc{display:block; border-radius:50%; animation:wallspin 6s linear infinite}
-.wallfab:hover{transform:translateY(-2px) scale(1.04)}
-.wallfab:hover .wallfab__disc{animation-duration:1.8s}
-.wallfab:focus-visible{outline:2px solid var(--cream); outline-offset:3px}
-.wallfab__tip{position:absolute; right:calc(100% + 10px); top:50%; transform:translate(6px,-50%); white-space:nowrap; pointer-events:none;
-  padding:7px 12px; border-radius:999px; background:var(--cream); color:#0b0a0b; font:600 13px/1 var(--body);
-  opacity:0; transition:opacity .2s, transform .2s var(--e-out-expo)}
-.wallfab:hover .wallfab__tip, .wallfab:focus-visible .wallfab__tip{opacity:1; transform:translate(0,-50%)}
-@keyframes wallspin{to{transform:rotate(360deg)}}
+/* Build your wall: the record-crate sticker stacked above the WhatsApp button */
+.wallfab{position:fixed; z-index:175; right:calc(10px + env(safe-area-inset-right, 0px)); bottom:calc(78px + env(safe-area-inset-bottom, 0px));
+  width:78px; display:block; filter:drop-shadow(0 6px 14px rgba(0,0,0,.55));
+  transition:transform .3s cubic-bezier(.2,.9,.3,1.3), bottom .3s var(--e-out-expo)}
+.wallfab img{display:block; width:100%; height:auto}
+.wallfab:hover{transform:rotate(-6deg) scale(1.08)}
+.wallfab:focus-visible{outline:2px solid var(--cream); outline-offset:4px; border-radius:8px}
 @media(max-width:1023px){
   body.has-cratebar .wallfab,
-  body:has(.buybar.is-on) .wallfab{bottom:calc(156px + env(safe-area-inset-bottom, 0px))}
+  body:has(.buybar.is-on) .wallfab{bottom:calc(152px + env(safe-area-inset-bottom, 0px))}
 }
-@media (prefers-reduced-motion:reduce){.wallfab__disc{animation:none}}
+@media(max-width:600px){.wallfab{width:70px}}
+@media (prefers-reduced-motion:reduce){.wallfab{transition:none}.wallfab:hover{transform:none}}
 @media print{.wallfab{display:none}}
 /* per-record photo gallery on the product page */
 .pdp__thumb--gal img{object-fit:cover}
