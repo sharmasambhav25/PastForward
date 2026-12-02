@@ -850,7 +850,7 @@ function viewCatalog(category, subType, params) {
               <p class="body-l posters-hero__sub">${sub}</p>
             </div>
             <div class="posters-hero__right">
-              <span class="mono-xs posters-hero__badge">${category === 'polaroids' ? `${money(FMT.polaroid.price)} each` : `From ${money(FMT.polaroid.price)}`}${SHIP.label ? ' · ' + esc(SHIP.label) : ''}</span>
+              <span class="mono-xs posters-hero__badge">${FMT[targetFormat] ? `${money(FMT[targetFormat].price)} each` : `From ${money(FMT['poster-a5'].price)}`}${SHIP.label ? ' · ' + esc(SHIP.label) : ''}</span>
             </div>
           </div>
         </div>
@@ -1233,7 +1233,8 @@ function mountCustom() {
   const canPay = !!customVariantId('vinyl');
   const updatePrice = () => {
     const chosen = FMT[formatSelect?.value], f = chosen || FMT.vinyl;
-    if (btnText) btnText.textContent = canPay ? `Pay ${money(f.price)} and confirm` : money(f.price);
+    const fee = SHIP.free && SHIP.freeFrom && f.price < SHIP.freeFrom ? (SHIP.fee || 0) : 0;
+    if (btnText) btnText.textContent = canPay ? `Pay ${money(f.price + fee)}${fee ? ' incl. delivery' : ''} and confirm` : money(f.price);
     if (sumPrice) sumPrice.textContent = money(f.price);
     if (sumFormat) sumFormat.textContent = chosen ? `Format: ${f.label}${customSize(f) ? ` (${customSize(f)})` : ''}` : 'Format: choose one above';
   };
@@ -2203,7 +2204,7 @@ function sceneHTML(items, o = {}) {
 }
 const OFFER_SCENES = {
   records3: { wall: '#E4DCCD', lines: () => ['taylor-swift-1989', 'the-weeknd-after-hours', 'frank-ocean-blonde'].map(s => wallLine(s, 'vinyl')), cta: 'Pick your 3 records', unit: 3, unitWord: 'a record', mm: 1180 },
-  pair: { wall: '#A9B39C', lines: () => [wallLine('travis-scott-utopia', 'vinyl'), wallLine('travis-scott-utopia', 'print-10')], cta: 'Pick a record', mm: 980 },
+  pair: { wall: '#A9B39C', lines: () => [wallLine('travis-scott-utopia', 'vinyl'), wallLine('travis-scott-utopia', 'print-10')], cta: 'Pick a record, then its print', mm: 980 },
   a3x3: { wall: '#C48A6A', lines: () => ['frank-ocean-blonde', 'travis-scott-utopia', 'pink-floyd-the-dark-side-of-the-moon-1973'].map(s => wallLine(s, 'poster-a3')), cta: 'Pick 3 posters', unit: 3, unitWord: 'a poster', mm: 1180 },
   a5x5: { wall: '#2E2A2B', lines: () => P.filter(p => variant(p, 'poster-a5')).slice(0, 5).map(p => wallLine(p.slug, 'poster-a5')), cta: 'Pick 5 posters', unit: 5, unitWord: 'a poster', mm: 960 },
   pol10: { wall: '#D9CFC0', lines: () => P.filter(p => variant(p, 'polaroid')).slice(0, 10).map(p => wallLine(p.slug, 'polaroid')), cta: 'Pick 10 polaroids', unit: 10, unitWord: 'a polaroid', mm: 640 }

@@ -3556,3 +3556,14 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
 .pdp__fact{margin:10px 0 0;font-size:.92rem;line-height:1.45;color:var(--muted);max-width:46ch}
 .pdp__ret{margin:6px 0 0;font-size:.82rem;line-height:1.45;color:var(--muted)}
 .pdp__ret a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+/* phones: when a sticky cart or buy bar is up, the planner sticker steps aside */
+@media(max-width:600px){ body.has-cratebar .wallfab, body:has(.buybar.is-on) .wallfab{display:none} }
+
+/* phones: the poster page title never clips, the piece count never truncates */
+@media(max-width:600px){
+  .posters-hero__content{flex-wrap:wrap; row-gap:6px}
+  .posters-hero__title{white-space:normal; overflow:visible}
+  .shop__bar .mono{overflow:visible}
+  .shop__bar .sort{max-width:140px}
+}

@@ -575,6 +575,7 @@ function chromeHTML() {
     <a href="/vinyl">Vinyls</a>
     <a href="/posters">Posters</a>
     <a href="/bundles" class="menu__hot"><span class="menu__tape">Bundles</span> <span class="menu__tag">${LIVE_BUNDLES[0] ? 'from ' + money(Math.min(...LIVE_BUNDLES.map(b => b.price))) : ''}</span></a>
+    <a href="/make-your-wall">Make Your Wall</a>
     <a href="/custom">Custom Vinyls</a>
     <a href="/story">Our Story</a>
     <a href="/faq">FAQ</a>
@@ -1714,8 +1715,9 @@ function searchResults(q) {
     <div class="grid">${P.filter(p => p.featured).slice(0, 4).map(cardHTML).join('')}</div>`;
   if (!list.length) { hydrateMakeIt(); return makeItHTML(q); }
   hydrateMakeIt();
-  return `<div class="mono-xs dim" style="margin-bottom:14px">${list.length} result${list.length > 1 ? 's' : ''}</div>
-    <div class="grid">${list.slice(0, 12).map(cardHTML).join('')}</div>
+  const sf = searchFormat(q), cf = sf.f === 'poster' ? 'poster-a3' : sf.f;
+  return `<div class="mono-xs dim" style="margin-bottom:14px">${list.length} result${list.length > 1 ? 's' : ''}${cf ? ' · ' + esc(FMT[cf].label) + 's' : ''}</div>
+    <div class="grid">${list.slice(0, 12).map(p => cf && variant(p, cf) ? cardHTML(p, cf) : cardHTML(p)).join('')}</div>
     ${makeItHTML(q, true)}`;
 }
 function norm(s) { return s.toLowerCase().replace(/[^a-z0-9 ]/g, ''); }
@@ -1727,9 +1729,17 @@ function lev(a, b) {
     d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
   return d[m][n];
 }
+const FMT_WORDS = [[/\b(vinyls?|records?|lps?)\b/, 'vinyl'], [/\ba3\b/, 'poster-a3'], [/\ba5\b/, 'poster-a5'], [/\b(10x10|square|prints?)\b/, 'print-10'], [/\bpolaroids?\b/, 'polaroid'], [/\bposters?\b/, 'poster']];
+function searchFormat(q) {   // the format a search names, and the words left once it's taken out
+  let s = norm(q), f = null;
+  for (const [re, k] of FMT_WORDS) if (re.test(s)) { if (!f) f = k; s = s.replace(re, ' '); }
+  return { f, rest: s.replace(/\s+/g, ' ').trim() };
+}
 function searchProducts(q) {
-  const nq = norm(q).trim(); if (!nq) return [];
-  return P.filter(p => {
+  const sf = searchFormat(q), nq = sf.rest;
+  const fits = p => !sf.f || (sf.f === 'poster' ? ['poster-a3', 'poster-a5', 'print-10'].some(k => variant(p, k)) : !!variant(p, sf.f));
+  if (!nq) return sf.f ? P.filter(fits) : [];
+  return P.filter(fits).filter(p => {
     const hay = norm(p.artist + ' ' + p.album);
     if (hay.includes(nq)) return true;
     return nq.split(' ').every(t => hay.split(' ').some(w => lev(w, t) <= (t.length > 5 ? 2 : 1)));
