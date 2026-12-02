@@ -1485,7 +1485,17 @@ function routeHash() {
   if (!cleanUrls()) return location.hash;
   return '#' + (location.pathname.replace(/\/+$/, '') || '/') + location.search;
 }
+const SCROLLS = new Map();   // page address -> where you'd scrolled to, so Back returns you there
+try { history.scrollRestoration = 'manual'; } catch (e) {}
+const here = () => location.pathname + location.search + location.hash;
 function onRoute(opt = {}) {
+  if (opt.restoreY != null) {
+    const y = opt.restoreY; render({ quiet: true });
+    // pages grow as images settle: place it now, then again once the grid has drawn
+    scrollTo({ top: y, left: 0, behavior: 'instant' });
+    requestAnimationFrame(() => setTimeout(() => scrollTo({ top: y, left: 0, behavior: 'instant' }), 120));
+    return;
+  }
   if (opt.keepScroll) { const y = scrollY; render({ quiet: true }); scrollTo({ top: y, left: 0, behavior: 'instant' }); return; }
   const turn = () => { scrollTo({ top: 0, left: 0, behavior: 'instant' }); render({ viaTransition: !!viaVT }); };
   /* a page change dissolves: the old page fades as the new one rises, and the header stays put
@@ -1506,6 +1516,7 @@ function navigate(to, opt = {}) {
     return;
   }
   if (p === location.pathname + location.search) return;
+  if (!opt.replace) SCROLLS.set(here(), scrollY);
   try { history[opt.replace ? 'replaceState' : 'pushState'](null, '', p); } catch (e) {}
   onRoute(opt);
 }
@@ -1524,7 +1535,7 @@ function cleanHomeUrl() {
   } catch (e) {}
 }
 addEventListener('hashchange', () => { if (hashSilent) return; cleanHomeUrl(); onRoute(); });
-addEventListener('popstate', () => { if (cleanUrls()) onRoute(); });
+addEventListener('popstate', () => { if (cleanUrls()) { const y = SCROLLS.get(here()); onRoute(y ? { restoreY: y } : {}); } });
 /* In-site links navigate by path without a page reload. Registered on window so it
    runs after the document click handlers below (which may preventDefault, e.g. Add to cart). */
 addEventListener('click', e => {

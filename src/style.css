@@ -3567,3 +3567,5 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
   .shop__bar .mono{overflow:visible}
   .shop__bar .sort{max-width:140px}
 }
+
+.stagephoto__note{position:absolute;left:10px;bottom:10px;padding:4px 8px;border-radius:2px;background:rgba(6,5,6,.78);color:var(--cream);font-size:.75rem;line-height:1.3}

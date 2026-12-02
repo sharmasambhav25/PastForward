@@ -1504,7 +1504,17 @@ function routeHash() {
   if (!cleanUrls()) return location.hash;
   return '#' + (location.pathname.replace(/\/+$/, '') || '/') + location.search;
 }
+const SCROLLS = new Map();   // page address -> where you'd scrolled to, so Back returns you there
+try { history.scrollRestoration = 'manual'; } catch (e) {}
+const here = () => location.pathname + location.search + location.hash;
 function onRoute(opt = {}) {
+  if (opt.restoreY != null) {
+    const y = opt.restoreY; render({ quiet: true });
+    // pages grow as images settle: place it now, then again once the grid has drawn
+    scrollTo({ top: y, left: 0, behavior: 'instant' });
+    requestAnimationFrame(() => setTimeout(() => scrollTo({ top: y, left: 0, behavior: 'instant' }), 120));
+    return;
+  }
   if (opt.keepScroll) { const y = scrollY; render({ quiet: true }); scrollTo({ top: y, left: 0, behavior: 'instant' }); return; }
   const turn = () => { scrollTo({ top: 0, left: 0, behavior: 'instant' }); render({ viaTransition: !!viaVT }); };
   /* a page change dissolves: the old page fades as the new one rises, and the header stays put
@@ -1525,6 +1535,7 @@ function navigate(to, opt = {}) {
     return;
   }
   if (p === location.pathname + location.search) return;
+  if (!opt.replace) SCROLLS.set(here(), scrollY);
   try { history[opt.replace ? 'replaceState' : 'pushState'](null, '', p); } catch (e) {}
   onRoute(opt);
 }
@@ -1543,7 +1554,7 @@ function cleanHomeUrl() {
   } catch (e) {}
 }
 addEventListener('hashchange', () => { if (hashSilent) return; cleanHomeUrl(); onRoute(); });
-addEventListener('popstate', () => { if (cleanUrls()) onRoute(); });
+addEventListener('popstate', () => { if (cleanUrls()) { const y = SCROLLS.get(here()); onRoute(y ? { restoreY: y } : {}); } });
 /* In-site links navigate by path without a page reload. Registered on window so it
    runs after the document click handlers below (which may preventDefault, e.g. Add to cart). */
 addEventListener('click', e => {
@@ -2712,6 +2723,10 @@ const galleryOf = (p, f) => ((GALLERY[p.slug] || {})[f] || []).filter(([k]) => p
 const galleryThumbs = (p, sel) => Object.entries(GALLERY[p.slug] || {}).flatMap(([f, list]) => list.filter(([k]) => photo(k)).map(([k, alt]) =>
   `<button class="pdp__thumb pdp__thumb--gal" data-gal="${k}" data-galfmt="${f}" aria-label="Photo: ${esc(alt)}"${f === sel ? '' : ' style="display:none"'}>
     <img src="${photo(k)}" alt="${esc(alt)}" loading="lazy" decoding="async"></button>`)).join('');
+// FORMAT_PHOTO pictures are one example per format, not this album: say so
+const shotIsOwn = (p, f) => !!(p && p.slug === 'rose-apt' && f === 'vinyl');
+const shotLabel = (p, f) => shotIsOwn(p, f) ? 'Photo of this record' : 'Size example: a PastForward ' + FMT[f].label + ', photographed';
+const shotTag = (p, f) => shotIsOwn(p, f) ? 'PHOTO' : 'SIZE';
 const getFormatPhoto = (p, f) => {
   if (p && p.slug === 'rose-apt' && f === 'vinyl') return 'record-in-hand';
   return FORMAT_PHOTO[f] || '';
@@ -3706,8 +3721,8 @@ function viewProduct(p, params) {
             <img src="${imgSrc(x.image)}" alt="${esc(albumOf(p))} ${esc(x.label)} artwork by PastForward"><span>${esc(x.badge)}</span></button>`).join('')}
           ${(p.colourway || []).map(c => `<button class="pdp__thumb" data-cw="${esc(c.image)}" aria-label="${esc(c.name)} colourway"><img src="${imgSrc(c.image)}" alt="${esc(albumOf(p))} ${esc(c.name)} colourway by PastForward"></button>`).join('')}
           ${galleryThumbs(p, sel)}
-          ${photo(getFormatPhoto(p, sel)) ? `<button class="pdp__thumb pdp__thumb--photo" data-shot aria-label="Photograph of the real thing">
-            <img src="${photo(getFormatPhoto(p, sel))}" alt="PastForward ${esc(FMT[sel].label)} real product photograph"><span>PHOTO</span></button>` : ''}
+          ${Object.keys(FMT).some(f => photo(getFormatPhoto(p, f))) ? `<button class="pdp__thumb pdp__thumb--photo" data-shot aria-label="${esc(shotLabel(p, sel))}"${photo(getFormatPhoto(p, sel)) ? '' : ' style="display:none"'}>
+            <img src="${photo(getFormatPhoto(p, sel)) || ''}" alt="${esc(shotLabel(p, sel))}"><span>${shotTag(p, sel)}</span></button>` : ''}
         </div>
       </div>
       <div class="pdp__info">
@@ -4706,7 +4721,9 @@ function mountProduct(p, params) {
       if (shotPic) {
         pt.style.display = '';
         const img = $('img', pt);
-        if (img) img.src = shotPic;
+        if (img) { img.src = shotPic; img.alt = shotLabel(p, f); }
+        pt.setAttribute('aria-label', shotLabel(p, f));
+        const tg = $('span', pt); if (tg) tg.textContent = shotTag(p, f);
       } else {
         pt.style.display = 'none';
         if (pt.classList.contains('is-on')) {
@@ -4766,7 +4783,7 @@ function mountProduct(p, params) {
     if (!shotPic) return;
     $$('.pdp__thumb').forEach(x => x.classList.remove('is-on'));
     shotBtn.classList.add('is-on');
-    swapStage(`<img class="stagephoto" src="${shotPic}" alt="A PastForward ${esc(FMT[sel].label)} photographed at the stand">`);
+    swapStage(`<img class="stagephoto" src="${shotPic}" alt="${esc(shotLabel(p, sel))}">${shotIsOwn(p, sel) ? '' : `<span class="stagephoto__note">${esc(FMT[sel].label)} size example, not this design</span>`}`);
   });
   $$('[data-pq]').forEach(b => b.addEventListener('click', () => {
     qty = Math.max(1, Math.min(20, qty + (+b.dataset.pq))); $('#pdpqty').textContent = qty; setAmt();
@@ -4992,7 +5009,7 @@ function wallSets() {
 function readyWallsHTML() {
   const sets = wallSets(); if (!sets.length) return '';
   return `<section class="bsets wrap" id="sets" aria-label="Ready-made walls">
-    <div class="bsec__hd"><h2 class="bsec__h">Ready-made walls</h2><p class="bsec__s dim">Sets we'd hang ourselves. One tap puts all of it in your crate, already at the bundle price. Swap any piece later in the crate.</p></div>
+    <div class="bsec__hd"><h2 class="bsec__h">Ready-made walls</h2><p class="bsec__s dim">Sets we'd hang ourselves. One tap puts all of it in your crate, already at the bundle price.</p></div>
     <div class="bsets__row">${sets.map((s, i) => {
       const pr = linesPrice(s.items);
       return `<article class="wset reveal">
