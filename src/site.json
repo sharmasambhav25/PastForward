@@ -196,7 +196,7 @@
     ["Can I play it?", "It's sold to hang, not to play. These are real records, so the grooves are real — but we make no promise about what's on them or how it sounds, and the label carries our artwork rather than the original. Treat it as a wall piece."],
     ["Why upcycled and not new?", "Because a record that already had a life is the whole point of the name. It also means no two are identical, and nothing new gets pressed just to hang on a wall."],
     ["What sizes do you make?", "{{SIZES}}"],
-    ["How does a record hang?", "Every record comes with a wall hook in the box. Put the hook up and hang the record on it."],
+    ["How does a record hang?", "Every record comes with a self-adhesive wall hook, so there's no drilling and no nails. Wipe the spot clean and dry, press the hook on firmly for 30 seconds, and give it a few hours before you hang the record. It holds best on smooth painted walls. On textured, damp or freshly painted walls, use a small nail instead."],
     ["How long does delivery take?", "{{DELIVERY}} from when you order, anywhere in India."],
     ["What does delivery cost?", "{{SHIPPING_LINE}}"],
     ["How can I pay?", "By {{PAYMENTS}}, on a secure checkout. {{COD_LINE}}"],
@@ -287,7 +287,7 @@
     "_note": "Pages written for what people type into Google. Each one is a filtered view of the catalogue plus a few honest paragraphs. Only state what the rest of this file backs up. `formats` limits the products; `maxPrice` keeps only formats at or under that price.",
     "/vinyl-record-wall-decor": {
       "title": "Vinyl Record Wall Decor India: Real 12\" Upcycled Records {{PRICE_VINYL}} | PastForward",
-      "desc": "Authentic 12-inch vintage vinyl records restored with custom album art labels ({{PRICE_VINYL}} or 3 for ₹2,499). Includes damage-free wall hook & free India delivery from ₹499.",
+      "desc": "Authentic 12-inch vintage vinyl records restored with custom album art labels ({{PRICE_VINYL}} or 3 for ₹2,499). Includes a no-drill wall hook & free India delivery from ₹499.",
       "h1": "Vinyl record wall decor.",
       "sub": "Real 12-inch records, made to hang. The album you love sits in the centre label. Wall hook in the box.",
       "formats": [
@@ -300,7 +300,7 @@
         ],
         [
           "How it hangs",
-          "A wall hook comes in the box. Put the hook up, hang the record. One record works above a desk or bed; three or more in a row turn a plain wall into a feature wall."
+          "A self-adhesive wall hook comes in the box, so there's no drilling. Stick the hook up, hang the record. One record works above a desk or bed; three or more in a row turn a plain wall into a feature wall."
         ],
         [
           "Price and delivery",
@@ -738,7 +738,7 @@
     "sections": [
       [
         "Custom vinyl records & custom vinyls: real 12-inch upcycled records",
-        "Looking for custom vinyl records or custom vinyls in India? Name any artist, album, mixtape, personal Spotify playlist, or upload your own artwork, and we set it into the centre label of an authentic 12-inch upcycled vinyl record. Handcrafted for music lovers who want unique vinyl record wall decor. It costs {{PRICE_VINYL}}, with a damage-free wall mounting hook included in the box."
+        "Looking for custom vinyl records or custom vinyls in India? Name any artist, album, mixtape, personal Spotify playlist, or upload your own artwork, and we set it into the centre label of an authentic 12-inch upcycled vinyl record. Handcrafted for music lovers who want unique vinyl record wall decor. It costs {{PRICE_VINYL}}, with a self-adhesive, no-drill wall hook included in the box."
       ],
       [
         "Custom posters for wall: A3, A5 & 10×10 square art prints",
@@ -764,7 +764,7 @@
       ],
       [
         "What paper and materials are used for custom posters and vinyls?",
-        "Custom vinyl records use authentic 12-inch reclaimed phonograph discs (⌀305mm) with printed centre labels and pre-installed hanging hooks. Custom posters use heavy 300 GSM archival matte artboard that prevents curling and reflections."
+        "Custom vinyl records use authentic 12-inch reclaimed phonograph discs (⌀305mm) with printed centre labels and a self-adhesive wall hook in the box. Custom posters use heavy 300 GSM archival matte artboard that prevents curling and reflections."
       ],
       [
         "Where can I buy custom vinyl records and custom posters in India?",

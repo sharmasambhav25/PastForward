@@ -1048,14 +1048,14 @@ function viewProduct(p, params) {
 
         <div class="spec" style="margin-top:28px">
           <div id="whatyouget">${sel === 'vinyl' ? 'Upcycled 12-inch record, printed centre label' : sel === 'polaroid' ? 'Polaroid-style card, cream border, 300 GSM' : FMT[sel].label + ', printed to order on 300 GSM paper'}</div>
-          <div id="hangnote">${sel === 'vinyl' ? 'Wall hook included' : 'Ready for your wall'}</div>
+          <div id="hangnote">${sel === 'vinyl' ? 'No-drill wall hook included' : 'Ready for your wall'}</div>
         </div>
 
         <div style="margin-top:28px">
           <div class="acc"><button aria-expanded="false">Shipping &amp; returns <span>+</span></button>
             <div class="panel"><div class="panel__in">Delivered in ${DELIVERY} anywhere in India${SHIP.free && !SHIP.freeFrom ? ', and delivery is free' : ''}.${SHIP.free && SHIP.freeFrom ? ' ' + esc(SHIP.line) : ''} If it arrives damaged or isn't what you ordered, send us a photo within 7 days of delivery, on WhatsApp or by email, and we'll replace it, or refund you if we can't. Full details in <a href="/policies/shipping">shipping</a> and <a href="/policies/returns">returns</a>.</div></div></div>
           <div class="acc" id="hangacc" ${sel === 'vinyl' ? '' : 'hidden'}><button aria-expanded="false">How it hangs <span>+</span></button>
-            <div class="panel"><div class="panel__in">Every record comes with a wall hook in the box. Put the hook up, hang the record on it, done.</div></div></div>
+            <div class="panel"><div class="panel__in">Every record comes with a self-adhesive wall hook, so there's no drilling and no nails. Wipe the spot clean and dry, press the hook on firmly for 30 seconds, and give it a few hours before you hang the record. It holds best on smooth painted walls. On textured, damp or freshly painted walls, use a small nail instead.</div></div></div>
           <div class="acc"><button aria-expanded="false">Care <span>+</span></button>
             <div class="panel"><div class="panel__in">Wipe with a dry cloth. Keep it out of direct sunlight — same as the original.</div></div></div>
         </div>
@@ -1994,7 +1994,7 @@ function mountProduct(p, params) {
     $('#whatyouget').innerHTML = f === 'vinyl' ? 'Upcycled 12-inch record, printed centre label'
       : f === 'polaroid' ? 'Polaroid-style card, cream border, 300 GSM'
       : FMT[f].label + ', printed to order on 300 GSM paper';
-    const hn = $('#hangnote'); if (hn) hn.textContent = f === 'vinyl' ? 'Wall hook included' : 'Ready for your wall';
+    const hn = $('#hangnote'); if (hn) hn.textContent = f === 'vinyl' ? 'No-drill wall hook included' : 'Ready for your wall';
     const bl = $('#pdpblurb'); if (bl) bl.textContent = (p.blurbs || {})[f] || '';
     const as = $('#pdpassure'); if (as) as.innerHTML = assureHTML(f);
     const pb = $('#pdpbundle'); if (pb) pb.innerHTML = pdpBundleHTML(p, f);

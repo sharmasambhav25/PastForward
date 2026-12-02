@@ -560,7 +560,7 @@ def fb_product(p):
     for v in p['variants']:
         fmt_desc = ""
         if v['format'] == 'vinyl':
-            fmt_desc = " — Upcycled authentic 12-inch record (⌀305mm), custom-printed centre label, damage-free wall hook included in the box."
+            fmt_desc = " — Upcycled authentic 12-inch record (⌀305mm), custom-printed centre label, self-adhesive no-drill wall hook included in the box."
         elif v['format'] == 'poster-a3':
             fmt_desc = " — Statement A3 art print (297 × 420mm) on premium 300 GSM matte archival stock."
         elif v['format'] == 'poster-a5':
@@ -954,7 +954,7 @@ def build_site():
             "A real 12-inch record that already had a life, pulled from a crate, cleaned up, and given the album that actually means something to you at its centre. Hung, not spun. It's the loudest thing in the room and it never makes a sound.",
             "PastForward was founded in 2025 to give vintage music artifacts a second life as timeless wall decor. Instead of letting discarded vinyl records gather dust in attics or end up in landfills, we rescue authentic 12-inch discs, hand-clean and restore their surface, and press custom-designed centre labels celebrating the iconic albums that defined our generation.",
             "From hip-hop touchstones like Travis Scott and Kanye West, to modern pop classics from Taylor Swift and Sabrina Carpenter, to indie milestones from Arctic Monkeys and Frank Ocean — we build pieces that connect you to the music that shaped you.",
-            "Every record is an authentic 12-inch disc (305mm in diameter) engineered specifically for display. Every piece includes a damage-free wall hook right in the box, carefully packaged to arrive safely at your door anywhere in India within 7–10 days.",
+            "Every record is an authentic 12-inch disc (305mm in diameter) engineered specifically for display. Every piece includes a self-adhesive, no-drill wall hook in the box, carefully packaged to arrive safely at your door anywhere in India within 7–10 days.",
             "Designed from memory, made for now."
         ], '<h2>Our Formats &amp; Dimensions</h2>' + fb_formats() + fb_facts()), ld=graph(crumbs(('Home', '/'), ('Our story', '/story'))))
     add('/contact', 'contact.html', title=M['/contact']['title'], desc=M['/contact']['desc'],

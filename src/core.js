@@ -65,7 +65,7 @@ const ICON_CHECK = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><pat
 const ICON_TRUCK = '<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 6h11v9H2zM13 9h4l3 3v3h-7"/><circle cx="6" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>';
 /* the reassurance line: only things that are true today, read from site.json */
 function assureHTML(format, cls = '') {
-  const items = [SHIP.label, 'Delivered in ' + DELIVERY, format === 'vinyl' ? 'Wall hook included' : '', 'Arrives damaged? We replace it'].filter(Boolean);
+  const items = [SHIP.label, 'Delivered in ' + DELIVERY, format === 'vinyl' ? 'No-drill wall hook included' : '', 'Arrives damaged? We replace it'].filter(Boolean);
   return `<ul class="assure ${cls}">${items.map(t => `<li>${ICON_CHECK}<span>${esc(t)}</span></li>`).join('')}</ul>`;
 }
 const payLine = () => `${ICON_LOCK}<span>Secure checkout · ${esc(SITE.payments)}${SITE.cod ? ' · Cash on delivery' : ''}</span>`;
