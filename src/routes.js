@@ -870,7 +870,7 @@ function viewCatalog(category, subType, params) {
               <p class="body-l posters-hero__sub">${sub}</p>
             </div>
             <div class="posters-hero__right">
-              <span class="mono-xs posters-hero__badge">${money(FMT.vinyl.price)} · Free delivery over ${money(SHIP.freeFrom)}</span>
+              <span class="mono-xs posters-hero__badge">${money(FMT.vinyl.price)} · Free delivery from ${money(SHIP.freeFrom)}</span>
             </div>
           </div>
         </div>
@@ -1041,6 +1041,7 @@ function viewProduct(p, params) {
         </div>
         <button class="btn btn--add pdp__atc" id="pdpadd"><span class="btn__mag">Add to cart</span><span class="btn__amt num" data-amt>${money(v.price)}</span></button>
         <p class="eta" id="pdpeta">${ICON_TRUCK}<span>Order today, arrives <b>${arriveWindow()}</b></span></p>
+        <p class="pdp__ret">Made to order, so no change-of-mind returns. If it arrives damaged or wrong, send us a photo within 7 days and we replace it. <a href="/policies/returns">Returns policy</a></p>
         <div id="pdpaddons">${pdpAddonsHTML(p, sel)}</div>
         <div id="pdpassure">${assureHTML(sel)}</div>
         <p class="payline mono-xs dim">${payLine()}</p>

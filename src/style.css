@@ -3549,3 +3549,10 @@ p,.body-l,.body-s,.measure{text-wrap:pretty}
 .makewall{padding-top:var(--nav-h); background:#060506}
 .makewall__frame{display:block; width:100%; height:calc(100vh - var(--nav-h)); height:calc(100dvh - var(--nav-h)); border:0; background:#060506}
 body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
+
+/* audit: no keyboard hint on touch screens */
+@media (hover:none),(max-width:699px){ .searchbar__hint{display:none} }
+
+.pdp__fact{margin:10px 0 0;font-size:.92rem;line-height:1.45;color:var(--muted);max-width:46ch}
+.pdp__ret{margin:6px 0 0;font-size:.82rem;line-height:1.45;color:var(--muted)}
+.pdp__ret a{color:inherit;text-decoration:underline;text-underline-offset:2px}

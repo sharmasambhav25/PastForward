@@ -342,7 +342,7 @@ input[type=range]{accent-color:var(--ember);height:28px}
 .bar__line{display:flex;align-items:baseline;gap:6px;min-width:0}
 #pbLine{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar__det{flex:none;margin-left:0}
-.ctx__cap{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctx__cap{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ctx__cap.is-hint{white-space:normal}
 .rec.sel:focus-visible{outline:2px solid var(--rose);outline-offset:5px}
 .chip{min-height:44px}
@@ -407,4 +407,14 @@ input[type=range]{accent-color:var(--ember);height:28px}
   .block--wall .ucard svg{width:28px;height:auto;max-width:28px;flex:0 0 auto}
   .block--wall .ucard b{white-space:nowrap}
   .block--wall .ucard .num{margin-left:auto;white-space:nowrap}
+}
+
+/* audit: format chips wrap instead of hiding off-screen on phones */
+@media (max-width:899px){
+  .fmts{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
+  .fmt{padding:0 10px;gap:6px}
+}
+@media (max-width:479px){
+  .fmt__long,.fmt .shape{display:none}
+  .fmt{padding:0 9px}
 }

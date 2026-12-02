@@ -209,7 +209,7 @@ function loadStarter(st) {
   rehang(); sel = -1; starterId = st.id; edited = false;
 }
 function pickOpener() {   // a random wall that looks good at this width
-  const pool = wide() ? ['three-row', 'rec-print', 'big', 'collage'] : ['three-row', 'rec-print', 'big', 'hostel'];
+  const pool = wide() ? ['three-row', 'rec-print', 'big', 'collage'] : ['three-row', 'rec-print', 'hostel'];
   return STARTERS.find(x => x.id === pool[Math.floor(Math.random() * pool.length)]) || STARTERS[0];
 }
 let mixTurn = 0;
@@ -583,7 +583,7 @@ $('#wallBack').onclick = () => wide() ? openSheet('add') : closeSheet();
 const COLLINE = { 'desi-lineage': 'Punjabi, Hindi and desi hip-hop', 'the-classics': 'Rock and the old greats', 'pop-canon': 'Pop', 'k-wave': 'K-pop', 'drop-zone': 'Hip-hop and rap', 'three-am': 'Slow, late-night, a bit sad', 'main-stage': 'EDM', 'off-genre': 'Films, TV and wrestling' };
 function shape(f) { if (f === 'vinyl') return '<i class="shape shape--round" style="width:14px;height:14px"></i>'; const [w, h] = SIZE[f], H = 16; return `<i class="shape${f === 'polaroid' ? ' shape--pol' : ''}" style="width:${Math.round(H * w / h)}px;height:${H}px"></i>`; }
 function fmtChips() {
-  const html = FMTS.map(f => `<button type="button" data-f="${f}" class="fmt ${f === fmt ? 'is-on' : ''}" aria-pressed="${f === fmt}">${shape(f)}<b>${FTAB[f]}</b><span class="num">${money(fprice(f))}</span></button>`).join('');
+  const html = FMTS.map(f => `<button type="button" data-f="${f}" class="fmt ${f === fmt ? 'is-on' : ''}" aria-pressed="${f === fmt}">${shape(f)}<b>${FTAB[f].replace(/ (posters|prints)$/, ' <span class="fmt__long">$1</span>')}</b><span class="num">${money(fprice(f))}</span></button>`).join('');
   $('#fmtPeek').innerHTML = html; $('#fmtSheet').innerHTML = html;
   $$('.fmt').forEach(b => b.onclick = () => setFmt(b.dataset.f));
   const pb = (DATA.bundles || []).find(b => b.need && b.need.polaroid);
@@ -816,7 +816,7 @@ function price() {
   $('#pbTotal').textContent = money(m.total);
   $('#pbLine').innerHTML = !m.n ? 'Nothing on the wall yet' : `<span class="bar__cnt">${c} · </span>` + (m.bundle ? `<em>you save ${money(m.bundle.off)}</em>` : m.ship ? `${money(m.ship)} delivery` : 'free delivery');
   const btn = $('#cartBtn');
-  if (!cartBusy) { btn.disabled = !m.n; btn.textContent = m.n > 1 ? `Add ${m.n} to cart` : 'Add to cart'; }
+  if (!cartBusy) { btn.disabled = !m.n; btn.textContent = 'Go to checkout'; }
   if (!$('#receipt').hidden) receipt();
 }
 function nextBundle(cnt) {

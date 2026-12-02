@@ -588,7 +588,7 @@ function chromeHTML() {
     <div class="searchwrap">
       <div class="searchbar">
         <svg class="searchbar__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="searchinput" placeholder="Search by artist, album, or collection..." aria-label="Search the catalogue" autocomplete="off">
+        <input id="searchinput" placeholder="Artist or album" aria-label="Search the catalogue" autocomplete="off">
         <span class="searchbar__hint mono-xs dim">ESC</span>
       </div>
       <div id="searchres" style="margin-top:24px;max-height:calc(82vh - 100px);overflow-y:auto;-webkit-overflow-scrolling:touch"></div>
@@ -1644,7 +1644,7 @@ function makeItHTML(q, more = false) {
   return `<section class="makeit${more ? ' makeit--more' : ''}" data-makeit="${esc(q)}"${more ? ' data-more' : ''} aria-live="polite">
     <p class="makeit__k mono-xs">${more ? 'Want a different one?' : 'Not in the crate yet'}</p>
     <h3 class="makeit__h">We'll make it for you</h3>
-    <p class="makeit__s">${more ? 'Any other album, pressed' : 'Tap the right one and we press it'} onto a real 12-inch record. ${money(FMT.vinyl.price)}, delivered in ${esc(DELIVERY)}.</p>
+    <p class="makeit__s">${more ? 'Can\'t find your album? We\'ll put its artwork on the centre label of' : 'Tap the right one and we put its artwork on the centre label of'} a real upcycled 12-inch record. ${money(FMT.vinyl.price)}, delivered in ${esc(DELIVERY)}.</p>
     <div class="makeit__grid" data-makeit-grid>${skel.repeat(4)}</div>
     <a class="makeit__own" href="${makeItLink({ album: q })}" data-close><span>Not one of these? Tell us the album</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     ${wantHTML(q)}</section>`;
