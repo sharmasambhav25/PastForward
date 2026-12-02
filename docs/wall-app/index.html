@@ -43,7 +43,7 @@
     <div class="ctx" id="ctx">
       <div class="ctx__idle" id="ctxIdle">
         <p class="ctx__cap" id="caption"></p>
-        <button type="button" class="ulink" id="wallBtn">Wall size and colour</button>
+        <button type="button" class="ulink" id="wallBtn">Change wall</button>
       </div>
       <div class="ctx__sel" id="ctxSel" hidden>
         <div class="ctx__t"><b id="selTitle"></b><span id="selMeta"></span></div>
@@ -52,7 +52,7 @@
           <button type="button" id="actMove">Move</button>
           <button type="button" id="actRemove">Remove</button>
           <button type="button" id="actEdit" hidden>Edit photo</button>
-          <button type="button" class="ctx__x" id="actClose" aria-label="Done">×</button>
+          <button type="button" class="ctx__x" id="actClose">Done</button>
         </div>
       </div>
       <div class="ctx__move" id="ctxMove" hidden>
@@ -60,7 +60,7 @@
         <button type="button" data-mv="0,-1" aria-label="Move up 5 cm">↑</button>
         <button type="button" data-mv="0,1" aria-label="Move down 5 cm">↓</button>
         <button type="button" data-mv="1,0" aria-label="Move right 5 cm">→</button>
-        <button type="button" class="ctx__w" id="mvCentre">Centre it</button>
+        <button type="button" class="ctx__w" id="mvCentre">Centre the group</button>
         <button type="button" class="ctx__w" id="mvDone">Done</button>
       </div>
     </div>
@@ -85,7 +85,7 @@
     <!-- the picker: a bottom sheet on phones, docked in the column on desktop -->
     <div class="sheet" id="sheet" hidden role="region" aria-labelledby="sheetTitle">
       <div class="sheet__h">
-        <h2 id="sheetTitle">Add a piece</h2>
+        <h2 id="sheetTitle" tabindex="-1">Add a piece</h2>
         <button type="button" class="ulink sheet__done" id="sheetDone">Done</button>
       </div>
       <div class="sheet__b" id="sheetBody">

@@ -114,7 +114,7 @@ const SVGS = {
 const FURN = {
   bed: { w: 160, h: 100, top: 100, n: 'bed' },
   sofa: { w: 200, h: 85, top: 85, n: 'sofa' },
-  desk: { w: 120, h: 110, top: 75, n: 'desk' },
+  desk: { w: 120, h: 110, top: 75, n: 'desk', clear: 36 },
   switch: { w: 22, h: 12, top: null, n: 'small wall', at: 120 },
   person: { w: 50, h: 170, top: null, n: 'person' },
   none: { top: null, n: 'wall' }
@@ -128,7 +128,7 @@ const UNDER = [
 
 /* ===== state ===== */
 const S = { u: 'ft', W: 8 * FT, H: 9 * FT, wall: 'cream', ref: 'bed', lay: 'free', gap: 3 * IN, slots: [], customText: '' };
-let photoURL = null, sel = -1, fmt = 'vinyl', filter = 'all', query = '', zoom = !wide(), starterId = null, edited = false;
+let photoURL = null, sel = -1, fmt = 'vinyl', filter = 'all', query = '', zoom = true, starterId = null, edited = false;
 let sheetMode = null, changeIdx = -1, lockFmt = false, moving = false, warn = null;
 
 /* old links: preset layouts are still decoded, then the wall becomes Freestyle */
@@ -148,7 +148,7 @@ function preset(lay) {
 /* ===== hanging maths ===== */
 function hangBottom(bh) {   // y (cm from the top of the wall) of the group's bottom edge
   const F = FURN[S.ref] || FURN.none;
-  let floorUp = F.top != null ? F.top + 25 : 150 - bh / 2;   // 25 cm above furniture, else centred at eye level
+  let floorUp = F.top != null ? F.top + (F.clear || 25) : 150 - bh / 2;   // 25 cm above furniture, else centred at eye level
   floorUp = Math.max(floorUp, 10);
   return Math.min(S.H - floorUp, S.H - 5);
 }
@@ -171,11 +171,11 @@ function rehang() {
 /* ===== starting walls ===== */
 const pol = [-8, -0.6, 6.8, 14.2, 21.6].flatMap(x => [-5.35, 5.35].map(y => ['polaroid', x, y, null]));
 const STARTERS = [
-  { id: 'three-row', n: 'Three in a row', line: '3 records · above a bed', ref: 'bed', p: [['vinyl', -36, 0, 'karan-aujla-at-peace'], ['vinyl', 0, 0, 'frank-ocean-blonde'], ['vinyl', 36, 0, 'pink-floyd-the-dark-side-of-the-moon-1973']] },
-  { id: 'rec-print', n: 'Record and print', line: '1 record, 1 square print · above a desk', ref: 'desk', p: [['vinyl', -17, 0, 'the-weeknd-after-hours'], ['print-10', 17, 0, 'pink-floyd-the-dark-side-of-the-moon-1973']] },
-  { id: 'collage', n: 'Collage corner', line: '10 polaroids, 1 A3 poster · above a bed', ref: 'bed', p: [['poster-a3', -30, 0, 'travis-scott-utopia'], ...pol] },
-  { id: 'hostel', n: 'Hostel wall', line: '1 record, 5 A5 posters · a small wall', ref: 'switch', size: [4, 7], p: [['vinyl', 0, 0, 'taylor-swift-1989'], ['poster-a5', -33, -11.5, null], ['poster-a5', -33, 11.5, null], ['poster-a5', 33, -11.5, null], ['poster-a5', 33, 11.5, null], ['poster-a5', 0, 32, null]] },
-  { id: 'big', n: 'Big sofa wall', line: '6 records in two rows · above a sofa', ref: 'sofa', size: [10, 9], p: [-36, 0, 36].flatMap(x => [-18, 18].map(y => ['vinyl', x, y, null])) }
+  { id: 'three-row', n: 'Three in a row', line: 'Three records over a bed.', ref: 'bed', p: [['vinyl', -36, 0, 'karan-aujla-at-peace'], ['vinyl', 0, 0, 'frank-ocean-blonde'], ['vinyl', 36, 0, 'pink-floyd-the-dark-side-of-the-moon-1973']] },
+  { id: 'rec-print', n: 'Record and print', line: 'A record and a square print over a desk.', ref: 'desk', p: [['vinyl', -17, 0, 'the-weeknd-after-hours'], ['print-10', 17, 0, 'pink-floyd-the-dark-side-of-the-moon-1973']] },
+  { id: 'collage', n: 'Collage corner', line: 'Ten polaroids around an A3 poster.', ref: 'bed', p: [['poster-a3', -30, 0, 'travis-scott-utopia'], ...pol] },
+  { id: 'hostel', n: 'Hostel wall', line: 'A record and five A5 posters.', ref: 'switch', size: [4, 7], p: [['vinyl', 0, 0, 'taylor-swift-1989'], ['poster-a5', -33, -11.5, null], ['poster-a5', -33, 11.5, null], ['poster-a5', 33, -11.5, null], ['poster-a5', 33, 11.5, null], ['poster-a5', 0, 32, null]] },
+  { id: 'big', n: 'Big sofa wall', line: 'Six records in two rows over a sofa.', ref: 'sofa', size: [10, 9], p: [-36, 0, 36].flatMap(x => [-18, 18].map(y => ['vinyl', x, y, null])) }
 ];
 /* "Surprise me" mixes */
 const MIXES = [
@@ -207,6 +207,10 @@ function loadStarter(st) {
   S.ref = st.ref; S.lay = 'free';
   S.slots = fillSlots(st.p);
   rehang(); sel = -1; starterId = st.id; edited = false;
+}
+function pickOpener() {   // a random wall that looks good at this width
+  const pool = wide() ? ['three-row', 'rec-print', 'big', 'collage'] : ['three-row', 'rec-print', 'big', 'hostel'];
+  return STARTERS.find(x => x.id === pool[Math.floor(Math.random() * pool.length)]) || STARTERS[0];
 }
 let mixTurn = 0;
 function surprise() {
@@ -298,7 +302,7 @@ function sizeStage() {
   let availH;
   if (W) availH = ih - 64 - ctxH - 72;
   else if (sheetOpenOnPhone()) availH = ih * 0.28 - rulers;
-  else availH = Math.min(Math.max(ih * (ih < 720 ? 0.38 : 0.44), 210), 400) - rulers;
+  else availH = Math.min(Math.max(ih * (ih < 620 ? 0.32 : ih < 720 ? 0.38 : 0.44), 170), 400) - rulers;
   let w = availW, h = w * S.H / S.W;
   if (h > availH) { h = availH; w = h * S.W / S.H; }
   let view = null;
@@ -307,11 +311,16 @@ function sizeStage() {
     let x0, x1, y0, y1;
     if (b) { x0 = b.x0 - pad; x1 = b.x1 + pad; y0 = b.y0 - pad * 1.7; y1 = b.y1 + pad; }
     else { x0 = S.W / 2 - 90; x1 = S.W / 2 + 90; y0 = S.H - 200; y1 = S.H - 60; }
-    if (F.top != null) y1 = Math.max(y1, S.H - F.top + 20);
     const zw = cw, zh = Math.min(availH, Math.max(availH * 0.6, availW * 0.78)), ar = zw / zh;
-    let vw = x1 - x0, vh = y1 - y0;
-    if (vw / vh > ar) { const nh = vw / ar; y0 -= (nh - vh) / 2; vh = nh; } else { const nw = vh * ar; x0 -= (nw - vw) / 2; vw = nw; }
-    if (vw < S.W && vh < S.H) {
+    const fit = (ext) => {   // frame the group, with the top of the furniture when it fits
+      let a0 = x0, a1 = x1, b0 = y0, b1 = y1;
+      if (ext && F.top != null) b1 = Math.max(b1, S.H - F.top + Math.min(F.h * 0.45, 40));
+      let vw = a1 - a0, vh = b1 - b0;
+      if (vw / vh > ar) { const nh = vw / ar; b0 -= (nh - vh) / 2; vh = nh; } else { const nw = vh * ar; a0 -= (nw - vw) / 2; vw = nw; }
+      return vw < S.W && vh < S.H ? { x0: a0, y0: b0, vw, vh } : null;
+    };
+    const f = fit(true) || fit(false);
+    if (f) { x0 = f.x0; y0 = f.y0; const vw = f.vw, vh = f.vh;
       x0 = Math.max(0, Math.min(x0, S.W - vw)); y0 = Math.max(0, Math.min(y0, S.H - vh));
       w = zw; h = zh; view = { x0, y0, vw };
     }
@@ -408,9 +417,9 @@ function caption() {
   if (overlaps()) { el.classList.add('is-warn'); el.textContent = 'Two pieces overlap. Drag one aside.'; return; }
   if (hintText) { el.classList.add('is-hint'); el.textContent = hintText; return; }
   const b = groupBox(), F = FURN[S.ref] || FURN.none;
-  let t = `${countLabel(m.cnt, m.n)} · ${fmtSpan(b.w)} wide`;
-  if (F.top != null) { const gapUp = (S.H - b.y1) - F.top; t += gapUp >= 0 ? ` · ${Math.round(gapUp / 5) * 5} cm above the ${F.n}` : ` · low over the ${F.n}`; }
-  else t += ' · centre at eye level';
+  let t = `${countLabel(m.cnt, m.n)}, ${fmtSpan(b.w)} across`;
+  if (F.top != null) { const gapUp = (S.H - b.y1) - F.top; t += gapUp >= 0 ? `, hung ${fmtSpan(Math.round(gapUp / IN) * IN)} above the ${F.n}.` : `, low over the ${F.n}.`; }
+  else t += ', centred at eye level.';
   el.textContent = t;
 }
 
@@ -422,7 +431,7 @@ function select(i) {
   scaleChip(); ctx();
 }
 function scaleChip() {
-  const sc = $('#scaleChip'), f = 'vinyl', t = SCALE[f];
+  const fs = S.slots.map(fOf), f = fs.includes('vinyl') ? 'vinyl' : fs.includes('poster-a3') ? 'poster-a3' : (fs[0] || 'vinyl'), sc = $('#scaleChip'), t = SCALE[f];
   sc.hidden = !document.body.classList.contains('is-zoom') || sel >= 0;
   sc.innerHTML = `<span>${t[0]}</span> <span class="num">${t[1]}</span>`;
 }
@@ -449,7 +458,7 @@ $('#actRemove').onclick = () => removeSel();
 $('#actEdit').onclick = () => { const d = S.slots[sel] && S.slots[sel].d; if (kindOf(d) === 'photo' && PHOTOS[d.slice(2)]) openEditor(null, PHOTOS[d.slice(2)]); };
 $('#actMove').onclick = () => { moving = true; ctx(); };
 $('#mvDone').onclick = () => { moving = false; ctx(); };
-$('#mvCentre').onclick = () => { const s = S.slots[sel]; if (!s) return; s.x = S.W / 2; done('piece_moved'); refreshAll(); say('Centred.'); };
+$('#mvCentre').onclick = () => { const b = groupBox(); if (!b) return; snapshot(); const dx = S.W / 2 - (b.x0 + b.x1) / 2; S.slots.forEach(s => { s.x += dx; }); done('piece_moved'); refreshAll(); snack('Wall centred.', true); say('Wall centred.'); };
 $$('#ctxMove [data-mv]').forEach(b => b.onclick = () => { const [dx, dy] = b.dataset.mv.split(',').map(Number); nudgePiece(dx * 5, dy * 5); });
 function nudgePiece(dx, dy) {
   const s = S.slots[sel]; if (!s) return; const z = dims(s);
@@ -520,11 +529,12 @@ function underHTML() {
 }
 function under() {
   $('#under').innerHTML = underHTML(); $('#underSheet').innerHTML = underHTML();
-  $$('.ucard').forEach(b => b.onclick = () => {
-    S.ref = b.dataset.r; sizeSet = true; done('wall_preset');
-    setSize(b.dataset.w * FT, b.dataset.h * FT, true);
+  $$('.ucard').forEach(b => { b.setAttribute('aria-pressed', S.ref === b.dataset.r); b.onclick = () => {
+    snapshot(); S.ref = b.dataset.r; sizeSet = true; done('wall_preset');
+    if (sizeTyped) { rehang(); refreshAll(); } else setSize(b.dataset.w * FT, b.dataset.h * FT, true);
+    snack('Wall changed.', true);
     post('wall_preset', { r: S.ref });
-  });
+  }; });
 }
 function setSize(w, h, quiet) {
   const msg = $('#sizeMsg');
@@ -541,7 +551,8 @@ function showDims() {
   inW.step = inH.step = S.u === 'cm' ? 5 : 0.5;
   $$('#unitSeg button').forEach(b => b.classList.toggle('is-on', b.dataset.u === S.u));
 }
-function readDims() { const m = S.u === 'cm' ? 1 : FT; sizeSet = true; done('wall_size'); setSize(parseFloat(inW.value) * m, parseFloat(inH.value) * m); }
+let sizeTyped = false;
+function readDims() { const m = S.u === 'cm' ? 1 : FT; sizeSet = true; sizeTyped = true; done('wall_size'); setSize(parseFloat(inW.value) * m, parseFloat(inH.value) * m); }
 inW.addEventListener('change', readDims); inH.addEventListener('change', readDims);
 $$('#unitSeg button').forEach(b => b.onclick = () => { S.u = b.dataset.u; showDims(); refreshAll(); });
 function colours() {
@@ -570,25 +581,26 @@ $('#wallBack').onclick = () => wide() ? openSheet('add') : closeSheet();
 
 /* ===== formats, collections, tiles ===== */
 const COLLINE = { 'desi-lineage': 'Punjabi, Hindi and desi hip-hop', 'the-classics': 'Rock and the old greats', 'pop-canon': 'Pop', 'k-wave': 'K-pop', 'drop-zone': 'Hip-hop and rap', 'three-am': 'Slow, late-night, a bit sad', 'main-stage': 'EDM', 'off-genre': 'Films, TV and wrestling' };
-function shape(f) { const [w, h] = SIZE[f], s = 16 / 42; return `<i class="shape ${f === 'vinyl' ? 'shape--round' : ''}" style="width:${Math.max(4, w * s)}px;height:${Math.max(6, h * s)}px"></i>`; }
+function shape(f) { if (f === 'vinyl') return '<i class="shape shape--round" style="width:14px;height:14px"></i>'; const [w, h] = SIZE[f], H = 16; return `<i class="shape${f === 'polaroid' ? ' shape--pol' : ''}" style="width:${Math.round(H * w / h)}px;height:${H}px"></i>`; }
 function fmtChips() {
-  const html = FMTS.map(f => `<button type="button" role="tab" data-f="${f}" class="fmt ${f === fmt ? 'is-on' : ''}" aria-selected="${f === fmt}">${shape(f)}<b>${FTAB[f]}</b><span class="num">${money(fprice(f))}</span></button>`).join('');
+  const html = FMTS.map(f => `<button type="button" data-f="${f}" class="fmt ${f === fmt ? 'is-on' : ''}" aria-pressed="${f === fmt}">${shape(f)}<b>${FTAB[f]}</b><span class="num">${money(fprice(f))}</span></button>`).join('');
   $('#fmtPeek').innerHTML = html; $('#fmtSheet').innerHTML = html;
   $$('.fmt').forEach(b => b.onclick = () => setFmt(b.dataset.f));
   const pb = (DATA.bundles || []).find(b => b.need && b.need.polaroid);
   const help = $('#fmtHelp');
   help.hidden = fmt !== 'polaroid' || !pb;
   if (pb) help.textContent = `Polaroids look best in a group. ${pb.need.polaroid} for ${money(pb.need.polaroid * fprice('polaroid') - pb.off)}.`;
+  peek();
 }
 function setFmt(f) {
   fmt = f; filter = 'all';
   if (fmt !== 'vinyl' && $('[data-srcpane="photo"]').classList.contains('is-on')) srcTab('cat');
-  fmtChips(); filters(); gallery(); peek(); sheetTitle();
+  fmtChips(); filters(); gallery(); sheetTitle();
 }
 function filters() {
   const cols = DATA.collections.filter(c => ITEMS.some(i => i.fm[fmt] && i.c.includes(c.s)));
   if (filter !== 'all' && !cols.some(c => c.s === filter)) filter = 'all';
-  $('#filters').innerHTML = [{ s: 'all', n: 'All' }, ...cols].map(c => `<button type="button" class="chip ${filter === c.s ? 'is-on' : ''}" data-f="${c.s}">${esc(c.n)}</button>`).join('');
+  $('#filters').innerHTML = [{ s: 'all', n: 'All' }, ...cols].map(c => `<button type="button" class="chip ${filter === c.s ? 'is-on' : ''}" aria-pressed="${filter === c.s}" data-f="${c.s}">${esc(c.n)}</button>`).join('');
   $$('#filters .chip').forEach(b => b.onclick = () => { filter = b.dataset.f; filters(); gallery(); });
   const cl = $('#colLine'); cl.hidden = filter === 'all'; cl.textContent = COLLINE[filter] || '';
 }
@@ -613,7 +625,8 @@ function gallery() {
 }
 function peek() {
   const cnt = onWall();
-  $('#peek').innerHTML = favsFirst(fmt).slice(0, 12).map(i => tileHTML(i.s, fmt, i.t, i.a, tileSrc(i.s, fmt), cnt)).join('') + utilTiles(fmt);
+  const all = favsFirst(fmt), fresh = all.filter(i => !cnt[i.s + '|' + fmt]), on = all.filter(i => cnt[i.s + '|' + fmt]);
+  $('#peek').innerHTML = fresh.concat(on).slice(0, 12).map(i => tileHTML(i.s, fmt, i.t, i.a, tileSrc(i.s, fmt), cnt)).join('') + utilTiles(fmt);
 }
 function counts() {
   const cnt = onWall();
@@ -666,7 +679,7 @@ function pick(d, f) {
   const spot = findSpot(f);
   if (!spot) return snack('No room left on this wall. Make the wall bigger or take one off.');
   const ns = { ...spot, d }; if (f !== 'vinyl') ns.f = f;
-  S.slots.push(ns); sel = -1; done('piece_added');
+  S.slots.push(ns); sel = -1; done();
   post('piece_added', { format: f, source: kindOf(d) });
   refreshAll();
   if (nudgeTitle && !nextBundle(maths().cnt)) nudgeTitle = '';
@@ -684,12 +697,13 @@ function sheetTitle() {
   else if (nudgeTitle) t.textContent = nudgeTitle;
   else t.textContent = 'Add a piece';
 }
-let nudgeTitle = '';
+let nudgeTitle = '', fmtBefore = null, opener = null;
 function openSheet(mode, opts) {
   opts = opts || {};
   const was = sheetMode;
+  if (!was) opener = document.activeElement;
   sheetMode = mode; nudgeTitle = opts.title || '';
-  if (mode === 'change') { changeIdx = sel; const s = S.slots[sel]; if (!s) { sheetMode = 'add'; } else { fmt = fOf(s); lockFmt = true; } }
+  if (mode === 'change') { changeIdx = sel; const s = S.slots[sel]; if (!s) { sheetMode = 'add'; } else { if (fmtBefore === null) fmtBefore = fmt; fmt = fOf(s); lockFmt = true; } }
   else { changeIdx = -1; lockFmt = false; }
   if (opts.fmt) fmt = opts.fmt;
   $('#modePick').hidden = mode === 'wall'; $('#modeWall').hidden = mode !== 'wall';
@@ -702,7 +716,7 @@ function openSheet(mode, opts) {
     if (!was) { try { history.pushState({ pfSheet: 1 }, '', location.href); } catch (e) {} }
     document.body.classList.add('sheet-open');
     if (mode === 'wall') { prevZoom = zoom; zoom = false; }
-    requestAnimationFrame(() => { renderStage(); placeSheet(); sh.classList.add('on'); });
+    requestAnimationFrame(() => { renderStage(); placeSheet(); sh.classList.add('on'); if (!was) $('#sheetTitle').focus({ preventScroll: true }); });
   } else if (mode === 'wall') { prevZoom = zoom; zoom = false; renderStage(); }
   nudge();
   post('sheet_open', { mode });
@@ -711,16 +725,19 @@ let prevZoom = null;
 function placeSheet() { const r = $('#stagewrap').getBoundingClientRect(); $('#sheet').style.top = Math.max(0, r.bottom) + 'px'; }
 function closeSheet(fromPick) {
   if (!sheetMode) return;
-  if (wide()) { sheetMode = 'add'; changeIdx = -1; lockFmt = false; nudgeTitle = ''; $('#modePick').hidden = false; $('#modeWall').hidden = true; $('#lockLine').hidden = true; $('#fmtSheet').hidden = false; if (prevZoom !== null) { zoom = prevZoom; prevZoom = null; } sheetTitle(); renderStage(); return; }
+  if (wide()) { restoreFmt(); sheetMode = 'add'; changeIdx = -1; lockFmt = false; nudgeTitle = ''; $('#modePick').hidden = false; $('#modeWall').hidden = true; $('#lockLine').hidden = true; $('#fmtSheet').hidden = false; if (prevZoom !== null) { zoom = prevZoom; prevZoom = null; } sheetTitle(); renderStage(); return; }
   if (history.state && history.state.pfSheet) { try { history.back(); return; } catch (e) {} }
   hideSheet();
 }
+function restoreFmt() { if (fmtBefore !== null) { fmt = fmtBefore; fmtBefore = null; fmtChips(); filters(); gallery(); } }
 function hideSheet() {
+  restoreFmt();
   sheetMode = null; changeIdx = -1; lockFmt = false; nudgeTitle = '';
   const sh = $('#sheet'); sh.classList.remove('on'); document.body.classList.remove('sheet-open');
   if (prevZoom !== null) { zoom = prevZoom; prevZoom = null; }
   setTimeout(() => { if (!sheetMode) sh.hidden = true; }, 220);
   renderStage(); ctx(); nudge();
+  try { if (opener && opener.isConnected) opener.focus({ preventScroll: true }); } catch (e) {} opener = null;
 }
 window.addEventListener('popstate', () => {
   if (!$('#receipt').hidden) { toggleReceipt(false, true); return; }
@@ -823,7 +840,7 @@ function nudge() {
   let html = '', go = null;
   if (nb) {
     const what = nb.b.pair ? 'a square print' : nb.q === 1 ? `1 more ${FNAME[nb.f][0]}` : `${nb.q} more ${FNAME[nb.f][1]}`;
-    html = `Add ${what} and save ${money(nb.gain)}.`;
+    html = `Add ${what} and save ${money(nb.b.off)} in all.`;
     go = { fmt: nb.f, title: nb.b.pair ? 'Pick a square print' : `Pick ${nb.q} more ${FNAME[nb.f][nb.q === 1 ? 0 : 1]}`, code: nb.b.code };
   } else if (m.n && m.ship && CONFIG.FREE_DELIVERY_FROM - m.goods <= 150) html = `Add ${money(CONFIG.FREE_DELIVERY_FROM - m.goods)} more for free delivery.`;
   const show = html && (wide() || !sheetMode) && $('#receipt').hidden;
@@ -937,7 +954,7 @@ $('#copyLink').onclick = async () => {
   try { await navigator.clipboard.writeText(u); snack('Link copied.'); }
   catch (e) { $('#copyFall').hidden = false; const i = $('#copyInput'); i.value = u; i.focus(); i.select(); }
 };
-$('#startOver').onclick = () => { snapshot(); S.wall = 'cream'; clearPhoto(true); sizeSet = false; chosen = false; loadStarter(STARTERS[0]); hintText = 'An example wall. Tap a piece to change it.'; colours(); refreshAll(); rail(); snack('Back to the example.', true); };
+$('#startOver').onclick = () => { snapshot(); S.wall = 'cream'; clearPhoto(true); sizeSet = false; chosen = false; loadStarter(pickOpener()); hintText = 'An example wall. Tap a piece to change it.'; colours(); refreshAll(); rail(); snack('Back to the example.', true); };
 $('#realBtn').onclick = () => { const img = $('#realImg'); if (!img.src) img.src = 'real/record-in-hand.webp'; $('#realModal').hidden = false; };
 $('#realClose').onclick = () => { $('#realModal').hidden = true; };
 $('#realModal').addEventListener('click', e => { if (e.target.id === 'realModal') $('#realModal').hidden = true; });
@@ -1192,7 +1209,7 @@ const fromLink = location.hash.length > 3 && decode(location.hash);
 let hint = 'An example wall. Tap a piece to change it.';
 if (fromLink) { hint = saved && saved === location.hash.slice(1) ? 'Welcome back. This is the wall you left.' : 'A wall someone planned for you. Change anything, or add it to your cart.'; sizeSet = true; edited = true; }
 else if (saved && decode(saved)) { hint = 'Welcome back. This is the wall you left.'; sizeSet = true; edited = true; }
-else { const POOL = ['three-row', 'rec-print', 'big', 'collage']; const st = STARTERS.find(x => x.id === POOL[Math.floor(Math.random() * POOL.length)]) || STARTERS[0]; loadStarter(st); }
+else loadStarter(pickOpener());
 hintText = hint;
 showDims(); under(); colours(); fmtChips(); filters(); gallery(); peek(); rail();
 if (wide()) { openSheet('add'); }

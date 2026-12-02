@@ -339,7 +339,6 @@ input[type=range]{accent-color:var(--ember);height:28px}
 /* ---- round 2 fixes ---- */
 .scalechip{font:500 12px/1.2 var(--sans);background:var(--ink);padding:5px 8px}
 .scalechip .num{font-size:12px}
-.is-zoom .ref{-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
 .bar__line{display:flex;align-items:baseline;gap:6px;min-width:0}
 #pbLine{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar__det{flex:none;margin-left:0}
@@ -374,7 +373,8 @@ input[type=range]{accent-color:var(--ember);height:28px}
   .ctx__cap.is-hint + #wallBtn{display:none}
 }
 @media (max-width:399px){
-  .ctx__x{display:none}
+  .ctx__a button{padding:0 5px;min-width:40px}
+  .ctx__t b{max-width:90px}
   .ctx__a{gap:0}
   .ctx__a button{padding:0 6px}
   .ctx__cap.is-hint{font-size:15px}
@@ -385,4 +385,26 @@ input[type=range]{accent-color:var(--ember);height:28px}
   .under{display:grid;grid-template-columns:repeat(4,1fr);-webkit-mask-image:none;mask-image:none}
   .under .ucard{width:auto}
   .sheet__h h2{font:600 15px/1.3 var(--sans);text-transform:none;letter-spacing:0}
+}
+
+/* critic round 3 */
+.fmt{min-height:44px}
+.shape--pol{border-bottom-width:3px}
+.stage :focus-visible{outline:2px solid #060506;outline-offset:3px;box-shadow:0 0 0 5px #F3EFE8}
+#sheetTitle:focus{outline:none}
+.chips{padding-right:24px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+@media (max-width:899px){
+  .block--wall .ucard{min-height:56px;padding:8px 12px}
+  .block--wall .ucard svg{width:28px;height:auto;max-width:28px}
+  .block--wall .ucard .num{display:none}
+}
+@media (min-width:900px){
+  #wallBtn{display:none}
+  .sheet{order:2;margin-top:24px}
+  .block--rail{order:3;margin-top:40px}
+  .block--wall .under{grid-template-columns:repeat(2,1fr)}
+  .block--wall .ucard{width:auto;flex-direction:row;align-items:center;gap:10px;min-height:52px;padding:8px 12px}
+  .block--wall .ucard svg{width:28px;height:auto;max-width:28px;flex:0 0 auto}
+  .block--wall .ucard b{white-space:nowrap}
+  .block--wall .ucard .num{margin-left:auto;white-space:nowrap}
 }
