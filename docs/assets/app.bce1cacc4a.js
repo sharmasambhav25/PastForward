@@ -1721,7 +1721,8 @@ function hydrateMakeIt() {
         // a song from an album we already stock ("blinding lights" is on After Hours): send them to it
         const same = (a, b) => { a = norm(a).trim(); b = norm(b).trim(); return !!a && !!b && (a === b || a.startsWith(b + ' ') || b.startsWith(a + ' ')); };
         const more = el.hasAttribute('data-more');
-        list = list.map(o => { const own = P.find(p => same(p.artist, o.artist) && same(p.album, o.album)); return own ? { ...o, own } : o; })
+        // only a design we stock as a record counts as "have it": a poster-only album (GUTS, Espresso) still gets its make-it record
+        list = list.map(o => { const own = P.find(p => same(p.artist, o.artist) && same(p.album, o.album) && p.variants.some(v => v.format === 'vinyl')); return own ? { ...o, own } : o; })
           .filter(o => !(more && o.own))   // the ones we stock are already in the grid above
           .sort((a, b) => (b.own ? 1 : 0) - (a.own ? 1 : 0)).slice(0, 4);
         if (more && !list.length) { el.outerHTML = anyAlbumHTML(q, 'vinyl', true); return; }
