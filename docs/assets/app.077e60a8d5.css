@@ -3569,3 +3569,10 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
 }
 
 .stagephoto__note{position:absolute;left:10px;bottom:10px;padding:4px 8px;border-radius:2px;background:rgba(6,5,6,.78);color:var(--cream);font-size:.75rem;line-height:1.3}
+
+/* trust line + order on WhatsApp (PDP, crate, cart, home) */
+.trustline{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 8px; margin:12px 0 0; font-family:var(--ui); font-size:var(--fs-13); letter-spacing:0; text-transform:none; color:rgba(243,239,232,.82); line-height:1.4; text-align:center}
+.trustline i{font-style:normal; color:var(--muted)}
+.trustline--home{margin:14px auto 0; padding:0 var(--gutter); max-width:var(--maxw)}
+.waorder{display:block; width:max-content; margin:10px auto 0; font-family:var(--ui); font-size:var(--fs-14); color:var(--cream); text-decoration:underline; text-underline-offset:3px; padding:6px 4px; min-height:32px}
+.waorder:hover{color:#fff}

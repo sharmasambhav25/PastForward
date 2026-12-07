@@ -219,6 +219,7 @@ function homeCatsHTML() {
       ${tile('/polaroids', 'Polaroids', money(FMT.polaroid.price), `<span class="cat__fan" aria-hidden="true">${pol.map(u => `<img src="${u}" alt="" loading="lazy" decoding="async">`).join('')}</span>`, 'cat--fan')}
       ${tile('/bundles', 'Bundles', 'save up to 30%', ph('bundles-wall', '50% 0'), 'cat--bun')}
     </div>
+    ${trustLineHTML('trustline--home', 'Real 12-inch records, ' + money(FMT.vinyl.price))}
   </section>`;
 }
 function homeBannerHTML() {
@@ -1044,6 +1045,7 @@ function viewProduct(p, params) {
           <button class="btn btn--buy pdp__buy" style="flex:1;min-width:180px" id="pdpbuy" data-buynow><span class="btn__mag">Buy now</span></button>
         </div>
         <button class="btn btn--add pdp__atc" id="pdpadd"><span class="btn__mag">Add to cart</span><span class="btn__amt num" data-amt>${money(v.price)}</span></button>
+        ${trustLineHTML('trustline--pdp')}${waOrderHTML('id="pdpwa"')}
         <p class="eta" id="pdpeta">${ICON_TRUCK}<span>Order today, arrives <b>${arriveWindow()}</b></span></p>
         <p class="pdp__ret">Made to order, so no change-of-mind returns. If it arrives damaged or wrong, send us a photo within 7 days and we replace it. <a href="/policies/returns">Returns policy</a></p>
         <div id="pdpaddons">${pdpAddonsHTML(p, sel)}</div>
@@ -1384,6 +1386,7 @@ function viewCart() {
         <div class="row total"><span>Total</span><span>${money(m.total)}</span></div>
       </div>
       <button class="btn btn--primary" style="width:100%;margin-top:24px" data-checkout><span class="btn__mag">Checkout</span><span class="btn__amt num">${money(m.total)}</span></button>
+      ${trustLineHTML()}${waOrderHTML('data-wacart', 'Or order this on WhatsApp')}
       <p class="payline mono-xs dim">${payLine()}</p>
       ${assureHTML(cart.some(l => l.format === 'vinyl') ? 'vinyl' : '')}
       <h2 class="d-s" style="margin:64px 0 20px">You might also want</h2>
@@ -2081,6 +2084,11 @@ function mountProduct(p, params) {
     $$('.pdp__thumb').forEach(x => x.classList.remove('is-on'));
     shotBtn.classList.add('is-on');
     swapStage(`<img class="stagephoto" src="${shotPic}" alt="${esc(shotLabel(p, sel))}">${shotIsOwn(p, sel) ? '' : `<span class="stagephoto__note">${esc(FMT[sel].label)} size example, not this design</span>`}`);
+  });
+  const wa = $('#pdpwa');
+  if (wa) wa.addEventListener('click', () => {
+    const v = variant(p, sel), goods = v.price * qty, ship = SHIP.free && SHIP.freeFrom && SHIP.fee && goods < SHIP.freeFrom ? SHIP.fee : 0;
+    wa.href = waLink(waOrderText([{ slug: p.slug, format: sel, qty }], goods + ship) + '\n' + location.origin + location.pathname);
   });
   $$('[data-pq]').forEach(b => b.addEventListener('click', () => {
     qty = Math.max(1, Math.min(20, qty + (+b.dataset.pq))); $('#pdpqty').textContent = qty; setAmt();

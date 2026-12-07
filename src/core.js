@@ -68,6 +68,17 @@ function assureHTML(format, cls = '') {
   const items = [SHIP.label, 'Delivered in ' + DELIVERY, format === 'vinyl' ? 'No-drill wall hook included' : '', 'Arrives damaged? We replace it'].filter(Boolean);
   return `<ul class="assure ${cls}">${items.map(t => `<li>${ICON_CHECK}<span>${esc(t)}</span></li>`).join('')}</ul>`;
 }
+/* one short line of the three things a first-time Instagram buyer worries about, read from site.json */
+function trustLineHTML(cls = '', lead = '') {
+  const bits = [lead, SITE.cod ? 'Cash on delivery' : '', SHIP.free && SHIP.freeFrom ? 'Free delivery from ' + money(SHIP.freeFrom) : SHIP.free ? 'Free delivery' : '', 'Replaced if damaged'].filter(Boolean);
+  return `<p class="trustline ${cls}">${bits.map(esc).join('<i aria-hidden="true">·</i>')}</p>`;
+}
+/* order on WhatsApp: the same pieces, written out as a message to us. The href is filled in on tap, so it always matches the current choice. */
+function waOrderText(lines, total) {
+  const rows = lines.map(l => { const p = bySlug[l.slug], v = p && variant(p, l.format); return v ? `- ${albumText(p)} by ${p.artist}, ${FMT[l.format].label} × ${l.qty} (${money(v.price * l.qty)})` : ''; }).filter(Boolean);
+  return `Hi PastForward, I'd like to order:\n${rows.join('\n')}\nTotal ${money(total)}, delivery included\n\nPlease send me the payment and delivery details.`;
+}
+const waOrderHTML = (attr, label = 'Or order on WhatsApp') => SITE.whatsapp ? `<a class="waorder" ${attr} href="${waLink('Hi PastForward, I\'d like to order ')}" target="_blank" rel="noopener">${esc(label)}</a>` : '';
 const payLine = () => `${ICON_LOCK}<span>Secure checkout · ${esc(SITE.payments)}${SITE.cod ? ' · Cash on delivery' : ''}</span>`;
 const CONFIRM = (what) => `<span data-confirm title="${esc(what)}">[CONFIRM]</span>`;
 
@@ -396,6 +407,7 @@ function cartFootHTML() {
       <div class="row eta-row"><span>Arrives</span><span>${arriveWindow()}</span></div>
       <div class="row total"><span>Total</span><span>${money(m.total)}</span></div></div>
     <button class="btn btn--primary" style="width:100%" data-checkout><span class="btn__mag">Checkout</span><span class="btn__amt num">${money(m.total)}</span></button>
+    ${trustLineHTML()}${waOrderHTML('data-wacart', 'Or order this on WhatsApp')}
     <p class="payline mono-xs dim">${payLine()}</p>`;
 }
 
@@ -1559,6 +1571,8 @@ document.addEventListener('click', e => {
   if (q) { const [i, d] = q.dataset.q.split('|').map(Number); cart[i].qty += d; if (cart[i].qty < 1) cart.splice(i, 1); saveCart(); syncCart(); return; }
   const rm = e.target.closest('[data-rm]');
   if (rm) { cart.splice(+rm.dataset.rm, 1); saveCart(); syncCart(); return; }
+  const wac = e.target.closest('[data-wacart]');
+  if (wac && cart.length) { wac.href = waLink(waOrderText(cart, cartMaths().total)); return; }
   if (e.target.closest('[data-checkout]')) { checkout(cart.map(l => ({ ...l, sku: variant(bySlug[l.slug], l.format).sku }))); return; }
   const share = e.target.closest('[data-share]');
   if (share) {
