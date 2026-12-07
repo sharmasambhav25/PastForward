@@ -1,6 +1,5 @@
 {
   "_readme": "One place for the facts the whole site repeats. build.py reads this file, expands the {{TOKENS}}, and hands it to the page as window.__SITE__. It also feeds the search-engine fallback, the structured data, llms.txt and pricing.md, so nothing here can drift apart. Edit here, run `python3 build.py`, commit docs/.",
-
   "url": "https://pastforward.shop",
   "shopDomain": "shop.pastforward.shop",
   "email": "contact@pastforward.shop",
@@ -8,17 +7,14 @@
   "whatsapp": "918355995807",
   "delivery": "7–10 days",
   "country": "India",
-
   "shipping": {
     "_note": "Must match Shopify > Markets > India > Shipping. When `free` is true the site says so on the ribbon, product pages and cart. If you add a paid rate below a threshold, set freeFrom to that amount (0 = free on everything) and fee to the charge below it.",
     "free": true,
     "freeFrom": 499,
     "fee": 99
   },
-
   "payments": "UPI, cards and net banking",
   "cod": true,
-
   "bundles": {
     "_note": "Bundle prices. Each one is a Shopify discount code (Admin > Discounts) that applies once per order; the site applies the single best one at checkout via ?discount=CODE. Set live:false until the code exists in Shopify.",
     "list": [
@@ -92,13 +88,13 @@
       }
     ]
   },
-  "mrp": { "vinyl": 1299 },
-
+  "mrp": {
+    "vinyl": 1299
+  },
   "forms": {
     "_note": "Paste a form endpoint that accepts a JSON POST (Formspree, Web3Forms, a Google Apps Script web app). While this is empty the newsletter box is replaced by an Instagram follow button and the contact form opens WhatsApp or email, so nothing a visitor types is ever silently dropped.",
     "endpoint": ""
   },
-
   "tracking": {
     "_note": "The pixel is off while metaPixelId is empty. Filling it in loads the Meta Pixel on pastforward.shop (PageView, ViewContent, AddToCart, InitiateCheckout); use the same pixel id Shopify's Facebook & Instagram channel uses, so the whole journey is one funnel. Before switching it on, change the 'Your cart and cookies' line in the privacy policy below, which currently says the site uses no trackers. Campaign tags (utm_*, fbclid) are passed to the Shopify checkout whether or not the pixel is on.",
     "metaPixelId": "2273618829738715",
@@ -108,7 +104,6 @@
     "shopifyStorefrontId": "422853",
     "shopifyDomain": "shop.pastforward.shop"
   },
-
   "meta": {
     "/": {
       "title": "PastForward — Upcycled Vinyl Record Wall Decor & Music Posters India",
@@ -143,8 +138,8 @@
       "desc": "Heavyweight 300 GSM music polaroid cards with vintage cream borders. {{PRICE_POLAROID}} each or 10-Pack for ₹699. 48+ albums or custom Spotify tracks. Delivered across India."
     },
     "/custom": {
-      "title": "Custom Vinyl Records & Personalized Music Wall Art India {{PRICE_VINYL}} | PastForward",
-      "desc": "Turn any album, Spotify playlist, song, or photo into a real 12-inch custom vinyl record ({{PRICE_VINYL}}), A3 poster ({{PRICE_A3}}), or polaroid ({{PRICE_POLAROID}}). Free delivery across India from ₹499."
+      "title": "Custom Vinyl Records India: Any Album on a Real 12-inch Record, {{PRICE_VINYL}} | PastForward",
+      "desc": "Custom vinyl records made in India: any album, song, Spotify playlist or your own photo on the centre label of a real upcycled 12-inch record ({{PRICE_VINYL}}). Also as A3 posters ({{PRICE_A3}}) and polaroids ({{PRICE_POLAROID}}). Free delivery from ₹499."
     },
     "/story": {
       "title": "Our Story | PastForward",
@@ -185,68 +180,196 @@
       "desc": "Tag @pastforward.shop or send a photo of your wall. The good ones go up here.",
       "noindex": true
     },
-    "/policies/shipping": { "title": "Shipping Policy | PastForward", "desc": "Where PastForward delivers, how long it takes and what it costs." },
-    "/policies/returns":  { "title": "Returns Policy | PastForward",  "desc": "Made-to-order pieces, and what we do if an order arrives damaged." },
-    "/policies/privacy":  { "title": "Privacy Policy | PastForward",  "desc": "What PastForward collects, what it is used for and your rights." },
-    "/policies/terms":    { "title": "Terms | PastForward",           "desc": "The terms that apply when you order from PastForward." }
+    "/policies/shipping": {
+      "title": "Shipping Policy | PastForward",
+      "desc": "Where PastForward delivers, how long it takes and what it costs."
+    },
+    "/policies/returns": {
+      "title": "Returns Policy | PastForward",
+      "desc": "Made-to-order pieces, and what we do if an order arrives damaged."
+    },
+    "/policies/privacy": {
+      "title": "Privacy Policy | PastForward",
+      "desc": "What PastForward collects, what it is used for and your rights."
+    },
+    "/policies/terms": {
+      "title": "Terms | PastForward",
+      "desc": "The terms that apply when you order from PastForward."
+    }
   },
-
   "faq": [
-    ["Is it a real vinyl record?", "Yes. A real 12-inch upcycled record. Every record we sell already had a life before it got to you; we clean it up and set the artwork into the centre label. Nothing is pressed new for decor."],
-    ["Can I play it?", "It's sold to hang, not to play. These are real records, so the grooves are real — but we make no promise about what's on them or how it sounds, and the label carries our artwork rather than the original. Treat it as a wall piece."],
-    ["Why upcycled and not new?", "Because a record that already had a life is the whole point of the name. It also means no two are identical, and nothing new gets pressed just to hang on a wall."],
-    ["What sizes do you make?", "{{SIZES}}"],
-    ["How does a record hang?", "Every record comes with a self-adhesive wall hook, so there's no drilling and no nails. Wipe the spot clean and dry, press the hook on firmly for 30 seconds, and give it a few hours before you hang the record. It holds best on smooth painted walls. On textured, damp or freshly painted walls, use a small nail instead."],
-    ["How long does delivery take?", "{{DELIVERY}} from when you order, anywhere in India."],
-    ["What does delivery cost?", "{{SHIPPING_LINE}}"],
-    ["How can I pay?", "By {{PAYMENTS}}, on a secure checkout. {{COD_LINE}}"],
-    ["Do you ship outside India?", "Not yet. We deliver anywhere in India for now."],
-    ["What if it arrives damaged?", "{{DAMAGE_LINE}} See <a href=\"/policies/returns\">returns</a>."],
-    ["Can you make one that isn't on the site?", "Yes. That's what <a href=\"/custom\">custom orders</a> are for — tell us the artist and album and we'll make it."],
-    ["How do I look after it?", "Wipe with a dry cloth. Keep it out of direct sunlight — same as the original."]
+    [
+      "Is it a real vinyl record?",
+      "Yes. A real 12-inch upcycled record. Every record we sell already had a life before it got to you; we clean it up and set the artwork into the centre label. Nothing is pressed new for decor."
+    ],
+    [
+      "Can I play it?",
+      "It's sold to hang, not to play. These are real records, so the grooves are real — but we make no promise about what's on them or how it sounds, and the label carries our artwork rather than the original. Treat it as a wall piece."
+    ],
+    [
+      "Why upcycled and not new?",
+      "Because a record that already had a life is the whole point of the name. It also means no two are identical, and nothing new gets pressed just to hang on a wall."
+    ],
+    [
+      "What sizes do you make?",
+      "{{SIZES}}"
+    ],
+    [
+      "How does a record hang?",
+      "Every record comes with a self-adhesive wall hook, so there's no drilling and no nails. Wipe the spot clean and dry, press the hook on firmly for 30 seconds, and give it a few hours before you hang the record. It holds best on smooth painted walls. On textured, damp or freshly painted walls, use a small nail instead."
+    ],
+    [
+      "How long does delivery take?",
+      "{{DELIVERY}} from when you order, anywhere in India."
+    ],
+    [
+      "What does delivery cost?",
+      "{{SHIPPING_LINE}}"
+    ],
+    [
+      "How can I pay?",
+      "By {{PAYMENTS}}, on a secure checkout. {{COD_LINE}}"
+    ],
+    [
+      "Do you ship outside India?",
+      "Not yet. We deliver anywhere in India for now."
+    ],
+    [
+      "What if it arrives damaged?",
+      "{{DAMAGE_LINE}} See <a href=\"/policies/returns\">returns</a>."
+    ],
+    [
+      "Can you make one that isn't on the site?",
+      "Yes. That's what <a href=\"/custom\">custom orders</a> are for — tell us the artist and album and we'll make it."
+    ],
+    [
+      "How do I look after it?",
+      "Wipe with a dry cloth. Keep it out of direct sunlight — same as the original."
+    ]
   ],
-
   "policiesUpdated": "1 November 2026",
   "policies": {
-    "shipping": ["Shipping", [
-      ["Where we deliver", "We deliver anywhere in India."],
-      ["How long it takes", "Every piece is made to order. Your order reaches you within {{DELIVERY}} of being placed."],
-      ["What it costs", "{{SHIPPING_LINE}}"],
-      ["Your address", "Please check your delivery address and phone number before you order. If something's wrong, email {{EMAIL_LINK}} as soon as you can and we'll fix it before it ships."],
-      ["Questions", "WhatsApp us or email {{EMAIL_LINK}}. We usually reply the same day."]
-    ]],
-    "returns": ["Returns", [
-      ["Made to order", "Each piece is printed and put together for your order, so we can't take returns if you change your mind."],
-      ["If it arrives damaged", "{{DAMAGE_LINE}} Include your order number and photos of the piece and the packaging."],
-      ["About the records", "Our records are upcycled: real vinyl that already had a life. Small surface marks on the record are part of that history and aren't counted as damage."],
-      ["Refunds", "Approved refunds go back to the original payment method."]
-    ]],
-    "privacy": ["Privacy", [
-      ["What we collect", "Only what you give us. When you order: your name, delivery address, phone number and email, so we can deliver. When you use a form: what you type in it, such as your name, email, WhatsApp number, message, or a link to the artwork you want. When you join the list: your email."],
-      ["What we use it for", "To make and deliver your order, to reply to you, and, if you joined the list, to tell you about new drops. You can leave the list at any time."],
-      ["Payments", "Payments are handled by our payment provider. We never see or store your card or bank details."],
-      ["Checkout", "Checkout runs on Shopify, which processes your order details for us under the <a href=\"https://www.shopify.com/legal/privacy\">Shopify Privacy Policy</a>."],
-      ["Who we share it with", "Only the people who need it to get your order to you, such as our payment provider and delivery partner. We don't sell your data."],
-      ["Your cart and cookies", "Your cart is saved in your own browser so it's still there when you come back. This site uses the Meta Pixel to measure which ads and posts bring visitors and sales, and to show our ads to people who have visited. You can control this in your Facebook or Instagram ad settings."],
-      ["Your rights", "You can ask us what we hold about you, ask us to correct it, or ask us to delete it. Email {{EMAIL_LINK}}."]
-    ]],
-    "terms": ["Terms", [
-      ["Who we are", "PastForward makes wall decor from music: upcycled vinyl records with album art at the centre, posters, prints and polaroid cards. By ordering from this site you agree to these terms."],
-      ["The products", "Our records are for hanging, not playing. Prints are made to order, and colours can look slightly different from how they appear on your screen."],
-      ["Prices and orders", "Prices are in Indian rupees. An order is confirmed once payment goes through, or when you place it if you choose cash on delivery. If we ever can't fulfil an order, we'll tell you and refund you in full."],
-      ["Custom orders", "When you send us an image or artwork to print, you confirm you have the right to use it."],
-      ["Artwork and names", "Album artwork, artist names and titles belong to their respective owners. PastForward is not affiliated with or endorsed by any artist or label."],
-      ["Delivery and returns", "See our <a href=\"/policies/shipping\">shipping</a> and <a href=\"/policies/returns\">returns</a> policies."],
-      ["Changes", "We may update these terms. The date at the top shows when they last changed."],
-      ["The law", "These terms are governed by the laws of India."]
-    ]]
+    "shipping": [
+      "Shipping",
+      [
+        [
+          "Where we deliver",
+          "We deliver anywhere in India."
+        ],
+        [
+          "How long it takes",
+          "Every piece is made to order. Your order reaches you within {{DELIVERY}} of being placed."
+        ],
+        [
+          "What it costs",
+          "{{SHIPPING_LINE}}"
+        ],
+        [
+          "Your address",
+          "Please check your delivery address and phone number before you order. If something's wrong, email {{EMAIL_LINK}} as soon as you can and we'll fix it before it ships."
+        ],
+        [
+          "Questions",
+          "WhatsApp us or email {{EMAIL_LINK}}. We usually reply the same day."
+        ]
+      ]
+    ],
+    "returns": [
+      "Returns",
+      [
+        [
+          "Made to order",
+          "Each piece is printed and put together for your order, so we can't take returns if you change your mind."
+        ],
+        [
+          "If it arrives damaged",
+          "{{DAMAGE_LINE}} Include your order number and photos of the piece and the packaging."
+        ],
+        [
+          "About the records",
+          "Our records are upcycled: real vinyl that already had a life. Small surface marks on the record are part of that history and aren't counted as damage."
+        ],
+        [
+          "Refunds",
+          "Approved refunds go back to the original payment method."
+        ]
+      ]
+    ],
+    "privacy": [
+      "Privacy",
+      [
+        [
+          "What we collect",
+          "Only what you give us. When you order: your name, delivery address, phone number and email, so we can deliver. When you use a form: what you type in it, such as your name, email, WhatsApp number, message, or a link to the artwork you want. When you join the list: your email."
+        ],
+        [
+          "What we use it for",
+          "To make and deliver your order, to reply to you, and, if you joined the list, to tell you about new drops. You can leave the list at any time."
+        ],
+        [
+          "Payments",
+          "Payments are handled by our payment provider. We never see or store your card or bank details."
+        ],
+        [
+          "Checkout",
+          "Checkout runs on Shopify, which processes your order details for us under the <a href=\"https://www.shopify.com/legal/privacy\">Shopify Privacy Policy</a>."
+        ],
+        [
+          "Who we share it with",
+          "Only the people who need it to get your order to you, such as our payment provider and delivery partner. We don't sell your data."
+        ],
+        [
+          "Your cart and cookies",
+          "Your cart is saved in your own browser so it's still there when you come back. This site uses the Meta Pixel to measure which ads and posts bring visitors and sales, and to show our ads to people who have visited. You can control this in your Facebook or Instagram ad settings."
+        ],
+        [
+          "Your rights",
+          "You can ask us what we hold about you, ask us to correct it, or ask us to delete it. Email {{EMAIL_LINK}}."
+        ]
+      ]
+    ],
+    "terms": [
+      "Terms",
+      [
+        [
+          "Who we are",
+          "PastForward makes wall decor from music: upcycled vinyl records with album art at the centre, posters, prints and polaroid cards. By ordering from this site you agree to these terms."
+        ],
+        [
+          "The products",
+          "Our records are for hanging, not playing. Prints are made to order, and colours can look slightly different from how they appear on your screen."
+        ],
+        [
+          "Prices and orders",
+          "Prices are in Indian rupees. An order is confirmed once payment goes through, or when you place it if you choose cash on delivery. If we ever can't fulfil an order, we'll tell you and refund you in full."
+        ],
+        [
+          "Custom orders",
+          "When you send us an image or artwork to print, you confirm you have the right to use it."
+        ],
+        [
+          "Artwork and names",
+          "Album artwork, artist names and titles belong to their respective owners. PastForward is not affiliated with or endorsed by any artist or label."
+        ],
+        [
+          "Delivery and returns",
+          "See our <a href=\"/policies/shipping\">shipping</a> and <a href=\"/policies/returns\">returns</a> policies."
+        ],
+        [
+          "Changes",
+          "We may update these terms. The date at the top shows when they last changed."
+        ],
+        [
+          "The law",
+          "These terms are governed by the laws of India."
+        ]
+      ]
+    ]
   },
-
   "artistAlias": {
     "_note": "Catalogue artist names that are the same artist as another. Used to group artist pages.",
     "Travis": "Travis Scott"
   },
-
   "collectionSeo": {
     "_note": "Search titles for collection pages. The collection's own name and line stay as they are on the page.",
     "desi-lineage": {
@@ -282,7 +405,6 @@
       "desc": "Stranger Things, Spider-Verse and WWE as posters and upcycled vinyl wall art. Delivered across India in {{DELIVERY}}."
     }
   },
-
   "landing": {
     "_note": "Pages written for what people type into Google. Each one is a filtered view of the catalogue plus a few honest paragraphs. Only state what the rest of this file backs up. `formats` limits the products; `maxPrice` keeps only formats at or under that price.",
     "/vinyl-record-wall-decor": {
@@ -471,8 +593,8 @@
       "faq": []
     },
     "/rap-posters": {
-      "title": "Rap & Hip-Hop Posters in India: Travis Scott, Eminem, Seedhe Maut | PastForward",
-      "desc": "Rap and hip-hop posters and vinyl wall art: Travis Scott, Eminem, Post Malone, Seedhe Maut, Kanye West, Drake, Juice WRLD, Karan Aujla and more. A3 posters {{PRICE_A3}}, A5 {{PRICE_A5}}, records {{PRICE_VINYL}}. Delivered across India.",
+      "title": "Rap Posters & Rapper Posters India: Travis Scott, Eminem, Kendrick, Seedhe Maut | PastForward",
+      "desc": "Rap posters and rapper posters for your wall: Travis Scott, Eminem, Kendrick Lamar, Kanye West, Drake, Post Malone, Tyler, The Creator, Seedhe Maut, Karan Aujla and more. A3 {{PRICE_A3}}, A5 {{PRICE_A5}}, records {{PRICE_VINYL}}. Delivered across India.",
       "h1": "Rap posters.",
       "sub": "Travis Scott, Eminem, Post Malone, Kanye, Drake and desi hip-hop, as posters, prints and records.",
       "formats": [],
@@ -488,7 +610,9 @@
         "Luca Brassi",
         "Seedhe Maut",
         "Karan Aujla",
-        "RM"
+        "RM",
+        "Kendrick Lamar",
+        "Tyler, The Creator"
       ],
       "cardFormats": [
         "poster-a3",
@@ -519,7 +643,7 @@
       ]
     },
     "/music-polaroids": {
-      "title": "Music Polaroids: Album Cover Polaroid Cards for Your Wall, {{PRICE_POLAROID}} | PastForward",
+      "title": "Polaroid Cards of Album Covers: Music Polaroids, {{PRICE_POLAROID}} each | PastForward",
       "desc": "Album cover polaroid cards of Taylor Swift, The Weeknd, Travis Scott, Billie Eilish, Rosé, Diljit Dosanjh and more. {{PRICE_POLAROID}} each, delivered across India.",
       "h1": "Music polaroids.",
       "sub": "Album covers as polaroid-style cards, {{PRICE_POLAROID}} each. Start a wall with five.",
@@ -725,14 +849,93 @@
           "An A3 for a single bed, or two or three A3s in a row for a double. See the <a href=\"#/poster-size-guide\">poster size guide</a>."
         ]
       ]
+    },
+    "/gifts-under-500": {
+      "title": "Gifts Under ₹500 for Music Lovers: Secret Santa & Christmas Gift Ideas India | PastForward",
+      "desc": "Secret Santa and Christmas gifts under ₹500 for music lovers in India: album polaroid cards ({{PRICE_POLAROID}}), A5 posters ({{PRICE_A5}}), 10×10 prints ({{PRICE_10}}) and A3 posters ({{PRICE_A3}}). Delivered in {{DELIVERY}}.",
+      "h1": "Gifts under ₹500.",
+      "sub": "Their favourite album as a poster, print or polaroid. Good for Secret Santa, a birthday or a just-because.",
+      "formats": [
+        "poster-a3",
+        "poster-a5",
+        "print-10",
+        "polaroid"
+      ],
+      "maxPrice": 500,
+      "cardFormats": [
+        "poster-a5",
+        "poster-a3",
+        "print-10",
+        "polaroid"
+      ],
+      "sections": [
+        [
+          "What ₹500 gets you",
+          "An A3 poster ({{PRICE_A3}}), an A5 poster ({{PRICE_A5}}), a 10×10 square print ({{PRICE_10}}) or a polaroid card ({{PRICE_POLAROID}}). Two A5 posters, or an A5 and two polaroids, also stay under ₹500."
+        ],
+        [
+          "Picking the album",
+          "Go with the artist they play the most, then the album whose cover they would know from across a room. If it is not here, we can make it through <a href=\"/custom\">custom orders</a>, at the same price."
+        ],
+        [
+          "Ordering for a date",
+          "Delivery takes {{DELIVERY}} anywhere in India, so order at least ten days before you hand it over. You can put their address at checkout and send it straight to them. {{SHIPPING_LINE}}"
+        ]
+      ],
+      "faq": [
+        [
+          "Is there a gift under ₹200?",
+          "Yes. An A5 poster is {{PRICE_A5}} and a polaroid card is {{PRICE_POLAROID}}."
+        ],
+        [
+          "Can I pay cash on delivery?",
+          "{{COD_LINE}}"
+        ]
+      ]
+    },
+    "/hostel-room-decor": {
+      "title": "Hostel Room Decor Ideas: Music Posters, Polaroids & Vinyl for Your Wall | PastForward",
+      "desc": "Hostel and dorm room decor for music people in India: album posters from {{PRICE_A5}}, polaroid cards {{PRICE_POLAROID}} and real 12-inch records with a no-drill hook. Easy to put up, easy to take down. Delivered across India.",
+      "h1": "Hostel room decor.",
+      "sub": "Posters, polaroids and records that go up without drilling and come down at the end of the semester.",
+      "formats": [],
+      "cardFormats": [
+        "poster-a5",
+        "polaroid",
+        "poster-a3",
+        "vinyl",
+        "print-10"
+      ],
+      "sections": [
+        [
+          "Start above the bed",
+          "One A3 poster ({{PRICE_A3}}) or a real 12-inch record ({{PRICE_VINYL}}) above the bed gives a plain hostel wall a centre. Add A5 posters ({{PRICE_A5}}) either side when you want more."
+        ],
+        [
+          "Walls you cannot drill",
+          "Every record comes with a self-adhesive wall hook, so there are no nails. Posters and polaroids go up with poster tape or putty and come off at the end of the year."
+        ],
+        [
+          "On a hostel budget",
+          "Polaroid cards are {{PRICE_POLAROID}} each, and ten of them make a small wall around a mirror or a study table. See everything under ₹500 on <a href=\"/wall-decor-under-500\">this page</a>."
+        ],
+        [
+          "Delivery to campus",
+          "{{SHIPPING_LINE}} Orders reach any address in India in {{DELIVERY}}, including hostels. {{COD_LINE}}"
+        ]
+      ],
+      "faq": [
+        [
+          "Will the hook damage the wall?",
+          "It holds best on smooth painted walls. Press it on for 30 seconds and give it a few hours before hanging the record. On textured or damp walls, a small nail is safer."
+        ]
+      ]
     }
   },
-
   "siteVerification": {
     "_note": "Search-engine ownership tags written into every page head. Removing one unverifies that property.",
     "msvalidate.01": "9EEC977CBB1F91E65E67039AD0FF8959"
   },
-
   "customCopy": {
     "_note": "Words under the custom order form, written for searches like 'custom vinyl records' and 'custom posters'. Same shape as a landing page.",
     "sections": [
@@ -780,12 +983,10 @@
       ]
     ]
   },
-
   "indexNow": {
     "_note": "Key for IndexNow (Bing, Yandex, Seznam). The build writes docs/<key>.txt; run `python3 indexnow.py` after a deploy to tell them every page changed.",
     "key": "837c23613d17421880f7673328414b2d"
   },
-
   "collectionCopy": {
     "_note": "Words under each collection's pieces, for searches like 'punjabi posters' or 'k-pop posters'. Name only albums in the catalogue.",
     "desi-lineage": {

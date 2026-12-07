@@ -888,6 +888,24 @@ def build_site():
         add(product_url(p), f"product/{p['slug']}.html", title=p['seo']['title'], desc=p['seo']['desc'],
             og_image=abs_img(p['variants'][0]['image']), body=fb_product(p), ld=graph(product_ld(p), crumbs(*trail)),
             head=pre_img('/img/' + js_uri(p['variants'][0]['image'])) + (pre_img('/photos/disc.webp') if p['variants'][0]['format'] == 'vinyl' else ''))
+    # old Shopify-theme addresses Google still crawls (/products/x, /collections/all, /pages/contact): forward them
+    def forward(rel, to, label):
+        page = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{esc(label)} | PastForward</title>'
+                f'<link rel="canonical" href="{URL}{to}"><meta http-equiv="refresh" content="0; url={to}">'
+                f'<meta name="robots" content="noindex,follow"></head><body><p><a href="{to}">{esc(label)}</a></p></body></html>')
+        write(os.path.join(DOCS, rel + '.html'), page)
+        write(os.path.join(DOCS, rel, 'index.html'), page)
+    for p in P:
+        forward(f"products/{p['slug']}", product_url(p), name_of(p))
+    for old, new in (CAT.get('aliases') or {}).items():
+        if new in BY_SLUG: forward(f'products/{old}', product_url(BY_SLUG[new]), name_of(BY_SLUG[new]))
+    for rel, to, label in [('collections/all', '/vinyl', 'All records'), ('collections/frontpage', '/vinyl', 'All records'),
+                           ('pages/contact', '/contact', 'Contact'), ('pages/about', '/story', 'Our story'), ('pages/faq', '/faq', 'Questions'),
+                           ('shop', '/vinyl', 'Shop'), ('vinyls', '/vinyl', 'Vinyls'), ('records', '/vinyl', 'Records'),
+                           ('posters/a4', '/posters', 'Posters'), ('artists', '/vinyl-by-artist', 'Artists'), ('policies/refund-policy', '/policies/returns', 'Returns'),
+                           ('policies/shipping-policy', '/policies/shipping', 'Shipping'), ('policies/privacy-policy', '/policies/privacy', 'Privacy'),
+                           ('policies/terms-of-service', '/policies/terms', 'Terms'), ('cart/view', '/cart', 'Cart')]:
+        forward(rel, to, label)
     # renamed products: the old address forwards to the new one
     for old, new in (CAT.get('aliases') or {}).items():
         if new in BY_SLUG and old not in BY_SLUG:
