@@ -366,6 +366,12 @@
       ]
     ]
   },
+  "blockedArtists": {
+    "_note": "Artists we must never show: no products, pages or links, and dropped from the album search on Custom vinyls and Make Your Wall. Matching ignores case, spaces and punctuation, so \"Seedhe Maut\" also catches \"SEEDHE MAUT\" and \"SeedheMaut\". Add a name here and run the build. Seedhe Maut: Azadi Records cease and desist, Dec 2026.",
+    "list": [
+      "Seedhe Maut"
+    ]
+  },
   "artistAlias": {
     "_note": "Catalogue artist names that are the same artist as another. Used to group artist pages.",
     "Travis": "Travis Scott"
@@ -374,7 +380,7 @@
     "_note": "Search titles for collection pages. The collection's own name and line stay as they are on the page.",
     "desi-lineage": {
       "title": "Punjabi & Desi Hip-Hop Posters and Vinyl Wall Art | PastForward",
-      "desc": "AP Dhillon, Diljit Dosanjh, Karan Aujla, Seedhe Maut and Anuv Jain as upcycled vinyl records, posters and polaroids. Delivered across India in {{DELIVERY}}."
+      "desc": "AP Dhillon, Diljit Dosanjh, Karan Aujla and Anuv Jain as upcycled vinyl records, posters and polaroids. Delivered across India in {{DELIVERY}}."
     },
     "the-classics": {
       "title": "Classic Rock Posters & Vinyl Wall Art: Queen, Pink Floyd, Beatles | PastForward",
@@ -593,8 +599,8 @@
       "faq": []
     },
     "/rap-posters": {
-      "title": "Rap Posters & Rapper Posters India: Travis Scott, Eminem, Kendrick, Seedhe Maut | PastForward",
-      "desc": "Rap posters and rapper posters for your wall: Travis Scott, Eminem, Kendrick Lamar, Kanye West, Drake, Post Malone, Tyler, The Creator, Seedhe Maut, Karan Aujla and more. A3 {{PRICE_A3}}, A5 {{PRICE_A5}}, records {{PRICE_VINYL}}. Delivered across India.",
+      "title": "Rap Posters & Rapper Posters India: Travis Scott, Eminem, Kendrick, Karan Aujla | PastForward",
+      "desc": "Rap posters and rapper posters for your wall: Travis Scott, Eminem, Kendrick Lamar, Kanye West, Drake, Post Malone, Tyler, The Creator, Karan Aujla and more. A3 {{PRICE_A3}}, A5 {{PRICE_A5}}, records {{PRICE_VINYL}}. Delivered across India.",
       "h1": "Rap posters.",
       "sub": "Travis Scott, Eminem, Post Malone, Kanye, Drake and desi hip-hop, as posters, prints and records.",
       "formats": [],
@@ -608,7 +614,6 @@
         "MGK",
         "Cochise",
         "Luca Brassi",
-        "Seedhe Maut",
         "Karan Aujla",
         "RM",
         "Kendrick Lamar",
@@ -624,7 +629,7 @@
       "sections": [
         [
           "Rap and hip-hop album covers",
-          "Travis Scott's Utopia and Rodeo, Kanye's Graduation, Eminem's The Death of Slim Shady, Post Malone's Sunflower, Juice WRLD's Goodbye & Good Riddance, plus Seedhe Maut's Lunch Break and Karan Aujla's At Peace from closer to home. Pick a cover, then the format."
+          "Travis Scott's Utopia and Rodeo, Kanye's Graduation, Eminem's The Death of Slim Shady, Post Malone's Sunflower, Juice WRLD's Goodbye & Good Riddance, plus Karan Aujla's At Peace from closer to home. Pick a cover, then the format."
         ],
         [
           "Sizes and prices",
@@ -993,7 +998,7 @@
       "sections": [
         [
           "Punjabi, Hindi and desi hip-hop on your wall",
-          "Diljit Dosanjh's Don, AP Dhillon's Dil Nu, Karan Aujla's At Peace, Seedhe Maut's Lunch Break / 11K and Anuv Jain's Alag Aasman, as upcycled records, posters and polaroids."
+          "Diljit Dosanjh's Don, AP Dhillon's Dil Nu, Karan Aujla's At Peace and Anuv Jain's Alag Aasman, as upcycled records, posters and polaroids."
         ],
         [
           "Delivery",
