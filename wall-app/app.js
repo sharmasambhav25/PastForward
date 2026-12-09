@@ -23,6 +23,10 @@ const CONFIG = {
 };
 
 const DATA = window.PF_DATA;
+/* artists we never show (site.json "blockedArtists", written into data.js by the build) */
+const BLOCKED = (DATA.blocked || []).map(blockKey).filter(Boolean);
+function blockKey(s) { return String(s || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+function isBlocked(...xs) { return BLOCKED.length > 0 && xs.some(x => { const k = blockKey(x); return !!k && BLOCKED.some(b => k.includes(b)); }); }
 const ITEMS = DATA.items;
 const BY = Object.fromEntries(ITEMS.map(i => [i.s, i]));
 const CUSTOM = 'custom';
@@ -1053,9 +1057,10 @@ function dedupe(list) {
 }
 const qCache = new Map();
 const isSingle = m => /\s-\s(Single|EP)$/i.test(m.t);
-function rank(list) { const l = dedupe(list); return [...l.filter(m => !isSingle(m)), ...l.filter(isSingle)]; }
+function rank(list) { const l = dedupe(list.filter(m => !isBlocked(m.a))); return [...l.filter(m => !isSingle(m)), ...l.filter(isSingle)]; }
 async function searchMusic(term, onPart) {
   const key = term.toLowerCase(); if (qCache.has(key)) return qCache.get(key);
+  if (isBlocked(term)) return [];
   const parts = [[], [], [], []]; let fail = 0;
   const jobs = [itunes(term, 'in', true), itunes(term, 'us', true), itunes(term, 'in', false), itunes(term, 'us', false)]
     .map((p, i) => p.then(r => { parts[i] = r; const cur = rank(parts.flat()); if (onPart && cur.length) onPart(cur); }).catch(() => { fail++; }));
@@ -1094,9 +1099,9 @@ async function restoreMusic(ids) {
     if (itn.length) for (const c of ['in', 'us']) {
       const need = itn.filter(i => !MUSIC[i]); if (!need.length) break;
       const j = await jget(`https://itunes.apple.com/lookup?id=${need.join(',')}&entity=album&country=${c}`);
-      (j.results || []).filter(r => r.collectionId && r.artworkUrl100).forEach(r => { const m = norm1(r); MUSIC[m.id] = m; });
+      (j.results || []).filter(r => r.collectionId && r.artworkUrl100 && !isBlocked(r.artistName)).forEach(r => { const m = norm1(r); MUSIC[m.id] = m; });
     }
-    if (dz.length) { const j = await jget('api/music?lookup=' + dz.join(',')); (j.results || []).forEach(m => { MUSIC[m.id] = m; }); }
+    if (dz.length) { const j = await jget('api/music?lookup=' + dz.join(',')); (j.results || []).filter(m => !isBlocked(m.a)).forEach(m => { MUSIC[m.id] = m; }); }
   } catch (e) {}
   finally { musicPending--; ids.forEach(i => { if (!MUSIC[i]) MFAIL.add(i); }); }
   refreshAll();

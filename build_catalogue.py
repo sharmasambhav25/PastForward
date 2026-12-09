@@ -5,6 +5,12 @@ import os, json, re, unicodedata
 ROOT = os.path.dirname(os.path.abspath(__file__))
 IMG = os.path.join(ROOT, "img")
 
+# artists we never list (src/site.json "blockedArtists"): no product is built for them
+def _key(s): return re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFKD', s).lower())
+with open(os.path.join(ROOT, 'src', 'site.json'), encoding='utf-8') as _fh:
+    BLOCKED = [_key(a) for a in json.load(_fh).get('blockedArtists', {}).get('list', []) if _key(a)]
+def blocked(name): return any(b in _key(name or '') for b in BLOCKED)
+
 FORMATS = {
     'vinyl':     dict(label='Vinyl',        size='12-inch record, ⌀305mm',  price=999, ratio=1.0,    badge='12″'),
     'poster-a3': dict(label='A3 poster',    size='297 × 420mm',            price=299, ratio=1/1.414, badge='A3'),
@@ -140,7 +146,7 @@ ALBUM_FIX = {
 
 COLLECTIONS = [
     ('desi-lineage', 'Desi Lineage', 'The ones that only hit if you grew up here.',
-     ['Seedhe Maut','Diljit Dosanjh','AP Dhillon','Karan Aujla','Anuv Jain','Prateek Kuhad']),
+     ['Diljit Dosanjh','AP Dhillon','Karan Aujla','Anuv Jain','Prateek Kuhad']),
     ('the-classics', 'The Classics', 'Records that were on a wall before you were born.',
      ['Pink Floyd','Nirvana','Queen','The Beatles',"Guns N' Roses",'Billy Joel','ABBA','The Strokes','Arctic Monkeys','Buckethead']),
     ('pop-canon', 'Pop Canon', 'The choruses everyone in the room already knows.',
@@ -160,7 +166,7 @@ COLLECTIONS = [
 FEATURED = [
     'the-weeknd-after-hours','travis-scott-utopia','pink-floyd-the-dark-side-of-the-moon-1973',
     'nirvana-nevermind','karan-aujla-at-peace','taylor-swift-1989',
-    'seedhe-maut-lunch-break-11k','queen-bohemian-rhapsody','the-strokes-is-this-it',
+    'queen-bohemian-rhapsody','the-strokes-is-this-it',
     'frank-ocean-blonde','olivia-rodrigo-guts-bad-idea-right','diljit-dosanjh-don',
 ]
 
@@ -242,6 +248,8 @@ def main():
             audit.append((f, 'UNMATCHED')); continue
 
         artist = ARTIST_FIX.get(artist.upper(), artist)
+        if blocked(artist):
+            audit.append((f, 'BLOCKED artist (site.json blockedArtists)')); continue
         if album != '[CONFIRM]':
             album = ALBUM_FIX.get(album.upper(), album)
 

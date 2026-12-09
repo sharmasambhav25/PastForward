@@ -501,7 +501,7 @@ NAV = [('Vinyls', '/vinyl'), ('A3 posters', '/posters/a3'), ('A5 posters', '/pos
 
 def popular_links():
     out = [(L['h1'].rstrip('.'), path) for path, L in SITE.get('landing', {}).items()]
-    top_artists = {'Travis Scott', 'Karan Aujla', 'Seedhe Maut', 'Diljit Dosanjh', 'Taylor Swift', 'The Weeknd',
+    top_artists = {'Travis Scott', 'Karan Aujla', 'Diljit Dosanjh', 'Taylor Swift', 'The Weeknd',
                    'Frank Ocean', 'Billie Eilish', 'Lana Del Rey', 'Kanye West', 'AP Dhillon', 'Anuv Jain',
                    'Arctic Monkeys', 'Pink Floyd', 'Coldplay', 'Drake'}
     for slug, A in SITE.get('artistPages', {}).items():
@@ -753,7 +753,8 @@ def build_wall_data():
     custom = {k: SHOPIFY_VARIANTS.get(f'PF-CUSTOM-{k.upper()}') for k in FMTS}
     bundles = [{k: b.get(k) for k in ('code', 'name', 'need', 'pair', 'off')} for b in SITE.get('bundles', {}).get('list', []) if b.get('live')]
     data = {'items': items, 'collections': [{'s': c['slug'], 'n': c['name']} for c in CAT['collections']],
-            'formats': fmts, 'custom': custom, 'bundles': bundles}
+            'formats': fmts, 'custom': custom, 'bundles': bundles,
+            'blocked': [a for a in SITE.get('blockedArtists', {}).get('list', [])]}
     write(f'{ROOT}/wall-app/data.js', 'window.PF_DATA=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';')
 
 def build_site():

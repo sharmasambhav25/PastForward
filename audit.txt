@@ -33,7 +33,6 @@ A3-POSTER-POST MALONE-CHEMICAL.webp	poster-a3 · Post Malone · Chemical
 A3-POSTER-ROSE-APT.webp	poster-a3 · Rosé · APT.
 A3-POSTER-SABRINA CARPENTER-ESPRESSO.webp	poster-a3 · Sabrina Carpenter · Espresso
 A3-POSTER-SAPPHIRE-Ed Sheeran.webp	poster-a3 · Ed Sheeran · Sapphire
-A3-POSTER-SEEDHE MAUT-LUNCH BREAK-11K.webp	poster-a3 · Seedhe Maut · Lunch Break / 11K
 A3-POSTER-SUNFLOWER-POST MALONE.webp	poster-a3 · Post Malone · Sunflower
 A3-POSTER-TAYLOR SWIFT-1989.webp	poster-a3 · Taylor Swift · 1989
 A3-POSTER-TAYLOR SWIFT-REPUTATION.webp	poster-a3 · Taylor Swift · Reputation
@@ -74,7 +73,6 @@ POLAROID-PINK FLOYD-THE DARK SIDE OF THE MOON (1973).webp	polaroid · Pink Floyd
 POLAROID-POST MALONE-CHEMICAL.webp	polaroid · Post Malone · Chemical
 POLAROID-ROSE-APT.webp	polaroid · Rosé · APT.
 POLAROID-SABRINA CARPENTER-ESPRESSO.webp	polaroid · Sabrina Carpenter · Espresso
-POLAROID-SEEDHE MAUT-LUNCH BREAK.webp	polaroid · Seedhe Maut · Lunch Break / 11K
 POLAROID-TAYLOR SWIFT-1989.webp	polaroid · Taylor Swift · 1989
 POLAROID-TAYLOR SWIFT-LOVER.webp	polaroid · Taylor Swift · Lover
 POLAROID-TAYLOR SWIFT-REPUTATION.webp	polaroid · Taylor Swift · Reputation

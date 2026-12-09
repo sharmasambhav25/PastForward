@@ -9,6 +9,10 @@ const money = n => '₹' + Number(n).toLocaleString('en-IN');
 /* The facts the site repeats (email, delivery time, shipping, payments, FAQ, policies, page titles)
    live in src/site.json and arrive here as window.__SITE__. Change them there, not here. */
 const SITE = window.__SITE__ || {};
+/* artists we never show (site.json "blockedArtists"): matched ignoring case, spaces and punctuation */
+const BLOCKED = ((SITE.blockedArtists || {}).list || []).map(blockKey).filter(Boolean);
+function blockKey(s) { return String(s || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+function isBlocked(...xs) { return BLOCKED.length > 0 && xs.some(x => { const k = blockKey(x); return !!k && BLOCKED.some(b => k.includes(b)); }); }
 // phones get the same wordmark at 900px wide (35 KB) instead of 1400px (85 KB)
 if (window.__WORDMARK_SM__ && window.matchMedia('(max-width:767px)').matches) window.__WORDMARK__ = window.__WORDMARK_SM__;
 const SHIP = SITE.shipping || {};
@@ -799,7 +803,7 @@ function listHTML(cls = '') {
   return `<a class="btn btn--secondary listbtn ${cls}" href="${IG_URL}" target="_blank" rel="noopener"><span class="btn__mag">Follow @${esc(SITE.instagram)}</span></a>`;
 }
 function popularLinks() {
-  const top = new Set(['Travis Scott', 'Karan Aujla', 'Seedhe Maut', 'Diljit Dosanjh', 'Taylor Swift', 'The Weeknd',
+  const top = new Set(['Travis Scott', 'Karan Aujla', 'Diljit Dosanjh', 'Taylor Swift', 'The Weeknd',
                        'Frank Ocean', 'Billie Eilish', 'Lana Del Rey', 'Kanye West', 'AP Dhillon', 'Anuv Jain',
                        'Arctic Monkeys', 'Pink Floyd', 'Coldplay', 'Drake']);
   const landing = Object.entries(SITE.landing || {}).map(([u, L]) => [L.h1.replace(/\.$/, ''), u]);
@@ -1666,6 +1670,7 @@ function makeItItem(o) {
 }
 /* more = shown under results we do have (an artist search): only the albums we don't stock */
 function makeItHTML(q, more = false) {
+  if (isBlocked(q)) return '';
   const skel = '<span class="makeit__item makeit__item--skel" aria-hidden="true"><span class="makeit__rec"><span class="makeit__disc"></span></span><span class="makeit__t">&nbsp;</span><span class="makeit__a">&nbsp;</span></span>';
   return `<section class="makeit${more ? ' makeit--more' : ''}" data-makeit="${esc(q)}"${more ? ' data-more' : ''} aria-live="polite">
     <p class="makeit__k mono-xs">${more ? 'Want a different one?' : 'Not in the crate yet'}</p>
@@ -1677,6 +1682,7 @@ function makeItHTML(q, more = false) {
 }
 function lookupSongs(q) {
   const key = norm(q).trim();
+  if (isBlocked(q)) return Promise.resolve([]);
   if (MK_CACHE.has(key)) return MK_CACHE.get(key);
   const ctl = 'AbortController' in window ? new AbortController() : null;
   const t = setTimeout(() => ctl && ctl.abort(), 4500);
@@ -1688,6 +1694,7 @@ function lookupSongs(q) {
     for (const x of d.results || []) {
       const title = clean(x.collectionName || x.trackName || ''), artist = (x.artistName || '').split(/\s*(?:,|&| x | feat\.?)\s*/i)[0];
       if (!title || !x.artworkUrl100) continue;
+      if (isBlocked(x.artistName, x.collectionArtistName)) continue;   // blockedArtists in site.json
       if (/\b(best of|greatest hits|all time hits|hits of|collection|essentials|top \d+|\d+ hits|super singer|bollywood (instrumental )?hits|starring)\b/i.test(x.collectionName || '') || /various artists/i.test(x.collectionArtistName || '')) continue;   // compilations aren't an album to press
       if (/remix|\bmix\b|instrumental|lofi|lo-fi|karaoke|cover|slowed|reverb|sped up|8d|version\)|tribute|unplugged|reprise/i.test(x.trackName + ' ' + x.collectionName)) continue;
       const hay = norm(title + ' ' + (x.trackName || '') + ' ' + x.artistName);   // the song they typed still finds its album
