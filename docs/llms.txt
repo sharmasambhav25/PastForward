@@ -28,7 +28,8 @@ PastForward makes aesthetic wall decor and modern home decor from music. The mai
 ### Posters for Wall & Modern Music Home Decor
 - **URL**: https://pastforward.shop/album-cover-posters and https://pastforward.shop/music-wall-decor
 - **Paper quality**: 300 GSM gallery-grade matte art cardstock, glare-free, non-curling.
-- **Sizes**: A3 (297 × 420mm), 10×10 inch square (254 × 254mm), A5 (148 × 210mm), polaroid cards (88 × 107mm).
+- **Sizes**: A3 (297 × 420mm), 10×10 inch square (254 × 254mm), A5 (148 × 210mm).
+- **Catalogue**: 84 designs: 66 vinyl records, 30 poster and print designs, 21 polaroids.
 
 ## Formats and prices
 - **Vinyl** (12-inch record, ⌀305mm): ₹999
@@ -54,4 +55,35 @@ PastForward makes aesthetic wall decor and modern home decor from music. The mai
 - [Bundles](https://pastforward.shop/bundles)
 - [Polaroids](https://pastforward.shop/polaroids)
 - [Questions](https://pastforward.shop/faq)
+- [Make your wall (plan a wall and see the price)](https://pastforward.shop/make-your-wall)
+
+## Collections
+- [Desi Lineage](https://pastforward.shop/collections/desi-lineage)
+- [The Classics](https://pastforward.shop/collections/the-classics)
+- [Pop Canon](https://pastforward.shop/collections/pop-canon)
+- [K-Wave](https://pastforward.shop/collections/k-wave)
+- [The Drop Zone](https://pastforward.shop/collections/drop-zone)
+- [3 A.M.](https://pastforward.shop/collections/three-am)
+- [Main Stage](https://pastforward.shop/collections/main-stage)
+- [Off Genre](https://pastforward.shop/collections/off-genre)
+
+## Guides and gift pages
+- [Vinyl record wall decor](https://pastforward.shop/vinyl-record-wall-decor)
+- [Music wall decor & home decor](https://pastforward.shop/music-wall-decor)
+- [Album Cover Posters & 300 GSM Music Prints](https://pastforward.shop/album-cover-posters)
+- [Thoughtful Gifts for Music Lovers in India (₹99 – ₹2,499)](https://pastforward.shop/gifts-for-music-lovers)
+- [Room decor](https://pastforward.shop/aesthetic-room-decor)
+- [Wall decor under ₹500](https://pastforward.shop/wall-decor-under-500)
+- [Rap posters](https://pastforward.shop/rap-posters)
+- [Music polaroids](https://pastforward.shop/music-polaroids)
+- [Posters for your bedroom](https://pastforward.shop/posters-for-bedroom)
+- [Poster sizes, explained](https://pastforward.shop/poster-size-guide)
+- [How to hang vinyl records on a wall](https://pastforward.shop/how-to-hang-vinyl-records-on-a-wall)
+- [Poster wall ideas for your bedroom](https://pastforward.shop/poster-wall-ideas-for-bedroom)
+- [Gifts under ₹500](https://pastforward.shop/gifts-under-500)
+- [Hostel room decor](https://pastforward.shop/hostel-room-decor)
+
+## Machine-readable
 - [Full catalogue for assistants](https://pastforward.shop/llms-full.txt)
+- [Prices](https://pastforward.shop/pricing.md)
+- [About PastForward](https://pastforward.shop/about.md)

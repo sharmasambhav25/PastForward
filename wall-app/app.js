@@ -24,9 +24,10 @@ const CONFIG = {
 
 const DATA = window.PF_DATA;
 /* artists we never show (site.json "blockedArtists", written into data.js by the build) */
-const BLOCKED = (DATA.blocked || []).map(blockKey).filter(Boolean);
+const BLOCKED = DATA.blocked || [];   // [length, hash] pairs, so the names never ship
 function blockKey(s) { return String(s || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, ''); }
-function isBlocked(...xs) { return BLOCKED.length > 0 && xs.some(x => { const k = blockKey(x); return !!k && BLOCKED.some(b => k.includes(b)); }); }
+function fnv1a(s) { let h = 0x811c9dc5; for (const c of new TextEncoder().encode(s)) h = Math.imul(h ^ c, 0x01000193) >>> 0; return h; }
+function isBlocked(...xs) { return BLOCKED.length > 0 && xs.some(x => { const k = blockKey(x); return !!k && BLOCKED.some(([n, h]) => { for (let i = 0; i + n <= k.length; i++) if (fnv1a(k.slice(i, i + n)) === h) return true; return false; }); }); }
 const ITEMS = DATA.items;
 const BY = Object.fromEntries(ITEMS.map(i => [i.s, i]));
 const CUSTOM = 'custom';

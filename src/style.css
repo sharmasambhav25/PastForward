@@ -266,7 +266,8 @@ html[data-confirm-mode] [data-confirm]{outline:1px dashed var(--ember); outline-
   transition:opacity 180ms var(--e-ui), transform 220ms var(--e-spring), visibility 0s 220ms}
 .mega.is-open{visibility:visible; pointer-events:auto; opacity:1; transform:translateY(0);
   transition:opacity 180ms var(--e-ui), transform 220ms var(--e-spring)}
-.mega h4{font-family:var(--mono); font-size:var(--fs-11); letter-spacing:.2em; color:var(--ember-ink);
+.lbl{font-weight:700}
+.mega .lbl{font-family:var(--mono); font-size:var(--fs-11); letter-spacing:.2em; color:var(--ember-ink);
   text-transform:uppercase; margin:0 0 16px}
 
 /* Posters dropdown */
@@ -420,7 +421,7 @@ html[data-confirm-mode] [data-confirm]{outline:1px dashed var(--ember); outline-
   @keyframes railin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 }
 @media(min-width:1024px){.rail{position:sticky; top:calc(var(--nav-h) + 24px)}}
-.rail h4{font-family:var(--mono); font-size:var(--fs-11); letter-spacing:.18em; color:var(--muted);
+.rail .lbl{font-family:var(--mono); font-size:var(--fs-11); letter-spacing:.18em; color:var(--muted);
   text-transform:uppercase; margin:0 0 12px}
 .rail__grp+.rail__grp{margin-top:24px; padding-top:24px; border-top:1px solid var(--border)}
 .chk{display:flex; align-items:center; gap:8px; padding:6px 0; cursor:pointer; font-size:var(--fs-14); color:var(--muted);
@@ -837,7 +838,7 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream);
 @media(min-width:768px){.ftr__grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr)}}
 .ftr a{display:block; padding:5px 0; color:var(--muted); font-size:var(--fs-14)}
 .ftr a:hover{color:var(--cream)}
-.ftr h4{font-family:var(--mono); letter-spacing:.18em; color:var(--muted); text-transform:uppercase; margin:0 0 8px}
+.ftr .lbl{font-family:var(--mono); letter-spacing:.18em; color:var(--muted); text-transform:uppercase; margin:0 0 8px}
 
 .skip{position:fixed; left:12px; top:12px; z-index:999; background:var(--oxblood); padding:12px 16px; transform:translateY(-200%); transition:transform var(--d-micro) var(--e-ui)}
 .skip:focus{transform:none}
@@ -2545,7 +2546,7 @@ button.pdpb{width:100%; font:inherit; text-align:left; cursor:pointer}
 .toast{font-size:var(--fs-12)}
 .field label,.field > span:first-child{font-size:var(--fs-11)}
 .receipt{font-size:var(--fs-12)}
-.ftr h4{font-size:var(--fs-11)}
+.ftr .lbl{font-size:var(--fs-11)}
 /* accordions hold sentences ("Is it a real record?"), so they read as sentences */
 .acc button{font-family:var(--body); font-size:var(--fs-16); letter-spacing:0; text-transform:none; text-align:left; gap:16px; line-height:1.3; color:var(--cream)}
 .acc button span{font-family:var(--mono); font-size:var(--fs-18); color:var(--ember); flex:none}
@@ -3576,3 +3577,8 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
 .trustline--home{margin:14px auto 0; padding:0 var(--gutter); max-width:var(--maxw)}
 .waorder{display:block; width:max-content; margin:10px auto 0; font-family:var(--ui); font-size:var(--fs-14); color:var(--cream); text-decoration:underline; text-underline-offset:3px; padding:6px 4px; min-height:32px}
 .waorder:hover{color:#fff}
+.pdp__more{margin-top:28px; font-size:.95rem; line-height:1.7}
+.pdp__more h2{margin:0 0 6px; color:var(--muted); letter-spacing:.18em; text-transform:uppercase}
+.pdp__more a{color:var(--cream)}
+.lcopy__date{margin:0 0 18px}
+.allart p{line-height:1.9} .allart a{color:var(--cream)}

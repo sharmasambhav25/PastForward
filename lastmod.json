@@ -1,0 +1,722 @@
+{
+ "/": [
+  "74c319228600",
+  "2026-12-12"
+ ],
+ "/aesthetic-room-decor": [
+  "eea19df50d96",
+  "2026-12-09"
+ ],
+ "/album-cover-posters": [
+  "791d65f4ec08",
+  "2026-12-09"
+ ],
+ "/artist/abba": [
+  "b4f1ac188d07",
+  "2026-12-09"
+ ],
+ "/artist/anuv-jain": [
+  "e09cc7747b4e",
+  "2026-12-09"
+ ],
+ "/artist/ap-dhillon": [
+  "d8db5f307743",
+  "2026-12-09"
+ ],
+ "/artist/arctic-monkeys": [
+  "dbb14316cd67",
+  "2026-12-09"
+ ],
+ "/artist/ariana-grande": [
+  "89be246e3a19",
+  "2026-12-09"
+ ],
+ "/artist/avicii": [
+  "f22ac13152e3",
+  "2026-12-09"
+ ],
+ "/artist/billie-eilish": [
+  "6a1d0a631ede",
+  "2026-12-09"
+ ],
+ "/artist/billy-joel": [
+  "91851ce4f760",
+  "2026-12-09"
+ ],
+ "/artist/blackpink": [
+  "477d886944ff",
+  "2026-12-09"
+ ],
+ "/artist/buckethead": [
+  "aaf3e3461815",
+  "2026-12-09"
+ ],
+ "/artist/charli-xcx": [
+  "548ae02a863d",
+  "2026-12-09"
+ ],
+ "/artist/charlie-puth": [
+  "292b139c1b42",
+  "2026-12-09"
+ ],
+ "/artist/cochise": [
+  "7c18f8035fe9",
+  "2026-12-09"
+ ],
+ "/artist/coldplay": [
+  "6f59d1808388",
+  "2026-12-09"
+ ],
+ "/artist/diljit-dosanjh": [
+  "a95163373359",
+  "2026-12-09"
+ ],
+ "/artist/drake": [
+  "583469e1c753",
+  "2026-12-09"
+ ],
+ "/artist/dua-lipa": [
+  "85b7e85142e9",
+  "2026-12-09"
+ ],
+ "/artist/ed-sheeran": [
+  "cce4a5d36077",
+  "2026-12-09"
+ ],
+ "/artist/eminem": [
+  "7656b1e16bb4",
+  "2026-12-09"
+ ],
+ "/artist/frank-ocean": [
+  "6efa0c5310c4",
+  "2026-12-09"
+ ],
+ "/artist/guns-n-roses": [
+  "a15e39f8fc5c",
+  "2026-12-09"
+ ],
+ "/artist/harry-styles": [
+  "5838d8477582",
+  "2026-12-09"
+ ],
+ "/artist/jennie": [
+  "2f3957e603a7",
+  "2026-12-09"
+ ],
+ "/artist/juice-wrld": [
+  "6df0d79361bb",
+  "2026-12-09"
+ ],
+ "/artist/justin-bieber": [
+  "de11f74c1b7e",
+  "2026-12-09"
+ ],
+ "/artist/kanye-west": [
+  "1823ed6a8145",
+  "2026-12-09"
+ ],
+ "/artist/karan-aujla": [
+  "7bad75a71e4f",
+  "2026-12-09"
+ ],
+ "/artist/kendrick-lamar": [
+  "44735c6be70a",
+  "2026-12-09"
+ ],
+ "/artist/lana-del-rey": [
+  "fa6da4dcd337",
+  "2026-12-09"
+ ],
+ "/artist/lisa": [
+  "f88ac1ad20c9",
+  "2026-12-09"
+ ],
+ "/artist/luca-brassi": [
+  "690e1a09819c",
+  "2026-12-09"
+ ],
+ "/artist/maroon-5": [
+  "71653bf74ccf",
+  "2026-12-09"
+ ],
+ "/artist/marshmello": [
+  "c83e792de2a0",
+  "2026-12-09"
+ ],
+ "/artist/martin-garrix": [
+  "c42a0bdcd270",
+  "2026-12-09"
+ ],
+ "/artist/mgk": [
+  "836058ab3b78",
+  "2026-12-09"
+ ],
+ "/artist/newjeans": [
+  "312cecaab349",
+  "2026-12-09"
+ ],
+ "/artist/nirvana": [
+  "6eda4ae8c582",
+  "2026-12-09"
+ ],
+ "/artist/olivia-rodrigo": [
+  "b065a7c93198",
+  "2026-12-09"
+ ],
+ "/artist/pink-floyd": [
+  "f90def30fd59",
+  "2026-12-09"
+ ],
+ "/artist/post-malone": [
+  "1fbef97dbad4",
+  "2026-12-09"
+ ],
+ "/artist/prateek-kuhad": [
+  "d3c7a6932bf1",
+  "2026-12-09"
+ ],
+ "/artist/queen": [
+  "9333a5110373",
+  "2026-12-09"
+ ],
+ "/artist/rm": [
+  "af0bd53f77fe",
+  "2026-12-09"
+ ],
+ "/artist/rose": [
+  "546c6a458466",
+  "2026-12-09"
+ ],
+ "/artist/sabrina-carpenter": [
+  "08f42495c3af",
+  "2026-12-09"
+ ],
+ "/artist/spider-verse": [
+  "c3f859eff490",
+  "2026-12-09"
+ ],
+ "/artist/stranger-things": [
+  "86c35cd4ec33",
+  "2026-12-09"
+ ],
+ "/artist/swedish-house-mafia": [
+  "a519d6d08330",
+  "2026-12-09"
+ ],
+ "/artist/sza": [
+  "815d04c50438",
+  "2026-12-09"
+ ],
+ "/artist/tame-impala": [
+  "c4c7db024ccb",
+  "2026-12-09"
+ ],
+ "/artist/taylor-swift": [
+  "eefefec95366",
+  "2026-12-09"
+ ],
+ "/artist/the-beatles": [
+  "36f2ba7965ab",
+  "2026-12-09"
+ ],
+ "/artist/the-strokes": [
+  "4780fa33b0fe",
+  "2026-12-09"
+ ],
+ "/artist/the-weeknd": [
+  "a97812b87d65",
+  "2026-12-09"
+ ],
+ "/artist/travis-scott": [
+  "d1154425a0d3",
+  "2026-12-09"
+ ],
+ "/artist/tyler-the-creator": [
+  "f74ea0da6234",
+  "2026-12-09"
+ ],
+ "/artist/wwe": [
+  "480946b91658",
+  "2026-12-09"
+ ],
+ "/bundles": [
+  "6629c7736601",
+  "2026-12-09"
+ ],
+ "/collections/desi-lineage": [
+  "e9d3678c645a",
+  "2026-12-09"
+ ],
+ "/collections/drop-zone": [
+  "3d12532ceb4f",
+  "2026-12-09"
+ ],
+ "/collections/k-wave": [
+  "3c21a374d75c",
+  "2026-12-09"
+ ],
+ "/collections/main-stage": [
+  "e789a357c71b",
+  "2026-12-09"
+ ],
+ "/collections/off-genre": [
+  "3459148d968c",
+  "2026-12-09"
+ ],
+ "/collections/pop-canon": [
+  "aae68fa15909",
+  "2026-12-09"
+ ],
+ "/collections/the-classics": [
+  "f5a44b816675",
+  "2026-12-09"
+ ],
+ "/collections/three-am": [
+  "5021d0b20de8",
+  "2026-12-09"
+ ],
+ "/contact": [
+  "af9094dc24d4",
+  "2026-12-09"
+ ],
+ "/custom": [
+  "c47bcdd0051a",
+  "2026-12-12"
+ ],
+ "/faq": [
+  "64e45fb0b1f0",
+  "2026-12-09"
+ ],
+ "/gifts-for-music-lovers": [
+  "7fdcb1905485",
+  "2026-12-09"
+ ],
+ "/gifts-under-500": [
+  "7b73c516a08f",
+  "2026-12-09"
+ ],
+ "/hostel-room-decor": [
+  "be4281807108",
+  "2026-12-09"
+ ],
+ "/how-to-hang-vinyl-records-on-a-wall": [
+  "9507f3908b22",
+  "2026-12-09"
+ ],
+ "/make-your-wall": [
+  "c617983985f6",
+  "2026-12-09"
+ ],
+ "/music-polaroids": [
+  "4d2405012c3a",
+  "2026-12-09"
+ ],
+ "/music-wall-decor": [
+  "fbde44a8e82b",
+  "2026-12-09"
+ ],
+ "/polaroids": [
+  "82476540c1f7",
+  "2026-12-12"
+ ],
+ "/policies/privacy": [
+  "a27277d8768d",
+  "2026-12-09"
+ ],
+ "/policies/returns": [
+  "693ffc81ecd4",
+  "2026-12-09"
+ ],
+ "/policies/shipping": [
+  "2ef85b14d1ee",
+  "2026-12-09"
+ ],
+ "/policies/terms": [
+  "8fa0660705b1",
+  "2026-12-09"
+ ],
+ "/poster-size-guide": [
+  "ea27aeec346c",
+  "2026-12-09"
+ ],
+ "/poster-wall-ideas-for-bedroom": [
+  "e541fa3f3eb1",
+  "2026-12-09"
+ ],
+ "/posters-for-bedroom": [
+  "878bf8f84798",
+  "2026-12-09"
+ ],
+ "/posters/10x10": [
+  "75d873441de7",
+  "2026-12-09"
+ ],
+ "/posters/a3": [
+  "fee327e62fb6",
+  "2026-12-09"
+ ],
+ "/posters/a5": [
+  "331e52558eae",
+  "2026-12-09"
+ ],
+ "/product/abba-little-things": [
+  "837680aab5dd",
+  "2026-12-09"
+ ],
+ "/product/anuv-jain-alag-aasman": [
+  "9c826f0574c0",
+  "2026-12-09"
+ ],
+ "/product/ap-dhillon-two-hearts-never-break-the-same": [
+  "9e30d4d94eb1",
+  "2026-12-09"
+ ],
+ "/product/arctic-monkeys-am": [
+  "b2a5c95c3876",
+  "2026-12-09"
+ ],
+ "/product/ariana-grande-thank-u-next": [
+  "826151524744",
+  "2026-12-09"
+ ],
+ "/product/avicii-avici-01": [
+  "8353fa9ad3a3",
+  "2026-12-09"
+ ],
+ "/product/billie-eilish-bad-guy": [
+  "730a7af4a62e",
+  "2026-12-09"
+ ],
+ "/product/billie-eilish-happier-than-ever": [
+  "803b2177941e",
+  "2026-12-09"
+ ],
+ "/product/billie-eilish-hit-me-hard-and-soft": [
+  "2e33bb7026a2",
+  "2026-12-09"
+ ],
+ "/product/billy-joel-the-stranger": [
+  "8c71fb551e46",
+  "2026-12-09"
+ ],
+ "/product/blackpink-the-album": [
+  "ee2a2ed9d07e",
+  "2026-12-09"
+ ],
+ "/product/buckethead-soothsayer": [
+  "4c0666db0103",
+  "2026-12-09"
+ ],
+ "/product/charli-xcx-crash": [
+  "4ea129957f0f",
+  "2026-12-09"
+ ],
+ "/product/charlie-puth-nine-track-mind": [
+  "376fe93050f2",
+  "2026-12-09"
+ ],
+ "/product/cochise-tell-em": [
+  "40e7dc5fdbff",
+  "2026-12-09"
+ ],
+ "/product/coldplay-music-of-the-spheres": [
+  "54496ce7f083",
+  "2026-12-09"
+ ],
+ "/product/coldplay-parachutes-yellow": [
+  "d8ba9daf45cc",
+  "2026-12-09"
+ ],
+ "/product/diljit-dosanjh-don": [
+  "b845f5ea87f1",
+  "2026-12-09"
+ ],
+ "/product/diljit-dosanjh-goat": [
+  "b2145e9ef64f",
+  "2026-12-09"
+ ],
+ "/product/drake-one-dance": [
+  "045df6d378b5",
+  "2026-12-09"
+ ],
+ "/product/drake-take-care": [
+  "95be422aac05",
+  "2026-12-09"
+ ],
+ "/product/drake-views": [
+  "2c6bc5327661",
+  "2026-12-09"
+ ],
+ "/product/dua-lipa-future-nostalgia": [
+  "54cb48eca30e",
+  "2026-12-09"
+ ],
+ "/product/dua-lipa-houdini": [
+  "6c74ecf55715",
+  "2026-12-09"
+ ],
+ "/product/ed-sheeran-sapphire": [
+  "406e1e4d2c38",
+  "2026-12-09"
+ ],
+ "/product/eminem-the-death-of-slim-shady": [
+  "29fcf5143f13",
+  "2026-12-09"
+ ],
+ "/product/frank-ocean-blonde": [
+  "7c884d6eaf15",
+  "2026-12-09"
+ ],
+ "/product/guns-n-roses-appetite-for-destruction": [
+  "a3f1c118c886",
+  "2026-12-09"
+ ],
+ "/product/harry-styles-fine-line": [
+  "0518d331e4cd",
+  "2026-12-09"
+ ],
+ "/product/harry-styles-fine-line-watermelon-sugar": [
+  "0f8fffb46e5d",
+  "2026-12-09"
+ ],
+ "/product/harry-styles-harrys-house": [
+  "c15354e6ae7b",
+  "2026-12-09"
+ ],
+ "/product/jennie-mantra": [
+  "863c6a48c4d1",
+  "2026-12-09"
+ ],
+ "/product/juice-wrld-goodbye-good-riddance": [
+  "bd2d32f852ad",
+  "2026-12-09"
+ ],
+ "/product/justin-bieber-changes": [
+  "7dbef456a9cd",
+  "2026-12-09"
+ ],
+ "/product/kanye-west-graduation": [
+  "bc2a97dda0ae",
+  "2026-12-09"
+ ],
+ "/product/karan-aujla-at-peace": [
+  "1c17af8015c5",
+  "2026-12-09"
+ ],
+ "/product/karan-aujla-making-memories": [
+  "5f57a4482076",
+  "2026-12-09"
+ ],
+ "/product/kendrick-lamar-damn": [
+  "46593bc408e0",
+  "2026-12-09"
+ ],
+ "/product/kendrick-lamar-gnx": [
+  "48060e147331",
+  "2026-12-09"
+ ],
+ "/product/lana-del-rey-bluebird": [
+  "5294db8bf02b",
+  "2026-12-09"
+ ],
+ "/product/lana-del-rey-born-to-die": [
+  "14bf11e5d1bd",
+  "2026-12-09"
+ ],
+ "/product/lana-del-rey-ultraviolence": [
+  "e9b65f2006b9",
+  "2026-12-09"
+ ],
+ "/product/lisa-rockstar": [
+  "c1f4dcc19f90",
+  "2026-12-09"
+ ],
+ "/product/luca-brassi-neni-stress": [
+  "b8b138f1e866",
+  "2026-12-09"
+ ],
+ "/product/maroon-5-love-is-like": [
+  "bfbe3bc039d6",
+  "2026-12-09"
+ ],
+ "/product/marshmello-happier": [
+  "6785c81cbdc3",
+  "2026-12-09"
+ ],
+ "/product/martin-garrix-sentio": [
+  "2fbe8f167e27",
+  "2026-12-09"
+ ],
+ "/product/mgk-lost-americana": [
+  "4a0124a5d372",
+  "2026-12-09"
+ ],
+ "/product/mgk-tickets-to-my-downfall": [
+  "85d48868eaab",
+  "2026-12-09"
+ ],
+ "/product/newjeans-super-shy": [
+  "dde29aea7df1",
+  "2026-12-09"
+ ],
+ "/product/nirvana-nevermind": [
+  "82cfd698a0cd",
+  "2026-12-09"
+ ],
+ "/product/olivia-rodrigo-guts-bad-idea-right": [
+  "75c789b1e92c",
+  "2026-12-09"
+ ],
+ "/product/olivia-rodrigo-sour": [
+  "223a5b94ec47",
+  "2026-12-09"
+ ],
+ "/product/pink-floyd-the-dark-side-of-the-moon-1973": [
+  "6fb324a7711b",
+  "2026-12-09"
+ ],
+ "/product/post-malone-chemical": [
+  "4fdacbb293fd",
+  "2026-12-09"
+ ],
+ "/product/post-malone-hollywoods-bleeding": [
+  "e04efbda7d5b",
+  "2026-12-09"
+ ],
+ "/product/post-malone-sunflower": [
+  "287e15b05940",
+  "2026-12-09"
+ ],
+ "/product/prateek-kuhad-coldmess": [
+  "b771e1fb813e",
+  "2026-12-09"
+ ],
+ "/product/queen-bohemian-rhapsody": [
+  "a1ab93827bd9",
+  "2026-12-09"
+ ],
+ "/product/rm-indigo": [
+  "a233b310dbf0",
+  "2026-12-09"
+ ],
+ "/product/rose-apt": [
+  "87bae5660e9f",
+  "2026-12-09"
+ ],
+ "/product/sabrina-carpenter-espresso": [
+  "915ab17a8175",
+  "2026-12-09"
+ ],
+ "/product/sabrina-carpenter-short-n-sweet": [
+  "c2fdefcb4023",
+  "2026-12-09"
+ ],
+ "/product/spider-verse-am-i-dreaming": [
+  "1932c52d34d5",
+  "2026-12-09"
+ ],
+ "/product/stranger-things-season-4": [
+  "4fbbdcb733b8",
+  "2026-12-09"
+ ],
+ "/product/swedish-house-mafia-dont-you-worry-child": [
+  "8f9a67046890",
+  "2026-12-09"
+ ],
+ "/product/sza-sos": [
+  "21edf9124957",
+  "2026-12-09"
+ ],
+ "/product/tame-impala-the-slow-rush": [
+  "aa41e0681a1d",
+  "2026-12-09"
+ ],
+ "/product/taylor-swift-1989": [
+  "925b09f93fd9",
+  "2026-12-09"
+ ],
+ "/product/taylor-swift-lover": [
+  "0f671582ebcc",
+  "2026-12-09"
+ ],
+ "/product/taylor-swift-reputation": [
+  "629b3922ff58",
+  "2026-12-09"
+ ],
+ "/product/taylor-swift-the-tortured-poets-department": [
+  "55be6bda0c0d",
+  "2026-12-09"
+ ],
+ "/product/the-beatles-members": [
+  "94577e0b585a",
+  "2026-12-09"
+ ],
+ "/product/the-strokes-comedown-machine": [
+  "4c4849e2fb83",
+  "2026-12-09"
+ ],
+ "/product/the-strokes-is-this-it": [
+  "52e1db3d2f8f",
+  "2026-12-09"
+ ],
+ "/product/the-weeknd-after-hours": [
+  "c8e197687a22",
+  "2026-12-09"
+ ],
+ "/product/the-weeknd-starboy": [
+  "c6c0a58c9215",
+  "2026-12-09"
+ ],
+ "/product/travis-scott-astroworld": [
+  "b186e16da856",
+  "2026-12-09"
+ ],
+ "/product/travis-scott-rodeo": [
+  "1df76e2ebe59",
+  "2026-12-09"
+ ],
+ "/product/travis-scott-utopia": [
+  "0667a5dccd6b",
+  "2026-12-09"
+ ],
+ "/product/travis-utopia": [
+  "9dc7377d207f",
+  "2026-12-09"
+ ],
+ "/product/tyler-the-creator-chromakopia": [
+  "baaebde692d0",
+  "2026-12-09"
+ ],
+ "/product/wwe-the-rock": [
+  "70739d620b00",
+  "2026-12-09"
+ ],
+ "/product/wwe-triple-h": [
+  "a82f9a381ac4",
+  "2026-12-09"
+ ],
+ "/rap-posters": [
+  "6cbc2ca3d5b6",
+  "2026-12-09"
+ ],
+ "/story": [
+  "e5735e6608ef",
+  "2026-12-12"
+ ],
+ "/vinyl": [
+  "11d7d25b1c77",
+  "2026-12-09"
+ ],
+ "/vinyl-by-artist": [
+  "8e47c35580c9",
+  "2026-12-12"
+ ],
+ "/vinyl-record-wall-decor": [
+  "9fc5ae4525a0",
+  "2026-12-09"
+ ],
+ "/wall-decor-under-500": [
+  "a8202cac43d5",
+  "2026-12-09"
+ ]
+}

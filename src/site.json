@@ -135,7 +135,7 @@
     },
     "/polaroids": {
       "title": "Music Polaroid Cards & Custom Retro Album Prints India — {{PRICE_POLAROID}} | PastForward",
-      "desc": "Heavyweight 300 GSM music polaroid cards with vintage cream borders. {{PRICE_POLAROID}} each or 10-Pack for ₹699. 48+ albums or custom Spotify tracks. Delivered across India."
+      "desc": "Heavyweight 300 GSM music polaroid cards with vintage cream borders. {{PRICE_POLAROID}} each or 10-Pack for ₹699. {{N_POLAROIDS}} albums or custom Spotify tracks. Delivered across India."
     },
     "/custom": {
       "title": "Custom Vinyl Records India: Any Album on a Real 12-inch Record, {{PRICE_VINYL}} | PastForward",
@@ -643,7 +643,7 @@
       "faq": [
         [
           "Can I get a rapper or album you don't list?",
-          "Yes, through <a href=\"#/custom\">custom orders</a>."
+          "Yes, through <a href=\"/custom\">custom orders</a>."
         ]
       ]
     },
@@ -680,7 +680,7 @@
         ],
         [
           "Can I get a polaroid of an album you don't list?",
-          "Yes, through <a href=\"#/custom\">custom orders</a>."
+          "Yes, through <a href=\"/custom\">custom orders</a>."
         ]
       ]
     },
@@ -697,11 +697,11 @@
       "sections": [
         [
           "Which size for which wall",
-          "Above a bed, an A3 (297 × 420mm) or two reads from the doorway. Beside a desk or on a shelf, A5 (148 × 210mm) is enough. The 10×10 square keeps the album's own shape. More on this in the <a href=\"#/poster-size-guide\">poster size guide</a>."
+          "Above a bed, an A3 (297 × 420mm) or two reads from the doorway. Beside a desk or on a shelf, A5 (148 × 210mm) is enough. The 10×10 square keeps the album's own shape. More on this in the <a href=\"/poster-size-guide\">poster size guide</a>."
         ],
         [
           "Putting them up",
-          "Removable mounting putty or poster strips hold paper without marking most painted walls. Ordinary tape can lift paint when it comes off. For layouts, see <a href=\"#/poster-wall-ideas-for-bedroom\">poster wall ideas</a>."
+          "Removable mounting putty or poster strips hold paper without marking most painted walls. Ordinary tape can lift paint when it comes off. For layouts, see <a href=\"/poster-wall-ideas-for-bedroom\">poster wall ideas</a>."
         ],
         [
           "Delivery",
@@ -837,11 +837,11 @@
         ],
         [
           "5. The polaroid wall",
-          "Fifteen to twenty <a href=\"#/music-polaroids\">polaroid cards</a> in a tight grid, or clipped to a string across the wall. The cheapest way to cover a lot of wall."
+          "Fifteen to twenty <a href=\"/music-polaroids\">polaroid cards</a> in a tight grid, or clipped to a string across the wall. The cheapest way to cover a lot of wall."
         ],
         [
           "6. Records with posters",
-          "An <a href=\"#/vinyl-record-wall-decor\">upcycled record</a> next to the A3 poster of the same album. The round shape breaks up a wall of rectangles."
+          "An <a href=\"/vinyl-record-wall-decor\">upcycled record</a> next to the A3 poster of the same album. The round shape breaks up a wall of rectangles."
         ]
       ],
       "faq": [
@@ -851,7 +851,7 @@
         ],
         [
           "What size poster goes above a bed?",
-          "An A3 for a single bed, or two or three A3s in a row for a double. See the <a href=\"#/poster-size-guide\">poster size guide</a>."
+          "An A3 for a single bed, or two or three A3s in a row for a double. See the <a href=\"/poster-size-guide\">poster size guide</a>."
         ]
       ]
     },
@@ -1002,7 +1002,7 @@
         ],
         [
           "Delivery",
-          "{{SHIPPING_LINE}} Orders reach anywhere in India in {{DELIVERY}}. Want an Indian album we don't list? Use <a href=\"#/custom\">custom orders</a>."
+          "{{SHIPPING_LINE}} Orders reach anywhere in India in {{DELIVERY}}. Want an Indian album we don't list? Use <a href=\"/custom\">custom orders</a>."
         ]
       ]
     },
@@ -1038,7 +1038,7 @@
         ],
         [
           "Delivery",
-          "{{SHIPPING_LINE}} Orders reach anywhere in India in {{DELIVERY}}. Want another K-pop album? Use <a href=\"#/custom\">custom orders</a>."
+          "{{SHIPPING_LINE}} Orders reach anywhere in India in {{DELIVERY}}. Want another K-pop album? Use <a href=\"/custom\">custom orders</a>."
         ]
       ]
     },
@@ -1066,5 +1066,10 @@
         ]
       ]
     }
-  }
+  },
+  "storyCopy": [
+    "PastForward was founded in 2025 to give vintage music artifacts a second life as timeless wall decor. Instead of letting discarded vinyl records gather dust in attics or end up in landfills, we rescue authentic 12-inch discs, hand-clean and restore their surface, and press custom-designed centre labels celebrating the iconic albums that defined our generation.",
+    "From hip-hop touchstones like Travis Scott and Kanye West, to modern pop classics from Taylor Swift and Sabrina Carpenter, to indie milestones from Arctic Monkeys and Frank Ocean, we build pieces that connect you to the music that shaped you.",
+    "Every record is an authentic 12-inch disc (305mm in diameter) engineered specifically for display. Every piece includes a self-adhesive, no-drill wall hook in the box, carefully packaged to arrive safely at your door anywhere in India within {{DELIVERY}}."
+  ]
 }

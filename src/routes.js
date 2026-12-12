@@ -154,6 +154,16 @@ function viewHome() {
     </div>
   </section>
 
+  <!-- formats and the common questions, in words (search engines and assistants read these) -->
+  <section class="wrap sec col-720 hfaq" data-section="QUESTIONS">
+    <h2 class="d-s">Formats and sizes</h2>
+    <div class="spec" style="margin:14px 0 34px">${Object.values(FMT).map(f => `<div>${esc(f.label)}${customSize(f) ? ' · ' + esc(customSize(f)) : ''} <span class="num" style="float:right;color:var(--cream)">${money(f.price)}</span></div>`).join('')}</div>
+    <h2 class="d-s" style="margin-bottom:14px">Questions</h2>
+    ${(SITE.faq || []).slice(0, 6).map(([q, a]) => `<div class="acc"><button aria-expanded="false">${esc(q)} <span>+</span></button>
+      <div class="panel"><div class="panel__in">${a}</div></div></div>`).join('')}
+    <p class="dim" style="margin-top:18px"><a href="/faq">All questions</a></p>
+  </section>
+
   <!-- 12 ============ THE DROP ============ -->
   <section class="sec ground" data-section="THE DROP" style="text-align:center;position:relative;overflow:hidden">
     ${split()}
@@ -751,7 +761,7 @@ function viewCatalog(category, subType, params) {
   const cnt = f => P.filter(p => p.variants.some(v => v.format === f)).length;
   const posterTotal = P.filter(p => p.variants.some(v => ['poster-a3', 'poster-a5', 'print-10'].includes(v.format))).length;
   const on = (k, v) => params.getAll(k).includes(v) ? 'checked' : '';
-  const shown = +(params.get('n') || 60);
+  const shown = +(params.get('n') || 100);
   // vinyl shows every record; the artist view lives at /vinyl-by-artist
   const byArtist = (category === 'vinyl' && subType === 'artists') || category === 'posters' || category === 'polaroids';
   const groups = byArtist ? artistGroups(list) : null;
@@ -763,14 +773,14 @@ function viewCatalog(category, subType, params) {
     const fmtOpts = [['vinyl', 'Vinyls'], ['poster-a3', 'A3 Poster'], ['poster-a5', 'A5 Poster'], ['print-10', '10×10 Format'], ['polaroid', 'Polaroids']]
       .filter(([v]) => !(landing.formats || []).length || landing.formats.includes(v))
       .map(([v, l]) => [v, l, inPage.filter(p => p.variants.some(x => x.format === v)).length]).filter(x => x[2]);
-    railContentHTML = fmtOpts.length > 1 ? `<div class="rail__grp"><h4>Format</h4>
+    railContentHTML = fmtOpts.length > 1 ? `<div class="rail__grp"><p class="lbl">Format</p>
       ${fmtOpts.map(([v, l, count]) => `<label class="chk"><input type="checkbox" data-f="format" value="${v}" ${on('format', v)}><span>${l}</span><span class="n num">${count}</span></label>`).join('')}
     </div>` : '';
   } else if (category === 'collections') {
     const colSlug = requiredTag;
     const countInCol = f => P.filter(p => p.tags.includes(colSlug) && p.variants.some(v => v.format === f)).length;
     railContentHTML = `
-      <div class="rail__grp"><h4>Collection</h4>
+      <div class="rail__grp"><p class="lbl">Collection</p>
         ${COLS.map(c => `
           <label class="chk">
             <input type="radio" name="col_nav" data-f="col_nav" value="${c.slug}" ${c.slug === colSlug ? 'checked' : ''}>
@@ -779,7 +789,7 @@ function viewCatalog(category, subType, params) {
           </label>
         `).join('')}
       </div>
-      <div class="rail__grp"><h4>Format</h4>
+      <div class="rail__grp"><p class="lbl">Format</p>
         ${[
           ['vinyl', 'Vinyls', countInCol('vinyl')],
           ['poster-a3', 'A3 Poster', countInCol('poster-a3')],
@@ -805,7 +815,7 @@ function viewCatalog(category, subType, params) {
       const is10x10Checked = hasExplicitSize && routeFormats.includes('print-10');
 
       sizeFilterHTML = `
-        <div class="rail__grp"><h4>Size</h4>
+        <div class="rail__grp"><p class="lbl">Size</p>
           <label class="chk">
             <input type="checkbox" data-f="size" value="all" ${isAllChecked ? 'checked' : ''}>
             <span>All Poster</span>
@@ -831,7 +841,7 @@ function viewCatalog(category, subType, params) {
 
     railContentHTML = `
       ${sizeFilterHTML}
-      <div class="rail__grp"><h4>Collection</h4>
+      <div class="rail__grp"><p class="lbl">Collection</p>
         ${COLS.map(c => `<label class="chk"><input type="checkbox" data-f="collection" value="${c.slug}" ${on('collection', c.slug)}><span>${esc(c.name)}</span><span class="n num">${P.filter(p => p.tags.includes(c.slug) && p.variants.some(v => routeFormats.includes(v.format))).length}</span></label>`).join('')}
       </div>
     `;
@@ -924,13 +934,19 @@ function viewCatalog(category, subType, params) {
             <p class="body-s dim" style="margin:8px 0 20px">Loosen a filter.</p>
             <button class="btn btn--secondary" data-clear><span class="btn__mag">Clear all</span></button></div>`}
       </div>
-    </div>${landing && !landing.copyFirst ? landingCopyHTML(landing) : ''}${category === 'collections' && (SITE.collectionCopy || {})[subType] ? landingCopyHTML(SITE.collectionCopy[subType]) : ''}</div>`;
+    </div>${category === 'vinyl' && subType === 'artists' ? allArtistsHTML() : ''}${landing && !landing.copyFirst ? landingCopyHTML(landing) : ''}${category === 'collections' && (SITE.collectionCopy || {})[subType] ? landingCopyHTML(SITE.collectionCopy[subType]) : ''}</div>`;
+}
+function allArtistsHTML() {
+  const a = Object.entries(SITE.artistPages || {}).sort((x, y) => x[1].name.localeCompare(y[1].name));
+  return a.length ? `<nav class="lcopy allart" aria-label="Every artist"><h2 class="d-s">Every artist</h2>
+    <p class="dim">${a.map(([k, v]) => `<a href="/artist/${k}">${esc(v.name)}</a>`).join(' · ')}</p></nav>` : '';
 }
 function landingCopyHTML(L) {
   // guides (copyFirst) read top to bottom above the pieces; shop pages keep their words under the grid
   const secs = (L.sections || []).map(([h, t]) => `<div><h2 class="d-s">${esc(h)}</h2><p class="dim">${t}</p></div>`).join('');
   const faq = (L.faq || []).map(([q, a]) => `<div><h3 class="body-l">${esc(q)}</h3><p class="dim">${a}</p></div>`).join('');
   return `<section class="lcopy${L.copyFirst ? ' lcopy--guide' : ''}">
+    ${L.updatedLabel ? `<p class="mono-xs dim lcopy__date">${esc(L.updatedLabel)}</p>` : ''}
     ${secs ? `<div class="lcopy__grid">${secs}</div>` : ''}
     ${faq ? `<div class="lcopy__faq"><h2 class="mono-xs dim">Questions</h2>${faq}</div>` : ''}
   </section>`;
@@ -1077,6 +1093,7 @@ function viewProduct(p, params) {
     <section class="sec" style="padding-top:0">
       ${secRow('You may also like', col ? '/collections/' + col.slug : '/vinyl')}
       <div class="grid">${rel2.map(cardHTML).join('')}</div>
+      ${moreLinksHTML(p, col)}
     </section>
 
     <div class="buybar" id="buybar">
@@ -1084,6 +1101,15 @@ function viewProduct(p, params) {
       <span class="buybar__t"><b>${albumOf(p)}</b><i id="barfmt">${esc(FMT[sel].label)}</i></span>
       <button class="btn btn--primary" id="baradd"><span class="btn__mag">Add to cart</span><span class="btn__amt num" data-amt>${money(v.price)}</span></button>
     </div></div>`;
+}
+function moreLinksHTML(p, col) {
+  const more = P.filter(x => x.slug !== p.slug && x.artist === p.artist);
+  const hasPage = (SITE.artistPages || {})[artistSlug(p.artist)];
+  if (!more.length && !hasPage && !col) return '';
+  return `<nav class="pdp__more dim" aria-label="More like this">
+    ${more.length ? `<h2 class="mono-xs">More from ${esc(p.artist)}</h2><p>${more.map(x => `<a href="/product/${x.slug}">${esc(albumText(x))}</a>`).join(' · ')}</p>` : ''}
+    <p>${hasPage ? `<a href="/artist/${artistSlug(p.artist)}">Everything by ${esc(p.artist)}</a>` : ''}${hasPage && col ? ' · ' : ''}${col ? `Also in <a href="/collections/${col.slug}">${esc(col.name)}</a>` : ''}</p>
+  </nav>`;
 }
 function stageMedia(p, fmt) {
   const v = variant(p, fmt);
@@ -1203,7 +1229,7 @@ function viewCustom() {
         <figure class="shot offright" style="margin:32px 0 8px">
           <img src="${photo('printer')}" alt="Artwork printing to order" loading="lazy">
           <figcaption class="mono-xs dim">EVERY ORDER IS PRINTED TO ORDER</figcaption></figure>
-        <h4 class="mono dim" style="margin:26px 0 14px">Formats we can make</h4>
+        <p class="lbl mono dim" style="margin:26px 0 14px">Formats we can make</p>
         <div class="spec">${Object.values(FMT).map(f => `<div>${esc(f.label)}${customSize(f) ? ' · ' + esc(customSize(f)) : ''} <span class="num" style="float:right;color:var(--cream)">${money(f.price)}</span></div>`).join('')}</div>
       </aside>
     </div></div>`;
@@ -1307,6 +1333,13 @@ function viewStory() {
       <figure class="pair__a reveal"><img src="${photo('wall-person')}" alt="Someone looking at a finished PastForward wall" loading="lazy"></figure>
       <figure class="pair__b reveal"><img src="${photo('board-closeup')}" alt="Prints and polaroids up close" loading="lazy"></figure>
     </div>
+  </div>
+
+  <div class="wrap col-720" style="padding-top:clamp(24px, 3.5vw, 44px)">
+    <h2 class="d-s">How a record gets here</h2>
+    ${(SITE.storyCopy || []).map(x => `<p class="body-l dim" style="margin:14px 0 0">${x}</p>`).join('')}
+    <h2 class="d-s" style="margin-top:28px">Formats and sizes</h2>
+    <div class="spec" style="margin-top:12px">${Object.values(FMT).map(f => `<div>${esc(f.label)}${customSize(f) ? ' · ' + esc(customSize(f)) : ''} <span class="num" style="float:right;color:var(--cream)">${money(f.price)}</span></div>`).join('')}</div>
   </div>
 
   <div class="wrap sec col-720" style="padding-top:clamp(24px, 3.5vw, 44px)">

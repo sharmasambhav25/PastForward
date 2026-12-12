@@ -22,7 +22,7 @@
 | Polaroid card | size UNKNOWN | ₹99 |
 
 Bundles (live Shopify codes): 3 records ₹2,499 · record + matching A3 ₹1,149 · 3 A3 ₹749 · 5 A5 ₹799 · 10 polaroids ₹699.
-Free delivery across India, 7–10 days. UPI, cards, net banking. No COD. No change-of-mind returns (made to order); damaged/wrong replaced within 7 days.
+Free delivery on orders from ₹499 (₹99 below that), across India, 7–10 days. UPI, cards, net banking, and cash on delivery. No change-of-mind returns (made to order); damaged/wrong replaced within 7 days.
 
 ## Target Audience
 **Target customers:** Indian 17–30 year-olds who build their identity around music: college students, hostel/PG and first-flat renters, young professionals. Plus the people who buy gifts for them.
@@ -77,11 +77,11 @@ Free delivery across India, 7–10 days. UPI, cards, net banking. No COD. No cha
 | "Can I play it?" | No, it's made to hang. The grooves are real, the label is our artwork. Treat it as a wall piece. |
 | "Is it a real record?" | Yes, a real 12-inch upcycled record. Show handling/close-up photos and video. |
 | "Will it arrive in time for the gift?" | 7–10 days anywhere in India; publish clear gift cut-off dates per occasion. |
-| "No COD?" | UPI, cards, net banking on a secure Shopify checkout. (COD not available yet.) |
+| "Is COD available?" | Yes, cash on delivery is available, as well as UPI, cards and net banking on a secure Shopify checkout. |
 | "What if it breaks in transit?" | Email within 7 days with a photo and we replace it. |
 | "Small marks on the record?" | It's upcycled; surface marks are part of its history (stated in returns policy). Set this expectation before purchase. |
 
-**Anti-persona:** Audiophiles/collectors wanting playable or original pressings; buyers needing COD; international buyers; anyone wanting a pristine factory-new surface.
+**Anti-persona:** Audiophiles/collectors wanting playable or original pressings; international buyers; anyone wanting a pristine factory-new surface.
 
 ## Switching Dynamics
 **Push:** Bare or generic walls; cheap posters that curl and fade; gift fatigue.

@@ -98,6 +98,11 @@ TOKENS = {
     'PRICE_10': money(FMT['print-10']['price']),
     'PRICE_POLAROID': money(FMT['polaroid']['price']),
 }
+# catalogue counts, worked out from catalogue.json so no page ever quotes a stale number
+def _n(fmts): return sum(1 for p in P if {v['format'] for v in p['variants']} & set(fmts))
+COUNTS = {'designs': len(P), 'vinyls': _n(['vinyl']), 'posters': _n(['poster-a3', 'poster-a5', 'print-10']), 'polaroids': _n(['polaroid'])}
+TOKENS.update({'N_DESIGNS': str(COUNTS['designs']), 'N_VINYLS': str(COUNTS['vinyls']),
+               'N_POSTERS': str(COUNTS['posters']), 'N_POLAROIDS': str(COUNTS['polaroids'])})
 
 def expand(o):
     if isinstance(o, str):
@@ -109,6 +114,17 @@ def expand(o):
     return o
 
 SITE = expand(RAW_SITE)
+# blocked artists ship as hashes, never as names: [length, FNV-1a hash] of the normalised name.
+# The page hashes each same-length slice of what it checks (blockKey + fnv1a in core.js and wall-app/app.js).
+def block_key(s):
+    return re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFKD', str(s or '')).lower())
+def fnv1a(s):
+    h = 0x811c9dc5
+    for ch in s.encode():
+        h = ((h ^ ch) * 0x01000193) & 0xffffffff
+    return h
+BLOCK_HASHES = [[len(k), fnv1a(k)] for k in map(block_key, SITE.get('blockedArtists', {}).get('list', [])) if k]
+SITE['blockedArtists'] = {'keys': BLOCK_HASHES}
 SITE['shipping']['label'] = shipping_short(SITE['shipping'])
 SITE['shipping']['line'] = TOKENS['SHIPPING_LINE']
 
@@ -204,7 +220,7 @@ for name in _artists:
     for p in ps:
         fs = [v for v in p['variants']]
         what = join_words([f"{FMT_WORD[v['format']]} ({money(v['price'])})" for v in fs])
-        lines.append(f"<a href=\"#/product/{p['slug']}\">{esc(album_of(p) or name)}</a>: {what}.")
+        lines.append(f"<a href=\"/product/{p['slug']}\">{esc(album_of(p) or name)}</a>: {what}.")
     # artists who share a collection, for people (and Google) to move sideways
     tags = {t for p in ps for t in p['tags']}
     kin = []
@@ -220,7 +236,7 @@ for name in _artists:
                  f"{SITE['shipping']['line']} Delivery takes {SITE['delivery']}."]]
     if kin:
         sections.append([f"If you like {name}",
-                         ', '.join(f"<a href=\"#/artist/{slugify(k)}\">{esc(k)}</a>" for k in kin) + '.'])
+                         ', '.join(f"<a href=\"/artist/{slugify(k)}\">{esc(k)}</a>" for k in kin) + '.'])
     ARTIST_PAGES[slugify(name)] = {
         'name': name,
         'title': f"{title_core} | PastForward",
@@ -252,6 +268,9 @@ def landing_items(L):
     return [p['slug'] for p in ps if any(ok(v) for v in p['variants'])]
 for path, L in SITE.get('landing', {}).items():
     L['items'] = landing_items(L)
+    if L.get('copyFirst'):   # guides show the same "last updated" date their Article schema gives (bump "updated" only for real edits)
+        _d = datetime.date.fromisoformat(L.get('updated', L.get('published', '2026-11-24')))
+        L['updatedLabel'] = f"Last updated {_d.day} {_d.strftime('%B %Y')}"
 
 CAT_JSON = json.dumps(CAT, ensure_ascii=False, separators=(',', ':'))
 
@@ -541,8 +560,8 @@ def fb_home():
                    + '<h2>The catalogue</h2>' + fb_products(P)
                    + '<h2>Questions</h2>' + faq)
 
-def fb_listing(h1, intro, products, fmts=None):
-    return fb_wrap(f'<h1>{esc(h1)}</h1><p>{esc(intro)}</p>{fb_facts()}{fb_products(products, fmts)}')
+def fb_listing(h1, intro, products, fmts=None, extra=''):
+    return fb_wrap(f'<h1>{esc(h1)}</h1><p>{esc(intro)}</p>{fb_facts()}{fb_products(products, fmts)}{extra}')
 
 def fb_product(p):
     col = next((c for c in COLS if c['slug'] in p['tags']), None)
@@ -591,7 +610,7 @@ def fb_landing(L, products):
     faq = ''.join(f'<h3>{esc(q)}</h3><p>{site_links(a)}</p>' for q, a in L.get('faq', []))
     words = copy + (f'<h2>Questions</h2>{faq}' if faq else '')
     if L.get('copyFirst'):   # guides: the answer first, then the pieces
-        return fb_wrap(f"<h1>{esc(L['h1'].rstrip('.'))}</h1><p>{esc(L['sub'])}</p>{words}"
+        return fb_wrap(f"<h1>{esc(L['h1'].rstrip('.'))}</h1><p>{esc(L['sub'])}</p><p><time datetime=\"{L.get('updated', L.get('published', '2026-11-24'))}\">{L['updatedLabel']}</time></p>{words}"
                        f"<h2>{esc(L.get('shopHeading') or 'The pieces')}</h2>{fb_products(products, fmts)}{fb_facts()}")
     return fb_wrap(f"<h1>{esc(L['h1'].rstrip('.'))}</h1><p>{esc(L['sub'])}</p>{fb_facts()}"
                    f"{fb_products(products, fmts)}{words}")
@@ -754,7 +773,7 @@ def build_wall_data():
     bundles = [{k: b.get(k) for k in ('code', 'name', 'need', 'pair', 'off')} for b in SITE.get('bundles', {}).get('list', []) if b.get('live')]
     data = {'items': items, 'collections': [{'s': c['slug'], 'n': c['name']} for c in CAT['collections']],
             'formats': fmts, 'custom': custom, 'bundles': bundles,
-            'blocked': [a for a in SITE.get('blockedArtists', {}).get('list', [])]}
+            'blocked': BLOCK_HASHES}
     write(f'{ROOT}/wall-app/data.js', 'window.PF_DATA=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';')
 
 def build_site():
@@ -818,11 +837,13 @@ def build_site():
     ASSET_JS = asset('app', 'js', payload + '\n' + APP_JS)
 
     pages = []   # (path, file, html, indexable)
+    content_hash = {}   # path -> hash of what the page says, for sitemap lastmod
 
     def add(path, file, *, title, desc, body, ld, og_image=None, canonical=None, noindex=False, head=''):
         canon = URL + (canonical or path)
         pages.append((path, file, page(title=title, desc=desc, canonical=canon, og_image=og_image or og_default,
                                        body=body, ld=ld, noindex=noindex, head=head), not noindex and (canonical or path) == path))
+        content_hash[path] = hashlib.sha1(repr((title, desc, body, ld)).encode()).hexdigest()[:12]
 
     # the picture a page opens on is fetched alongside the script, not after it. The address must be
     # spelled exactly as the app spells it (encodeURIComponent), or the browser fetches it twice.
@@ -847,7 +868,8 @@ def build_site():
             ('/polaroids', 'polaroids.html', 'Polaroids', ['polaroid'])]
     for path, file, h1, fmts in LIST:
         prods = [p for p in P if any(v['format'] in fmts for v in p['variants'])]
-        add(path, file, title=M[path]['title'], desc=M[path]['desc'], body=fb_listing(h1, M[path]['desc'], prods, fmts),
+        extra = ('<h2>Every artist</h2><p>' + ' · '.join(f'<a href="/artist/{k}">{esc(a["name"])}</a>' for k, a in sorted(SITE['artistPages'].items(), key=lambda x: x[1]['name'].lower())) + '</p>') if path == '/vinyl-by-artist' else ''
+        add(path, file, title=M[path]['title'], desc=M[path]['desc'], body=fb_listing(h1, M[path]['desc'], prods, fmts, extra),
             ld=graph(crumbs(('Home', '/'), (h1, path)), list_ld(h1, prods, fmts)))
     # /posters opens on A3, so it points at /posters/a3 rather than being a second copy of it
     a3 = [p for p in P if variant(p, 'poster-a3')]
@@ -944,6 +966,7 @@ def build_site():
         {'@type': 'Offer', 'name': 'Custom Music Polaroid Card', 'price': '99', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock', 'url': URL + '/custom'}
     ]
     for off in custom_prod_offers:
+        off['hasMerchantReturnPolicy'] = MERCHANT_RETURN_POLICY
         if shipping_ld(int(off['price'])):
             off['shippingDetails'] = shipping_ld(int(off['price']))
     custom_ld.append({
@@ -951,7 +974,7 @@ def build_site():
         '@id': URL + '/custom#product',
         'name': 'Custom Vinyl Records & Custom Music Posters — Made to Order',
         'description': 'Custom 12-inch upcycled vinyl records and custom 300 GSM music posters for wall decor with your choice of album art, song, Spotify playlist, or personal artwork. Handcrafted in India with free delivery from ₹499.',
-        'image': [URL + '/brand/disc.webp'],
+        'image': [URL + '/photos/disc.webp'],
         'brand': {'@type': 'Brand', 'name': 'PastForward'},
         'category': 'Music Wall Art & Home Decor',
         'offers': {
@@ -971,10 +994,7 @@ def build_site():
     add('/story', 'story.html', title=M['/story']['title'], desc=M['/story']['desc'],
         body=fb_simple('A record you don\'t play.', [
             "A real 12-inch record that already had a life, pulled from a crate, cleaned up, and given the album that actually means something to you at its centre. Hung, not spun. It's the loudest thing in the room and it never makes a sound.",
-            "PastForward was founded in 2025 to give vintage music artifacts a second life as timeless wall decor. Instead of letting discarded vinyl records gather dust in attics or end up in landfills, we rescue authentic 12-inch discs, hand-clean and restore their surface, and press custom-designed centre labels celebrating the iconic albums that defined our generation.",
-            "From hip-hop touchstones like Travis Scott and Kanye West, to modern pop classics from Taylor Swift and Sabrina Carpenter, to indie milestones from Arctic Monkeys and Frank Ocean — we build pieces that connect you to the music that shaped you.",
-            "Every record is an authentic 12-inch disc (305mm in diameter) engineered specifically for display. Every piece includes a self-adhesive, no-drill wall hook in the box, carefully packaged to arrive safely at your door anywhere in India within 7–10 days.",
-            "Designed from memory, made for now."
+            *SITE.get('storyCopy', []), "Designed from memory, made for now."
         ], '<h2>Our Formats &amp; Dimensions</h2>' + fb_formats() + fb_facts()), ld=graph(crumbs(('Home', '/'), ('Our story', '/story'))))
     add('/contact', 'contact.html', title=M['/contact']['title'], desc=M['/contact']['desc'],
         body=fb_simple('Talk to us.', [
@@ -1044,10 +1064,20 @@ def build_site():
     sm_imgs = {f"/product/{p['slug']}": list(dict.fromkeys(abs_img(v['image']) for v in p['variants'])) for p in P}
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+    # lastmod moves only when a page's words or data change (lastmod.json keeps hash + date per page),
+    # so crawlers can trust it. A build that changes nothing keeps every date.
+    lm_file = os.path.join(ROOT, 'lastmod.json')
+    lm_old = json.loads(read(lm_file)) if os.path.exists(lm_file) else {}
+    if not lm_old and os.path.exists(os.path.join(DOCS, 'sitemap.xml')):   # first run: keep the last published dates
+        for loc, d in re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>', read(os.path.join(DOCS, 'sitemap.xml'))):
+            lm_old[loc[len(URL):] or '/'] = [content_hash.get(loc[len(URL):] or '/'), d]
+    lm = {path: (lm_old[path] if lm_old.get(path, [None])[0] == content_hash.get(path) else [content_hash.get(path), today])
+          for path, _, _, ix in pages if ix}
+    write(lm_file, json.dumps(lm, indent=1, sort_keys=True) + '\n')
     for path, _, _, indexable in pages:
         if indexable:
             imgs = ''.join(f'<image:image><image:loc>{esc(u)}</image:loc></image:image>' for u in sm_imgs.get(path, []))
-            sm.append(f'  <url><loc>{URL}{path}</loc><lastmod>{today}</lastmod>{imgs}</url>')
+            sm.append(f'  <url><loc>{URL}{path}</loc><lastmod>{lm[path][1]}</lastmod>{imgs}</url>')
     sm.append('</urlset>')
     write(os.path.join(DOCS, 'sitemap.xml'), '\n'.join(sm) + '\n')
 
@@ -1084,6 +1114,8 @@ def machine_files():
         f"- **{b['name']}**: {money(b['price'])} (Save {money(b['off'])}) — {b['blurb']}"
         for b in SITE.get('bundles', {}).get('list', []) if b.get('live', True))
 
+    col_lines = '\n'.join(f"- [{c['name']}]({URL}/collections/{c['slug']})" for c in COLS)
+    guide_lines = '\n'.join(f"- [{L['h1'].rstrip('.')}]({URL}{path})" for path, L in SITE.get('landing', {}).items())
     llms = f"""# PastForward
 
 > Real 12-inch upcycled vinyl record wall decor, custom vinyl records, and 300 GSM music posters for wall decor in India. Pan-India free delivery from ₹499.
@@ -1108,7 +1140,8 @@ PastForward makes aesthetic wall decor and modern home decor from music. The mai
 ### Posters for Wall & Modern Music Home Decor
 - **URL**: {URL}/album-cover-posters and {URL}/music-wall-decor
 - **Paper quality**: 300 GSM gallery-grade matte art cardstock, glare-free, non-curling.
-- **Sizes**: A3 (297 × 420mm), 10×10 inch square (254 × 254mm), A5 (148 × 210mm), polaroid cards (88 × 107mm).
+- **Sizes**: A3 (297 × 420mm), 10×10 inch square (254 × 254mm), A5 (148 × 210mm){', polaroid cards (' + size_of(FMT['polaroid']) + ')' if size_of(FMT['polaroid']) else ''}.
+- **Catalogue**: {COUNTS['designs']} designs: {COUNTS['vinyls']} vinyl records, {COUNTS['posters']} poster and print designs, {COUNTS['polaroids']} polaroids.
 
 ## Formats and prices
 {fmt_lines}
@@ -1126,7 +1159,18 @@ PastForward makes aesthetic wall decor and modern home decor from music. The mai
 - [Bundles]({URL}/bundles)
 - [Polaroids]({URL}/polaroids)
 - [Questions]({URL}/faq)
+- [Make your wall (plan a wall and see the price)]({URL}/make-your-wall)
+
+## Collections
+{col_lines}
+
+## Guides and gift pages
+{guide_lines}
+
+## Machine-readable
 - [Full catalogue for assistants]({URL}/llms-full.txt)
+- [Prices]({URL}/pricing.md)
+- [About PastForward]({URL}/about.md)
 """
     full = f"""# PastForward — full catalogue and answers
 
@@ -1145,10 +1189,10 @@ PastForward makes aesthetic wall decor and modern home decor from music. The mai
 PastForward is an Indian D2C music wall decor and aesthetic home decor brand (founded 2025) that rescues vintage 12-inch vinyl records and transforms them into ready-to-hang wall art. PastForward also prints album cover posters, 10×10 square prints, and polaroid cards on 300 GSM matte art paper, and crafts custom made-to-order records and posters.
 
 ### Where can I buy custom vinyl records in India?
-PastForward ({URL}/custom) crafts custom 12-inch vinyl records for ₹999 with any album, Spotify playlist, or personal photo on the centre label. Delivery is free across India.
+PastForward ({URL}/custom) crafts custom 12-inch vinyl records for ₹999 with any album, Spotify playlist, or personal photo on the centre label. {SITE['shipping']['line']}
 
 ### Where can I buy music posters for wall in India?
-PastForward ({URL}/album-cover-posters) offers 48+ album cover posters on 300 GSM archival matte paper in A3 (₹299), 10×10 square (₹249), and A5 (₹199) with free delivery from ₹499.
+PastForward ({URL}/album-cover-posters) offers {COUNTS['posters']} album cover poster designs on 300 GSM archival matte paper in A3 (₹299), 10×10 square (₹249), and A5 (₹199) with free delivery from ₹499.
 
 ### Are PastForward vinyl records playable on a turntable?
 No. PastForward records are authentic 12-inch vintage phonograph discs upcycled and sold strictly as decorative wall art with wall mounting hooks included in the box.

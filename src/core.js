@@ -9,10 +9,11 @@ const money = n => '₹' + Number(n).toLocaleString('en-IN');
 /* The facts the site repeats (email, delivery time, shipping, payments, FAQ, policies, page titles)
    live in src/site.json and arrive here as window.__SITE__. Change them there, not here. */
 const SITE = window.__SITE__ || {};
-/* artists we never show (site.json "blockedArtists"): matched ignoring case, spaces and punctuation */
-const BLOCKED = ((SITE.blockedArtists || {}).list || []).map(blockKey).filter(Boolean);
+/* artists we never show (site.json "blockedArtists"): matched ignoring case, spaces and punctuation, against hashes */
+const BLOCKED = (SITE.blockedArtists || {}).keys || [];   // [length, hash] pairs, so the names never ship
 function blockKey(s) { return String(s || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, ''); }
-function isBlocked(...xs) { return BLOCKED.length > 0 && xs.some(x => { const k = blockKey(x); return !!k && BLOCKED.some(b => k.includes(b)); }); }
+function fnv1a(s) { let h = 0x811c9dc5; for (const c of new TextEncoder().encode(s)) h = Math.imul(h ^ c, 0x01000193) >>> 0; return h; }
+function isBlocked(...xs) { return BLOCKED.length > 0 && xs.some(x => { const k = blockKey(x); return !!k && BLOCKED.some(([n, h]) => { for (let i = 0; i + n <= k.length; i++) if (fnv1a(k.slice(i, i + n)) === h) return true; return false; }); }); }
 // phones get the same wordmark at 900px wide (35 KB) instead of 1400px (85 KB)
 if (window.__WORDMARK_SM__ && window.matchMedia('(max-width:767px)').matches) window.__WORDMARK__ = window.__WORDMARK_SM__;
 const SHIP = SITE.shipping || {};
@@ -551,7 +552,7 @@ function chromeHTML() {
   </div></header>
 
   <div class="mega mega--posters" id="megaposters">
-    <h4>Poster Formats</h4>
+    <p class="lbl">Poster Formats</p>
     <a href="/posters/a3" class="mega__format-link">
       <span class="mega__format-title">A3 Posters</span>
       <span class="mega__format-size">297 × 420mm</span>
@@ -571,7 +572,7 @@ function chromeHTML() {
   </div>
 
   <div class="mega mega--collections" id="mega">
-    <h4>Our Collections</h4>
+    <p class="lbl">Our Collections</p>
     <div class="mega__cols-list">
       <div>${COLS.slice(0, 4).map(c => `<a href="/collections/${c.slug}">${esc(c.name)}</a>`).join('')}</div>
       <div>${COLS.slice(4).map(c => `<a href="/collections/${c.slug}">${esc(c.name)}</a>`).join('')}</div>
@@ -814,7 +815,7 @@ function popularLinks() {
 }
 function popularLinksHTML() {
   const l = popularLinks();
-  return l.length ? `<nav class="ftr__more" aria-label="Popular"><h4>Popular</h4><div class="ftr__morel">${l.map(([n, u]) => `<a href="${u}">${esc(n)}</a>`).join('')}</div></nav>` : '';
+  return l.length ? `<nav class="ftr__more" aria-label="Popular"><p class="lbl">Popular</p><div class="ftr__morel">${l.map(([n, u]) => `<a href="${u}">${esc(n)}</a>`).join('')}</div></nav>` : '';
 }
 function footerHTML() {
   return `<footer class="ftr"><div class="wrap">
@@ -824,13 +825,13 @@ function footerHTML() {
         <p class="body-s dim" style="margin:6px 0 16px">designed from memory, made for now</p>
         ${wave('', 'width:120px;height:36px;opacity:.6')}
       </div>
-      <div><h4>Shop</h4>
+      <div><p class="lbl">Shop</p>
         <a href="/vinyl">Vinyls</a><a href="/posters/a3">A3 posters</a><a href="/posters/a5">A5 posters</a>
         <a href="/posters/10x10">10×10 prints</a><a href="/polaroids">Polaroids</a><a href="/custom">Custom vinyls</a></div>
-      <div><h4>Help</h4>
+      <div><p class="lbl">Help</p>
         <a href="/faq">Questions</a><a href="/policies/shipping">Shipping</a><a href="/policies/returns">Returns</a>
         <a href="/contact">Contact</a><a href="/story">Our story</a></div>
-      <div><h4>New drops</h4>
+      <div><p class="lbl">New drops</p>
         <p class="body-s dim" style="margin:0 0 12px">New records and limited runs.</p>
         ${listHTML()}
         <ul class="ftr__facts mono-xs dim">${[SHIP.label, 'Delivered in ' + DELIVERY, 'Secure checkout'].filter(Boolean).map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
