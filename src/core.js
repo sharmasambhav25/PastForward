@@ -637,6 +637,7 @@ function chromeHTML() {
   </div>
   <div class="xgiftzone">
     <canvas class="xdrift" aria-hidden="true"></canvas>
+    <div class="xdozer" title="Clearing the snow"><canvas></canvas></div>
     <button class="xgift" type="button" aria-expanded="false" aria-label="Open a Christmas present: a record picked for you" title="Open me"><canvas></canvas></button>
     <div class="xpick" role="dialog" aria-label="Your Christmas pick" hidden>
       <button class="xpick__x" type="button" aria-label="Close">&times;</button>
@@ -680,7 +681,6 @@ function initPre(ready) {
   try { seen = sessionStorage.getItem('pf_pre') === '1'; sessionStorage.setItem('pf_pre', '1'); } catch (e) {}
   const home = isHome();
   if (RM() || seen || !home || location.search.includes('nopre')) { Promise.resolve(ready).then(done, done); return; }
-  if (document.querySelector('.christmas-ribbon') && typeof xIntro === 'function') { xIntro(ready, done); return; }
   const el = document.createElement('div');
   el.id = 'pre'; if (boot) el.className = 'pre--warm';
   el.innerHTML = `<div class="pre__bar"></div>
@@ -869,7 +869,7 @@ function footerHTML() {
       <a href="${IG_URL}" target="_blank" rel="noopener">@${esc(SITE.instagram)}</a>
       <span class="ftr__legal">
         <a href="/policies/privacy">Privacy</a><a href="/policies/terms">Terms</a></span>
-      <span class="xcredit">Christmas music: “Jingle Bells (Calm)” by Kevin MacLeod (incompetech.com), licensed under CC BY 3.0. Opening photo: Courtney Spittle on Unsplash.</span>
+      <span class="xcredit">Christmas music: “Jingle Bells (Calm)” by Kevin MacLeod (incompetech.com), licensed under CC BY 3.0.</span>
     </div></div></footer>`;
 }
 
