@@ -1,16 +1,101 @@
 /* ============================================================
    PastForward — boot
    ============================================================ */
+/* ---------- Christmas: string lights and snowfall ----------
+   Lights follow the classic pure-CSS Christmas lights (glass bulbs on a wire, flashing in turn);
+   brushing a bulb sets it swinging and tapping one switches it off and on.
+   Snow is tsParticles' snow preset, loaded after the page is idle. */
+const XMAS_COLORS = ['#ffcf6b', '#ff5a4e', '#56d68f', '#5cb8ff', '#fff2cf'];
+function hangLights(el) {
+  const w = el.clientWidth;
+  if (!w || el.dataset.w == w) return;
+  el.dataset.w = w;
+  $$('.xbulb', el).forEach(b => b.parentNode.removeChild(b));
+  const swag = w < 600 ? 74 : 112, sag = w < 600 ? 12 : 17, top = 2;
+  const n = Math.max(2, Math.round(w / swag)), sw = w / n;
+  let d = `M0 ${top}`;
+  for (let i = 0; i < n; i++) d += ` Q${(i + .5) * sw} ${top + sag * 2} ${(i + 1) * sw} ${top}`;
+  const svg = $('svg', el);
+  svg.setAttribute('viewBox', `0 0 ${w} ${top + sag * 2}`);
+  $('path', svg).setAttribute('d', d);
+  const per = w < 600 ? 2 : 3;
+  let k = 0;
+  for (let i = 0; i < n; i++) for (let j = 1; j <= per; j++) {
+    const t = j / (per + 1);                       // position along this swag
+    const x = (i + t) * sw;
+    const y = top + 2 * (1 - t) * t * sag * 2;     // quadratic Bezier, control point at depth 2*sag
+    const slope = (2 * (1 - 2 * t) * sag * 2) / sw;
+    const b = document.createElement('i');
+    b.className = 'xbulb';
+    b.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--c:${XMAS_COLORS[k % XMAS_COLORS.length]};--r:${(Math.atan(slope) * 57.3).toFixed(1)}deg;--d:${((k * 5) % 7) * .37}s`;
+    b.innerHTML = '<b></b>';
+    el.appendChild(b); k++;
+  }
+}
+function initLights() {
+  const all = $$('.xlights');
+  const hang = () => all.forEach(hangLights);
+  hang(); addEventListener('resize', () => requestAnimationFrame(hang));
+  const fade = () => document.documentElement.classList.toggle('xl-low', scrollY > 140);
+  fade(); addEventListener('scroll', fade, { passive: true });
+  document.addEventListener('pointerover', e => {
+    const b = e.target.closest && e.target.closest('.xbulb');
+    if (!b || b.classList.contains('is-swing')) return;
+    b.classList.add('is-swing');
+    b.addEventListener('animationend', ev => { if (ev.animationName === 'xswing') b.classList.toggle('is-swing', false); }, { once: true });
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.xbulb');
+    if (!b) return;
+    b.classList.toggle('is-off');
+    try { Sound.tick(); } catch {}
+  });
+}
+let xSnow = null;
+function initSnow() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve(null);
+  if (xSnow) return xSnow;
+  xSnow = new Promise(res => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/@tsparticles/preset-snow@4.5.4/tsparticles.preset.snow.bundle.min.js';
+    s.async = true;
+    s.onerror = () => res(null);
+    s.onload = async () => {
+      try {
+        await loadSnowPreset(tsParticles);
+        const phone = innerWidth < 700;
+        const c = await tsParticles.load({ id: 'xsnow', options: {
+          preset: 'snow', fullScreen: { enable: false }, background: { color: 'transparent' },
+          detectRetina: true, fpsLimit: 60,
+          particles: {
+            number: { value: phone ? 36 : 70 },
+            paint: { fill: { enable: true, color: { value: ['#ffffff', '#fff8ea', '#f4f1ff'] } } },
+            opacity: { value: { min: .2, max: .75 } },
+            size: { value: { min: .8, max: phone ? 2.6 : 3.4 } },
+            move: { speed: { min: .5, max: 1.6 } },
+          },
+        } });
+        res(c);
+      } catch { res(null); }
+    };
+    document.head.appendChild(s);
+  });
+  return xSnow;
+}
 function initChristmasMotion() {
   const toggle = $('.christmas-motion');
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = false;
+  let paused = false, ready = false;
   try { paused = localStorage.getItem('pf_christmas_paused') === '1'; } catch {}
   function update() {
-    document.documentElement.classList.toggle('christmas-paused', paused || preference.matches);
+    const off = paused || preference.matches;
+    document.documentElement.classList.toggle('christmas-paused', off);
     toggle.hidden = preference.matches;
     toggle.title = paused ? 'Play Christmas animations' : 'Pause Christmas animations';
     toggle.setAttribute('aria-label', toggle.title);
+    if (!ready) return;
+    if (off) { if (xSnow) xSnow.then(c => c && c.pause()); }
+    else initSnow().then(c => c && c.play());
   }
   toggle.addEventListener('click', () => {
     paused = !paused;
@@ -18,7 +103,10 @@ function initChristmasMotion() {
     update();
   });
   preference.addEventListener('change', update);
+  initLights();
   update();
+  const start = () => setTimeout(() => { ready = true; update(); }, 400);
+  if (document.readyState === 'complete') start(); else addEventListener('load', start);
 }
 function initChrome() {
   initChristmasMotion();

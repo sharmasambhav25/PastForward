@@ -542,41 +542,10 @@ function ctaShop(label, href, alt = '', o = {}) {
   </a>`;
 }
 /* ---------- chrome ---------- */
-function christmasArt(asset, cls) {
-  return `<img class="christmas-art ${cls}" src="${photo(asset)}" alt="" aria-hidden="true" draggable="false">`;
-}
-function christmasDivider(asset) {
-  return `<div class="christmas-divider" aria-hidden="true">${christmasArt(asset, 'christmas-divider__art')}</div>`;
-}
-/* A cut-paper sleigh. Both reindeer share the drawing and gallop out of step. */
-function christmasSleigh() {
-  const deer = `<path fill="#f4cd8c" d="m1 20 7 2c4-4 12-4 16-2l6-10 3-1 1 3 6 2-1 3-7-1-5 10c-4 3-10 3-15 1l-6 1 1-4z"/>
-    <g fill="none" stroke="#ffe1a2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-      <path d="m31 12-4-5-1-5m2 6-6-2-2-3m9 7 4-5-1-3m0 4 4-2"/>
-      <path class="sleigh-legs" d="m10 25-4 7-6 2m14-8-1 6-5 5m17-12 6 5 5-1m-14-2 3 7 6 2"/>
-    </g><path fill="none" stroke="#bc4951" stroke-width="2.6" d="m26 17 5 3"/>`;
-  return `<svg class="christmas-sleigh" viewBox="0 0 148 48" aria-hidden="true" focusable="false">
-    <g stroke-linecap="round" stroke-linejoin="round">
-      <path fill="none" stroke="#deae71" stroke-width="1.2" d="M29 21q23 15 55-3 22 7 54-6"/>
-      <path fill="#b48b50" d="M4 27q-4-12 5-15l4-3 4 3-2 3q7 2 6 13z"/>
-      <path fill="#a32f36" d="M16 28q-1-12 7-14l6 1 5 7 5-2 2 3-9 4-6-5 2 7z"/>
-      <circle cx="26" cy="11" r="5" fill="#f3c593"/><path fill="#fff1d5" d="m22 12 4 1 5-2-1 6-5 2-4-4z"/>
-      <path fill="#ab313a" d="m19 9 2-7 7 2 3 5z"/><path stroke="#fff1d5" stroke-width="2.5" d="m21 9 9 1"/><circle cx="19" cy="8" r="2" fill="#fff1d5"/>
-      <path fill="#9d3039" stroke="#ecc486" stroke-width="1.7" d="M2 23q9 5 21 4h12q9 0 11-6 1 14-13 15H16Q7 35 2 23z"/>
-      <path stroke="#f1c284" fill="none" stroke-width="2" d="m14 36-2 5m19-5-1 5M4 40q4 3 10 3h22q10 0 13-6"/>
-      <g transform="translate(52 6)"><g class="sleigh-deer">${deer}</g></g>
-      <g transform="translate(102 1)"><g class="sleigh-deer sleigh-deer--lead">${deer}</g></g>
-    </g></svg>`;
-}
-
-function christmasSnow() {
-  // Alternate margins to leave product text and controls clear.
-  const flakes = Array.from({length: 24}, (_, i) => {
-    const edge = i % 2 ? 'right' : 'left';
-    const offset = (i * 7) % 18;
-    return `<i style="${edge}:${offset}%;--fall:${9 + i % 8}s;--start:-${(i * 3.7).toFixed(1)}s;--size:${2 + i % 3}px"></i>`;
-  });
-  return `<div class="christmas-snow" aria-hidden="true">${flakes.join('')}</div>`;
+/* String lights, after the classic pure-CSS Christmas lights (a wire of glass bulbs that flash in turn).
+   Markup is an empty holder; initLights() hangs the bulbs along swags sized to the holder's width. */
+function christmasLights(cls = '') {
+  return `<div class="xlights ${cls}" aria-hidden="true"><svg class="xlights__wire" preserveAspectRatio="none"><path/></svg></div>`;
 }
 function chromeHTML() {
   return `
@@ -589,7 +558,7 @@ function chromeHTML() {
       <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.45" result="holes"/>
       <feComposite in="rough" in2="holes" operator="in"/>
     </filter></defs></svg>
-  ${christmasSnow()}
+  <div id="xsnow" aria-hidden="true"></div>
   <header class="hdr" id="hdr"><div class="christmas-ribbon">${saleRibbon()}
     <button class="christmas-motion" type="button" aria-label="Pause Christmas animations" title="Pause Christmas animations"></button>
   </div><div class="wrap hdr__in">
@@ -608,11 +577,7 @@ function chromeHTML() {
     </div>
     <div class="hdr__prog" id="hdrprog"></div>
   </div>
-    <div class="christmas-header" aria-hidden="true">
-      <div class="christmas-flight">${christmasSleigh()}</div>
-      ${christmasArt('evergreen-ribbon-garland', 'christmas-header__pine')}
-      ${christmasArt('glowing-paper-star', 'christmas-header__star')}
-    </div>
+    ${christmasLights('xlights--hdr')}
   </header>
 
   <div class="mega mega--posters" id="megaposters">
@@ -883,7 +848,7 @@ function popularLinksHTML() {
 }
 function footerHTML() {
   return `<footer class="ftr">
-    ${christmasDivider('ribbon-record-parcels')}
+    ${christmasLights('xlights--ftr')}
     <div class="wrap">
     <div class="ftr__grid">
       <div>
@@ -908,13 +873,7 @@ function footerHTML() {
       <a href="${IG_URL}" target="_blank" rel="noopener">@${esc(SITE.instagram)}</a>
       <span class="ftr__legal">
         <a href="/policies/privacy">Privacy</a><a href="/policies/terms">Terms</a></span>
-    </div></div>
-    <div class="christmas-village" aria-hidden="true">
-      ${christmasArt('glowing-paper-star', 'christmas-village__star')}
-      ${christmasArt('record-shop-window', 'christmas-village__shop')}
-      ${christmasArt('wooden-christmas-tree', 'christmas-village__tree')}
-      ${christmasArt('ribbon-record-parcels', 'christmas-village__gifts')}
-    </div></footer>`;
+    </div></div></footer>`;
 }
 
 /* ---------- effects ---------- */
@@ -2902,26 +2861,25 @@ function viewHome() {
   <section class="stage stage--hero" data-section="WALL DECOR">
     <div class="stage__img"><img class="stage__bg" src="${photo('wall-full')}" alt="" aria-hidden="true" decoding="async"><img class="stage__fg" src="${photo('wall-full')}" alt="A PastForward wall" fetchpriority="high"></div>
     <div class="stage__in">
-      ${lockup('Classic', 'Vinyl Records', 'Wall Decor')}
+      ${MRP.vinyl > FMT.vinyl.price
+        ? lockup('Christmas', 'Record Sale', '', 'lockup--xmas') + `<p class="xsale"><span>Every vinyl</span> <b>${money(FMT.vinyl.price)}</b> <s>${money(MRP.vinyl)}</s></p>`
+        : lockup('Classic', 'Vinyl Records', 'Wall Decor')}
       <div style="text-align:center;margin-top:24px">
-        ${ctaShop('Shop vinyls', '/vinyl')}
+        ${ctaShop(MRP.vinyl > FMT.vinyl.price ? 'Shop the sale' : 'Shop vinyls', '/vinyl')}
       </div>
     </div>
   </section>
 
-  ${christmasDivider('vinyl-ribbon-ornament')}
   ${homeCatsHTML()}
 
   ${bestHTML(8)}
 
-  ${christmasDivider('ribbon-record-parcels')}
   ${homeBundlesHTML()}
 
   ${homeBannerHTML()}
 
   ${railHTML('Posters', '/posters', homePicks(['poster-a3'], 10).map(p => cardHTML(p, 'poster-a3')), 'A3 ' + money(FMT['poster-a3'].price) + ' · A5 ' + money(FMT['poster-a5'].price))}
 
-  ${christmasDivider('glowing-paper-star')}
   ${formatsHTML()}
 
   ${railHTML('Polaroids', '/polaroids', homePicks(['polaroid'], 10).map(p => cardHTML(p, 'polaroid')), money(FMT.polaroid.price) + ' each · 10 for ' + money(699))}
@@ -2976,7 +2934,7 @@ function bestHTML(n = 8) {
 /* ---- Home building blocks (clean pass, Nov 2026): a heading row with "View all", a row of
    category tiles, a sideways rail of cards, and a full-width photo that introduces a category. ---- */
 function secRow(title, href, sub) {
-  return `<div class="secrow"><div><h2 class="secrow__h">${title} ${christmasArt('glowing-paper-star', 'christmas-heading')}</h2>${sub ? `<p class="secrow__sub">${sub}</p>` : ''}</div>
+  return `<div class="secrow"><div><h2 class="secrow__h">${title}</h2>${sub ? `<p class="secrow__sub">${sub}</p>` : ''}</div>
     ${href ? `<a class="secrow__all" href="${href}">View all</a>` : ''}</div>`;
 }
 function homePicks(formats, n) {
@@ -3644,7 +3602,6 @@ function viewCatalog(category, subType, params) {
             <div class="posters-hero__left">
               <span class="mono-xs posters-hero__eyebrow">Wall Decor · On The Wall</span>
               <h1 class="d-l posters-hero__title">${h1}</h1>
-              ${christmasArt('vinyl-ribbon-ornament', 'christmas-catalogue')}
               <p class="body-l posters-hero__sub">${sub}</p>
             </div>
             <div class="posters-hero__right">
@@ -3665,7 +3622,6 @@ function viewCatalog(category, subType, params) {
             <div class="posters-hero__left">
               <span class="mono-xs posters-hero__eyebrow">Wall Decor · Real Records</span>
               <h1 class="d-l posters-hero__title">${h1}</h1>
-              ${christmasArt('vinyl-ribbon-ornament', 'christmas-catalogue')}
               <p class="body-l posters-hero__sub">${sub}</p>
             </div>
             <div class="posters-hero__right">
@@ -5417,16 +5373,101 @@ function heroTilesHTML() {
 /* ============================================================
    PastForward — boot
    ============================================================ */
+/* ---------- Christmas: string lights and snowfall ----------
+   Lights follow the classic pure-CSS Christmas lights (glass bulbs on a wire, flashing in turn);
+   brushing a bulb sets it swinging and tapping one switches it off and on.
+   Snow is tsParticles' snow preset, loaded after the page is idle. */
+const XMAS_COLORS = ['#ffcf6b', '#ff5a4e', '#56d68f', '#5cb8ff', '#fff2cf'];
+function hangLights(el) {
+  const w = el.clientWidth;
+  if (!w || el.dataset.w == w) return;
+  el.dataset.w = w;
+  $$('.xbulb', el).forEach(b => b.parentNode.removeChild(b));
+  const swag = w < 600 ? 74 : 112, sag = w < 600 ? 12 : 17, top = 2;
+  const n = Math.max(2, Math.round(w / swag)), sw = w / n;
+  let d = `M0 ${top}`;
+  for (let i = 0; i < n; i++) d += ` Q${(i + .5) * sw} ${top + sag * 2} ${(i + 1) * sw} ${top}`;
+  const svg = $('svg', el);
+  svg.setAttribute('viewBox', `0 0 ${w} ${top + sag * 2}`);
+  $('path', svg).setAttribute('d', d);
+  const per = w < 600 ? 2 : 3;
+  let k = 0;
+  for (let i = 0; i < n; i++) for (let j = 1; j <= per; j++) {
+    const t = j / (per + 1);                       // position along this swag
+    const x = (i + t) * sw;
+    const y = top + 2 * (1 - t) * t * sag * 2;     // quadratic Bezier, control point at depth 2*sag
+    const slope = (2 * (1 - 2 * t) * sag * 2) / sw;
+    const b = document.createElement('i');
+    b.className = 'xbulb';
+    b.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--c:${XMAS_COLORS[k % XMAS_COLORS.length]};--r:${(Math.atan(slope) * 57.3).toFixed(1)}deg;--d:${((k * 5) % 7) * .37}s`;
+    b.innerHTML = '<b></b>';
+    el.appendChild(b); k++;
+  }
+}
+function initLights() {
+  const all = $$('.xlights');
+  const hang = () => all.forEach(hangLights);
+  hang(); addEventListener('resize', () => requestAnimationFrame(hang));
+  const fade = () => document.documentElement.classList.toggle('xl-low', scrollY > 140);
+  fade(); addEventListener('scroll', fade, { passive: true });
+  document.addEventListener('pointerover', e => {
+    const b = e.target.closest && e.target.closest('.xbulb');
+    if (!b || b.classList.contains('is-swing')) return;
+    b.classList.add('is-swing');
+    b.addEventListener('animationend', ev => { if (ev.animationName === 'xswing') b.classList.toggle('is-swing', false); }, { once: true });
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.xbulb');
+    if (!b) return;
+    b.classList.toggle('is-off');
+    try { Sound.tick(); } catch {}
+  });
+}
+let xSnow = null;
+function initSnow() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve(null);
+  if (xSnow) return xSnow;
+  xSnow = new Promise(res => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/@tsparticles/preset-snow@4.5.4/tsparticles.preset.snow.bundle.min.js';
+    s.async = true;
+    s.onerror = () => res(null);
+    s.onload = async () => {
+      try {
+        await loadSnowPreset(tsParticles);
+        const phone = innerWidth < 700;
+        const c = await tsParticles.load({ id: 'xsnow', options: {
+          preset: 'snow', fullScreen: { enable: false }, background: { color: 'transparent' },
+          detectRetina: true, fpsLimit: 60,
+          particles: {
+            number: { value: phone ? 36 : 70 },
+            paint: { fill: { enable: true, color: { value: ['#ffffff', '#fff8ea', '#f4f1ff'] } } },
+            opacity: { value: { min: .2, max: .75 } },
+            size: { value: { min: .8, max: phone ? 2.6 : 3.4 } },
+            move: { speed: { min: .5, max: 1.6 } },
+          },
+        } });
+        res(c);
+      } catch { res(null); }
+    };
+    document.head.appendChild(s);
+  });
+  return xSnow;
+}
 function initChristmasMotion() {
   const toggle = $('.christmas-motion');
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = false;
+  let paused = false, ready = false;
   try { paused = localStorage.getItem('pf_christmas_paused') === '1'; } catch {}
   function update() {
-    document.documentElement.classList.toggle('christmas-paused', paused || preference.matches);
+    const off = paused || preference.matches;
+    document.documentElement.classList.toggle('christmas-paused', off);
     toggle.hidden = preference.matches;
     toggle.title = paused ? 'Play Christmas animations' : 'Pause Christmas animations';
     toggle.setAttribute('aria-label', toggle.title);
+    if (!ready) return;
+    if (off) { if (xSnow) xSnow.then(c => c && c.pause()); }
+    else initSnow().then(c => c && c.play());
   }
   toggle.addEventListener('click', () => {
     paused = !paused;
@@ -5434,7 +5475,10 @@ function initChristmasMotion() {
     update();
   });
   preference.addEventListener('change', update);
+  initLights();
   update();
+  const start = () => setTimeout(() => { ready = true; update(); }, 400);
+  if (document.readyState === 'complete') start(); else addEventListener('load', start);
 }
 function initChrome() {
   initChristmasMotion();

@@ -123,26 +123,25 @@ function viewHome() {
   <section class="stage stage--hero" data-section="WALL DECOR">
     <div class="stage__img"><img class="stage__bg" src="${photo('wall-full')}" alt="" aria-hidden="true" decoding="async"><img class="stage__fg" src="${photo('wall-full')}" alt="A PastForward wall" fetchpriority="high"></div>
     <div class="stage__in">
-      ${lockup('Classic', 'Vinyl Records', 'Wall Decor')}
+      ${MRP.vinyl > FMT.vinyl.price
+        ? lockup('Christmas', 'Record Sale', '', 'lockup--xmas') + `<p class="xsale"><span>Every vinyl</span> <b>${money(FMT.vinyl.price)}</b> <s>${money(MRP.vinyl)}</s></p>`
+        : lockup('Classic', 'Vinyl Records', 'Wall Decor')}
       <div style="text-align:center;margin-top:24px">
-        ${ctaShop('Shop vinyls', '/vinyl')}
+        ${ctaShop(MRP.vinyl > FMT.vinyl.price ? 'Shop the sale' : 'Shop vinyls', '/vinyl')}
       </div>
     </div>
   </section>
 
-  ${christmasDivider('vinyl-ribbon-ornament')}
   ${homeCatsHTML()}
 
   ${bestHTML(8)}
 
-  ${christmasDivider('ribbon-record-parcels')}
   ${homeBundlesHTML()}
 
   ${homeBannerHTML()}
 
   ${railHTML('Posters', '/posters', homePicks(['poster-a3'], 10).map(p => cardHTML(p, 'poster-a3')), 'A3 ' + money(FMT['poster-a3'].price) + ' · A5 ' + money(FMT['poster-a5'].price))}
 
-  ${christmasDivider('glowing-paper-star')}
   ${formatsHTML()}
 
   ${railHTML('Polaroids', '/polaroids', homePicks(['polaroid'], 10).map(p => cardHTML(p, 'polaroid')), money(FMT.polaroid.price) + ' each · 10 for ' + money(699))}
@@ -197,7 +196,7 @@ function bestHTML(n = 8) {
 /* ---- Home building blocks (clean pass, Nov 2026): a heading row with "View all", a row of
    category tiles, a sideways rail of cards, and a full-width photo that introduces a category. ---- */
 function secRow(title, href, sub) {
-  return `<div class="secrow"><div><h2 class="secrow__h">${title} ${christmasArt('glowing-paper-star', 'christmas-heading')}</h2>${sub ? `<p class="secrow__sub">${sub}</p>` : ''}</div>
+  return `<div class="secrow"><div><h2 class="secrow__h">${title}</h2>${sub ? `<p class="secrow__sub">${sub}</p>` : ''}</div>
     ${href ? `<a class="secrow__all" href="${href}">View all</a>` : ''}</div>`;
 }
 function homePicks(formats, n) {
@@ -865,7 +864,6 @@ function viewCatalog(category, subType, params) {
             <div class="posters-hero__left">
               <span class="mono-xs posters-hero__eyebrow">Wall Decor · On The Wall</span>
               <h1 class="d-l posters-hero__title">${h1}</h1>
-              ${christmasArt('vinyl-ribbon-ornament', 'christmas-catalogue')}
               <p class="body-l posters-hero__sub">${sub}</p>
             </div>
             <div class="posters-hero__right">
@@ -886,7 +884,6 @@ function viewCatalog(category, subType, params) {
             <div class="posters-hero__left">
               <span class="mono-xs posters-hero__eyebrow">Wall Decor · Real Records</span>
               <h1 class="d-l posters-hero__title">${h1}</h1>
-              ${christmasArt('vinyl-ribbon-ornament', 'christmas-catalogue')}
               <p class="body-l posters-hero__sub">${sub}</p>
             </div>
             <div class="posters-hero__right">
