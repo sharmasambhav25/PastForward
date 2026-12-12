@@ -540,9 +540,10 @@ function chromeHTML() {
       <feComposite in="rough" in2="holes" operator="in"/>
     </filter></defs></svg>
   <div id="xsnow" aria-hidden="true"></div>
-  <div class="xsleigh" aria-hidden="true"><canvas></canvas></div>
+  <div class="xsleigh" aria-hidden="true" title="Tap the sleigh"><canvas class="xsleigh__full"></canvas><canvas class="xsleigh__no"></canvas></div>
+  <div class="xfaller" aria-hidden="true"><canvas></canvas></div>
   <header class="hdr" id="hdr"><div class="christmas-ribbon">${saleRibbon()}
-    <button class="christmas-music" type="button" aria-pressed="false" aria-label="Play Christmas music" title="Play Christmas music" hidden><i></i><i></i><i></i></button>
+    <button class="christmas-music" type="button" aria-pressed="false" aria-label="Play Christmas music" title="Play Christmas music" hidden><span class="christmas-music__b" aria-hidden="true"><i></i><i></i><i></i></span><span class="christmas-music__l">Music</span></button>
     <button class="christmas-motion" type="button" aria-label="Pause Christmas animations" title="Pause Christmas animations"></button>
   </div><div class="wrap hdr__in">
     <a class="hdr__mark" href="/" aria-label="PastForward home"><img src="${window.__WORDMARK__}" alt="PastForward"></a>

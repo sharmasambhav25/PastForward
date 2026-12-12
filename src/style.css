@@ -3677,12 +3677,7 @@ body.on-makewall .xgiftzone{display:none}
 @media print{.xgiftzone,.xsleigh{display:none}}
 
 /* the music button on the ribbon: three bars that dance while the song plays */
-.christmas-music{flex:0 0 36px;border:0;border-left:1px solid #bd895b;background:transparent;color:inherit;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:0 0 9px;cursor:pointer}
 .christmas-music[hidden]{display:none}
-.christmas-music i{width:3px;height:5px;background:currentColor;border-radius:1px;transform-origin:50% 100%}
-.christmas-music i:nth-child(2){height:9px}.christmas-music i:nth-child(3){height:6px}
-.christmas-music.is-on i{animation:xeq .9s ease-in-out infinite alternate}
-.christmas-music.is-on i:nth-child(2){animation-delay:-.3s}.christmas-music.is-on i:nth-child(3){animation-delay:-.6s}
 @keyframes xeq{from{transform:scaleY(.4)}to{transform:scaleY(1.6)}}
 
 /* Santa, bigger, and tappable */
@@ -3729,3 +3724,31 @@ body.on-makewall .xgiftzone{display:none}
 .xgift{z-index:2}
 @media(max-width:600px){.xdozer{width:84px}}
 @media(prefers-reduced-motion:reduce){.xdozer{display:none}}
+/* the sleigh, bigger, and tappable while it flies */
+.xsleigh{width:clamp(250px,30vw,470px);z-index:160}
+.xsleigh.is-on{pointer-events:auto;cursor:pointer}
+.xsleigh canvas{position:absolute;inset:0;transition:opacity .15s}
+.xsleigh__no{opacity:0}
+.xsleigh.is-empty .xsleigh__full{opacity:0}
+.xsleigh.is-empty .xsleigh__no{opacity:1}
+.xfaller{position:fixed;left:0;top:0;z-index:161;width:clamp(250px,30vw,470px);aspect-ratio:4/3;pointer-events:none;visibility:hidden}
+.xfaller.is-on{visibility:visible}
+.xfaller canvas{width:100%;height:100%;display:block}
+/* the bauble Santa, a size smaller, swaying from the top of his string */
+.xsanta{width:clamp(130px,11.5vw,190px);margin-left:calc(clamp(130px,11.5vw,190px) / -2);top:-10px}
+.xsanta canvas{left:-30%;width:160%!important;height:160%!important;transform-origin:50% 0}
+.xsanta.is-on::after{top:56%;height:62%}
+@media(max-width:600px){.xsanta{width:118px;margin-left:-59px;top:-8px}.xsanta canvas{left:-25%;width:150%!important;height:150%!important}}
+/* the music button: a gold pill that says what it does */
+.christmas-music{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:0 12px;margin:3px 6px;border:1px solid #f1c983;border-radius:999px;background:transparent;
+  color:#fff0cd;font:800 10.5px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;height:calc(var(--bar-h) - 8px)}
+.christmas-music.is-on{background:#f1c983;color:#3a1018;box-shadow:0 0 0 0 rgba(241,201,131,.6);animation:xmpulse 2.2s ease-out infinite}
+@keyframes xmpulse{0%{box-shadow:0 0 0 0 rgba(241,201,131,.55)}70%,100%{box-shadow:0 0 0 7px rgba(241,201,131,0)}}
+.christmas-music__b{display:flex;align-items:flex-end;gap:2px;height:10px}
+.christmas-music__b i{width:2.5px;height:5px;background:currentColor;border-radius:1px;transform-origin:50% 100%}
+.christmas-music__b i:nth-child(2){height:10px}.christmas-music__b i:nth-child(3){height:7px}
+.christmas-music.is-on .christmas-music__b i{animation:xeq .9s ease-in-out infinite alternate}
+.christmas-music.is-on .christmas-music__b i:nth-child(2){animation-delay:-.3s}.christmas-music.is-on .christmas-music__b i:nth-child(3){animation-delay:-.6s}
+.xsleigh,.xfaller{width:clamp(340px,44vw,680px)}
+.xsleigh{top:calc(var(--nav-h) + var(--bar-h, 0px) - 10px)}
+@media(max-width:600px){.xsleigh,.xfaller{width:min(420px,108vw)}.xsleigh{top:calc(var(--nav-h) + var(--bar-h, 0px) + 10px)}}
