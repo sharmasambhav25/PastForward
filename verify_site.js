@@ -149,8 +149,14 @@ const decode = s => (s || '').replace(/&amp;/g, '&').replace(/&#x27;/g, "'").rep
   if (!(await page.evaluate(() => /free delivery/i.test(document.querySelector('.salebar').textContent) === !!SHIP.label))) fails.push('ribbon and site.json disagree about free delivery');
   await page.click('.best .card >> nth=0'); await page.waitForSelector('#pdpadd');
   if (!/^\/product\//.test(new URL(page.url()).pathname)) fails.push('tapping a bestseller did not open its product page');
-  if (!(await page.evaluate(() => document.getElementById('buybar').classList.contains('is-on') || document.getElementById('pdpadd').getBoundingClientRect().top < innerHeight)))
-    fails.push('product page (phone): no way to buy on the first screen');
+  // The sticky bar slides in after its visibility observer runs.
+  await page.waitForFunction(() => ['#pdpadd', '#buybar button'].some(selector => {
+    const btn = document.querySelector(selector);
+    if (!btn) return false;
+    const r = btn.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    return r.width > 0 && y >= 0 && y < innerHeight && btn.contains(document.elementFromPoint(x, y));
+  }), null, { timeout: 2000 }).catch(() => fails.push('product page (phone): no way to buy on the first screen'));
   // switching format: no jump to the top, no extra history entry, address and price follow
   await page.goto(BASE + '/product/the-weeknd-after-hours', { waitUntil: 'load' }); await page.waitForSelector('#pdpadd');
   await page.evaluate(() => scrollTo({ top: 420, behavior: 'instant' }));
@@ -203,7 +209,9 @@ const decode = s => (s || '').replace(/&amp;/g, '&').replace(/&#x27;/g, "'").rep
     await page.goto(BASE + '/vinyl-by-artist', { waitUntil: 'load' }); await page.waitForSelector('.ag--go');
     if (await page.evaluate(() => document.querySelectorAll('.ag__drop, .ag__pick').length)) fails.push('the catalogue still has album dropdowns');
     const before = await page.evaluate(() => history.length);
-    await page.click('.ag--go .ag__head >> nth=0'); await page.waitForSelector('#apick .apick__a');
+    await page.click('.ag--go .ag__head >> nth=0');
+    await page.click('#adropbtn');
+    await page.waitForSelector('#apick .apick__a');
     const a0 = await page.evaluate(() => ({ path: location.pathname, n: document.querySelectorAll('.apick__a').length, on: document.querySelectorAll('.apick__a.is-on').length,
       artists: new Set([...document.querySelectorAll('.apick__a')].map(a => bySlug[a.getAttribute('href').split('/product/')[1].split('?')[0]].artist)).size, h: history.length }));
     if (!/^\/product\//.test(a0.path) || a0.n < 2 || a0.on !== 1 || a0.artists !== 1) fails.push(`artist card -> album chooser is wrong: ${JSON.stringify(a0)}`);

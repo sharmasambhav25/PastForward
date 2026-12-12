@@ -130,16 +130,19 @@ function viewHome() {
     </div>
   </section>
 
+  ${christmasDivider('vinyl-ribbon-ornament')}
   ${homeCatsHTML()}
 
   ${bestHTML(8)}
 
+  ${christmasDivider('ribbon-record-parcels')}
   ${homeBundlesHTML()}
 
   ${homeBannerHTML()}
 
   ${railHTML('Posters', '/posters', homePicks(['poster-a3'], 10).map(p => cardHTML(p, 'poster-a3')), 'A3 ' + money(FMT['poster-a3'].price) + ' · A5 ' + money(FMT['poster-a5'].price))}
 
+  ${christmasDivider('glowing-paper-star')}
   ${formatsHTML()}
 
   ${railHTML('Polaroids', '/polaroids', homePicks(['polaroid'], 10).map(p => cardHTML(p, 'polaroid')), money(FMT.polaroid.price) + ' each · 10 for ' + money(699))}
@@ -194,7 +197,7 @@ function bestHTML(n = 8) {
 /* ---- Home building blocks (clean pass, Nov 2026): a heading row with "View all", a row of
    category tiles, a sideways rail of cards, and a full-width photo that introduces a category. ---- */
 function secRow(title, href, sub) {
-  return `<div class="secrow"><div><h2 class="secrow__h">${title}</h2>${sub ? `<p class="secrow__sub">${sub}</p>` : ''}</div>
+  return `<div class="secrow"><div><h2 class="secrow__h">${title} ${christmasArt('glowing-paper-star', 'christmas-heading')}</h2>${sub ? `<p class="secrow__sub">${sub}</p>` : ''}</div>
     ${href ? `<a class="secrow__all" href="${href}">View all</a>` : ''}</div>`;
 }
 function homePicks(formats, n) {
@@ -862,6 +865,7 @@ function viewCatalog(category, subType, params) {
             <div class="posters-hero__left">
               <span class="mono-xs posters-hero__eyebrow">Wall Decor · On The Wall</span>
               <h1 class="d-l posters-hero__title">${h1}</h1>
+              ${christmasArt('vinyl-ribbon-ornament', 'christmas-catalogue')}
               <p class="body-l posters-hero__sub">${sub}</p>
             </div>
             <div class="posters-hero__right">
@@ -882,6 +886,7 @@ function viewCatalog(category, subType, params) {
             <div class="posters-hero__left">
               <span class="mono-xs posters-hero__eyebrow">Wall Decor · Real Records</span>
               <h1 class="d-l posters-hero__title">${h1}</h1>
+              ${christmasArt('vinyl-ribbon-ornament', 'christmas-catalogue')}
               <p class="body-l posters-hero__sub">${sub}</p>
             </div>
             <div class="posters-hero__right">
@@ -1013,6 +1018,7 @@ function albumPickHTML(p, sel) {
 }
 function viewProduct(p, params) {
   const sel = formatFromParams(p, params);
+  const shotPic = photo(getFormatPhoto(p, sel));
   const v = variant(p, sel);
   const col = COLS.find(c => p.tags.includes(c.slug));
   const related = P.filter(x => x.slug !== p.slug && (col ? x.tags.includes(col.slug) : x.artist === p.artist)).slice(0, 4);
@@ -1035,8 +1041,8 @@ function viewProduct(p, params) {
             <img src="${imgSrc(x.image)}" alt="${esc(albumOf(p))} ${esc(x.label)} artwork by PastForward"><span>${esc(x.badge)}</span></button>`).join('')}
           ${(p.colourway || []).map(c => `<button class="pdp__thumb" data-cw="${esc(c.image)}" aria-label="${esc(c.name)} colourway"><img src="${imgSrc(c.image)}" alt="${esc(albumOf(p))} ${esc(c.name)} colourway by PastForward"></button>`).join('')}
           ${galleryThumbs(p, sel)}
-          ${Object.keys(FMT).some(f => photo(getFormatPhoto(p, f))) ? `<button class="pdp__thumb pdp__thumb--photo" data-shot aria-label="${esc(shotLabel(p, sel))}"${photo(getFormatPhoto(p, sel)) ? '' : ' style="display:none"'}>
-            <img src="${photo(getFormatPhoto(p, sel)) || ''}" alt="${esc(shotLabel(p, sel))}"><span>${shotTag(p, sel)}</span></button>` : ''}
+          ${Object.keys(FMT).some(f => photo(getFormatPhoto(p, f))) ? `<button class="pdp__thumb pdp__thumb--photo" data-shot aria-label="${esc(shotLabel(p, sel))}"${shotPic ? '' : ' style="display:none"'}>
+            ${shotPic ? `<img src="${shotPic}" alt="${esc(shotLabel(p, sel))}">` : ''}<span>${shotTag(p, sel)}</span></button>` : ''}
         </div>
       </div>
       <div class="pdp__info">
@@ -1484,7 +1490,7 @@ window.__mount = function (seg, params) {
       onCrate();
     }
   }
-  if (page === 'vinyl' || page === 'posters' || page === 'polaroids' || page === 'shop' || page === 'collections'
+  if (page === 'vinyl' || page === 'vinyl-by-artist' || page === 'posters' || page === 'polaroids' || page === 'shop' || page === 'collections'
       || page === 'artist' || (SITE.landing || {})['/' + page]) mountCatalog(seg, params);
   if (page === 'product') mountProduct(bySlug[seg[1]], params);
   if (page === 'collections') mountCollection();
@@ -2053,8 +2059,10 @@ function mountProduct(p, params) {
     if (pt) {
       if (shotPic) {
         pt.style.display = '';
-        const img = $('img', pt);
-        if (img) { img.src = shotPic; img.alt = shotLabel(p, f); }
+        const img = $('img', pt) || new Image();
+        img.src = shotPic;
+        img.alt = shotLabel(p, f);
+        if (!img.parentNode) pt.prepend(img);
         pt.setAttribute('aria-label', shotLabel(p, f));
         const tg = $('span', pt); if (tg) tg.textContent = shotTag(p, f);
       } else {

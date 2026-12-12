@@ -312,7 +312,7 @@ def font_css(inline):
 # ------------------------------------------------------------------ images
 WORDMARK_DATA = 'data:image/webp;base64,' + base64.b64encode(read(f'{ROOT}/brand/wordmark.webp', 'rb')).decode()
 PHOTOS_DATA, PHOTO_FILES = {}, {}
-for _dir, _keep in ((f'{ROOT}/photos', None), (f'{ROOT}/brand', {'col-g', 'col-r', 'flex-mark', 'disc'})):
+for _dir, _keep in ((f'{ROOT}/photos', None), (f'{ROOT}/brand', {'col-g', 'col-r', 'flex-mark', 'disc', 'build-your-wall-btn'})):
     if not os.path.isdir(_dir):
         continue
     for _f in sorted(os.listdir(_dir)):
@@ -804,7 +804,6 @@ def build_site():
             photo_sets[site_photos[k]] = sizes
     shutil.copy2(f'{ROOT}/brand/wordmark.webp', os.path.join(DOCS, 'photos', 'wordmark.webp'))
     shutil.copy2(f'{ROOT}/brand/wordmark-900.webp', os.path.join(DOCS, 'photos', 'wordmark-900.webp'))   # phones: same mark, 35 KB instead of 85
-    shutil.copy2(f'{ROOT}/brand/build-your-wall-btn.webp', os.path.join(DOCS, 'photos', 'build-your-wall-btn.webp'))   # floating Build your wall button
     # Make Your Wall designer: a self-contained app in wall-app/, served at /wall-app/ and framed by /make-your-wall.
     # Its design list, formats, prices and bundles are written from catalogue.json + site.json on every build.
     build_wall_data()

@@ -3582,3 +3582,60 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
 .pdp__more a{color:var(--cream)}
 .lcopy__date{margin:0 0 18px}
 .allart p{line-height:1.9} .allart a{color:var(--cream)}
+
+/* Christmas trim occupies the edges and the spaces between sections. */
+.christmas-art,.christmas-header,.christmas-divider,.christmas-village{pointer-events:none;user-select:none}
+.christmas-header{position:absolute;inset:100% 0 auto;height:1px;background:linear-gradient(90deg,#996a36,transparent 38%,transparent 70%,#ad814c)}
+.christmas-header::before,.christmas-header::after{content:"";position:absolute;top:-1px;width:31%;height:5px;background:radial-gradient(ellipse at 50% 20%,#fff1b2 0 1px,#e4a24e 1.4px,transparent 3px) 0 0/26px 5px repeat-x;filter:drop-shadow(0 0 3px #e99840)}
+.christmas-header::before{left:1%}.christmas-header::after{right:1%}
+.christmas-header__pine,.christmas-header__star{position:absolute;top:-3px;height:auto}
+.christmas-header__pine{width:clamp(80px,12vw,158px);left:-8px;transform:rotate(-5deg);transform-origin:top left}
+.christmas-header__star{width:clamp(23px,2.6vw,38px);right:12px;filter:drop-shadow(0 1px 4px #ecb56277)}
+.christmas-divider{display:flex;align-items:center;justify-content:center;gap:14px;max-width:var(--maxw);margin:auto;padding:10px var(--gutter);height:54px}
+.christmas-divider::before,.christmas-divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#997043)}
+.christmas-divider::after{transform:rotate(180deg)}
+.christmas-divider__art{display:block;width:36px;height:36px;object-fit:contain}
+.christmas-heading{display:inline-block;width:.8em;height:.95em;object-fit:contain;vertical-align:baseline}
+.posters-hero__left{position:relative}
+.christmas-catalogue{position:absolute;bottom:calc(100% + 6px);left:1px;width:clamp(27px,3.8vw,54px);height:auto}
+.ftr>.christmas-divider{margin-bottom:30px}
+.christmas-village{position:relative;isolation:isolate;height:clamp(100px,12vw,166px);margin:26px auto 0;overflow:hidden;border-bottom:1px solid #78593a;background:radial-gradient(ellipse 190px 110px at 50% 100%,#a86c3938,transparent)}
+.christmas-village img{position:absolute;width:auto;bottom:0;left:50%}
+.christmas-village__shop{height:84%;transform:translateX(-62%)}
+.christmas-village__tree{height:64%;transform:translateX(65%)}
+.christmas-village__gifts{height:24%;transform:translateX(64%)}
+.christmas-village .christmas-village__star{height:31%;top:0;bottom:auto;transform:translateX(-260%);filter:drop-shadow(0 2px 7px #d59c5766)}
+
+/* Mulberry ribbon, gilt lettering, and a stitched edge. */
+.christmas-ribbon{display:flex;flex:none;height:var(--bar-h);background:#762338;border-block:1px solid #c89b60;color:#fff0cd}
+.christmas-ribbon .salebar{flex:1;min-width:0;height:100%;line-height:calc(var(--bar-h) - 2px);background:linear-gradient(110deg,#752536,#912e41,#6c2032);color:inherit;font:600 12px/calc(var(--bar-h) - 2px) var(--ui);letter-spacing:.08em}
+.christmas-ribbon .tape__i b{color:#ffe1a5;font-weight:750}
+.christmas-ribbon .tape__i em{background:#f6dfb5;color:#51212a;font-weight:750}
+.christmas-ribbon .tape__t{animation-duration:68s}
+.christmas-motion{flex:0 0 36px;border:0;border-left:1px solid #bd895b;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
+.christmas-motion[hidden]{display:none}
+.christmas-motion::after{content:"";width:9px;height:11px;border-inline:3px solid currentColor}
+.christmas-paused .christmas-motion::after{width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
+.christmas-snow{position:fixed;inset:var(--nav-h) 0 0;z-index:12;overflow:hidden;pointer-events:none;contain:strict}
+.christmas-snow i{position:absolute;top:-8px;width:var(--size);height:var(--size);border-radius:50%;background:#fff7df;opacity:.65;box-shadow:0 0 3px #f7e9c7}
+.christmas-flight{position:absolute;top:3px;left:0;width:100%;height:40px;overflow:hidden;pointer-events:none}
+.christmas-sleigh{position:absolute;width:clamp(82px,9vw,127px);height:auto;left:0;top:0;filter:drop-shadow(0 1px 2px #28110e);transform:translateX(-110%)}
+@media(max-width:700px){.christmas-snow i:nth-child(n+13){display:none}}
+@media(prefers-reduced-motion:no-preference){
+  .christmas-snow i{animation:christmas-fall var(--fall) linear var(--start) infinite}
+  .christmas-sleigh{animation:christmas-crossing 27s linear -1.8s infinite}
+  .sleigh-deer,.sleigh-legs{transform-box:fill-box;transform-origin:center;animation:christmas-gallop .65s ease-in-out infinite alternate}
+  .sleigh-legs{transform-origin:top;animation-name:christmas-stride}
+  .sleigh-deer--lead,.sleigh-deer--lead .sleigh-legs{animation-delay:-.38s}
+  .christmas-header__star{transform-origin:50% 0;animation:christmas-sway 6s ease-in-out infinite alternate}
+  .christmas-header::after,.christmas-village__star{animation:christmas-glow 4s ease-in-out infinite alternate}
+}
+@keyframes christmas-fall{0%{transform:translate3d(-7px,-8px,0);opacity:0}10%,80%{opacity:.65}100%{transform:translate3d(15px,100vh,0);opacity:0}}
+@keyframes christmas-crossing{0%{transform:translateX(-110%)}44%,100%{transform:translateX(101vw)}}
+@keyframes christmas-gallop{to{transform:translateY(-2px) rotate(-3deg)}}
+@keyframes christmas-stride{from{transform:skewX(-12deg)}to{transform:skewX(14deg)}}
+@keyframes christmas-sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes christmas-glow{from{opacity:.7}to{opacity:1}}
+.christmas-paused :is(.christmas-snow,.christmas-flight){display:none}
+.christmas-paused :is(.christmas-header__star,.christmas-village__star,.tape__t),.christmas-paused .christmas-header::after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.christmas-snow,.christmas-flight{display:none}}

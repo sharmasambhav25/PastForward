@@ -503,14 +503,14 @@ function saleTapeRun(n = 4) {
   // "SALE" and a struck price only while site.json has a real MRP above the selling price
   const onSale = MRP.vinyl > FMT.vinyl.price;
   const one = onSale
-    ? `<span class="tape__i"><b>SALE</b><span>Vinyls <s>${money(MRP.vinyl)}</s> <em>${money(FMT.vinyl.price)}</em></span><b>SALE</b><span>Every record</span>${ship}</span>`
-    : `<span class="tape__i"><b>Every record</b><span><em>${money(FMT.vinyl.price)}</em></span><b>Wall hook</b><span>included</span>${ship}</span>`;
+    ? `<span class="tape__i"><b>Christmas vinyl sale</b><span>Records <s>${money(MRP.vinyl)}</s> <em>${money(FMT.vinyl.price)}</em></span>${ship}</span>`
+    : `<span class="tape__i"><b>Christmas record shop</b><span><em>${money(FMT.vinyl.price)}</em></span><b>Wall hook</b><span>included</span>${ship}</span>`;
   const b = LIVE_BUNDLES[0];
-  const bun = b ? `<span class="tape__i"><b>BUNDLE</b><span>${esc(b.name)} <em>${money(b.price)}</em></span></span>` : '';
+  const bun = b ? `<span class="tape__i"><b>Gift bundles</b><span>${esc(b.name)} <em>${money(b.price)}</em></span></span>` : '';
   return (one + bun).repeat(n);
 }
 function saleRibbon() {
-  return `<a class="salebar tape" href="/vinyl" aria-label="${MRP.vinyl > FMT.vinyl.price ? `Vinyl sale: every record ${money(FMT.vinyl.price)}, was ${money(MRP.vinyl)}` : `Every record ${money(FMT.vinyl.price)}`}${SHIP.label ? '. ' + esc(SHIP.label) : ''}"><span class="tape__t" aria-hidden="true">${saleTapeRun()}${saleTapeRun()}</span></a>`;
+  return `<a class="salebar tape" href="/vinyl" aria-label="${MRP.vinyl > FMT.vinyl.price ? `Christmas vinyl sale: every record ${money(FMT.vinyl.price)}, was ${money(MRP.vinyl)}` : `Every record ${money(FMT.vinyl.price)}`}${SHIP.label ? '. ' + esc(SHIP.label) : ''}"><span class="tape__t" aria-hidden="true">${saleTapeRun()}${saleTapeRun()}</span></a>`;
 }
 /* The call-to-action pill. `alt` is a second line the label rolls to (decoration: the link is named by `label`). */
 function ctaShop(label, href, alt = '', o = {}) {
@@ -523,6 +523,42 @@ function ctaShop(label, href, alt = '', o = {}) {
   </a>`;
 }
 /* ---------- chrome ---------- */
+function christmasArt(asset, cls) {
+  return `<img class="christmas-art ${cls}" src="${photo(asset)}" alt="" aria-hidden="true" draggable="false">`;
+}
+function christmasDivider(asset) {
+  return `<div class="christmas-divider" aria-hidden="true">${christmasArt(asset, 'christmas-divider__art')}</div>`;
+}
+/* A cut-paper sleigh. Both reindeer share the drawing and gallop out of step. */
+function christmasSleigh() {
+  const deer = `<path fill="#f4cd8c" d="m1 20 7 2c4-4 12-4 16-2l6-10 3-1 1 3 6 2-1 3-7-1-5 10c-4 3-10 3-15 1l-6 1 1-4z"/>
+    <g fill="none" stroke="#ffe1a2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m31 12-4-5-1-5m2 6-6-2-2-3m9 7 4-5-1-3m0 4 4-2"/>
+      <path class="sleigh-legs" d="m10 25-4 7-6 2m14-8-1 6-5 5m17-12 6 5 5-1m-14-2 3 7 6 2"/>
+    </g><path fill="none" stroke="#bc4951" stroke-width="2.6" d="m26 17 5 3"/>`;
+  return `<svg class="christmas-sleigh" viewBox="0 0 148 48" aria-hidden="true" focusable="false">
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path fill="none" stroke="#deae71" stroke-width="1.2" d="M29 21q23 15 55-3 22 7 54-6"/>
+      <path fill="#b48b50" d="M4 27q-4-12 5-15l4-3 4 3-2 3q7 2 6 13z"/>
+      <path fill="#a32f36" d="M16 28q-1-12 7-14l6 1 5 7 5-2 2 3-9 4-6-5 2 7z"/>
+      <circle cx="26" cy="11" r="5" fill="#f3c593"/><path fill="#fff1d5" d="m22 12 4 1 5-2-1 6-5 2-4-4z"/>
+      <path fill="#ab313a" d="m19 9 2-7 7 2 3 5z"/><path stroke="#fff1d5" stroke-width="2.5" d="m21 9 9 1"/><circle cx="19" cy="8" r="2" fill="#fff1d5"/>
+      <path fill="#9d3039" stroke="#ecc486" stroke-width="1.7" d="M2 23q9 5 21 4h12q9 0 11-6 1 14-13 15H16Q7 35 2 23z"/>
+      <path stroke="#f1c284" fill="none" stroke-width="2" d="m14 36-2 5m19-5-1 5M4 40q4 3 10 3h22q10 0 13-6"/>
+      <g transform="translate(52 6)"><g class="sleigh-deer">${deer}</g></g>
+      <g transform="translate(102 1)"><g class="sleigh-deer sleigh-deer--lead">${deer}</g></g>
+    </g></svg>`;
+}
+
+function christmasSnow() {
+  // Alternate margins to leave product text and controls clear.
+  const flakes = Array.from({length: 24}, (_, i) => {
+    const edge = i % 2 ? 'right' : 'left';
+    const offset = (i * 7) % 18;
+    return `<i style="${edge}:${offset}%;--fall:${9 + i % 8}s;--start:-${(i * 3.7).toFixed(1)}s;--size:${2 + i % 3}px"></i>`;
+  });
+  return `<div class="christmas-snow" aria-hidden="true">${flakes.join('')}</div>`;
+}
 function chromeHTML() {
   return `
   <a class="skip" href="#main">Skip to content</a>
@@ -534,7 +570,10 @@ function chromeHTML() {
       <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.45" result="holes"/>
       <feComposite in="rough" in2="holes" operator="in"/>
     </filter></defs></svg>
-  <header class="hdr" id="hdr">${saleRibbon()}<div class="wrap hdr__in">
+  ${christmasSnow()}
+  <header class="hdr" id="hdr"><div class="christmas-ribbon">${saleRibbon()}
+    <button class="christmas-motion" type="button" aria-label="Pause Christmas animations" title="Pause Christmas animations"></button>
+  </div><div class="wrap hdr__in">
     <a class="hdr__mark" href="/" aria-label="PastForward home"><img src="${window.__WORDMARK__}" alt="PastForward"></a>
     <nav class="hdr__nav" aria-label="Main">
       <a class="navlink" href="/vinyl" data-nav="vinyl">Vinyls${wave('wave--under')}</a>
@@ -549,7 +588,13 @@ function chromeHTML() {
       <button class="iconbtn" id="menubtn" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
     </div>
     <div class="hdr__prog" id="hdrprog"></div>
-  </div></header>
+  </div>
+    <div class="christmas-header" aria-hidden="true">
+      <div class="christmas-flight">${christmasSleigh()}</div>
+      ${christmasArt('evergreen-ribbon-garland', 'christmas-header__pine')}
+      ${christmasArt('glowing-paper-star', 'christmas-header__star')}
+    </div>
+  </header>
 
   <div class="mega mega--posters" id="megaposters">
     <p class="lbl">Poster Formats</p>
@@ -623,7 +668,7 @@ function chromeHTML() {
   <div id="field" aria-hidden="true"></div>
   <div id="corners" aria-hidden="false">
   </div>
-  <a class="wallfab" href="/make-your-wall" aria-label="Build your wall: plan a record wall to scale"><img src="/photos/build-your-wall-btn.webp" width="240" height="231" alt="" decoding="async"></a>
+  <a class="wallfab" href="/make-your-wall" aria-label="Build your wall: plan a record wall to scale"><img src="${photo('build-your-wall-btn')}" width="240" height="231" alt="" decoding="async"></a>
   ${SITE.whatsapp ? `<a class="wafab" href="${waLink('Hi PastForward, I have a question: ')}" target="_blank" rel="noopener" aria-label="Questions? Message us on WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5.1 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg></a>` : ''}`;
 }
 
@@ -818,7 +863,9 @@ function popularLinksHTML() {
   return l.length ? `<nav class="ftr__more" aria-label="Popular"><p class="lbl">Popular</p><div class="ftr__morel">${l.map(([n, u]) => `<a href="${u}">${esc(n)}</a>`).join('')}</div></nav>` : '';
 }
 function footerHTML() {
-  return `<footer class="ftr"><div class="wrap">
+  return `<footer class="ftr">
+    ${christmasDivider('ribbon-record-parcels')}
+    <div class="wrap">
     <div class="ftr__grid">
       <div>
         <div class="hdr__mark hdr__mark--ftr"><img src="${window.__WORDMARK__}" alt="PastForward"></div>
@@ -842,7 +889,13 @@ function footerHTML() {
       <a href="${IG_URL}" target="_blank" rel="noopener">@${esc(SITE.instagram)}</a>
       <span class="ftr__legal">
         <a href="/policies/privacy">Privacy</a><a href="/policies/terms">Terms</a></span>
-    </div></div></footer>`;
+    </div></div>
+    <div class="christmas-village" aria-hidden="true">
+      ${christmasArt('glowing-paper-star', 'christmas-village__star')}
+      ${christmasArt('record-shop-window', 'christmas-village__shop')}
+      ${christmasArt('wooden-christmas-tree', 'christmas-village__tree')}
+      ${christmasArt('ribbon-record-parcels', 'christmas-village__gifts')}
+    </div></footer>`;
 }
 
 /* ---------- effects ---------- */

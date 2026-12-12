@@ -1,7 +1,27 @@
 /* ============================================================
    PastForward — boot
    ============================================================ */
+function initChristmasMotion() {
+  const toggle = $('.christmas-motion');
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = false;
+  try { paused = localStorage.getItem('pf_christmas_paused') === '1'; } catch {}
+  function update() {
+    document.documentElement.classList.toggle('christmas-paused', paused || preference.matches);
+    toggle.hidden = preference.matches;
+    toggle.title = paused ? 'Play Christmas animations' : 'Pause Christmas animations';
+    toggle.setAttribute('aria-label', toggle.title);
+  }
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    try { localStorage.setItem('pf_christmas_paused', paused ? '1' : '0'); } catch {}
+    update();
+  });
+  preference.addEventListener('change', update);
+  update();
+}
 function initChrome() {
+  initChristmasMotion();
   $('#cartbtn').addEventListener('click', () => { Sound.tick(); openDrawer(); });
   $('#menubtn').addEventListener('click', () => { Sound.tick(); backdropInert(true); lastFocus = document.activeElement; $('#menu').classList.add('is-open'); document.body.style.overflow = 'hidden'; });
   $('#searchbtn').addEventListener('click', () => { Sound.tick(); openSearch(); });
