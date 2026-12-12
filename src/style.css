@@ -3675,3 +3675,119 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
 body.on-makewall .xgiftzone{display:none}
 @media(prefers-reduced-motion:reduce){.xsleigh,.xsanta,.xdrift{display:none}.xgift{opacity:0;pointer-events:none}}
 @media print{.xgiftzone,.xsleigh{display:none}}
+
+/* ---- the opening scene: a real photograph, warm and grainy like a film print, snow, and a needle to drop ---- */
+#xintro{position:fixed;inset:0;z-index:995;overflow:hidden;background:#0d0807;color:#f6ead6;display:grid;place-items:center;text-align:center;
+  transition:opacity .9s cubic-bezier(.2,.7,.2,1),visibility .9s}
+.xintro-open,.xintro-open body{overflow:hidden}
+.xintro__photo{position:absolute;inset:-3%;opacity:0;transition:opacity 1.4s ease}
+#xintro.is-photo .xintro__photo{opacity:1}
+.xintro__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;
+  filter:sepia(.18) saturate(.92) contrast(.94) brightness(.78);animation:xkb 16s ease-out forwards}
+@keyframes xkb{from{transform:scale(1.12)}to{transform:scale(1)}}
+/* faded blacks, a warm cast and a vignette, then grain on top */
+#xintro::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 80% at 50% 40%,transparent 35%,rgba(10,4,3,.75) 100%),
+             linear-gradient(180deg,rgba(40,14,8,.35),rgba(20,8,6,.1) 35%,rgba(12,5,4,.78) 100%),
+             linear-gradient(rgba(255,170,90,.06),rgba(255,170,90,.06))}
+#xintro::after{content:"";position:absolute;inset:-50%;z-index:4;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:xgrain .9s steps(5) infinite}
+@keyframes xgrain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+/* out-of-focus fairy lights drifting across the frame */
+.xintro__bokeh{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen}
+.xintro__bokeh i{position:absolute;border-radius:50%;filter:blur(6px);opacity:0;animation:xbok 9s ease-in-out infinite}
+.xintro__bokeh i:nth-child(1){left:8%;top:14%;width:70px;height:70px;background:radial-gradient(circle,rgba(255,196,110,.7),transparent 70%);animation-delay:.2s}
+.xintro__bokeh i:nth-child(2){left:78%;top:10%;width:110px;height:110px;background:radial-gradient(circle,rgba(255,140,90,.55),transparent 70%);animation-delay:1.4s}
+.xintro__bokeh i:nth-child(3){left:66%;top:62%;width:60px;height:60px;background:radial-gradient(circle,rgba(255,220,150,.6),transparent 70%);animation-delay:2.6s}
+.xintro__bokeh i:nth-child(4){left:16%;top:70%;width:90px;height:90px;background:radial-gradient(circle,rgba(255,190,100,.5),transparent 70%);animation-delay:3.3s}
+.xintro__bokeh i:nth-child(5){left:42%;top:6%;width:46px;height:46px;background:radial-gradient(circle,rgba(255,235,190,.7),transparent 70%);animation-delay:4.1s}
+.xintro__bokeh i:nth-child(6){left:88%;top:44%;width:56px;height:56px;background:radial-gradient(circle,rgba(255,120,100,.5),transparent 70%);animation-delay:5s}
+.xintro__bokeh i:nth-child(7){left:2%;top:40%;width:52px;height:52px;background:radial-gradient(circle,rgba(160,230,170,.4),transparent 70%);animation-delay:5.8s}
+.xintro__bokeh i:nth-child(8){left:54%;top:80%;width:80px;height:80px;background:radial-gradient(circle,rgba(255,200,120,.45),transparent 70%);animation-delay:6.6s}
+.xintro__bokeh i:nth-child(9){left:30%;top:30%;width:40px;height:40px;background:radial-gradient(circle,rgba(255,230,170,.6),transparent 70%);animation-delay:7.4s}
+@keyframes xbok{0%,100%{opacity:0;transform:translate(0,0) scale(.8)}35%,65%{opacity:1}50%{transform:translate(18px,-14px) scale(1.06)}}
+.xintro__snow{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.xintro__in{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;padding:0 22px;margin-top:22vh}
+.xintro__mark{width:min(210px,46vw);opacity:0;filter:drop-shadow(0 2px 14px rgba(0,0,0,.6));animation:xup 1.1s cubic-bezier(.2,.7,.2,1) .5s forwards}
+.xintro__script{margin:6px 0 0;font-family:var(--script);font-size:clamp(3.4rem,10vw,7.4rem);line-height:1;color:#f7dfb2;
+  text-shadow:0 0 30px rgba(255,180,90,.45),0 3px 24px rgba(0,0,0,.65);opacity:0;animation:xup 1.3s cubic-bezier(.2,.7,.2,1) .8s forwards}
+.xintro__sale{display:flex;flex-direction:column;align-items:center;gap:6px;margin:14px 0 0;font:600 12px/1.3 var(--body);letter-spacing:.2em;text-transform:uppercase;opacity:0;animation:xup 1.1s cubic-bezier(.2,.7,.2,1) 1.1s forwards}
+.xintro__price{letter-spacing:.08em;font-size:13px}
+.xintro__price b{font:400 1.7rem/1 var(--display);letter-spacing:.02em;color:#fff;margin:0 .15em}
+.xintro__price s{opacity:.6}
+@keyframes xup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.xintro__load{width:150px;height:1px;margin-top:26px;background:rgba(246,234,214,.2);overflow:hidden;transition:opacity .4s}
+.xintro__load span{display:block;height:100%;background:#f1c983;transform-origin:0 50%;transform:scaleX(0)}
+#xintro.is-ready .xintro__load{opacity:0}
+.xintro__go{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:-1px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+#xintro.is-ready .xintro__go{opacity:1;transform:none;pointer-events:auto}
+.xintro__play{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 26px 0 12px;border:1px solid rgba(241,201,131,.7);border-radius:999px;cursor:pointer;
+  background:rgba(25,10,8,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fbecd0;font:700 12px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;
+  box-shadow:0 0 0 0 rgba(241,201,131,.45);animation:xpulse 2.4s ease-out infinite;transition:background .25s,transform .2s}
+.xintro__play:hover{background:rgba(118,35,56,.75);transform:translateY(-1px)}
+.xintro__play:focus-visible,.xintro__quiet:focus-visible{outline:2px solid #f1c983;outline-offset:4px}
+/* a little record that spins on the button */
+.xintro__play i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#b8324a 0 22%,#111 23% 26%,#1b1b1b 27% 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 0 0 5px #161616,inset 0 0 0 6px rgba(255,255,255,.06);animation:xspin 1.8s linear infinite}
+@keyframes xspin{to{transform:rotate(360deg)}}
+@keyframes xpulse{0%{box-shadow:0 0 0 0 rgba(241,201,131,.45)}70%,100%{box-shadow:0 0 0 18px rgba(241,201,131,0)}}
+.xintro__quiet{border:0;background:none;color:rgba(246,234,214,.7);font:600 11px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:8px;text-decoration:underline;text-underline-offset:4px}
+.xintro__credit{position:absolute;z-index:5;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom,0px));margin:0;padding:0 16px;font:500 9.5px/1.4 var(--body);letter-spacing:.08em;color:rgba(246,234,214,.45)}
+#xintro.is-out{opacity:0;visibility:hidden;pointer-events:none}
+#xintro.is-needle .xintro__photo img{transition:transform 1s cubic-bezier(.5,0,.2,1);transform:scale(1.18)!important;animation:none}
+@media(max-width:600px){.xintro__in{margin-top:30vh}.xintro__photo img{object-position:42% 50%}}
+@media(prefers-reduced-motion:reduce){#xintro{display:none}}
+
+/* the music button on the ribbon: three bars that dance while the song plays */
+.christmas-music{flex:0 0 36px;border:0;border-left:1px solid #bd895b;background:transparent;color:inherit;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:0 0 9px;cursor:pointer}
+.christmas-music[hidden]{display:none}
+.christmas-music i{width:3px;height:5px;background:currentColor;border-radius:1px;transform-origin:50% 100%}
+.christmas-music i:nth-child(2){height:9px}.christmas-music i:nth-child(3){height:6px}
+.christmas-music.is-on i{animation:xeq .9s ease-in-out infinite alternate}
+.christmas-music.is-on i:nth-child(2){animation-delay:-.3s}.christmas-music.is-on i:nth-child(3){animation-delay:-.6s}
+@keyframes xeq{from{transform:scaleY(.4)}to{transform:scaleY(1.6)}}
+
+/* Santa, bigger, and tappable */
+.xsanta{width:clamp(160px,15vw,250px);margin-left:calc(clamp(160px,15vw,250px) / -2);top:-16px}
+.xsanta.is-on{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media(max-width:600px){.xsanta{width:150px;margin-left:-75px;top:-12px}}
+.xpuff{position:fixed;z-index:400;width:0;height:0;pointer-events:none}
+.xpuff i{position:absolute;left:0;top:0;border-radius:50%;box-shadow:0 0 6px rgba(255,255,255,.6)}
+
+/* the hero's script word catches the light now and then */
+@media(prefers-reduced-motion:no-preference){
+  html:not(.christmas-paused) .lockup--xmas .lockup__script{background:linear-gradient(100deg,#f6dcae 0 40%,#fff8e6 48%,#ffd98f 52%,#f6dcae 60% 100%) 0 0/250% 100%;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 16px rgba(255,190,110,.35)) drop-shadow(0 2px 12px rgba(0,0,0,.5));animation:xsheen 7s ease-in-out 1.5s infinite}
+}
+@keyframes xsheen{0%,55%{background-position:100% 0}85%,100%{background-position:0 0}}
+
+/* on a phone the drift lies along the whole bottom edge so a tilt can move it either way */
+@media(max-width:600px){.xdrift{inset:auto auto 0 0;width:100vw;height:140px}}
+.xcredit{flex-basis:100%;opacity:.7}
+/* scrim behind the words so they read over any part of the photo */
+.xintro__in::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:150%;height:130%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(12,5,4,.62),rgba(12,5,4,.35) 55%,transparent);pointer-events:none}
+.xintro__blur{display:none}
+/* wide screens: the photograph hangs as a print on the left, the greeting sits beside it */
+@media(min-width:900px) and (min-aspect-ratio:1/1){
+  .xintro__blur{display:block;position:absolute;inset:-60px;background:center/cover no-repeat;filter:blur(34px) brightness(.42) saturate(.9);opacity:0;transition:opacity 1.4s}
+  #xintro.is-photo .xintro__blur{opacity:1}
+  .xintro__photo{inset:auto;left:9vw;top:50%;width:calc(78vh * .667);height:78vh;transform:translateY(-50%);padding:12px 12px 52px;background:#efe6d6;border-radius:2px;
+    box-shadow:0 30px 70px rgba(0,0,0,.6),0 4px 14px rgba(0,0,0,.4)}
+  .xintro__photo img{display:block;width:100%;height:100%;filter:sepia(.14) saturate(.95) contrast(.96) brightness(.92);animation:none}
+  .xintro__photo::after{content:"Christmas, on record";position:absolute;left:0;right:0;bottom:14px;text-align:center;font:400 1.6rem/1 var(--script);color:#5a3a2a}
+  #xintro.is-photo .xintro__photo{animation:xprint 1.4s cubic-bezier(.2,.7,.2,1)}
+  @keyframes xprint{from{transform:translateY(-46%);opacity:0}to{transform:translateY(-50%);opacity:1}}
+  #xintro.is-needle .xintro__photo img{transform:none!important}
+  #xintro.is-needle .xintro__photo{transition:transform 1s cubic-bezier(.5,0,.2,1);transform:translateY(-50%) scale(1.06)}
+  .xintro__in{margin:0;position:absolute;left:calc(9vw + 78vh * .667);right:0;top:50%;transform:translateY(-50%)}
+  .xintro__script{font-size:clamp(4rem,7.4vw,7.6rem)}
+}
+/* the Santa artwork has a wide margin inside its frame; draw it larger so Santa himself reads */
+.xsanta{overflow:visible}
+.xsanta canvas{position:absolute;left:-40%;top:0;width:180%!important;height:180%!important}
+@media(max-width:600px){.xsanta canvas{left:-30%;width:160%!important;height:160%!important}}
+.xsanta canvas{pointer-events:none}
+.xsanta.is-on::after{content:"";position:absolute;left:12%;right:12%;top:62%;height:72%;border-radius:50%}
+@media(max-width:600px){.xsanta.is-on::after{top:58%;height:62%}}
+.xsanta.is-on{pointer-events:none}.xsanta.is-on::after{pointer-events:auto;cursor:pointer}

@@ -542,6 +542,7 @@ function chromeHTML() {
   <div id="xsnow" aria-hidden="true"></div>
   <div class="xsleigh" aria-hidden="true"><canvas></canvas></div>
   <header class="hdr" id="hdr"><div class="christmas-ribbon">${saleRibbon()}
+    <button class="christmas-music" type="button" aria-pressed="false" aria-label="Play Christmas music" title="Play Christmas music" hidden><i></i><i></i><i></i></button>
     <button class="christmas-motion" type="button" aria-label="Pause Christmas animations" title="Pause Christmas animations"></button>
   </div><div class="wrap hdr__in">
     <a class="hdr__mark" href="/" aria-label="PastForward home"><img src="${window.__WORDMARK__}" alt="PastForward"></a>
@@ -679,6 +680,7 @@ function initPre(ready) {
   try { seen = sessionStorage.getItem('pf_pre') === '1'; sessionStorage.setItem('pf_pre', '1'); } catch (e) {}
   const home = isHome();
   if (RM() || seen || !home || location.search.includes('nopre')) { Promise.resolve(ready).then(done, done); return; }
+  if (document.querySelector('.christmas-ribbon') && typeof xIntro === 'function') { xIntro(ready, done); return; }
   const el = document.createElement('div');
   el.id = 'pre'; if (boot) el.className = 'pre--warm';
   el.innerHTML = `<div class="pre__bar"></div>
@@ -867,6 +869,7 @@ function footerHTML() {
       <a href="${IG_URL}" target="_blank" rel="noopener">@${esc(SITE.instagram)}</a>
       <span class="ftr__legal">
         <a href="/policies/privacy">Privacy</a><a href="/policies/terms">Terms</a></span>
+      <span class="xcredit">Christmas music: “Jingle Bells (Calm)” by Kevin MacLeod (incompetech.com), licensed under CC BY 3.0. Opening photo: Courtney Spittle on Unsplash.</span>
     </div></div></footer>`;
 }
 

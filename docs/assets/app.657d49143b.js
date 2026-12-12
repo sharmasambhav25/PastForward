@@ -561,6 +561,7 @@ function chromeHTML() {
   <div id="xsnow" aria-hidden="true"></div>
   <div class="xsleigh" aria-hidden="true"><canvas></canvas></div>
   <header class="hdr" id="hdr"><div class="christmas-ribbon">${saleRibbon()}
+    <button class="christmas-music" type="button" aria-pressed="false" aria-label="Play Christmas music" title="Play Christmas music" hidden><i></i><i></i><i></i></button>
     <button class="christmas-motion" type="button" aria-label="Pause Christmas animations" title="Pause Christmas animations"></button>
   </div><div class="wrap hdr__in">
     <a class="hdr__mark" href="/" aria-label="PastForward home"><img src="${window.__WORDMARK__}" alt="PastForward"></a>
@@ -698,6 +699,7 @@ function initPre(ready) {
   try { seen = sessionStorage.getItem('pf_pre') === '1'; sessionStorage.setItem('pf_pre', '1'); } catch (e) {}
   const home = isHome();
   if (RM() || seen || !home || location.search.includes('nopre')) { Promise.resolve(ready).then(done, done); return; }
+  if (document.querySelector('.christmas-ribbon') && typeof xIntro === 'function') { xIntro(ready, done); return; }
   const el = document.createElement('div');
   el.id = 'pre'; if (boot) el.className = 'pre--warm';
   el.innerHTML = `<div class="pre__bar"></div>
@@ -886,6 +888,7 @@ function footerHTML() {
       <a href="${IG_URL}" target="_blank" rel="noopener">@${esc(SITE.instagram)}</a>
       <span class="ftr__legal">
         <a href="/policies/privacy">Privacy</a><a href="/policies/terms">Terms</a></span>
+      <span class="xcredit">Christmas music: “Jingle Bells (Calm)” by Kevin MacLeod (incompetech.com), licensed under CC BY 3.0. Opening photo: Courtney Spittle on Unsplash.</span>
     </div></div></footer>`;
 }
 
@@ -5461,6 +5464,7 @@ function initSnow() {
             size: { value: { min: .8, max: phone ? 2.6 : 3.4 } },
             move: { speed: { min: .5, max: 1.6 } },
           },
+          interactivity: { detectsOn: 'window', events: { onHover: { enable: !phone, mode: 'repulse' } }, modes: { repulse: { distance: 90, speed: .6, duration: .5 } } },
         } });
         res(c);
       } catch { res(null); }
@@ -5498,7 +5502,7 @@ function initXmasToys() {
     XT.sleigh = make('.xsleigh canvas', XLOTTIE.sleigh);
     XT.santa = make('.xsanta canvas', XLOTTIE.santa);
     XT.gift = make('.xgift canvas', XLOTTIE.gift, { loop: false });
-    if (XT.santa) XT.santa.addEventListener('load', () => { $('.xsanta').classList.add('is-on'); xToysSync(); });
+    if (XT.santa) XT.santa.addEventListener('load', () => { $('.xsanta').classList.add('is-on'); xToysSync(); initSantaFall(); });
     if (XT.gift) XT.gift.addEventListener('load', () => { XT.gift.setFrame(0); $('.xgift').classList.add('is-on'); });
     initGift();
     XT.timer = setTimeout(flySleigh, 2500);
@@ -5561,7 +5565,7 @@ function initGift() {
     card.hidden = true; btn.setAttribute('aria-expanded', 'false');
     if (XT.gift) { XT.gift.stop(); XT.gift.setFrame(0); }
   };
-  btn.addEventListener('click', () => card.hidden ? open() : close());
+  btn.addEventListener('click', () => { xMotionPerm(); card.hidden ? open() : close(); });
   $('.xpick__x', card).addEventListener('click', close);
   $('.xpick__again', card).addEventListener('click', () => { pick(); if (XT.gift && !xOff()) { XT.gift.setFrame(0); XT.gift.play(); } });
   $('.xpick__add', card).addEventListener('click', () => setTimeout(close, 300));
@@ -5569,23 +5573,49 @@ function initGift() {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !card.hidden) close(); });
 }
 
-/* ---- the snowdrift: flakes fall into the corner and pile up; a cursor ploughs through it ---- */
+/* ---- the snowdrift: flakes fall into the corner and pile up; a cursor ploughs through it.
+   On a phone the drift spans the bottom edge: tip the phone and the snow slides downhill,
+   shake it and the snow is thrown up, the lights swing and Santa wobbles. ---- */
+const XTILT = { g: 0, asked: false, on: false };
+/* iOS only shares motion after a tap asks for it, so every Christmas tap calls this */
+function xMotionPerm() {
+  if (XTILT.asked) return;
+  XTILT.asked = true;
+  const ask = (E) => E && typeof E.requestPermission === 'function' ? E.requestPermission().catch(() => 'denied') : Promise.resolve('granted');
+  try { ask(window.DeviceOrientationEvent); ask(window.DeviceMotionEvent); } catch {}
+}
 function initDrift() {
   const cv = $('.xdrift');
   if (!cv) return;
-  const ctx = cv.getContext('2d');
-  const W = 280, H = 190, MAX = 96, dpr = Math.min(devicePixelRatio || 1, 2);
-  cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
-  const cap = x => MAX * Math.pow(1 - x / W, 1.35) + 3;                        // deepest in the corner
-  const h = Float32Array.from({ length: W }, (_, x) => cap(x) * .5);
+  const ctx = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2);
+  let W = 0, H = 0, MAX = 0, h = new Float32Array(0), budget = 0;
+  const cap = x => MAX * Math.pow(Math.max(0, 1 - x / Math.min(W, 280)), 1.35) + 3;  // the resting shape: deepest in the corner
+  function size() {
+    const w = Math.round(cv.clientWidth), hh = Math.round(cv.clientHeight);
+    if (!w || (w === W && hh === H)) return;
+    const old = h, oldW = W;
+    W = w; H = hh; MAX = Math.round(H * .5);
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    h = new Float32Array(W);
+    budget = 0; for (let x = 0; x < W; x++) budget += cap(x);
+    for (let x = 0; x < W; x++) h[x] = oldW ? old[Math.min(oldW - 1, Math.round(x * oldW / W))] : cap(x) * .5;
+  }
+  size();
+  addEventListener('resize', () => requestAnimationFrame(size));
   const flakes = [], puffs = [];
   let raf = 0, lastT = 0;
-  const spawn = () => flakes.push({ x: Math.random() * W * .95, y: -4, v: 18 + Math.random() * 22, r: .9 + Math.random() * 1.5, ph: Math.random() * 6 });
+  const total = () => { let s = 0; for (let i = 0; i < W; i++) s += h[i]; return s; };
+  const spawn = () => {
+    const corner = Math.min(W, 280);
+    const x = Math.random() < .8 ? Math.pow(Math.random(), 1.4) * corner : Math.random() * W;
+    flakes.push({ x, y: -4, v: 18 + Math.random() * 22, r: .9 + Math.random() * 1.5, ph: Math.random() * 6 });
+  };
   function land(x) {
+    if (total() > budget) return;                                              // full: the drift stops growing
     const c = Math.round(x);
     for (let i = -6; i <= 6; i++) {
       const j = c + i; if (j < 0 || j >= W) continue;
-      h[j] = Math.min(cap(j), h[j] + 1.6 * Math.exp(-(i * i) / 12));
+      h[j] = Math.min(XTILT.on ? MAX : Math.max(cap(j), h[j]), h[j] + 1.6 * Math.exp(-(i * i) / 12));
     }
   }
   function settle() {                                                          // snow slides off steep steps
@@ -5593,6 +5623,13 @@ function initDrift() {
       const d = h[i] - h[i + 1];
       if (Math.abs(d) > 1.6) { const m = d * .25; h[i] -= m; h[i + 1] += m; }
     }
+  }
+  function flow(dt) {                                                          // tipped: snow runs downhill and banks against the edge
+    const g = XTILT.g;
+    if (Math.abs(g) < .06) return;
+    const k = Math.min(.45, Math.abs(g) * dt * 9);
+    if (g > 0) for (let i = W - 2; i >= 0; i--) { const room = MAX * 1.15 - h[i + 1]; if (room <= 0) continue; const m = Math.min(room, (h[i] - .5) * k); if (m > 0) { h[i] -= m; h[i + 1] += m; } }
+    else for (let i = 1; i < W; i++) { const room = MAX * 1.15 - h[i - 1]; if (room <= 0) continue; const m = Math.min(room, (h[i] - .5) * k); if (m > 0) { h[i] -= m; h[i - 1] += m; } }
   }
   function plough(px, py, strength = 1) {                                      // a cursor or tap blows snow away
     for (let i = -18; i <= 18; i++) {
@@ -5604,11 +5641,19 @@ function initDrift() {
       if (Math.random() < .5) puffs.push({ x: j, y: H - h[j], vx: (i >= 0 ? 1 : -1) * (20 + Math.random() * 60), vy: -(40 + Math.random() * 70), life: 1, r: .8 + Math.random() * 1.8 });
     }
   }
+  function toss() {                                                            // a shake throws the top of the drift into the air
+    for (let j = 0; j < W; j += 3) {
+      if (h[j] < 6) continue;
+      const take = Math.min(h[j] * .25, 8);
+      h[j] -= take;
+      for (let q = 0; q < 2; q++) puffs.push({ x: j, y: H - h[j], vx: (Math.random() - .5) * 120, vy: -(90 + Math.random() * 160), life: 1.4, r: .8 + Math.random() * 2.2, back: take / 2 });
+    }
+  }
   function draw() {
     ctx.clearRect(0, 0, W, H);
     ctx.beginPath(); ctx.moveTo(0, H);
     for (let x = 0; x < W; x += 2) ctx.lineTo(x, H - h[x]);
-    ctx.lineTo(W, H); ctx.closePath();
+    ctx.lineTo(W - 1, H - h[W - 1]); ctx.lineTo(W, H); ctx.closePath();
     const top = H - MAX - 4;
     const g = ctx.createLinearGradient(0, top, 0, H);
     g.addColorStop(0, '#ffffff'); g.addColorStop(.55, '#eef2fa'); g.addColorStop(1, '#c9d3e6');
@@ -5618,25 +5663,27 @@ function initDrift() {
     ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 1.4; ctx.stroke();
     ctx.fillStyle = 'rgba(255,255,255,.9)';
     for (const f of flakes) { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill(); }
-    for (const p of puffs) { ctx.globalAlpha = Math.max(0, p.life); ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+    for (const p of puffs) { ctx.globalAlpha = Math.max(0, Math.min(1, p.life)); ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
     ctx.globalAlpha = 1;
   }
   function tick(t) {
     raf = requestAnimationFrame(tick);
     const dt = Math.min(.05, (t - (lastT || t)) / 1000); lastT = t;
-    if (xOff() || document.hidden) return;
+    if (xOff() || document.hidden || !W) return;
     if (flakes.length < 40 && Math.random() < .7) spawn();
     for (let i = flakes.length - 1; i >= 0; i--) {
       const f = flakes[i];
-      f.y += f.v * dt; f.x += Math.sin(t / 700 + f.ph) * 8 * dt;
+      f.y += f.v * dt; f.x += (Math.sin(t / 700 + f.ph) * 8 + XTILT.g * 40) * dt;
       const c = Math.max(0, Math.min(W - 1, Math.round(f.x)));
       if (f.y >= H - h[c]) { land(f.x); flakes.splice(i, 1); }
     }
     for (let i = puffs.length - 1; i >= 0; i--) {
-      const p = puffs[i]; p.vy += 160 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt * 1.2;
+      const p = puffs[i]; p.vy += 160 * dt; p.x += (p.vx + XTILT.g * 60) * dt; p.y += p.vy * dt; p.life -= dt * 1.2;
+      const c = Math.max(0, Math.min(W - 1, Math.round(p.x)));
+      if (p.back && p.vy > 0 && p.y >= H - h[c]) { h[c] = Math.min(MAX * 1.15, h[c] + p.back); puffs.splice(i, 1); continue; }
       if (p.life <= 0 || p.y > H) puffs.splice(i, 1);
     }
-    settle(); draw();
+    flow(dt); settle(); draw();
   }
   const local = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, r]; };
   document.addEventListener('pointermove', e => {
@@ -5645,11 +5692,288 @@ function initDrift() {
     if (x >= 0 && x <= r.width && y >= 0 && y <= r.height) plough(x, y, 1);
   }, { passive: true });
   document.addEventListener('pointerdown', e => {
+    xMotionPerm();
     const [x, y, r] = local(e);
     if (x >= 0 && x <= r.width && y >= r.height - 90 && y <= r.height) plough(x, y, 3);
   }, { passive: true });
-  XT.drift = { stop: () => cancelAnimationFrame(raf) };
+  /* tilt: gamma is left/right lean in portrait; in landscape the axis turns with the screen */
+  addEventListener('deviceorientation', e => {
+    if (e.gamma == null) return;
+    XTILT.on = true;
+    const ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+    let lean = ang === 90 ? e.beta : ang === -90 || ang === 270 ? -e.beta : ang === 180 ? -e.gamma : e.gamma;
+    lean = Math.max(-40, Math.min(40, lean || 0)) / 40;
+    XTILT.g += (lean - XTILT.g) * .25;
+  });
+  let lastShake = 0;
+  addEventListener('devicemotion', e => {
+    const a = e.acceleration || {};
+    const m = Math.hypot(a.x || 0, a.y || 0, a.z || 0);
+    const now = performance.now();
+    if (m > 17 && now - lastShake > 1200 && !xOff()) { lastShake = now; xShake(); toss(); }
+  });
+  XT.drift = { stop: () => cancelAnimationFrame(raf), toss };
   draw(); raf = requestAnimationFrame(tick);
+}
+/* a shake swings every bulb on the header string and gives Santa a wobble */
+function xShake() {
+  $$('.xlights--hdr .xbulb').forEach((b, i) => {
+    if (b.classList.contains('is-swing')) return;
+    setTimeout(() => { b.classList.add('is-swing'); b.addEventListener('animationend', () => b.classList.remove('is-swing'), { once: true }); }, i * 18);
+  });
+  const s = $('.xsanta canvas');
+  if (s) s.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(14deg)' }, { transform: 'rotate(-10deg)' }, { transform: 'rotate(5deg)' }, { transform: 'rotate(0)' }], { duration: 1100, easing: 'ease-out' });
+}
+
+/* ---------- Christmas music, the opening scene, Santa's fall, sparkles ----------
+   Music: "Jingle Bells (Calm)" by Kevin MacLeod (incompetech.com), CC BY 3.0, streamed from
+   Wikimedia Commons and played through a faint record crackle, as if off a turntable.
+   Browsers only let sound start from a tap, so the opening scene asks for one ("Drop the needle").
+   Photo: Courtney Spittle on Unsplash (Unsplash License). */
+const XMUSIC_SRC = 'https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4f/Jingle_Bells_(Calm)_(Kevin_MacLeod)_(ISRC_USUAN1100188).oga/Jingle_Bells_(Calm)_(Kevin_MacLeod)_(ISRC_USUAN1100188).oga.mp3';
+const XINTRO_IMG = 'https://images.unsplash.com/photo-1715220288864-878d9232a192?auto=format&fit=crop&q=78';
+const XM = { a: null, ctx: null, gain: null, crackle: null, on: false };
+
+function xAudioCtx() {
+  if (!XM.ctx) { try { XM.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { XM.ctx = null; } }
+  if (XM.ctx && XM.ctx.state === 'suspended') XM.ctx.resume().catch(() => {});
+  return XM.ctx;
+}
+/* surface noise: a low hiss with sparse pops, looped quietly under the song */
+function xCrackleBuffer(ctx) {
+  const rate = ctx.sampleRate, buf = ctx.createBuffer(1, rate * 3, rate), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) {
+    d[i] = (Math.random() * 2 - 1) * .012;
+    if (Math.random() < .00045) { const amp = .25 + Math.random() * .6, len = 8 + Math.random() * 40; for (let k = 0; k < len && i + k < d.length; k++) d[i + k] += (Math.random() * 2 - 1) * amp * (1 - k / len); }
+  }
+  return buf;
+}
+function xMusicUI() {
+  const b = $('.christmas-music');
+  if (!b) return;
+  b.classList.toggle('is-on', XM.on);
+  b.setAttribute('aria-pressed', String(XM.on));
+  b.title = XM.on ? 'Stop the Christmas music' : 'Play Christmas music';
+  b.setAttribute('aria-label', b.title);
+}
+function xMusicPlay() {
+  if (!XM.a) {
+    XM.a = new Audio();
+    XM.a.crossOrigin = 'anonymous';
+    XM.a.preload = 'auto';
+    XM.a.src = XMUSIC_SRC;
+    XM.a.addEventListener('ended', () => xMusicStop(true));
+    const ctx = xAudioCtx();
+    if (ctx) {
+      try {
+        const src = ctx.createMediaElementSource(XM.a);
+        const warm = ctx.createBiquadFilter(); warm.type = 'lowpass'; warm.frequency.value = 9500;
+        XM.gain = ctx.createGain(); XM.gain.gain.value = 0;
+        src.connect(warm); warm.connect(XM.gain); XM.gain.connect(ctx.destination);
+      } catch { XM.gain = null; }
+    }
+  }
+  const ctx = xAudioCtx();
+  if (ctx && XM.gain) {
+    const n = ctx.createBufferSource(); n.buffer = xCrackleBuffer(ctx); n.loop = true;
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 900;
+    const g = ctx.createGain(); g.gain.value = 0;
+    n.connect(hp); hp.connect(g); g.connect(ctx.destination); n.start();
+    const t = ctx.currentTime;
+    g.gain.linearRampToValueAtTime(.5, t + .15);              // the needle lands, crackle first
+    XM.gain.gain.cancelScheduledValues(t); XM.gain.gain.setValueAtTime(0, t);
+    XM.gain.gain.linearRampToValueAtTime(.62, t + 2.2);
+    XM.crackle = { n, g };
+  } else XM.a.volume = .55;
+  XM.a.play().catch(() => { XM.on = false; xMusicUI(); });
+  XM.on = true; xMusicUI();
+  try { sessionStorage.setItem('pf_xmusic', 'on'); } catch {}
+}
+function xMusicStop(ended) {
+  XM.on = false; xMusicUI();
+  if (!ended) try { sessionStorage.setItem('pf_xmusic', 'off'); } catch {}
+  const ctx = XM.ctx, c = XM.crackle;
+  XM.crackle = null;
+  if (ctx && XM.gain) {
+    const t = ctx.currentTime;
+    XM.gain.gain.cancelScheduledValues(t); XM.gain.gain.setValueAtTime(XM.gain.gain.value, t); XM.gain.gain.linearRampToValueAtTime(0, t + .6);
+    if (c) { c.g.gain.setValueAtTime(c.g.gain.value, t); c.g.gain.linearRampToValueAtTime(0, t + .6); setTimeout(() => { try { c.n.stop(); } catch {} }, 700); }
+    setTimeout(() => { if (!XM.on && XM.a) { XM.a.pause(); if (ended) XM.a.currentTime = 0; } }, 650);
+  } else if (XM.a) XM.a.pause();
+}
+function initXmasMusic() {
+  const b = $('.christmas-music');
+  if (!b) return;
+  b.hidden = false;
+  b.addEventListener('click', () => { xMotionPerm(); XM.on ? xMusicStop() : xMusicPlay(); });
+  xMusicUI();
+}
+
+/* ---- the opening scene: home, once per visit, while the sale is on ---- */
+function xIntro(ready, done) {
+  const el = document.createElement('div');
+  el.id = 'xintro';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-label', 'Merry Christmas from PastForward');
+  let price = '';
+  try { if (MRP.vinyl > FMT.vinyl.price) price = `Every vinyl <b>${money(FMT.vinyl.price)}</b> <s>${money(MRP.vinyl)}</s>`; } catch {}
+  const w = Math.min(2000, Math.round(Math.max(innerWidth, innerHeight * .67) * Math.min(devicePixelRatio || 1, 2)));
+  el.innerHTML = `
+    <div class="xintro__blur" aria-hidden="true" style="background-image:url('${XINTRO_IMG}&w=400')"></div>
+    <div class="xintro__photo"><img src="${XINTRO_IMG}&w=${w}" alt="" decoding="async" fetchpriority="high"></div>
+    <div class="xintro__bokeh" aria-hidden="true">${'<i></i>'.repeat(9)}</div>
+    <canvas class="xintro__snow" aria-hidden="true"></canvas>
+    <div class="xintro__in">
+      <img class="xintro__mark" src="${window.__WORDMARK__}" alt="PastForward">
+      <p class="xintro__script">Merry Christmas</p>
+      <p class="xintro__sale"><span>The Christmas Record Sale</span>${price ? `<span class="xintro__price">${price}</span>` : ''}</p>
+      <div class="xintro__load" aria-hidden="true"><span></span></div>
+      <div class="xintro__go">
+        <button class="xintro__play" type="button"><i aria-hidden="true"></i>Drop the needle</button>
+        <button class="xintro__quiet" type="button">Enter without sound</button>
+      </div>
+    </div>
+    <p class="xintro__credit">Photo: Courtney Spittle, Unsplash · Music: Jingle Bells (Calm), Kevin MacLeod, CC BY 3.0</p>`;
+  document.body.appendChild(el);
+  done();                                                    // the black boot curtain goes; this scene takes over
+  document.documentElement.classList.add('xintro-open');
+  const img = $('.xintro__photo img', el);
+  const shown = () => el.classList.add('is-photo');
+  if (img.complete && img.naturalWidth) shown(); else { img.onload = shown; img.onerror = shown; }
+  setTimeout(shown, 2500);
+  const snowStop = xIntroSnow($('.xintro__snow', el));
+  const bar = $('.xintro__load span', el);
+  const t0 = performance.now();
+  let isReady = false;
+  const onReady = () => { isReady = true; };
+  Promise.resolve(ready).then(onReady, onReady);
+  (function load(t) {
+    const age = t - t0;
+    if (age > 3500) isReady = true;
+    bar.style.transform = `scaleX(${isReady ? 1 : .9 * (1 - Math.exp(-age / 900))})`;
+    if (isReady && age > 1300) { el.classList.add('is-ready'); setTimeout(() => $('.xintro__play', el).focus({ preventScroll: true }), 400); return; }
+    requestAnimationFrame(load);
+  })(t0);
+  const leave = music => {
+    if (el.classList.contains('is-out')) return;
+    xMotionPerm();
+    if (music) xMusicPlay();
+    el.classList.add('is-out', music ? 'is-needle' : 'is-quiet');
+    document.documentElement.classList.remove('xintro-open');
+    setTimeout(() => { snowStop(); el.parentNode && el.parentNode.removeChild(el); }, 1100);
+  };
+  $('.xintro__play', el).addEventListener('click', () => leave(true));
+  $('.xintro__quiet', el).addEventListener('click', () => leave(false));
+  el.addEventListener('keydown', e => { if (e.key === 'Escape') leave(false); });
+}
+function xIntroSnow(cv) {
+  const ctx = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2);
+  let W, H, raf = 0;
+  const size = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size();
+  const N = innerWidth < 700 ? 60 : 120;
+  const f = Array.from({ length: N }, () => ({ x: Math.random() * W, y: Math.random() * H, z: .3 + Math.random() * .7, ph: Math.random() * 6 }));
+  (function tick(t) {
+    raf = requestAnimationFrame(tick);
+    ctx.clearRect(0, 0, W, H);
+    for (const p of f) {
+      p.y += .35 + p.z * 1.1; p.x += Math.sin(t / 1300 + p.ph) * .35 * p.z;
+      if (p.y > H + 4) { p.y = -4; p.x = Math.random() * W; }
+      ctx.globalAlpha = .25 + p.z * .6;
+      ctx.beginPath(); ctx.arc(p.x, p.y, .6 + p.z * 2.1, 0, 7); ctx.fillStyle = '#fff'; ctx.fill();
+    }
+  })(0);
+  addEventListener('resize', size);
+  return () => { cancelAnimationFrame(raf); removeEventListener('resize', size); };
+}
+
+/* ---- tap Santa and he falls off the string, lands head first in the snow, and is lowered back ---- */
+function xFallSound(kind) {
+  if (!XM.on && !(typeof Sound !== 'undefined' && Sound.enabled)) return;
+  const ctx = xAudioCtx(); if (!ctx) return;
+  const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+  o.connect(g); g.connect(ctx.destination);
+  if (kind === 'whistle') {
+    o.type = 'sine'; o.frequency.setValueAtTime(1500, t); o.frequency.exponentialRampToValueAtTime(320, t + 1);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.06, t + .05); g.gain.exponentialRampToValueAtTime(.0001, t + 1);
+    o.start(t); o.stop(t + 1.05);
+  } else {
+    o.type = 'sine'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(45, t + .25);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.3, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .3);
+    o.start(t); o.stop(t + .32);
+  }
+}
+function xPuff(x, y, n = 18, colors = ['#fff', '#f4f1ff', '#e9eef8']) {
+  const box = document.createElement('div');
+  box.className = 'xpuff';
+  box.style.cssText = `left:${x}px;top:${y}px`;
+  document.body.appendChild(box);
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement('i'), a = Math.PI + Math.random() * Math.PI, v = 30 + Math.random() * 70, s = 3 + Math.random() * 6;
+    d.style.cssText = `width:${s}px;height:${s}px;background:${colors[i % colors.length]}`;
+    box.appendChild(d);
+    d.animate([{ transform: 'translate(-50%,-50%)', opacity: 1 },
+      { transform: `translate(calc(-50% + ${Math.cos(a) * v}px), calc(-50% + ${Math.sin(a) * v * .8}px))`, opacity: 0 }],
+      { duration: 700 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
+  }
+  setTimeout(() => box.parentNode && box.parentNode.removeChild(box), 1300);
+}
+function initSantaFall() {
+  const s = $('.xsanta');
+  if (!s || s.dataset.fall) return;
+  s.dataset.fall = '1';
+  let busy = false;
+  s.addEventListener('click', e => {
+    e.stopPropagation();
+    if (busy || xOff()) return;
+    busy = true;
+    const r = s.getBoundingClientRect();
+    const drop = innerHeight - r.bottom + r.height * .22;
+    const dir = r.left + r.width / 2 > innerWidth / 2 ? -1 : 1, dx = dir * Math.min(70, innerWidth * .08);
+    $$('.xlights--hdr .xbulb').forEach(b => {
+      const br = b.getBoundingClientRect();
+      if (Math.abs(br.left - (r.left + r.width / 2)) < 260 && !b.classList.contains('is-swing')) {
+        b.classList.add('is-swing');
+        b.addEventListener('animationend', () => b.classList.remove('is-swing'), { once: true });
+      }
+    });
+    xFallSound('whistle');
+    const fall = s.animate([
+      { transform: 'translate(0,0) rotate(0deg)' },
+      { transform: `translate(${-dx * .15}px,-18px) rotate(${-dir * 10}deg)`, offset: .14, easing: 'cubic-bezier(.5,0,1,.5)' },
+      { transform: `translate(${dx}px,${drop}px) rotate(${dir * 170}deg)`, offset: .82, easing: 'ease-out' },
+      { transform: `translate(${dx}px,${drop - 22}px) rotate(${dir * 178}deg)`, offset: .9, easing: 'ease-in' },
+      { transform: `translate(${dx}px,${drop}px) rotate(${dir * 180}deg)` },
+    ], { duration: 1500, fill: 'forwards' });
+    setTimeout(() => {
+      xFallSound('thud');
+      const lx = r.left + r.width / 2 + dx;
+      xPuff(lx, innerHeight - 10, 26);
+    }, 1230);
+    fall.onfinish = () => {
+      const out = s.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, delay: 1500, fill: 'forwards' });
+      out.onfinish = () => {
+        fall.cancel(); out.cancel();
+        const back = s.animate([
+          { transform: 'translateY(-130%)', opacity: 1 },
+          { transform: 'translateY(8%)', offset: .7 },
+          { transform: 'translateY(-3%)', offset: .85 },
+          { transform: 'translateY(0)' },
+        ], { duration: 1300, delay: 1600, easing: 'ease-out', fill: 'backwards' });
+        back.onfinish = () => { busy = false; };
+      };
+    };
+  });
+}
+
+/* ---- gold sparkles when something goes in the cart ---- */
+function initXmasSparkle() {
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-add]');
+    if (!b || xOff() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = b.getBoundingClientRect();
+    xPuff(r.left + r.width / 2, r.top + r.height / 2, 22, ['#ffd58a', '#fff2cf', '#ff5a4e', '#56d68f', '#ffffff']);
+  }, true);
 }
 
 function initChristmasMotion() {
@@ -5675,6 +5999,8 @@ function initChristmasMotion() {
   });
   preference.addEventListener('change', update);
   initLights();
+  initXmasMusic();
+  initXmasSparkle();
   update();
   const start = () => setTimeout(() => { ready = true; update(); initXmasToys(); }, 400);
   if (document.readyState === 'complete') start(); else addEventListener('load', start);
