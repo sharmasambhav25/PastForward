@@ -525,8 +525,8 @@ function ctaShop(label, href, alt = '', o = {}) {
 /* ---------- chrome ---------- */
 /* String lights, after the classic pure-CSS Christmas lights (a wire of glass bulbs that flash in turn).
    Markup is an empty holder; initLights() hangs the bulbs along swags sized to the holder's width. */
-function christmasLights(cls = '') {
-  return `<div class="xlights ${cls}" aria-hidden="true"><svg class="xlights__wire" preserveAspectRatio="none"><path/></svg></div>`;
+function christmasLights(cls = '', extra = '') {
+  return `<div class="xlights ${cls}" aria-hidden="true"><svg class="xlights__wire" preserveAspectRatio="none"><path/></svg>${extra}</div>`;
 }
 function chromeHTML() {
   return `
@@ -540,6 +540,7 @@ function chromeHTML() {
       <feComposite in="rough" in2="holes" operator="in"/>
     </filter></defs></svg>
   <div id="xsnow" aria-hidden="true"></div>
+  <div class="xsleigh" aria-hidden="true"><canvas></canvas></div>
   <header class="hdr" id="hdr"><div class="christmas-ribbon">${saleRibbon()}
     <button class="christmas-motion" type="button" aria-label="Pause Christmas animations" title="Pause Christmas animations"></button>
   </div><div class="wrap hdr__in">
@@ -558,7 +559,7 @@ function chromeHTML() {
     </div>
     <div class="hdr__prog" id="hdrprog"></div>
   </div>
-    ${christmasLights('xlights--hdr')}
+    ${christmasLights('xlights--hdr', '<div class="xsanta"><canvas></canvas></div>')}
   </header>
 
   <div class="mega mega--posters" id="megaposters">
@@ -632,6 +633,18 @@ function chromeHTML() {
   <canvas id="grain" aria-hidden="true"></canvas><div id="vignette" aria-hidden="true"></div>
   <div id="field" aria-hidden="true"></div>
   <div id="corners" aria-hidden="false">
+  </div>
+  <div class="xgiftzone">
+    <canvas class="xdrift" aria-hidden="true"></canvas>
+    <button class="xgift" type="button" aria-expanded="false" aria-label="Open a Christmas present: a record picked for you" title="Open me"><canvas></canvas></button>
+    <div class="xpick" role="dialog" aria-label="Your Christmas pick" hidden>
+      <button class="xpick__x" type="button" aria-label="Close">&times;</button>
+      <p class="xpick__eyebrow">Your Christmas pick</p>
+      <div class="xpick__row"><div class="xpick__rec"></div>
+        <div><p class="xpick__album"></p><p class="xpick__artist"></p><p class="xpick__price num"></p></div></div>
+      <div class="xpick__btns"><button class="xpick__add" type="button">Add to cart</button><a class="xpick__see" href="/vinyl">See it</a></div>
+      <button class="xpick__again" type="button">Open another</button>
+    </div>
   </div>
   <a class="wallfab" href="/make-your-wall" aria-label="Build your wall: plan a record wall to scale"><img src="${photo('build-your-wall-btn')}" width="240" height="231" alt="" decoding="async"></a>
   ${SITE.whatsapp ? `<a class="wafab" href="${waLink('Hi PastForward, I have a question: ')}" target="_blank" rel="noopener" aria-label="Questions? Message us on WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5.1 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg></a>` : ''}`;

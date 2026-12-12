@@ -544,8 +544,8 @@ function ctaShop(label, href, alt = '', o = {}) {
 /* ---------- chrome ---------- */
 /* String lights, after the classic pure-CSS Christmas lights (a wire of glass bulbs that flash in turn).
    Markup is an empty holder; initLights() hangs the bulbs along swags sized to the holder's width. */
-function christmasLights(cls = '') {
-  return `<div class="xlights ${cls}" aria-hidden="true"><svg class="xlights__wire" preserveAspectRatio="none"><path/></svg></div>`;
+function christmasLights(cls = '', extra = '') {
+  return `<div class="xlights ${cls}" aria-hidden="true"><svg class="xlights__wire" preserveAspectRatio="none"><path/></svg>${extra}</div>`;
 }
 function chromeHTML() {
   return `
@@ -559,6 +559,7 @@ function chromeHTML() {
       <feComposite in="rough" in2="holes" operator="in"/>
     </filter></defs></svg>
   <div id="xsnow" aria-hidden="true"></div>
+  <div class="xsleigh" aria-hidden="true"><canvas></canvas></div>
   <header class="hdr" id="hdr"><div class="christmas-ribbon">${saleRibbon()}
     <button class="christmas-motion" type="button" aria-label="Pause Christmas animations" title="Pause Christmas animations"></button>
   </div><div class="wrap hdr__in">
@@ -577,7 +578,7 @@ function chromeHTML() {
     </div>
     <div class="hdr__prog" id="hdrprog"></div>
   </div>
-    ${christmasLights('xlights--hdr')}
+    ${christmasLights('xlights--hdr', '<div class="xsanta"><canvas></canvas></div>')}
   </header>
 
   <div class="mega mega--posters" id="megaposters">
@@ -651,6 +652,18 @@ function chromeHTML() {
   <canvas id="grain" aria-hidden="true"></canvas><div id="vignette" aria-hidden="true"></div>
   <div id="field" aria-hidden="true"></div>
   <div id="corners" aria-hidden="false">
+  </div>
+  <div class="xgiftzone">
+    <canvas class="xdrift" aria-hidden="true"></canvas>
+    <button class="xgift" type="button" aria-expanded="false" aria-label="Open a Christmas present: a record picked for you" title="Open me"><canvas></canvas></button>
+    <div class="xpick" role="dialog" aria-label="Your Christmas pick" hidden>
+      <button class="xpick__x" type="button" aria-label="Close">&times;</button>
+      <p class="xpick__eyebrow">Your Christmas pick</p>
+      <div class="xpick__row"><div class="xpick__rec"></div>
+        <div><p class="xpick__album"></p><p class="xpick__artist"></p><p class="xpick__price num"></p></div></div>
+      <div class="xpick__btns"><button class="xpick__add" type="button">Add to cart</button><a class="xpick__see" href="/vinyl">See it</a></div>
+      <button class="xpick__again" type="button">Open another</button>
+    </div>
   </div>
   <a class="wallfab" href="/make-your-wall" aria-label="Build your wall: plan a record wall to scale"><img src="${photo('build-your-wall-btn')}" width="240" height="231" alt="" decoding="async"></a>
   ${SITE.whatsapp ? `<a class="wafab" href="${waLink('Hi PastForward, I have a question: ')}" target="_blank" rel="noopener" aria-label="Questions? Message us on WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5.1 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg></a>` : ''}`;
@@ -5390,6 +5403,8 @@ function hangLights(el) {
   const svg = $('svg', el);
   svg.setAttribute('viewBox', `0 0 ${w} ${top + sag * 2}`);
   $('path', svg).setAttribute('d', d);
+  const santa = $('.xsanta', el);
+  if (santa) santa.style.left = `${Math.round(n * .84) * sw}px`;
   const per = w < 600 ? 2 : 3;
   let k = 0;
   for (let i = 0; i < n; i++) for (let j = 1; j <= per; j++) {
@@ -5454,6 +5469,189 @@ function initSnow() {
   });
   return xSnow;
 }
+/* ---------- Christmas toys ----------
+   Animations are free LottieFiles animations (Lottie Simple License), played with LottieFiles' dotlottie-web:
+   Santa's sleigh and reindeer crossing the top of the screen, Santa swinging on a bauble from the lights,
+   and a present that bursts open into a record pick. The snowdrift in the corner fills with real
+   falling flakes; a cursor (or a tap) through it blows the snow away. */
+const XLOTTIE = {
+  sleigh: 'https://assets-v2.lottiefiles.com/a/4c1de192-1167-11ee-8aab-87b96e16ee82/aIB3OZXv7p.lottie',
+  gift:   'https://assets-v2.lottiefiles.com/a/6034265a-1176-11ee-bc6b-573e40a2c785/pYEaeoUuiE.lottie',
+  santa:  'https://assets-v2.lottiefiles.com/a/3074fcce-1175-11ee-911c-cb732b2ddd5e/w11IZXdm4f.lottie',
+};
+const XT = { on: false, sleigh: null, santa: null, gift: null, timer: 0, flying: null, drift: null };
+const xOff = () => document.documentElement.classList.contains('christmas-paused');
+
+function loadDotLottie() {
+  return import('https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-web@0.82.1/+esm').then(m => m.DotLottie).catch(() => null);
+}
+function initXmasToys() {
+  if (XT.on || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  XT.on = true;
+  initDrift();
+  loadDotLottie().then(DotLottie => {
+    if (!DotLottie) return;
+    const make = (sel, src, o = {}) => {
+      const c = $(sel);
+      return c ? new DotLottie({ canvas: c, src, autoplay: false, loop: true, renderConfig: { autoResize: true }, ...o }) : null;
+    };
+    XT.sleigh = make('.xsleigh canvas', XLOTTIE.sleigh);
+    XT.santa = make('.xsanta canvas', XLOTTIE.santa);
+    XT.gift = make('.xgift canvas', XLOTTIE.gift, { loop: false });
+    if (XT.santa) XT.santa.addEventListener('load', () => { $('.xsanta').classList.add('is-on'); xToysSync(); });
+    if (XT.gift) XT.gift.addEventListener('load', () => { XT.gift.setFrame(0); $('.xgift').classList.add('is-on'); });
+    initGift();
+    XT.timer = setTimeout(flySleigh, 2500);
+  });
+}
+/* the sleigh crosses the top of the screen, rising a little, every half minute */
+function flySleigh() {
+  clearTimeout(XT.timer);
+  XT.timer = setTimeout(flySleigh, 30000);
+  const el = $('.xsleigh');
+  if (!el || !XT.sleigh || xOff() || document.hidden || XT.flying) return;
+  const w = el.offsetWidth, phone = innerWidth < 700;
+  el.classList.add('is-on');
+  XT.sleigh.play();
+  XT.flying = el.animate([
+    { transform: `translate3d(${-w}px, 40px, 0)` },
+    { transform: `translate3d(${innerWidth * .5 - w / 2}px, 4px, 0)`, offset: .5 },
+    { transform: `translate3d(${innerWidth + 20}px, -26px, 0)` },
+  ], { duration: phone ? 7500 : 12000, easing: 'linear' });
+  XT.flying.onfinish = XT.flying.oncancel = () => { el.classList.remove('is-on'); XT.sleigh.pause(); XT.flying = null; };
+}
+/* pause and play with the ribbon's button */
+function xToysSync() {
+  if (!XT.on) return;
+  const off = xOff();
+  if (XT.santa) off ? XT.santa.pause() : XT.santa.play();
+  if (off && XT.flying) XT.flying.cancel();
+  if (!off && !XT.flying) { clearTimeout(XT.timer); XT.timer = setTimeout(flySleigh, 1500); }
+}
+
+/* ---- the present: tap it, it bursts open, and out comes a record pick ---- */
+function initGift() {
+  const btn = $('.xgift'), card = $('.xpick');
+  if (!btn || !card) return;
+  let last = '';
+  const pick = () => {
+    const pool = withVinyl.filter(p => p.featured && p.slug !== last);
+    const p = (pool.length ? pool : withVinyl)[Math.floor(Math.random() * (pool.length || withVinyl.length))];
+    last = p.slug;
+    const v = p.variants.find(x => x.format === 'vinyl');
+    $('.xpick__rec', card).innerHTML = recordHTML(p, { size: 96 });
+    $('.xpick__album', card).innerHTML = albumOf(p);
+    $('.xpick__artist', card).textContent = p.artist;
+    $('.xpick__price', card).innerHTML = priceHTML('vinyl', v.price);
+    $('.xpick__see', card).href = `/product/${p.slug}?format=vinyl`;
+    const add = $('.xpick__add', card);
+    add.dataset.add = `${p.slug}|vinyl`;
+    add.setAttribute('aria-label', `Add ${albumText(p)} to cart, ${money(v.price)}`);
+  };
+  const open = () => {
+    try { Sound.tick(); } catch {}
+    pick();
+    if (XT.gift && !xOff()) {
+      XT.gift.setFrame(0); XT.gift.play();
+      setTimeout(() => card.hidden = false, 650);
+    } else card.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+  };
+  const close = () => {
+    card.hidden = true; btn.setAttribute('aria-expanded', 'false');
+    if (XT.gift) { XT.gift.stop(); XT.gift.setFrame(0); }
+  };
+  btn.addEventListener('click', () => card.hidden ? open() : close());
+  $('.xpick__x', card).addEventListener('click', close);
+  $('.xpick__again', card).addEventListener('click', () => { pick(); if (XT.gift && !xOff()) { XT.gift.setFrame(0); XT.gift.play(); } });
+  $('.xpick__add', card).addEventListener('click', () => setTimeout(close, 300));
+  $('.xpick__see', card).addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !card.hidden) close(); });
+}
+
+/* ---- the snowdrift: flakes fall into the corner and pile up; a cursor ploughs through it ---- */
+function initDrift() {
+  const cv = $('.xdrift');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const W = 280, H = 190, MAX = 96, dpr = Math.min(devicePixelRatio || 1, 2);
+  cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
+  const cap = x => MAX * Math.pow(1 - x / W, 1.35) + 3;                        // deepest in the corner
+  const h = Float32Array.from({ length: W }, (_, x) => cap(x) * .5);
+  const flakes = [], puffs = [];
+  let raf = 0, lastT = 0;
+  const spawn = () => flakes.push({ x: Math.random() * W * .95, y: -4, v: 18 + Math.random() * 22, r: .9 + Math.random() * 1.5, ph: Math.random() * 6 });
+  function land(x) {
+    const c = Math.round(x);
+    for (let i = -6; i <= 6; i++) {
+      const j = c + i; if (j < 0 || j >= W) continue;
+      h[j] = Math.min(cap(j), h[j] + 1.6 * Math.exp(-(i * i) / 12));
+    }
+  }
+  function settle() {                                                          // snow slides off steep steps
+    for (let i = 0; i < W - 1; i++) {
+      const d = h[i] - h[i + 1];
+      if (Math.abs(d) > 1.6) { const m = d * .25; h[i] -= m; h[i + 1] += m; }
+    }
+  }
+  function plough(px, py, strength = 1) {                                      // a cursor or tap blows snow away
+    for (let i = -18; i <= 18; i++) {
+      const j = Math.round(px) + i; if (j < 0 || j >= W) continue;
+      if (H - py > h[j] + 14) continue;
+      const take = Math.min(h[j] - 2, 3.2 * strength * Math.exp(-(i * i) / 90));
+      if (take <= 0) continue;
+      h[j] -= take;
+      if (Math.random() < .5) puffs.push({ x: j, y: H - h[j], vx: (i >= 0 ? 1 : -1) * (20 + Math.random() * 60), vy: -(40 + Math.random() * 70), life: 1, r: .8 + Math.random() * 1.8 });
+    }
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.beginPath(); ctx.moveTo(0, H);
+    for (let x = 0; x < W; x += 2) ctx.lineTo(x, H - h[x]);
+    ctx.lineTo(W, H); ctx.closePath();
+    const top = H - MAX - 4;
+    const g = ctx.createLinearGradient(0, top, 0, H);
+    g.addColorStop(0, '#ffffff'); g.addColorStop(.55, '#eef2fa'); g.addColorStop(1, '#c9d3e6');
+    ctx.save(); ctx.shadowColor = 'rgba(180,200,255,.35)'; ctx.shadowBlur = 14; ctx.fillStyle = g; ctx.fill(); ctx.restore();
+    ctx.beginPath();                                                           // a lit crust along the top
+    for (let x = 0; x < W; x += 2) x ? ctx.lineTo(x, H - h[x] + .6) : ctx.moveTo(x, H - h[x] + .6);
+    ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.9)';
+    for (const f of flakes) { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill(); }
+    for (const p of puffs) { ctx.globalAlpha = Math.max(0, p.life); ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  }
+  function tick(t) {
+    raf = requestAnimationFrame(tick);
+    const dt = Math.min(.05, (t - (lastT || t)) / 1000); lastT = t;
+    if (xOff() || document.hidden) return;
+    if (flakes.length < 40 && Math.random() < .7) spawn();
+    for (let i = flakes.length - 1; i >= 0; i--) {
+      const f = flakes[i];
+      f.y += f.v * dt; f.x += Math.sin(t / 700 + f.ph) * 8 * dt;
+      const c = Math.max(0, Math.min(W - 1, Math.round(f.x)));
+      if (f.y >= H - h[c]) { land(f.x); flakes.splice(i, 1); }
+    }
+    for (let i = puffs.length - 1; i >= 0; i--) {
+      const p = puffs[i]; p.vy += 160 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt * 1.2;
+      if (p.life <= 0 || p.y > H) puffs.splice(i, 1);
+    }
+    settle(); draw();
+  }
+  const local = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, r]; };
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const [x, y, r] = local(e);
+    if (x >= 0 && x <= r.width && y >= 0 && y <= r.height) plough(x, y, 1);
+  }, { passive: true });
+  document.addEventListener('pointerdown', e => {
+    const [x, y, r] = local(e);
+    if (x >= 0 && x <= r.width && y >= r.height - 90 && y <= r.height) plough(x, y, 3);
+  }, { passive: true });
+  XT.drift = { stop: () => cancelAnimationFrame(raf) };
+  draw(); raf = requestAnimationFrame(tick);
+}
+
 function initChristmasMotion() {
   const toggle = $('.christmas-motion');
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
@@ -5466,6 +5664,7 @@ function initChristmasMotion() {
     toggle.title = paused ? 'Play Christmas animations' : 'Pause Christmas animations';
     toggle.setAttribute('aria-label', toggle.title);
     if (!ready) return;
+    xToysSync();
     if (off) { if (xSnow) xSnow.then(c => c && c.pause()); }
     else initSnow().then(c => c && c.play());
   }
@@ -5477,7 +5676,7 @@ function initChristmasMotion() {
   preference.addEventListener('change', update);
   initLights();
   update();
-  const start = () => setTimeout(() => { ready = true; update(); }, 400);
+  const start = () => setTimeout(() => { ready = true; update(); initXmasToys(); }, 400);
   if (document.readyState === 'complete') start(); else addEventListener('load', start);
 }
 function initChrome() {

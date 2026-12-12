@@ -3635,3 +3635,43 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
 .xlights--hdr{transition:opacity .35s,transform .35s}
 .xl-low .xlights--hdr{opacity:0;transform:translateY(-10px)}
 .xl-low .xlights--hdr .xbulb{pointer-events:none}
+
+/* ---- Christmas toys: sleigh flyover, Santa on a bauble, the present in a snowdrift ---- */
+.xsleigh{position:fixed;left:0;top:calc(var(--nav-h) + var(--bar-h, 0px) + 40px);z-index:13;width:clamp(190px,22vw,330px);aspect-ratio:4/3;pointer-events:none;opacity:0;transform:translate3d(-110%,0,0);filter:drop-shadow(0 0 12px rgba(255,214,150,.25))}
+.xsleigh.is-on{opacity:1}
+.xsleigh canvas,.xsanta canvas,.xgift canvas{width:100%;height:100%;display:block}
+.xsanta{position:absolute;top:-10px;width:clamp(120px,12vw,180px);aspect-ratio:1;margin-left:calc(clamp(120px,12vw,180px) / -2);pointer-events:none;opacity:0;transition:opacity .6s}
+.xsanta.is-on{opacity:1}
+.xgiftzone{position:fixed;left:0;bottom:env(safe-area-inset-bottom,0px);z-index:174;width:280px;height:190px;pointer-events:none}
+.xdrift{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.xgift{position:absolute;left:calc(6px + env(safe-area-inset-left,0px));bottom:4px;width:128px;height:128px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;opacity:0;transition:opacity .5s,transform .25s;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.xgift.is-on{opacity:1}
+.xgift:hover{transform:translateY(-3px) rotate(-3deg)}
+.xgift:focus-visible{outline:2px solid #ffd58a;outline-offset:4px;border-radius:12px}
+@media(prefers-reduced-motion:no-preference){html:not(.christmas-paused) .xgift.is-on[aria-expanded="false"]{animation:xnudge 5s ease-in-out 3s infinite}}
+@keyframes xnudge{0%,86%,100%{transform:none}89%{transform:rotate(-7deg)}92%{transform:rotate(6deg)}95%{transform:rotate(-3deg)}}
+.xpick{position:absolute;left:calc(14px + env(safe-area-inset-left,0px));bottom:130px;width:min(300px,calc(100vw - 28px));padding:18px 18px 14px;border-radius:16px;pointer-events:auto;
+  background:linear-gradient(160deg,#2b1016,#170b0e 60%);border:1px solid #c89b60;color:var(--cream,#f3efe8);box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 4px rgba(118,35,56,.35);animation:xpop .35s cubic-bezier(.2,1.4,.4,1)}
+.xpick[hidden]{display:none}
+@keyframes xpop{from{transform:translateY(14px) scale(.92);opacity:0}}
+.xpick__x{position:absolute;top:6px;right:8px;width:30px;height:30px;border:0;background:none;color:inherit;font-size:22px;line-height:1;cursor:pointer;opacity:.7}
+.xpick__eyebrow{margin:0 0 12px;font:700 11px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:#f6dcae}
+.xpick__row{display:flex;gap:14px;align-items:center}
+.xpick__rec{flex:0 0 96px;width:96px;height:96px}
+.xpick__album{margin:0;font-family:var(--display);font-size:1.25rem;line-height:1.15}
+.xpick__artist{margin:4px 0 6px;color:var(--muted,#b9b2a8);font-size:.88rem}
+.xpick__price{margin:0}
+.xpick__btns{display:flex;gap:8px;margin-top:14px}
+.xpick__add,.xpick__see{flex:1;display:grid;place-items:center;height:40px;border-radius:999px;font:700 12px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.xpick__add{border:0;background:#f3efe8;color:#1a0d10}
+.xpick__see{border:1px solid rgba(243,239,232,.4);color:inherit}
+.xpick__again{display:block;margin:10px auto 0;border:0;background:none;color:#f6dcae;font:600 12px/1.4 var(--ui);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:600px){
+  .xgiftzone{width:200px;height:140px}
+  .xgift{width:96px;height:96px;left:2px;bottom:2px}
+  .xpick{bottom:96px}
+  body.has-cratebar .xgiftzone,body:has(.buybar.is-on) .xgiftzone{display:none}
+}
+body.on-makewall .xgiftzone{display:none}
+@media(prefers-reduced-motion:reduce){.xsleigh,.xsanta,.xdrift{display:none}.xgift{opacity:0;pointer-events:none}}
+@media print{.xgiftzone,.xsleigh{display:none}}
