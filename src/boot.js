@@ -4,7 +4,7 @@
 /* ---------- Christmas: string lights and snowfall ----------
    Lights follow the classic pure-CSS Christmas lights (glass bulbs on a wire, flashing in turn);
    brushing a bulb sets it swinging and tapping one switches it off and on.
-   Snow is tsParticles' snow preset, loaded after the page is idle. */
+   Snow falls at three depths: far flakes small and sharp, near ones large and out of focus. */
 const XMAS_COLORS = ['#ffcf6b', '#ff5a4e', '#56d68f', '#5cb8ff', '#fff2cf'];
 function hangLights(el) {
   const w = el.clientWidth;
@@ -29,12 +29,16 @@ function hangLights(el) {
     const slope = (2 * (1 - 2 * t) * sag * 2) / sw;
     const b = document.createElement('i');
     b.className = 'xbulb';
-    b.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--c:${XMAS_COLORS[k % XMAS_COLORS.length]};--r:${(Math.atan(slope) * 57.3).toFixed(1)}deg;--d:${((k * 5) % 7) * .37}s`;
+    b.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--c:${XMAS_COLORS[k % XMAS_COLORS.length]};--k:${k % XMAS_COLORS.length};--r:${(Math.atan(slope) * 57.3).toFixed(1)}deg;--d:${((k * 5) % 7) * .37}s`;
     b.innerHTML = '<b></b>';
     el.appendChild(b); k++;
   }
 }
 function initLights() {
+  if (window.__XMAS__) {
+    document.documentElement.classList.add('xreal');
+    document.documentElement.style.setProperty('--bulbs', `url(${window.__XMAS__.bulbs.url})`);
+  }
   const all = $$('.xlights');
   const hang = () => all.forEach(hangLights);
   hang(); addEventListener('resize', () => requestAnimationFrame(hang));
@@ -54,141 +58,124 @@ function initLights() {
   });
 }
 let xSnow = null;
+/* one canvas of snow with a lens on it: size, speed, softness and brightness all follow each flake's depth */
 function initSnow() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve(null);
   if (xSnow) return xSnow;
-  xSnow = new Promise(res => {
-    const s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/npm/@tsparticles/preset-snow@4.5.4/tsparticles.preset.snow.bundle.min.js';
-    s.async = true;
-    s.onerror = () => res(null);
-    s.onload = async () => {
-      try {
-        await loadSnowPreset(tsParticles);
-        const phone = innerWidth < 700;
-        const c = await tsParticles.load({ id: 'xsnow', options: {
-          preset: 'snow', fullScreen: { enable: false }, background: { color: 'transparent' },
-          detectRetina: true, fpsLimit: 60,
-          particles: {
-            number: { value: phone ? 36 : 70 },
-            paint: { fill: { enable: true, color: { value: ['#ffffff', '#fff8ea', '#f4f1ff'] } } },
-            opacity: { value: { min: .2, max: .75 } },
-            size: { value: { min: .8, max: phone ? 2.6 : 3.4 } },
-            move: { speed: { min: .5, max: 1.6 } },
-          },
-          interactivity: { detectsOn: 'window', events: { onHover: { enable: !phone, mode: 'repulse' } }, modes: { repulse: { distance: 90, speed: .6, duration: .5 } } },
-        } });
-        res(c);
-      } catch { res(null); }
-    };
-    document.head.appendChild(s);
+  const box = $('#xsnow'), cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+  cv.style.cssText = 'width:100%;height:100%;display:block';
+  box.appendChild(cv);
+  const phone = innerWidth < 700, dpr = Math.min(devicePixelRatio || 1, 2);
+  const sprite = soft => {                                                     // soft 0 = in focus, 1 = far out of it
+    const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 64;
+    const g = x.createRadialGradient(32, 32, 0, 32, 32, 31);
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.62 - soft * .5, 'rgba(252,253,255,.95)');
+    g.addColorStop(.82 - soft * .22, `rgba(236,243,255,${.42 - soft * .1})`); g.addColorStop(1, 'rgba(225,236,255,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 64, 64); return c;
+  };
+  const LOOK = [sprite(.35), sprite(0), sprite(1)];
+  let W = 0, H = 0, raf = 0, last = 0, mx = -999, my = -999;
+  const size = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener('resize', size);
+  const N = phone ? 44 : 90;
+  const flakes = Array.from({ length: N }, (_, i) => {
+    const near = i < N * .09, mid = !near && i < N * .5, u = Math.random();
+    return { k: near ? 2 : mid ? 1 : 0, r: near ? 7 + u * (phone ? 6 : 10) : mid ? 1.5 + u * 1.5 : .8 + u * .7, a: near ? .13 + u * .1 : mid ? .6 + u * .35 : .3 + u * .3,
+      v: near ? 85 + u * 50 : mid ? 38 + u * 24 : 16 + u * 14, x: Math.random() * W, y: Math.random() * H, ph: Math.random() * 7, vx: 0 };
   });
-  return xSnow;
+  if (!phone) document.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  const tick = t => {
+    raf = requestAnimationFrame(tick);
+    const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+    ctx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      const dx = f.x - mx, dy = f.y - my, d = Math.hypot(dx, dy);
+      if (d < 90) f.vx += (dx / (d || 1)) * (90 - d) * 6 * dt;                  // they part around the cursor
+      f.vx *= Math.pow(.2, dt);
+      f.y += f.v * dt; f.x += (Math.sin(t / 1100 + f.ph) * f.v * .28 + f.vx + (typeof XTILT !== 'undefined' ? XTILT.g * f.v : 0)) * dt;
+      if (f.y > H + f.r) { f.y = -f.r * 2; f.x = Math.random() * W; }
+      if (f.x > W + 20) f.x = -18; else if (f.x < -20) f.x = W + 18;
+      ctx.globalAlpha = f.a; ctx.drawImage(LOOK[f.k], f.x - f.r, f.y - f.r, f.r * 2, f.r * 2);
+    }
+  };
+  const api = { play() { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } }, pause() { cancelAnimationFrame(raf); raf = 0; } };
+  return (xSnow = Promise.resolve(api));
 }
 /* ---------- Christmas toys ----------
-   Animations are free LottieFiles animations (Lottie Simple License), played with LottieFiles' dotlottie-web:
-   Santa's sleigh and reindeer crossing the top of the screen, Santa swinging on a bauble from the lights,
-   and a present that bursts open into a record pick. The snowdrift in the corner fills with real
-   falling flakes; a cursor (or a tap) through it blows the snow away. */
-const XLOTTIE = {
-  sleigh: 'https://assets-v2.lottiefiles.com/a/4c1de192-1167-11ee-8aab-87b96e16ee82/aIB3OZXv7p.lottie',
-  gift:   'https://assets-v2.lottiefiles.com/a/6034265a-1176-11ee-bc6b-573e40a2c785/pYEaeoUuiE.lottie',
-  dozer:  'https://assets-v2.lottiefiles.com/a/4717a4ea-0269-11f0-a7b0-6f47c674c7d8/pKhno7Gswe.lottie',
-  santa:  'https://assets-v2.lottiefiles.com/a/3074fcce-1175-11ee-911c-cb732b2ddd5e/w11IZXdm4f.lottie',
-};
-const XT = { on: false, sleighNo: null, faller: null, ballRed: '', ballBlue: '', sleigh: null, santa: null, gift: null, timer: 0, flying: null, drift: null };
+   Santa's sleigh and reindeer, Santa on his bauble, the present, the bulldozer and the bulbs are our own 3D
+   models, rendered offline (tools/xmas3d: real fur and lacquer, area-light shadows, depth of field, bloom)
+   and played here as sprite sheets, so a phone only ever draws a picture. The snowdrift in the corner fills
+   with real falling flakes; a cursor (or a tap) through it blows the snow away. */
+const XS = window.__XMAS__ || null;                                            // { name: { url, n, cols, w, h } }
+const xSheets = {};
+function xSheet(name) {
+  if (!xSheets[name]) xSheets[name] = new Promise((res, rej) => {
+    const im = new Image(); im.decoding = 'async'; im.onerror = rej;
+    im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => res(im)); im.src = XS[name].url;
+  });
+  xSheets[name].catch(() => { delete xSheets[name]; });
+  return xSheets[name];
+}
+/* plays one sheet on one canvas. sway: the frames are a single swing, eased there and back */
+class XSprite {
+  constructor(canvas, name, { fps = 18, loop = true, sway = 0 } = {}) {
+    Object.assign(this, { canvas, fps, loop, sway, currentFrame: 0, dir: 1, raf: 0, clock: 0, shown: -1 });
+    this.ctx = canvas.getContext('2d'); this.ready = this.use(name);
+  }
+  use(name) { return xSheet(name).then(im => { this.im = im; this.m = XS[name]; this.canvas.width = this.m.w; this.canvas.height = this.m.h; this.shown = -1; this.draw(); }); }
+  draw() {
+    const m = this.m; if (!m) return;
+    const k = Math.max(0, Math.min(m.n - 1, Math.floor(this.currentFrame))); if (k === this.shown) return;
+    this.shown = k; this.ctx.clearRect(0, 0, m.w, m.h);
+    this.ctx.drawImage(this.im, k % m.cols * m.w, Math.floor(k / m.cols) * m.h, m.w, m.h, 0, 0, m.w, m.h);
+  }
+  setFrame(f) { this.currentFrame = f; this.draw(); }
+  setMode(mode) { this.dir = mode === 'reverse' ? -1 : 1; }
+  play() {
+    if (this.raf) return;
+    let last = 0;
+    const step = t => {
+      this.raf = requestAnimationFrame(step);
+      const dt = Math.min(.1, (t - (last || t)) / 1000); last = t;
+      if (!this.m) return;
+      const n = this.m.n;
+      if (this.sway) { this.clock += dt; this.currentFrame = (n - 1) * (.5 + .5 * Math.sin(this.clock / this.sway * Math.PI * 2)) + .5; }
+      else {
+        this.currentFrame += dt * this.fps * this.dir;
+        if (this.loop) this.currentFrame = ((this.currentFrame % n) + n) % n;
+        else if (this.currentFrame >= n - 1) { this.currentFrame = n - 1; this.pause(); }
+      }
+      this.draw();
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+  pause() { cancelAnimationFrame(this.raf); this.raf = 0; }
+}
+const XT = { on: false, sleighNo: null, faller: null, sleigh: null, santa: null, gift: null, timer: 0, flying: null, drift: null };
 const xOff = () => document.documentElement.classList.contains('christmas-paused');
 
-function loadDotLottie() {
-  return import('https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-web@0.82.1/+esm').then(m => m.DotLottie).catch(() => null);
-}
 function initXmasToys() {
-  if (XT.on || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (XT.on || !XS || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   XT.on = true;
   initDrift();
-  loadDotLottie().then(DotLottie => {
-    if (!DotLottie) return;
-    XT.DL = DotLottie;
-    const make = (sel, src, o = {}) => {
-      const c = $(sel);
-      return c ? new DotLottie({ canvas: c, src, autoplay: false, loop: true, renderConfig: { autoResize: true }, ...o }) : null;
-    };
-    XT.sleigh = make('.xsleigh__full', XLOTTIE.sleigh);
-    XT.santa = make('.xsanta canvas', XLOTTIE.santa);
-    XT.gift = make('.xgift canvas', XLOTTIE.gift, { loop: false });
-    XT.dozer = make('.xdozer canvas', XLOTTIE.dozer, { speed: .8 });
-    if (XT.santa) XT.santa.addEventListener('load', () => { $('.xsanta').classList.add('is-on'); xToysSync(); initBauble(); });
-    if (XT.gift) XT.gift.addEventListener('load', () => { XT.gift.setFrame(0); $('.xgift').classList.add('is-on'); });
-    initGift();
-    xVariants(DotLottie);
-    XT.timer = setTimeout(flySleigh, 2500);
-  });
-}
-/* The animations' own layers, edited in the browser: the sleigh without its Santa, Santa on his own
-   (so he can tumble out of it), and the bauble repainted red with a string of blinking lights. */
-const XJSON = {
-  sleigh: 'https://assets-v2.lottiefiles.com/a/4c1de192-1167-11ee-8aab-87b96e16ee82/hkW7wf8ywq.json',
-  santa: 'https://assets-v2.lottiefiles.com/a/3074fcce-1175-11ee-911c-cb732b2ddd5e/sTSPHXk1qL.json',
-};
-function xVariants(DotLottie) {
-  const clone = o => JSON.parse(JSON.stringify(o));
-  fetch(XJSON.sleigh).then(r => r.json()).then(sl => {
-    const without = clone(sl);
-    without.layers = without.layers.filter(l => l.nm !== 'santa');
-    const only = clone(sl), keep = new Set();
-    for (let l = only.layers.find(x => x.nm === 'santa'); l; l = only.layers.find(x => x.ind === l.parent)) keep.add(l.ind);
-    only.layers = only.layers.filter(l => keep.has(l.ind)).map(l => {
-      if (l.nm === 'santa' || l.ty === 3) return l;
-      const n = { ...l, ty: 3 }; delete n.shapes; return n;                     // his parents keep only their motion
-    });
-    const c1 = $('.xsleigh__no'), c2 = $('.xfaller canvas');
-    if (c1) XT.sleighNo = new DotLottie({ canvas: c1, data: JSON.stringify(without), autoplay: false, loop: true, renderConfig: { autoResize: true } });
-    if (c2) XT.faller = new DotLottie({ canvas: c2, data: JSON.stringify(only), autoplay: false, loop: true, renderConfig: { autoResize: true } });
-  }).catch(() => {});
-  fetch(XJSON.santa).then(r => r.json()).then(sa => {
-    XT.ballBlue = JSON.stringify(sa);
-    const red = clone(sa), ball = red.layers.find(l => l.nm === 'Layer 5 Outlines');
-    if (!ball) return;
-    ball.shapes.forEach((g, i) => {
-      const fl = (g.it || []).find(x => x.ty === 'fl');
-      if (fl) fl.c.k = i === ball.shapes.length - 1 ? [.69, .07, .13, 1] : [.8, .13, .18, 1];
-    });
-    const C = 82, R = 82, cols = [[1, .83, .35], [.55, .95, .6], [.5, .78, 1], [1, .97, .88], [1, .55, .6]];
-    const ease = { i: { x: [.5], y: [1] }, o: { x: [.5], y: [0] } };
-    const blink = (off, hi, lo) => {
-      const k = [];
-      for (let t = 0; t <= 160; t += 20) k.push({ t, s: [((t / 20 + off) % 2) ? lo : hi], ...(t < 160 ? ease : {}) });
-      k[k.length - 1].s = k[0].s;
-      return { a: 1, k };
-    };
-    const dot = (x, y, d, c, o) => ({ ty: 'gr', nm: 'light', it: [
-      { ty: 'el', d: 1, s: { a: 0, k: [d, d] }, p: { a: 0, k: [x, y] } },
-      { ty: 'fl', c: { a: 0, k: [...c, 1] }, o, r: 1 },
-      { ty: 'tr', p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 } }] });
-    const lights = [];
-    let n = 0;
-    [[-34, 9], [16, 12], [56, 8]].forEach(([dy, sag]) => {
-      const hw = Math.sqrt(R * R - dy * dy) - 12;
-      const wire = [];
-      for (let k = 0; k <= 6; k++) {
-        const u = -1 + k / 3, x = C + u * hw, y = C + dy + sag * (1 - u * u);
-        wire.push([x, y]);
-        if (k % 1 === 0) {
-          const c = cols[n % cols.length], off = n % 2;
-          lights.push(dot(x, y, 22, c, blink(off, 45, 6)));                    // the glow
-          lights.push(dot(x, y, 10, c, blink(off, 100, 45)));                  // the bulb
-          n++;
-        }
-      }
-      lights.push({ ty: 'gr', nm: 'wire', it: [
-        { ty: 'sh', ks: { a: 0, k: { c: false, v: wire, i: wire.map(() => [0, 0]), o: wire.map(() => [0, 0]) } } },
-        { ty: 'st', c: { a: 0, k: [.28, .1, .08, 1] }, o: { a: 0, k: 70 }, w: { a: 0, k: 2 }, lc: 2, lj: 2 },
-        { ty: 'tr', p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 } }] });
-    });
-    const shine = dot(C - 30, C - 36, 30, [1, 1, 1], { a: 0, k: 30 });          // a highlight on the glass
-    ball.shapes = [shine, ...lights.reverse(), ...ball.shapes];
-    XT.ballRed = JSON.stringify(red);
-  }).catch(() => {});
+  const small = innerWidth < 700 ? '-m' : '';
+  const make = (sel, name, o) => { const c = $(sel); return c ? new XSprite(c, name, o) : null; };
+  XT.gift = make('.xgift canvas', 'gift', { fps: 24, loop: false });
+  if (XT.gift) XT.gift.ready.then(() => $('.xgift').classList.add('is-on'), () => {});
+  initGift();
+  XT.santa = make('.xsanta canvas', 'blue', { sway: 5.2 });
+  if (XT.santa) XT.santa.ready.then(() => { $('.xsanta').classList.add('is-on'); xToysSync(); initBauble(); }, () => {});
+  const dz = make('.xdozer canvas', 'dozer', { fps: 16 });
+  if (dz) dz.ready.then(() => { XT.dozer = dz; }, () => {});
+  const sl = make('.xsleigh__full', 'flight' + small, { fps: 20 });
+  if (sl) sl.ready.then(() => {
+    XT.sleigh = sl; clearTimeout(XT.timer); XT.timer = setTimeout(flySleigh, 1200);
+    // what a tap on the sleigh needs: the same flight without him, and Santa tumbling
+    setTimeout(() => {
+      const no = make('.xsleigh__no', 'empty' + small, { fps: 20 }), fa = make('.xfaller canvas', 'fall', { fps: 14 });
+      if (no && fa) Promise.all([no.ready, fa.ready]).then(() => { XT.sleighNo = no; XT.faller = fa; if (XT.flying) { no.setFrame(sl.currentFrame); no.play(); } }, () => {});
+    }, 2500);
+  }, () => {});
 }
 /* the sleigh flies across the top of the screen, rising a little, every thirteen seconds */
 function flySleigh() {
@@ -220,20 +207,19 @@ function initSleighTap() {
     const r = el.getBoundingClientRect(), fr = XT.sleigh.currentFrame;
     XT.sleighNo.setFrame(fr);
     el.classList.add('is-empty');
-    f.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+    const ox = .21, oy = .54, fs = r.width * .343;                               // where Santa sits in the picture, and his size there
+    f.style.cssText = `left:${r.left + r.width * ox - fs / 2}px;top:${r.top + r.height * oy - fs / 2}px;width:${fs}px;height:${fs}px`;
     f.classList.add('is-on');
-    XT.faller.setFrame(fr); XT.faller.play();
+    XT.faller.setFrame(0); XT.faller.play();
     xFallSound('whistle');
-    const ox = .27, oy = .55;                                                  // where Santa sits in the artwork
-    f.style.transformOrigin = `${ox * 100}% ${oy * 100}%`;
     const sx = r.left + r.width * ox, sy = r.top + r.height * oy;
     const drop = innerHeight - 26 - sy, dx = Math.min(120, innerWidth * .1);
     const fall = f.animate([
       { transform: 'translate(0,0) rotate(0deg) scale(1)' },
-      { transform: `translate(${dx * .2}px,-30px) rotate(-20deg) scale(1.25)`, offset: .14, easing: 'cubic-bezier(.5,0,1,.5)' },
-      { transform: `translate(${dx}px,${drop}px) rotate(330deg) scale(1.9)`, offset: .85, easing: 'ease-out' },
-      { transform: `translate(${dx}px,${drop - 20}px) rotate(340deg) scale(1.9)`, offset: .92, easing: 'ease-in' },
-      { transform: `translate(${dx}px,${drop}px) rotate(360deg) scale(1.9)` },
+      { transform: `translate(${dx * .2}px,-30px) rotate(-20deg) scale(1.1)`, offset: .14, easing: 'cubic-bezier(.5,0,1,.5)' },
+      { transform: `translate(${dx}px,${drop}px) rotate(330deg) scale(1.3)`, offset: .85, easing: 'ease-out' },
+      { transform: `translate(${dx}px,${drop - 20}px) rotate(340deg) scale(1.3)`, offset: .92, easing: 'ease-in' },
+      { transform: `translate(${dx}px,${drop}px) rotate(360deg) scale(1.3)` },
     ], { duration: 1700, fill: 'forwards' });
     setTimeout(() => { xFallSound('thud'); xPuff(sx + dx, innerHeight - 12, 30); }, 1440);
     fall.onfinish = () => {
@@ -249,16 +235,14 @@ function initBauble() {
   if (!s || s.dataset.bauble) return;
   s.dataset.bauble = '1';
   let red = false, busy = false;
+  setTimeout(() => xSheet('red').catch(() => {}), 6000);                        // ready before he is tapped
   s.addEventListener('click', e => {
     e.stopPropagation();
     xMotionPerm();
-    if (busy || !XT.santa || !XT.ballRed) return;
+    if (busy || !XT.santa) return;
     busy = true;
     red = !red;
-    const fr = XT.santa.currentFrame;
-    const done = () => { try { XT.santa.setFrame(fr); if (!xOff()) XT.santa.play(); } catch {} busy = false; };
-    XT.santa.addEventListener('load', done, { once: true });
-    XT.santa.load({ data: red ? XT.ballRed : XT.ballBlue, loop: true, autoplay: false });
+    XT.santa.use(red ? 'red' : 'blue').catch(() => {}).then(() => { busy = false; });
     try { Sound.tick(); } catch {}
     const b = s.getBoundingClientRect();
     xPuff(b.left + b.width / 2, b.top + b.height * 1.15, 16, red ? ['#ffd58a', '#ff5a4e', '#56d68f', '#5cb8ff', '#fff'] : ['#bfe6f5', '#fff']);
@@ -266,7 +250,7 @@ function initBauble() {
   let lean = 0;
   const swayTick = () => {
     lean += (-XTILT.g * 32 - lean) * .12;
-    if (cv && Math.abs(lean) > .05) cv.style.rotate = `${lean.toFixed(2)}deg`;
+    if (cv && !xOff()) cv.style.rotate = `${(lean + 2.6 * Math.sin(performance.now() / 1150)).toFixed(2)}deg`;
     requestAnimationFrame(swayTick);
   };
   requestAnimationFrame(swayTick);
@@ -310,7 +294,7 @@ function initGift() {
   };
   const close = () => {
     card.hidden = true; btn.setAttribute('aria-expanded', 'false');
-    if (XT.gift) { XT.gift.stop(); XT.gift.setFrame(0); }
+    if (XT.gift) { XT.gift.pause(); XT.gift.setFrame(0); }
   };
   btn.addEventListener('click', () => { xMotionPerm(); card.hidden ? open() : close(); });
   $('.xpick__x', card).addEventListener('click', close);
@@ -396,18 +380,49 @@ function initDrift() {
       for (let q = 0; q < 2; q++) puffs.push({ x: j, y: H - h[j], vx: (Math.random() - .5) * 120, vy: -(90 + Math.random() * 160), life: 1.4, r: .8 + Math.random() * 2.2, back: take / 2 });
     }
   }
+  /* what makes it read as snow: a grain with lumps in it, blue shade on the faces turned from the light, and glints */
+  const grain = (() => {
+    const S = 256, c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = S;
+    const im = x.createImageData(S, S), n = new Float32Array(S * S);
+    for (const [cell, amp] of [[32, .5], [12, .3], [4, .22]]) {
+      const G = Math.ceil(S / cell), v = Float32Array.from({ length: G * G }, Math.random), at = (i, j) => v[(i % G) + (j % G) * G];
+      for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
+        const a = i / S * G, b = j / S * G, p = Math.floor(a), q = Math.floor(b), u = a - p, w = b - q, su = u * u * (3 - 2 * u), sw = w * w * (3 - 2 * w);
+        n[j * S + i] += amp * ((at(p, q) * (1 - su) + at(p + 1, q) * su) * (1 - sw) + (at(p, q + 1) * (1 - su) + at(p + 1, q + 1) * su) * sw);
+      }
+    }
+    for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {                   // light the lumps from the upper left
+      const s = (n[j * S + i] - n[((j + S - 2) % S) * S + (i + S - 2) % S]) * 3.2 + (Math.random() - .5) * .1, k = (j * S + i) * 4;
+      im.data[k] = s > 0 ? 255 : 92; im.data[k + 1] = s > 0 ? 255 : 116; im.data[k + 2] = s > 0 ? 255 : 176; im.data[k + 3] = Math.min(120, Math.abs(s) * 190);
+    }
+    x.putImageData(im, 0, 0); return ctx.createPattern(c, 'repeat');
+  })();
+  const fade = rgb => { const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 1; c.height = 48; const g = x.createLinearGradient(0, 0, 0, 48); g.addColorStop(0, `rgba(${rgb},1)`); g.addColorStop(1, `rgba(${rgb},0)`); x.fillStyle = g; x.fillRect(0, 0, 1, 48); return c; };
+  const SHADE = fade('84,108,172'), LIT = fade('255,252,244');
+  const glints = Array.from({ length: 70 }, () => ({ u: Math.random(), d: 2 + Math.random() * Math.random() * 40, ph: Math.random() * 7, s: .7 + Math.random() * 1.1 }));
   function draw() {
     ctx.clearRect(0, 0, W, H);
+    ctx.save();
     ctx.beginPath(); ctx.moveTo(0, H);
     for (let x = 0; x < W; x += 2) ctx.lineTo(x, H - h[x]);
     ctx.lineTo(W - 1, H - h[W - 1]); ctx.lineTo(W, H); ctx.closePath();
-    const top = H - MAX - 4;
-    const g = ctx.createLinearGradient(0, top, 0, H);
-    g.addColorStop(0, '#ffffff'); g.addColorStop(.55, '#eef2fa'); g.addColorStop(1, '#c9d3e6');
-    ctx.save(); ctx.shadowColor = 'rgba(180,200,255,.35)'; ctx.shadowBlur = 14; ctx.fillStyle = g; ctx.fill(); ctx.restore();
-    ctx.beginPath();                                                           // a lit crust along the top
-    for (let x = 0; x < W; x += 2) x ? ctx.lineTo(x, H - h[x] + .6) : ctx.moveTo(x, H - h[x] + .6);
-    ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 1.4; ctx.stroke();
+    const g = ctx.createLinearGradient(0, H - MAX - 4, 0, H);
+    g.addColorStop(0, '#fbfcff'); g.addColorStop(.5, '#edf1fa'); g.addColorStop(1, '#bcc8e2');
+    ctx.fillStyle = g; ctx.fill(); ctx.clip();
+    for (let x = 0; x < W; x += 4) {                                           // each face lit by its slope; the key light is upper left
+      const a = h[Math.max(0, x - 7)], b = h[Math.min(W - 1, x + 7)], s = (b - a) / 14, k = Math.min(.6, Math.abs(s) * .7);
+      if (k < .03) continue;
+      ctx.globalAlpha = s < 0 ? k : k * .9; ctx.drawImage(s < 0 ? SHADE : LIT, x, H - h[x] - 1, 4, Math.min(48, 10 + h[x] * .7));
+    }
+    ctx.globalAlpha = .6; ctx.fillStyle = grain; ctx.fillRect(0, H - MAX * 1.3, W, MAX * 1.3);
+    ctx.fillStyle = '#fff';
+    const now = performance.now() / 900;
+    for (const q of glints) {
+      const x = Math.floor(q.u * (W - 1)); if (h[x] < q.d + 2) continue;
+      const tw = Math.max(0, Math.sin(now + q.ph * 5)) ** 6; if (tw < .05) continue;
+      ctx.globalAlpha = tw; ctx.beginPath(); ctx.arc(x, H - h[x] + q.d, q.s, 0, 7); ctx.fill();
+    }
+    ctx.restore();
     ctx.fillStyle = 'rgba(255,255,255,.9)';
     for (const f of flakes) { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill(); }
     for (const p of puffs) { ctx.globalAlpha = Math.max(0, Math.min(1, p.life)); ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }

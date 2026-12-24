@@ -54,6 +54,7 @@ GitHub Pages publishes `docs/` a minute or two after the push. The checks need N
 | `src/boot.js` | Start-up: what loads first and what waits. |
 | `src/style.css` | All styling. |
 | `src/vinyl3d.js`, `vinylcrate.js`, `liquid.js`, `wallpaper.js`, `ripple.js` | The WebGL pieces. |
+| `xmas/`, `tools/xmas3d/` | The Christmas toys: sprite sheets, and the offline 3D studio that renders them (`render.py` serves it and collects frames, `pack.py` packs them). |
 | `brand/`, `photos/`, `fonts/`, `vendor/` | Brand marks, photography, self-hosted type, three.js. |
 | `notes/` | Internal working notes. Not published. |
 | `verify_site.js`, `verify.js` | The checks. |

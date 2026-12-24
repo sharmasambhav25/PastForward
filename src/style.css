@@ -3752,3 +3752,30 @@ body.on-makewall .xgiftzone{display:none}
 .xsleigh,.xfaller{width:clamp(340px,44vw,680px)}
 .xsleigh{top:calc(var(--nav-h) + var(--bar-h, 0px) - 10px)}
 @media(max-width:600px){.xsleigh,.xfaller{width:min(420px,108vw)}.xsleigh{top:calc(var(--nav-h) + var(--bar-h, 0px) + 10px)}}
+
+/* ---- the toys as rendered 3D objects (tools/xmas3d). Frame shapes come from xmas/sheets.json ---- */
+.xsleigh{aspect-ratio:832/429;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+.xfaller{aspect-ratio:1;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4))}
+/* Santa hangs from the wire by the bauble's own string, 57% across his picture */
+.xsanta canvas{left:50%;top:0;width:118%!important;height:auto!important;margin-left:-67.6%;transform-origin:57.3% 0;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))}
+.xsanta.is-on::after{left:6%;right:2%;top:30%;height:150%}
+/* the present: its frame leaves room for the lid and the record to fly out */
+.xgift canvas{position:absolute;width:152%;height:auto;left:3%;bottom:-3%;max-width:none;pointer-events:none}
+.xdozer{width:140px;aspect-ratio:290/231;bottom:-9px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
+/* glass bulbs: an unlit one, with its lit twin fading in and out over it */
+.xreal .xbulb{width:20px;height:40px;margin-left:-10px;margin-top:-4px}
+.xreal .xbulb::before{left:50%;top:58%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 62%,transparent),color-mix(in srgb,var(--c) 20%,transparent) 38%,transparent 70%);mix-blend-mode:screen;pointer-events:none}
+.xreal .xbulb b,.xreal .xbulb b::after{position:absolute;inset:0;width:100%;height:100%;border-radius:0;box-shadow:none;background:var(--bulbs) calc(var(--k) * 2 * 100% / 9) 0/1000% 100% no-repeat}
+.xreal .xbulb b::after{content:"";background-position-x:calc((var(--k) * 2 + 1) * 100% / 9)}
+.xreal .xbulb.is-off b{background:var(--bulbs) calc(var(--k) * 2 * 100% / 9) 0/1000% 100% no-repeat}
+.xreal .xbulb.is-off b::after,.xreal .xbulb.is-off::before{opacity:0;animation:none!important}
+@media(prefers-reduced-motion:no-preference){
+  html.xreal:not(.christmas-paused) .xbulb:not(.is-off) b{animation:none}
+  html.xreal:not(.christmas-paused) .xbulb:not(.is-off) b::after,html.xreal:not(.christmas-paused) .xbulb:not(.is-off)::before{animation:xlit 2.6s ease-in-out var(--d) infinite}
+}
+@keyframes xlit{0%,100%{opacity:1}45%{opacity:.22}}
+@media(max-width:600px){.xdozer{width:104px;bottom:-7px}.xsanta canvas{left:50%;width:118%!important;height:auto!important}.xsanta.is-on::after{top:30%;height:150%}
+  .xreal .xbulb{width:16px;height:32px;margin-left:-8px;margin-top:-3px}.xreal .xbulb::before{width:48px;height:48px;margin:-24px 0 0 -24px}}
+/* the card opens clear of the lid and the record */
+.xpick{bottom:206px}
+@media(max-width:600px){.xpick{bottom:156px}.xsanta{width:82px;margin-left:-41px}}
