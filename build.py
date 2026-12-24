@@ -781,7 +781,7 @@ def build_site():
     today = datetime.date.today().isoformat()
 
     # ---- start clean: everything the build owns under docs/
-    for sub in ('assets', 'fonts', 'img', 'photos', 'vendor', 'xmas', 'product', 'collections', 'policies', 'posters', 'artist'):
+    for sub in ('assets', 'fonts', 'img', 'photos', 'vendor', 'product', 'collections', 'policies', 'posters', 'artist'):
         d = os.path.join(DOCS, sub)
         if os.path.isdir(d):
             shutil.rmtree(d)
@@ -795,12 +795,6 @@ def build_site():
     for f in sorted(os.listdir(IMG)):
         if f.endswith('.webp'):
             shutil.copy2(os.path.join(IMG, f), os.path.join(DOCS, 'img', f))
-    # the Christmas toys: sprite sheets rendered by tools/xmas3d, addressed by content so a new render is picked up at once
-    xmas = {}
-    os.makedirs(os.path.join(DOCS, 'xmas'))
-    for k, m in json.loads(read(f'{ROOT}/xmas/sheets.json')).items():
-        shutil.copy2(f'{ROOT}/xmas/{k}.webp', os.path.join(DOCS, 'xmas', f'{k}.webp'))
-        xmas[k] = {**m, 'url': f"/xmas/{k}.webp?v={hashlib.sha1(read(f'{ROOT}/xmas/{k}.webp', 'rb')).hexdigest()[:8]}"}
     site_photos, photo_sets = {}, {}
     for k, path in PHOTO_FILES.items():
         shutil.copy2(path, os.path.join(DOCS, 'photos', k + '.webp'))
@@ -838,7 +832,7 @@ def build_site():
     ASSET_CSS = asset('app', 'css', font_css(False) + css)
     payload = js_payload(base='/img/', photos=site_photos, wordmark='/photos/wordmark.webp',
                          extra={'__CLEAN_URLS__': True, '__VINYL3D_URL__': gl_url, '__WORDMARK_SM__': '/photos/wordmark-900.webp',
-                                '__PHOTO_SETS__': photo_sets, '__XMAS__': xmas})
+                                '__PHOTO_SETS__': photo_sets})
     ASSET_JS = asset('app', 'js', payload + '\n' + APP_JS)
 
     pages = []   # (path, file, html, indexable)
