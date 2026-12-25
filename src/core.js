@@ -1317,26 +1317,35 @@ function submitForm(type, payload, via) {
     if (payload.whatsapp && !/^\+/.test(payload.whatsapp)) payload.whatsapp = '+91 ' + payload.whatsapp;
     const file = payload.refimg && payload.refimg.size ? payload.refimg : null;
     delete payload.refimg;
+    const stand = payload.stand && HOLDER ? SHOPIFY_CONFIG.variantIds[SITE.holder.sku] : '';   // the vinyl stand, if they said yes to it
+    delete payload.stand;
     /* pressing Pay again (back from checkout, or a double tap) must not add a second copy:
        the same request within the hour goes straight back to the checkout it already has */
     const sig = [fKey, payload.artist, payload.album, payload.track, payload.whatsapp, payload.ref, payload.notes, file ? file.name + file.size : ''].join('|');
     let last = null; try { last = JSON.parse(sessionStorage.getItem('pf_custom_sent') || 'null'); } catch (e) {}
-    if (SHOPIFY_CONFIG.storeDomain && variantId && last && last.sig === sig && Date.now() - last.t < 36e5) {
-      const tags = Track.params();
-      location.href = `https://${SHOPIFY_CONFIG.storeDomain}/checkout${tags ? '?' + tags : ''}`;
+    if (SHOPIFY_CONFIG.storeDomain && variantId && last && last.sig === sig && Date.now() - last.t < 36e5 && (file || !!last.stand === !!stand)) {
+      const tags = Track.params(), to = '/checkout' + (tags ? '?' + tags : ''), id = SHOPIFY_CONFIG.variantIds[(SITE.holder || {}).sku];
+      // same request, but they changed their mind about the stand: add or drop only that line
+      const path = !!last.stand === !!stand ? to
+        : `/cart/${stand ? 'add' : 'change'}?id=${id}&quantity=${stand ? 1 : 0}&return_to=${encodeURIComponent(to)}`;
+      try { sessionStorage.setItem('pf_custom_sent', JSON.stringify({ sig, t: last.t, stand: !!stand })); } catch (e) {}
+      location.href = `https://${SHOPIFY_CONFIG.storeDomain}${path}`;
       return Promise.resolve({ ok: true, redirected: true });
     }
-    try { sessionStorage.setItem('pf_custom_sent', JSON.stringify({ sig, t: Date.now() })); } catch (e) {}
+    try { sessionStorage.setItem('pf_custom_sent', JSON.stringify({ sig, t: Date.now(), stand: !!stand })); } catch (e) {}
     if (SHOPIFY_CONFIG.storeDomain && variantId && file) {
       /* with an image: post a real form to the store's cart so Shopify uploads the image and
          attaches it to the order line, then go straight on to checkout */
       const fm = document.createElement('form');
       fm.method = 'post'; fm.enctype = 'multipart/form-data'; fm.action = `https://${SHOPIFY_CONFIG.storeDomain}/cart/add`; fm.style.display = 'none';
       const add = (n, v) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = v; fm.appendChild(i); };
-      add('id', variantId); add('quantity', '1');
+      // two lines need Shopify's items[] names; the details and the image stay on the record's line
+      const name = k => stand ? `items[0][${k}]` : k, prop = k => stand ? `items[0][properties][${k}]` : `properties[${k}]`;
+      add(name('id'), variantId); add(name('quantity'), '1');
+      if (stand) { add('items[1][id]', stand); add('items[1][quantity]', '1'); }
       [['Artist', payload.artist], ['Album', payload.album], ['Track', payload.track], ['Name', payload.name], ['WhatsApp', payload.whatsapp], ['Email', payload.email], ['Reference link', payload.ref], ['Notes', payload.notes]]
-        .forEach(([k, v]) => { if (v) add(`properties[${k}]`, v); });
-      const fi = document.createElement('input'); fi.type = 'file'; fi.name = 'properties[Reference image]';
+        .forEach(([k, v]) => { if (v) add(prop(k), v); });
+      const fi = document.createElement('input'); fi.type = 'file'; fi.name = prop('Reference image');
       const dt = new DataTransfer(); dt.items.add(file); fi.files = dt.files; fm.appendChild(fi);
       const tags = Track.params();
       add('return_to', '/checkout' + (tags ? '?' + tags : ''));
@@ -1358,7 +1367,7 @@ function submitForm(type, payload, via) {
       if (payload.notes) params.set('attributes[Notes]', payload.notes);
       params.set('note', `CUSTOM ORDER: ${payload.artist || ''} — ${payload.album || ''} — ${payload.track || ''} (${f.label})` + (payload.ref ? `\nReference: ${payload.ref}` : '') + (payload.notes ? `\nNotes: ${payload.notes}` : ''));
       const tags = Track.params();
-      location.href = `https://${SHOPIFY_CONFIG.storeDomain}/cart/${variantId}:1?${params.toString()}${tags ? '&' + tags : ''}`;
+      location.href = `https://${SHOPIFY_CONFIG.storeDomain}/cart/${variantId}:1${stand ? `,${stand}:1` : ''}?${params.toString()}${tags ? '&' + tags : ''}`;
       return Promise.resolve({ ok: true, redirected: true });
     }
     const brief = customBrief(payload);
@@ -1656,6 +1665,14 @@ document.addEventListener('submit', e => {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(f));
   const via = e.submitter && e.submitter.dataset.via;
+  // a custom record that is paid for now: offer the vinyl stand first, the same question as Buy now
+  if (f.dataset.form === 'custom' && data.format === 'vinyl' && customVariantId('vinyl')) {
+    askStand(FMT.vinyl.price, 1, add => { if (add) data.stand = '1'; sendForm(f, data, via); });
+    return;
+  }
+  sendForm(f, data, via);
+});
+function sendForm(f, data, via) {
   const btns = $$('button', f); btns.forEach(b => { b.disabled = true; });
   const msg = f.parentElement.querySelector('[data-form-msg]');
   const say = (html, hide) => {
@@ -1675,7 +1692,7 @@ document.addEventListener('submit', e => {
     else if (res && res.ok) say(esc(f.dataset.success || "You're on the list."), true);
     else say(`That didn't go through. Email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> and we'll pick it up.`);
   });
-});
+}
 addEventListener('keydown', e => {
   if (e.key === 'Escape') closeAll();
   if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); }

@@ -2596,7 +2596,7 @@ function pdpHolderHTML() {
       <button class="pao__add" type="button" data-add="${h.slug}|holder" aria-label="Add one ${esc(h.name)}, ${money(h.price)}">Add</button>
     </div><p class="paos__free">${ICON_CHECK}<span>${esc(h.free)}</span></p></div>`;
 }
-/* Buy now on a record skips the crate, so the stand is offered here instead: one question, two
+/* Buy now on a record, and a custom record, skip the crate, so the stand is offered here instead: one question, two
    buttons that both go to checkout. done(true) adds the stand, done(false) doesn't; closing the box
    goes back to the page. Browsers without <dialog> go straight to checkout. */
 function askStand(goods, n, done) {
