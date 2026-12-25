@@ -88,6 +88,16 @@
       }
     ]
   },
+  "holder": {
+    "_note": "The paid vinyl holder: an optional add-on, NOT the free wall hook that comes in every record's box. Offered on record pages and in the crate. The price must match Shopify (SKU PF-VINYL-HOLDER). Set live:false to stop offering it.",
+    "live": true,
+    "slug": "vinyl-holder",
+    "sku": "PF-VINYL-HOLDER",
+    "name": "Vinyl holder",
+    "price": 199,
+    "use": "Holds one 12-inch record on your wall. Handy for records you already own.",
+    "not": "You don't need it to hang this record: the free wall hook is already in the box."
+  },
   "mrp": {
     "vinyl": 1299
   },
@@ -217,6 +227,10 @@
     [
       "How does a record hang?",
       "Every record comes with a self-adhesive wall hook, so there's no drilling and no nails. Wipe the spot clean and dry, press the hook on firmly for 30 seconds, and give it a few hours before you hang the record. It holds best on smooth painted walls. On textured, damp or freshly painted walls, use a small nail instead."
+    ],
+    [
+      "Do I need to buy the vinyl holder?",
+      "No. Every record comes with a free wall hook in the box, and that's all you need to hang it. The vinyl holder is an optional add-on, ₹199 for one piece, sold separately. It holds one 12-inch record on your wall, so it's handy for records you already own."
     ],
     [
       "How long does delivery take?",

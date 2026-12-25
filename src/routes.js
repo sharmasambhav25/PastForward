@@ -1073,7 +1073,7 @@ function viewProduct(p, params) {
 
         <div class="spec" style="margin-top:28px">
           <div id="whatyouget">${sel === 'vinyl' ? 'Upcycled 12-inch record, printed centre label' : sel === 'polaroid' ? 'Polaroid-style card, cream border, 300 GSM' : FMT[sel].label + ', printed to order on 300 GSM paper'}</div>
-          <div id="hangnote">${sel === 'vinyl' ? 'No-drill wall hook included' : 'Ready for your wall'}</div>
+          <div id="hangnote">${sel === 'vinyl' ? 'Free no-drill wall hook included' : 'Ready for your wall'}</div>
         </div>
 
         <div style="margin-top:28px">
@@ -2038,7 +2038,7 @@ function mountProduct(p, params) {
     $('#whatyouget').innerHTML = f === 'vinyl' ? 'Upcycled 12-inch record, printed centre label'
       : f === 'polaroid' ? 'Polaroid-style card, cream border, 300 GSM'
       : FMT[f].label + ', printed to order on 300 GSM paper';
-    const hn = $('#hangnote'); if (hn) hn.textContent = f === 'vinyl' ? 'No-drill wall hook included' : 'Ready for your wall';
+    const hn = $('#hangnote'); if (hn) hn.textContent = f === 'vinyl' ? 'Free no-drill wall hook included' : 'Ready for your wall';
     const bl = $('#pdpblurb'); if (bl) bl.textContent = (p.blurbs || {})[f] || '';
     const as = $('#pdpassure'); if (as) as.innerHTML = assureHTML(f);
     const pb = $('#pdpbundle'); if (pb) pb.innerHTML = pdpBundleHTML(p, f);
@@ -2569,8 +2569,9 @@ function pdpAddonsHTML(p, f) {
   const cur = variant(p, f); if (!cur) return '';
   const rows = ['poster-a3', 'poster-a5', 'polaroid'].filter(x => x !== f).map(x => variant(p, x))
     .filter(v => v && v.price < cur.price).slice(0, 2);
-  if (!rows.length) return '';
-  return `<div class="paos"><p class="paos__k">Goes with it</p>${rows.map(v => {
+  const holder = f === 'vinyl' ? pdpHolderHTML() : '';
+  if (!rows.length) return holder;
+  return `${holder}<div class="paos"><p class="paos__k">Goes with it</p>${rows.map(v => {
     const note = sizeOf(v) || (v.format === 'polaroid' ? 'Polaroid-style card' : '');
     return `<div class="pao">
       <span class="pao__img"><img src="${imgSrc(v.image)}" alt="" loading="lazy" decoding="async"></span>
@@ -2578,6 +2579,17 @@ function pdpAddonsHTML(p, f) {
       <span class="pao__p num">${money(v.price)}</span>
       <button class="pao__add" type="button" data-add="${p.slug}|${v.format}" aria-label="Add the ${esc(v.label)} of ${esc(albumText(p))}, ${money(v.price)}">Add</button>
     </div>`; }).join('')}</div>`;
+}
+/* record pages only: the paid holder, with the free hook named beside it so nobody mixes them up */
+function pdpHolderHTML() {
+  if (!holderOn()) return '';
+  const h = SITE.holder;
+  return `<div class="paos paos--holder"><p class="paos__k">Optional add-on, sold separately</p><div class="pao">
+      <span class="pao__img"><img src="${imgSrc(HOLDER.variants[0].image)}" alt=""></span>
+      <span class="pao__t"><b>${esc(h.name)}</b><i>${esc(h.use)}</i></span>
+      <span class="pao__p num">${money(h.price)}</span>
+      <button class="pao__add" type="button" data-add="${h.slug}|holder" aria-label="Add one ${esc(h.name)}, ${money(h.price)}">Add</button>
+    </div><p class="paos__free">${ICON_CHECK}<span>${esc(h.not)}</span></p></div>`;
 }
 /* tap the picture to see it larger; tap again, swipe back or Escape to close */
 function openZoom(src, alt) {

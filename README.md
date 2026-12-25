@@ -17,6 +17,7 @@ visitor ──> pastforward.shop (this repo, GitHub Pages)
 |---|---|---|
 | Change a fact the site repeats: email, delivery time, free-delivery rule, payment methods, FAQ, policies, page titles | `src/site.json` | build |
 | Change a price or a size | `FORMATS` in `build_catalogue.py`, **and the same price in Shopify** | `python3 build_catalogue.py`, build |
+| Change or stop the paid vinyl holder add-on (not the free wall hook) | `holder` in `src/site.json`, **and the same price in Shopify** | build |
 | Add a design | drop the image in `img/` named `FORMAT-ARTIST-ALBUM.webp`, add the product in Shopify | `python3 build_catalogue.py`, refresh `shopify_variants.json`, build |
 | Change the look or the behaviour | `src/style.css`, `src/*.js` | build |
 | Turn on the Meta Pixel | `tracking.metaPixelId` in `src/site.json` (read the note beside it first) | build |

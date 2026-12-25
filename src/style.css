@@ -3164,6 +3164,9 @@ select.sort{font-family:var(--ui); font-size:var(--fs-14); letter-spacing:0; tex
 .pao__t{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
 .pao__t b{font-weight:600; font-size:var(--fs-14)}
 .pao__t i{font-style:normal; font-size:var(--fs-12); color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.paos--holder .pao__t i{white-space:normal; line-height:1.35}
+.paos__free{display:flex; gap:8px; align-items:flex-start; margin:0; padding:8px 0 10px; border-top:1px solid var(--border); font-size:var(--fs-13); line-height:1.4; color:var(--muted)}
+.paos__free .ico{flex:none; width:16px; height:16px; margin-top:1px; fill:none; stroke:var(--success); stroke-width:2}
 .pao__p{font-size:var(--fs-14); font-weight:500}
 .pao__add{flex:none; height:36px; min-width:64px; padding:0 16px; border-radius:999px; border:1px solid var(--cream); background:transparent; color:var(--cream);
   font-family:var(--ui); font-size:var(--fs-13); font-weight:600; cursor:pointer; position:relative; transition:background .15s, color .15s}
@@ -3199,6 +3202,10 @@ html.is-zoom,html.is-zoom body{overflow:hidden}
 .receipt .row{font-family:var(--ui); letter-spacing:0; text-transform:none}
 .addon__t .mono-xs{font-family:var(--ui); font-size:var(--fs-12); letter-spacing:0; text-transform:none}
 .addon__b{font-family:var(--ui); font-size:var(--fs-13); font-weight:600; letter-spacing:0; text-transform:none; height:38px; border-color:var(--cream); color:var(--cream)}
+.addon--holder{margin:16px 0}
+.addon--holder img{border-radius:6px; align-self:flex-start}
+.addon--holder .addon__t b{font-weight:600}
+.addon--holder .addon__t small{font-size:var(--fs-12); line-height:1.35; color:var(--muted)}
 .addon__b:hover{background:var(--cream); color:#141112}
 .bnudge{font-family:var(--ui); font-size:var(--fs-13); letter-spacing:0; text-transform:none; border-style:solid; border-radius:12px}
 .drawer .payline,.payline{font-family:var(--ui); letter-spacing:0; text-transform:none; font-size:var(--fs-12)}

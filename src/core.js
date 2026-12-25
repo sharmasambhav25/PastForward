@@ -70,7 +70,7 @@ const ICON_CHECK = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><pat
 const ICON_TRUCK = '<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 6h11v9H2zM13 9h4l3 3v3h-7"/><circle cx="6" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>';
 /* the reassurance line: only things that are true today, read from site.json */
 function assureHTML(format, cls = '') {
-  const items = [SHIP.label, 'Delivered in ' + DELIVERY, format === 'vinyl' ? 'No-drill wall hook included' : '', 'Arrives damaged? We replace it'].filter(Boolean);
+  const items = [SHIP.label, 'Delivered in ' + DELIVERY, format === 'vinyl' ? 'Free no-drill wall hook included' : '', 'Arrives damaged? We replace it'].filter(Boolean);
   return `<ul class="assure ${cls}">${items.map(t => `<li>${ICON_CHECK}<span>${esc(t)}</span></li>`).join('')}</ul>`;
 }
 /* one short line of the three things a first-time Instagram buyer worries about, read from site.json */
@@ -80,7 +80,7 @@ function trustLineHTML(cls = '', lead = '') {
 }
 /* order on WhatsApp: the same pieces, written out as a message to us. The href is filled in on tap, so it always matches the current choice. */
 function waOrderText(lines, total) {
-  const rows = lines.map(l => { const p = bySlug[l.slug], v = p && variant(p, l.format); return v ? `- ${albumText(p)} by ${p.artist}, ${FMT[l.format].label} × ${l.qty} (${money(v.price * l.qty)})` : ''; }).filter(Boolean);
+  const rows = lines.map(l => { const p = bySlug[l.slug], v = p && variant(p, l.format); return v && p.accessory ? `- ${p.album} (add-on) × ${l.qty} (${money(v.price * l.qty)})` : v ? `- ${albumText(p)} by ${p.artist}, ${FMT[l.format].label} × ${l.qty} (${money(v.price * l.qty)})` : ''; }).filter(Boolean);
   return `Hi PastForward, I'd like to order:\n${rows.join('\n')}\nTotal ${money(total)}, delivery included\n\nPlease send me the payment and delivery details.`;
 }
 const waOrderHTML = (attr, label = 'Or order on WhatsApp') => SITE.whatsapp ? `<a class="waorder" ${attr} href="${waLink('Hi PastForward, I\'d like to order ')}" target="_blank" rel="noopener">${esc(label)}</a>` : '';
@@ -90,9 +90,23 @@ const CONFIRM = (what) => `<span data-confirm title="${esc(what)}">[CONFIRM]</sp
 const CAT = window.__CATALOGUE__;
 const P = CAT.products, FMT = CAT.formats, COLS = CAT.collections, COUNTS = CAT.counts;
 const bySlug = Object.fromEntries(P.map(p => [p.slug, p]));
+/* the paid vinyl holder: an add-on, not a catalogue piece. It lives in bySlug and FMT so the crate,
+   checkout and WhatsApp order can carry it, but stays out of P and out of any loop over FMT, so no
+   grid, search or format picker lists it. Not the free wall hook that comes with every record. */
+const HOLDER = (() => {
+  const h = SITE.holder; if (!h || !(window.__SHOPIFY_VARIANTS__ || {})[h.sku]) return null;
+  const art = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="#f3ead9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="96" height="96" fill="#131112" stroke="none"/><circle cx="48" cy="41" r="28"/><circle cx="48" cy="41" r="19" stroke-width="1" opacity=".5"/><circle cx="48" cy="41" r="9"/><circle cx="48" cy="41" r="1.5" fill="#f3ead9"/><path d="M28 68v7a5 5 0 0 0 5 5h30a5 5 0 0 0 5-5v-7" stroke="#e0a63c" stroke-width="4"/></svg>';
+  const p = { slug: h.slug, artist: 'Add-on, sold separately', album: h.name, tags: [], accessory: true,
+    variants: [{ format: 'holder', label: '1 piece', size: '', price: h.price, sku: h.sku, image: 'data:image/svg+xml,' + encodeURIComponent(art) }] };
+  bySlug[p.slug] = p;
+  Object.defineProperty(FMT, 'holder', { value: { label: h.name, size: '', price: h.price }, enumerable: false });
+  return p;
+})();
+const holderOn = () => !!(HOLDER && SITE.holder.live);
 const withVinyl = P.filter(p => p.variants.some(v => v.format === 'vinyl'));
 
 function imgSrc(file, big) {
+  if (/^data:/.test(file)) return file;
   if (window.__IMG_DATA__) return window.__IMG_DATA__[file] || '';
   const base = (big && window.__IMG_BASE_LG__) || window.__IMG_BASE__ || '';
   return base + encodeURIComponent(file);
@@ -352,7 +366,17 @@ function cartLinesHTML() {
           <span class="num line__amt">${money(l.price * l.qty)}</span>
           <button class="line__rm" data-rm="${i}" aria-label="Remove ${esc(albumText(p))}">Remove</button>
         </div></div></div>`;
-  }).join('');
+  }).join('') + holderOfferHTML();
+}
+/* offered once, under the lines, when there's a record in the crate and no holder yet */
+function holderOfferHTML() {
+  if (!holderOn() || !cart.some(l => l.format === 'vinyl') || cart.some(l => l.format === 'holder')) return '';
+  const h = SITE.holder;
+  return `<div class="addon addon--holder">
+      <img src="${imgSrc(HOLDER.variants[0].image)}" alt="">
+      <div class="addon__t"><span class="mono-xs dim">Optional, sold separately</span><b>${esc(h.name)}</b><small>${esc(h.use)} Your free wall hook is still in the box.</small></div>
+      <button class="addon__b" data-add="${h.slug}|holder" aria-label="Add one ${esc(h.name)}, ${money(h.price)}">Add · ${money(h.price)}</button>
+    </div>`;
 }
 /* what delivery will cost for this cart, as the checkout will charge it (site.json > shipping) */
 function shippingRow(total) {
@@ -1440,6 +1464,9 @@ function render(opt = {}) {
     replaceUrl('/product/' + CAT.aliases[seg[1]] + (params.toString() ? '?' + params.toString() : ''));
     return render(opt);
   }
+
+  // the vinyl holder is sold from the record pages and the crate; it has no page of its own
+  if ((seg[0] === 'product' || seg[0] === 'products') && SITE.holder && seg[1] === SITE.holder.slug) { replaceUrl('/vinyl'); return render(opt); }
 
   if (!seg.length) out = viewHome();
   else if (seg[0] === 'vinyl') out = viewCatalog('vinyl', null, params);
