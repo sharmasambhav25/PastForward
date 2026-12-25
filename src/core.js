@@ -95,9 +95,8 @@ const bySlug = Object.fromEntries(P.map(p => [p.slug, p]));
    grid, search or format picker lists it. Not the free wall hook that comes with every record. */
 const HOLDER = (() => {
   const h = SITE.holder; if (!h || !(window.__SHOPIFY_VARIANTS__ || {})[h.sku]) return null;
-  const art = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="#f3ead9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="96" height="96" fill="#131112" stroke="none"/><path d="M8 86h80" stroke-width="1.5" opacity=".45"/><circle cx="48" cy="41" r="31" fill="#1d1a1b"/><circle cx="48" cy="41" r="21" stroke-width="1" opacity=".5"/><circle cx="48" cy="41" r="10" fill="#8e1f2b" stroke="none"/><circle cx="48" cy="41" r="1.6" fill="#f3ead9" stroke="none"/><path d="M29 63c-5-2-9 1-9 7v9c0 4 2 6 5 6l23-7 23 7c3 0 5-2 5-6v-9c0-6-4-9-9-7 1 5-5 9-19 9s-20-4-19-9z" stroke="#bfe3ee" stroke-width="2.2" fill="#bfe3ee" fill-opacity=".22"/></svg>';
   const p = { slug: h.slug, artist: 'Add-on, sold separately', album: h.name, tags: [], accessory: true,
-    variants: [{ format: 'holder', label: '1 piece', size: '', price: h.price, sku: h.sku, image: 'data:image/svg+xml,' + encodeURIComponent(art) }] };
+    variants: [{ format: 'holder', label: '1 piece', size: '', price: h.price, sku: h.sku, image: (window.__PHOTOS__ || {})['vinyl-stand-sm'] || '' }] };
   bySlug[p.slug] = p;
   Object.defineProperty(FMT, 'holder', { value: { label: h.name, size: '', price: h.price }, enumerable: false });
   return p;
@@ -106,7 +105,7 @@ const holderOn = () => !!(HOLDER && SITE.holder.live);
 const withVinyl = P.filter(p => p.variants.some(v => v.format === 'vinyl'));
 
 function imgSrc(file, big) {
-  if (/^data:/.test(file)) return file;
+  if (/^(data:|\/|https?:)/.test(file)) return file;   // a photo's own address, not a catalogue image
   if (window.__IMG_DATA__) return window.__IMG_DATA__[file] || '';
   const base = (big && window.__IMG_BASE_LG__) || window.__IMG_BASE__ || '';
   return base + encodeURIComponent(file);

@@ -3164,6 +3164,7 @@ select.sort{font-family:var(--ui); font-size:var(--fs-14); letter-spacing:0; tex
 .pao__t{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
 .pao__t b{font-weight:600; font-size:var(--fs-14)}
 .pao__t i{font-style:normal; font-size:var(--fs-12); color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.paos--holder .pao__img{width:64px; height:64px; padding:0; border:0; cursor:zoom-in}
 .paos--holder .pao__t i{white-space:normal; line-height:1.35}
 .paos__free{display:flex; gap:8px; align-items:flex-start; margin:0; padding:8px 0 10px; border-top:1px solid var(--border); font-size:var(--fs-13); line-height:1.4; color:var(--muted)}
 .paos__free .ico{flex:none; width:16px; height:16px; margin-top:1px; fill:none; stroke:var(--success); stroke-width:2}
@@ -3203,7 +3204,7 @@ html.is-zoom,html.is-zoom body{overflow:hidden}
 .addon__t .mono-xs{font-family:var(--ui); font-size:var(--fs-12); letter-spacing:0; text-transform:none}
 .addon__b{font-family:var(--ui); font-size:var(--fs-13); font-weight:600; letter-spacing:0; text-transform:none; height:38px; border-color:var(--cream); color:var(--cream)}
 .addon--holder{flex-wrap:wrap; row-gap:8px; border-color:var(--cream)}
-.addon--holder img{width:48px; height:48px; border-radius:6px}
+.addon--holder img{width:56px; height:56px; border-radius:6px}
 .addon--holder .addon__t b{font-weight:600; font-size:var(--fs-14)}
 .addon--holder .addon__t span:last-child{white-space:normal; font-size:var(--fs-12); color:var(--muted)}
 .addon__free,.ask__free{display:flex; gap:8px; align-items:flex-start; margin:0; font-size:var(--fs-12); line-height:1.4; color:var(--muted)}
@@ -3213,7 +3214,8 @@ html.is-zoom,html.is-zoom body{overflow:hidden}
 .ask{position:fixed; inset:0; margin:auto; width:min(420px,calc(100vw - 32px)); height:fit-content; max-height:calc(100dvh - 32px); overflow-y:auto; box-sizing:border-box;
   padding:24px; border:1px solid var(--border-2); border-radius:16px; background:#131112; color:var(--cream); font-family:var(--ui); text-align:center}
 .ask::backdrop{background:rgba(6,5,6,.78)}
-.ask img{width:112px; height:112px; margin:0 auto 12px; display:block}
+.ask__pics{display:flex; justify-content:center; gap:8px; margin:0 0 14px; padding:0 32px}
+.ask__pics img{width:calc(50% - 4px); max-width:148px; aspect-ratio:1; object-fit:cover; border-radius:10px; display:block; background:#f1e6db}
 .ask__h{margin:0 0 8px; font-family:var(--ui); font-weight:600; font-size:var(--fs-22); line-height:1.25; letter-spacing:-.01em}
 .ask__p{margin:0 0 14px; font-size:var(--fs-15); line-height:1.5}
 .ask__free{text-align:left; font-size:var(--fs-14); color:var(--cream); padding:12px; border-radius:10px; background:rgba(243,239,232,.07); margin-bottom:18px}
