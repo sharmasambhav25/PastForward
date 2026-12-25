@@ -89,14 +89,14 @@
     ]
   },
   "holder": {
-    "_note": "The paid vinyl holder: an optional add-on, NOT the free wall hook that comes in every record's box. Offered on record pages and in the crate. The price must match Shopify (SKU PF-VINYL-HOLDER). Set live:false to stop offering it.",
+    "_note": "The paid vinyl stand: a clear acrylic easel for a desk or shelf (11.5cm tall, 3mm acrylic). An optional add-on, NOT the free wall hook that comes in every record's box, and it does not go on a wall. Offered on record pages and in the crate. The price must match Shopify (SKU PF-VINYL-HOLDER). Set live:false to stop offering it.",
     "live": true,
     "slug": "vinyl-holder",
     "sku": "PF-VINYL-HOLDER",
-    "name": "Vinyl holder",
+    "name": "Clear vinyl stand",
     "price": 199,
-    "use": "Holds one 12-inch record on your wall. Handy for records you already own.",
-    "not": "You don't need it to hang this record: the free wall hook is already in the box."
+    "use": "Stands one 12-inch record up on a desk or shelf. Clear acrylic, 11.5 cm tall.",
+    "not": "Hanging it on a wall instead? The free wall hook is already in the box."
   },
   "mrp": {
     "vinyl": 1299
@@ -229,8 +229,8 @@
       "Every record comes with a self-adhesive wall hook, so there's no drilling and no nails. Wipe the spot clean and dry, press the hook on firmly for 30 seconds, and give it a few hours before you hang the record. It holds best on smooth painted walls. On textured, damp or freshly painted walls, use a small nail instead."
     ],
     [
-      "Do I need to buy the vinyl holder?",
-      "No. Every record comes with a free wall hook in the box, and that's all you need to hang it. The vinyl holder is an optional add-on, ₹199 for one piece, sold separately. It holds one 12-inch record on your wall, so it's handy for records you already own."
+      "What's the difference between the wall hook and the vinyl stand?",
+      "The wall hook is free, comes in the box with every record, and is all you need to hang it on a wall. The clear vinyl stand is an optional add-on, ₹199 for one, for standing a record up on a desk or shelf instead. It's clear acrylic, 11.5 cm tall, holds one 12-inch record, and doesn't attach to the wall."
     ],
     [
       "How long does delivery take?",

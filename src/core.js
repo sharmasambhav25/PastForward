@@ -90,12 +90,12 @@ const CONFIRM = (what) => `<span data-confirm title="${esc(what)}">[CONFIRM]</sp
 const CAT = window.__CATALOGUE__;
 const P = CAT.products, FMT = CAT.formats, COLS = CAT.collections, COUNTS = CAT.counts;
 const bySlug = Object.fromEntries(P.map(p => [p.slug, p]));
-/* the paid vinyl holder: an add-on, not a catalogue piece. It lives in bySlug and FMT so the crate,
+/* the paid vinyl stand (a clear desk or shelf easel, "holder" in the code): an add-on, not a catalogue piece. It lives in bySlug and FMT so the crate,
    checkout and WhatsApp order can carry it, but stays out of P and out of any loop over FMT, so no
    grid, search or format picker lists it. Not the free wall hook that comes with every record. */
 const HOLDER = (() => {
   const h = SITE.holder; if (!h || !(window.__SHOPIFY_VARIANTS__ || {})[h.sku]) return null;
-  const art = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="#f3ead9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="96" height="96" fill="#131112" stroke="none"/><circle cx="48" cy="41" r="28"/><circle cx="48" cy="41" r="19" stroke-width="1" opacity=".5"/><circle cx="48" cy="41" r="9"/><circle cx="48" cy="41" r="1.5" fill="#f3ead9"/><path d="M28 68v7a5 5 0 0 0 5 5h30a5 5 0 0 0 5-5v-7" stroke="#e0a63c" stroke-width="4"/></svg>';
+  const art = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="#f3ead9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="96" height="96" fill="#131112" stroke="none"/><path d="M8 86h80" stroke-width="1.5" opacity=".45"/><circle cx="48" cy="41" r="31" fill="#1d1a1b"/><circle cx="48" cy="41" r="21" stroke-width="1" opacity=".5"/><circle cx="48" cy="41" r="10" fill="#8e1f2b" stroke="none"/><circle cx="48" cy="41" r="1.6" fill="#f3ead9" stroke="none"/><path d="M29 63c-5-2-9 1-9 7v9c0 4 2 6 5 6l23-7 23 7c3 0 5-2 5-6v-9c0-6-4-9-9-7 1 5-5 9-19 9s-20-4-19-9z" stroke="#bfe3ee" stroke-width="2.2" fill="#bfe3ee" fill-opacity=".22"/></svg>';
   const p = { slug: h.slug, artist: 'Add-on, sold separately', album: h.name, tags: [], accessory: true,
     variants: [{ format: 'holder', label: '1 piece', size: '', price: h.price, sku: h.sku, image: 'data:image/svg+xml,' + encodeURIComponent(art) }] };
   bySlug[p.slug] = p;
