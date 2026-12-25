@@ -234,8 +234,13 @@ function addToCart(slug, format, qty = 1, originEl, opt = {}) {
      grid stays on the page, so three records for a bundle is three taps, and the crate bar at the
      bottom keeps count. Laptops get a toast either way. */
   const phone = window.matchMedia('(max-width:1023px)').matches;
-  const drawerOpens = phone && !opt.quiet && !(opt.stay && $('#cratebar') && $('#cratebar').classList.contains('is-on'));
-  if (!phone) toast(`Added — ${albumText(p)}, ${v.label}`);
+  /* A record also opens the crate when the vinyl stand can be offered: every time from a product
+     page, once a visit from a grid (so adding three for a bundle isn't interrupted each time). */
+  let seen = false; try { seen = !!sessionStorage.getItem('pf_stand'); } catch (e) {}
+  const offer = format === 'vinyl' && !(opt.stay && seen) && !!holderOfferHTML();
+  if (offer) { try { sessionStorage.setItem('pf_stand', '1'); } catch (e) {} }
+  const drawerOpens = offer || (phone && !opt.quiet && !(opt.stay && $('#cratebar') && $('#cratebar').classList.contains('is-on')));
+  if (!phone && !offer) toast(`Added — ${albumText(p)}, ${v.label}`);
   if (originEl && opt.stay) { originEl.classList.add('is-added'); setTimeout(() => originEl.classList.remove('is-added'), 1300); }
   Track.add(p, v, qty);
   Sound.tick();
@@ -366,16 +371,18 @@ function cartLinesHTML() {
           <span class="num line__amt">${money(l.price * l.qty)}</span>
           <button class="line__rm" data-rm="${i}" aria-label="Remove ${esc(albumText(p))}">Remove</button>
         </div></div></div>`;
-  }).join('') + holderOfferHTML();
+  }).join('');
 }
-/* offered once, under the lines, when there's a record in the crate and no holder yet */
+/* offered while there's a record in the crate and no stand yet. It sits above the total, where it
+   shows without scrolling, and takes the place of the "goes with it" suggestion until it's added. */
 function holderOfferHTML() {
   if (!holderOn() || !cart.some(l => l.format === 'vinyl') || cart.some(l => l.format === 'holder')) return '';
   const h = SITE.holder;
   return `<div class="addon addon--holder">
       <img src="${imgSrc(HOLDER.variants[0].image)}" alt="">
-      <div class="addon__t"><span class="mono-xs dim">Optional, sold separately</span><b>${esc(h.name)}</b><small>${esc(h.use)} Your free wall hook is still in the box.</small></div>
+      <div class="addon__t"><b>${esc(h.name)}</b><span>Optional, for a desk or shelf</span></div>
       <button class="addon__b" data-add="${h.slug}|holder" aria-label="Add one ${esc(h.name)}, ${money(h.price)}">Add · ${money(h.price)}</button>
+      <p class="addon__free">${ICON_CHECK}<span>${esc(h.freeShort)}</span></p>
     </div>`;
 }
 /* what delivery will cost for this cart, as the checkout will charge it (site.json > shipping) */
@@ -429,7 +436,9 @@ function addonHTML() {
 function cartFootHTML() {
   if (!cart.length) return '';
   const m = cartMaths();
-  return `${freeShipHTML(m)}${addonHTML()}<div class="receipt" style="margin-bottom:16px">
+  // with the stand on offer and delivery already free, the full meter gives up its space (the receipt says Free)
+  const offer = holderOfferHTML();
+  return `${offer && !shipGap(m) ? '' : freeShipHTML(m)}${offer || addonHTML()}<div class="receipt" style="margin-bottom:16px">
       <div class="row"><span>${cartCount()} in the crate</span><span>${money(m.sub)}</span></div>
       ${bundleRowsHTML(m)}
       <div class="row"><span>Delivery</span>${shippingRow(m.goods)}</div>

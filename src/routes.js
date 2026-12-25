@@ -1064,6 +1064,7 @@ function viewProduct(p, params) {
           <button class="btn btn--buy pdp__buy" style="flex:1;min-width:180px" id="pdpbuy" data-buynow><span class="btn__mag">Buy now</span></button>
         </div>
         <button class="btn btn--add pdp__atc" id="pdpadd"><span class="btn__mag">Add to cart</span><span class="btn__amt num" data-amt>${money(v.price)}</span></button>
+        <div id="pdpstand">${sel === 'vinyl' ? pdpHolderHTML() : ''}</div>
         ${trustLineHTML('trustline--pdp')}${waOrderHTML('id="pdpwa"')}
         <p class="eta" id="pdpeta">${ICON_TRUCK}<span>Order today, arrives <b>${arriveWindow()}</b></span></p>
         <p class="pdp__ret">Made to order, so no change-of-mind returns. If it arrives damaged or wrong, send us a photo within 7 days and we replace it. <a href="/policies/returns">Returns policy</a></p>
@@ -1414,7 +1415,7 @@ function viewCart() {
       <a class="btn btn--secondary" href="/vinyl"><span class="btn__mag">Browse the catalogue</span></a>`
     : `<div class="mono-xs dim num" style="margin:16px 0 26px">${cartCount()} IN THE CRATE</div>
       ${cartLinesHTML()}
-      <div style="margin-top:28px">${freeShipHTML(m)}${addonHTML()}</div>
+      <div style="margin-top:28px">${freeShipHTML(m)}${holderOfferHTML() || addonHTML()}</div>
       <div class="receipt" style="margin-top:20px">
         <div class="row"><span>Subtotal</span><span>${money(m.sub)}</span></div>
         ${bundleRowsHTML(m)}
@@ -2042,6 +2043,7 @@ function mountProduct(p, params) {
     const bl = $('#pdpblurb'); if (bl) bl.textContent = (p.blurbs || {})[f] || '';
     const as = $('#pdpassure'); if (as) as.innerHTML = assureHTML(f);
     const pb = $('#pdpbundle'); if (pb) pb.innerHTML = pdpBundleHTML(p, f);
+    const sd = $('#pdpstand'); if (sd) sd.innerHTML = f === 'vinyl' ? pdpHolderHTML() : '';
     const ad = $('#pdpaddons'); if (ad) ad.innerHTML = pdpAddonsHTML(p, f);
     const th = $('#barth'); if (th) { th.src = imgSrc(v.image); th.classList.toggle('is-rec', f === 'vinyl'); }
     const ha = $('#hangacc'); if (ha) ha.hidden = f !== 'vinyl';
@@ -2149,7 +2151,11 @@ function mountProduct(p, params) {
   const pbw = $('#pdpbundle');
   if (pbw) pbw.addEventListener('click', e => { const b = e.target.closest('[data-addpair]'); if (b) { const [r, s] = b.dataset.addpair.split('|'); addMany([wallLine(r, 'vinyl'), wallLine(s, 'print-10')], b); } });
   const buy = $('#pdpbuy');
-  if (buy) buy.addEventListener('click', () => { const v = variant(p, sel); checkout([{ sku: v.sku, qty, price: v.price }], buy); });
+  if (buy) buy.addEventListener('click', () => {
+    const v = variant(p, sel), lines = [{ sku: v.sku, qty, price: v.price }];
+    if (sel !== 'vinyl') { checkout(lines, buy); return; }
+    askStand(v.price * qty, qty, add => checkout(add ? [...lines, { sku: SITE.holder.sku, qty: 1, price: SITE.holder.price }] : lines, buy));
+  });
   // the buy bar shows whenever the real button isn't on screen, including on arrival when it sits below the fold
   const bar = $('#buybar'), mainBtn = $('#pdpadd');
   if (bar && mainBtn && 'IntersectionObserver' in window) {
@@ -2209,7 +2215,7 @@ function addMany(items, originEl) {
     Track.add(bySlug[it.slug], variant(bySlug[it.slug], it.format), it.qty);
   });
   saveCart(); syncCart(); Sound.tick();
-  const drawerOpens = window.matchMedia('(max-width:1023px)').matches;
+  const drawerOpens = window.matchMedia('(max-width:1023px)').matches || (items.some(l => l.format === 'vinyl') && !!holderOfferHTML());
   if (!drawerOpens) toast(`Added — ${items.length} pieces to the crate`);
   flyToCart(originEl, () => {});
   if (drawerOpens) openDrawer();
@@ -2569,9 +2575,8 @@ function pdpAddonsHTML(p, f) {
   const cur = variant(p, f); if (!cur) return '';
   const rows = ['poster-a3', 'poster-a5', 'polaroid'].filter(x => x !== f).map(x => variant(p, x))
     .filter(v => v && v.price < cur.price).slice(0, 2);
-  const holder = f === 'vinyl' ? pdpHolderHTML() : '';
-  if (!rows.length) return holder;
-  return `${holder}<div class="paos"><p class="paos__k">Goes with it</p>${rows.map(v => {
+  if (!rows.length) return '';
+  return `<div class="paos"><p class="paos__k">Goes with it</p>${rows.map(v => {
     const note = sizeOf(v) || (v.format === 'polaroid' ? 'Polaroid-style card' : '');
     return `<div class="pao">
       <span class="pao__img"><img src="${imgSrc(v.image)}" alt="" loading="lazy" decoding="async"></span>
@@ -2589,7 +2594,31 @@ function pdpHolderHTML() {
       <span class="pao__t"><b>${esc(h.name)}</b><i>${esc(h.use)}</i></span>
       <span class="pao__p num">${money(h.price)}</span>
       <button class="pao__add" type="button" data-add="${h.slug}|holder" aria-label="Add one ${esc(h.name)}, ${money(h.price)}">Add</button>
-    </div><p class="paos__free">${ICON_CHECK}<span>${esc(h.not)}</span></p></div>`;
+    </div><p class="paos__free">${ICON_CHECK}<span>${esc(h.free)}</span></p></div>`;
+}
+/* Buy now on a record skips the crate, so the stand is offered here instead: one question, two
+   buttons that both go to checkout. done(true) adds the stand, done(false) doesn't; closing the box
+   goes back to the page. Browsers without <dialog> go straight to checkout. */
+function askStand(goods, n, done) {
+  if (!holderOn() || !window.HTMLDialogElement) { done(false); return; }
+  const h = SITE.holder, d = document.createElement('dialog');
+  d.className = 'ask'; d.setAttribute('aria-labelledby', 'askh');
+  d.innerHTML = `<button class="ask__x" type="button" data-askx aria-label="Close">×</button>
+    <img src="${imgSrc(HOLDER.variants[0].image)}" alt="">
+    <h2 class="ask__h" id="askh" tabindex="-1" autofocus>${esc(h.ask)}</h2>
+    <p class="ask__p">Add a ${esc(h.name.toLowerCase())} for <b class="num">${money(h.price)}</b>. ${esc(h.use)}</p>
+    <p class="ask__free">${ICON_CHECK}<span>${esc(h.free)}</span></p>
+    <button class="btn btn--primary" type="button" data-ask="1"><span class="btn__mag">Add the stand</span><span class="btn__amt num">${money(goods + h.price)}</span></button>
+    <button class="btn btn--secondary" type="button" data-ask="0"><span class="btn__mag">Just the ${n > 1 ? 'records' : 'record'}</span><span class="btn__amt num">${money(goods)}</span></button>`;
+  document.body.appendChild(d);
+  d.addEventListener('close', () => { document.body.style.overflow = ''; d.remove(); });
+  d.addEventListener('click', e => {
+    const b = e.target.closest('[data-ask]');
+    if (b) { d.close(); done(b.dataset.ask === '1'); return; }
+    if (e.target === d || e.target.closest('[data-askx]')) d.close();
+  });
+  document.body.style.overflow = 'hidden';
+  d.showModal();
 }
 /* tap the picture to see it larger; tap again, swipe back or Escape to close */
 function openZoom(src, alt) {

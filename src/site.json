@@ -96,7 +96,9 @@
     "name": "Clear vinyl stand",
     "price": 199,
     "use": "Stands one 12-inch record up on a desk or shelf. Clear acrylic, 11.5 cm tall.",
-    "not": "Hanging it on a wall instead? The free wall hook is already in the box."
+    "ask": "Want to stand it on a desk or shelf?",
+    "freeShort": "For your wall, a free hook is in the box.",
+    "free": "Hanging it on a wall? You don't need this. A free wall hook is already in the box."
   },
   "mrp": {
     "vinyl": 1299

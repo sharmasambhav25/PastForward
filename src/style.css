@@ -3202,10 +3202,24 @@ html.is-zoom,html.is-zoom body{overflow:hidden}
 .receipt .row{font-family:var(--ui); letter-spacing:0; text-transform:none}
 .addon__t .mono-xs{font-family:var(--ui); font-size:var(--fs-12); letter-spacing:0; text-transform:none}
 .addon__b{font-family:var(--ui); font-size:var(--fs-13); font-weight:600; letter-spacing:0; text-transform:none; height:38px; border-color:var(--cream); color:var(--cream)}
-.addon--holder{margin:16px 0}
-.addon--holder img{border-radius:6px; align-self:flex-start}
-.addon--holder .addon__t b{font-weight:600}
-.addon--holder .addon__t small{font-size:var(--fs-12); line-height:1.35; color:var(--muted)}
+.addon--holder{flex-wrap:wrap; row-gap:8px; border-color:var(--cream)}
+.addon--holder img{width:48px; height:48px; border-radius:6px}
+.addon--holder .addon__t b{font-weight:600; font-size:var(--fs-14)}
+.addon--holder .addon__t span:last-child{white-space:normal; font-size:var(--fs-12); color:var(--muted)}
+.addon__free,.ask__free{display:flex; gap:8px; align-items:flex-start; margin:0; font-size:var(--fs-12); line-height:1.4; color:var(--muted)}
+.addon__free{flex-basis:100%; padding-top:8px; border-top:1px solid var(--border)}
+.addon__free .ico,.ask__free .ico{flex:none; width:16px; height:16px; fill:none; stroke:var(--success); stroke-width:2}
+/* Buy now on a record: the one question before checkout */
+.ask{position:fixed; inset:0; margin:auto; width:min(420px,calc(100vw - 32px)); height:fit-content; max-height:calc(100dvh - 32px); overflow-y:auto; box-sizing:border-box;
+  padding:24px; border:1px solid var(--border-2); border-radius:16px; background:#131112; color:var(--cream); font-family:var(--ui); text-align:center}
+.ask::backdrop{background:rgba(6,5,6,.78)}
+.ask img{width:112px; height:112px; margin:0 auto 12px; display:block}
+.ask__h{margin:0 0 8px; font-family:var(--ui); font-weight:600; font-size:var(--fs-22); line-height:1.25; letter-spacing:-.01em}
+.ask__p{margin:0 0 14px; font-size:var(--fs-15); line-height:1.5}
+.ask__free{text-align:left; font-size:var(--fs-14); color:var(--cream); padding:12px; border-radius:10px; background:rgba(243,239,232,.07); margin-bottom:18px}
+.ask__h:focus{outline:none}
+.ask .btn{width:100%; margin-top:8px}
+.ask__x{position:absolute; top:8px; right:8px; width:44px; height:44px; border:0; background:none; color:var(--cream); font-size:24px; cursor:pointer}
 .addon__b:hover{background:var(--cream); color:#141112}
 .bnudge{font-family:var(--ui); font-size:var(--fs-13); letter-spacing:0; text-transform:none; border-style:solid; border-radius:12px}
 .drawer .payline,.payline{font-family:var(--ui); letter-spacing:0; text-transform:none; font-size:var(--fs-12)}
@@ -3319,6 +3333,9 @@ p,.body-l,.body-s,.measure{text-wrap:pretty}
   .drawer__grab i{width:36px; height:4px; border-radius:2px; background:rgba(243,239,232,.28)}
   .drawer__hd{padding-top:6px; touch-action:none}
   .drawer__body{min-height:120px}
+  /* short screens (Instagram's browser): the totals scroll, the Checkout button never leaves the screen */
+  .drawer__ft{flex:0 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
+  .drawer__ft > [data-checkout]{position:sticky; bottom:-14px; z-index:1; box-shadow:0 8px 0 2px var(--ink)}
 }
 
 /* ---------- the design in the frame opens it ---------- */
