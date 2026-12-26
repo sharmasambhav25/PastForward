@@ -96,13 +96,12 @@ TOKENS = {
     'PRICE_A3': money(FMT['poster-a3']['price']),
     'PRICE_A5': money(FMT['poster-a5']['price']),
     'PRICE_10': money(FMT['print-10']['price']),
-    'PRICE_POLAROID': money(FMT['polaroid']['price']),
 }
 # catalogue counts, worked out from catalogue.json so no page ever quotes a stale number
 def _n(fmts): return sum(1 for p in P if {v['format'] for v in p['variants']} & set(fmts))
-COUNTS = {'designs': len(P), 'vinyls': _n(['vinyl']), 'posters': _n(['poster-a3', 'poster-a5', 'print-10']), 'polaroids': _n(['polaroid'])}
+COUNTS = {'designs': len(P), 'vinyls': _n(['vinyl']), 'posters': _n(['poster-a3', 'poster-a5', 'print-10'])}
 TOKENS.update({'N_DESIGNS': str(COUNTS['designs']), 'N_VINYLS': str(COUNTS['vinyls']),
-               'N_POSTERS': str(COUNTS['posters']), 'N_POLAROIDS': str(COUNTS['polaroids'])})
+               'N_POSTERS': str(COUNTS['posters'])})
 
 def expand(o):
     if isinstance(o, str):
@@ -155,13 +154,11 @@ def blurb(p, f):
     if f == 'vinyl':
         return (f"A real 12-inch record that already had a life, cleaned up, with {n} printed on the centre label. "
                 "Made to hang, not to play. A wall hook comes in the box.")
-    if f == 'polaroid':
-        return f"{n} as a polaroid-style card with a cream border. Printed to order."
     meta = FMT[f]
     art = 'an' if meta['label'][0].lower() in 'aeiou' else 'a'
     return f"{n} as {art} {meta['label']}, {meta['size']}. Printed to order."
 
-KIND = {'vinyl': 'Vinyl Wall Art', 'poster-a3': 'Poster', 'poster-a5': 'Poster', 'print-10': 'Print', 'polaroid': 'Polaroid'}
+KIND = {'vinyl': 'Vinyl Wall Art', 'poster-a3': 'Poster', 'poster-a5': 'Poster', 'print-10': 'Print'}
 def join_words(xs):
     xs = list(xs)
     return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' & ' + xs[-1]
@@ -186,7 +183,7 @@ for p in P:
 COL_SEO = {k: v for k, v in SITE.get('collectionSeo', {}).items()}
 for c in COLS:
     c['seo'] = COL_SEO.get(c['slug']) or {'title': f"{c['name']} | PastForward",
-                'desc': f"{c['desc']} Upcycled vinyl records, posters and polaroids from the {c['name']} collection, delivered across India."}
+                'desc': f"{c['desc']} Upcycled vinyl records, posters and prints from the {c['name']} collection, delivered across India."}
 
 def slugify(s):
     s = unicodedata.normalize('NFKD', str(s)).encode('ASCII', 'ignore').decode('utf-8')
@@ -197,7 +194,7 @@ def featured_order(ps):
 
 # ---- artist pages: a hub for every artist in the catalogue. Titles and headings use the words people
 # search ("travis scott posters"), and each page lists its own albums and formats, so no two read alike.
-FMT_WORD = {'vinyl': 'vinyl record', 'poster-a3': 'A3 poster', 'poster-a5': 'A5 poster', 'print-10': '10×10 print', 'polaroid': 'polaroid'}
+FMT_WORD = {'vinyl': 'vinyl record', 'poster-a3': 'A3 poster', 'poster-a5': 'A5 poster', 'print-10': '10×10 print'}
 ARTIST_PAGES = {}
 _artists = sorted({p['artist'] for p in P}, key=str.lower)
 for name in _artists:
@@ -212,7 +209,7 @@ for name in _artists:
     elif has_vinyl:
         title_core, h1 = f"{name} Vinyl Record Wall Art in India", f"{name} vinyl wall art."
     else:
-        title_core, h1 = f"{name} Polaroids & Wall Art in India", f"{name} wall art."
+        title_core, h1 = f"{name} Prints & Wall Art in India", f"{name} wall art."
     albums = list(dict.fromkeys(album_of(p) for p in ps if album_of(p)))
     album_list = join_words(albums) if albums else name
     lo = min(v['price'] for p in ps for v in p['variants'])
@@ -232,7 +229,6 @@ for name in _artists:
                 ["Which format to pick",
                  ("A real upcycled 12-inch record with the cover on the centre label is the statement piece, made to hang, not to play, with a wall hook in the box. " if has_vinyl else '') +
                  ("A3 posters fill a wall, A5 posters suit a desk or shelf, and the 10×10 print keeps the album's square shape. " if has_poster else '') +
-                 ("Polaroid cards are the cheapest way to start a wall. " if 'polaroid' in fmts else '') +
                  f"{SITE['shipping']['line']} Delivery takes {SITE['delivery']}."]]
     if kin:
         sections.append([f"If you like {name}",
@@ -245,7 +241,7 @@ for name in _artists:
         'h1': h1,
         'sub': f"{album_list}. From {money(lo)}, delivered across India.",
         'items': [p['slug'] for p in ps],
-        'cardFormats': ['poster-a3', 'poster-a5', 'print-10', 'vinyl', 'polaroid'] if has_poster else None,
+        'cardFormats': ['poster-a3', 'poster-a5', 'print-10', 'vinyl'] if has_poster else None,
         'sections': sections,
         'faq': [
             [f"Is the {name} vinyl a real record?" if has_vinyl else f"What sizes do the {name} posters come in?",
@@ -490,7 +486,7 @@ def product_ld(p):
         var_prod['size'] = size_of(v) or size_of(FMT.get(v['format'], {})) or f"One size ({v['label']})"
         variants_ld.append(var_prod)
 
-    group_name = f"{name_of(p)} — Upcycled 12-Inch Vinyl Record Wall Art, Poster & Polaroid"
+    group_name = f"{name_of(p)} — Upcycled 12-Inch Vinyl Record Wall Art & Poster"
     return {'@type': 'ProductGroup', '@id': URL + product_url(p) + '#productgroup', 'name': group_name,
             'productGroupID': f"pf-{p['slug']}",
             'description': p['blurbs'][p['variants'][0]['format']],
@@ -516,7 +512,7 @@ def graph(*nodes):
 
 # ---------- the plain-HTML version of each page (what a reader without scripts gets)
 NAV = [('Vinyls', '/vinyl'), ('A3 posters', '/posters/a3'), ('A5 posters', '/posters/a5'), ('10×10 prints', '/posters/10x10'),
-       ('Polaroids', '/polaroids'), ('Bundles', '/bundles'), ('Custom vinyls', '/custom'), ('Our story', '/story'), ('Questions', '/faq'), ('Contact', '/contact')]
+       ('Bundles', '/bundles'), ('Custom vinyls', '/custom'), ('Our story', '/story'), ('Questions', '/faq'), ('Contact', '/contact')]
 
 def popular_links():
     out = [(L['h1'].rstrip('.'), path) for path, L in SITE.get('landing', {}).items()]
@@ -586,8 +582,6 @@ def fb_product(p):
             fmt_desc = " — Compact A5 art print (148 × 210mm) on premium 300 GSM matte stock, ideal for desks and gallery shelves."
         elif v['format'] == 'print-10':
             fmt_desc = " — 10×10 inch square print (254 × 254mm) preserving 1:1 original vinyl album sleeve proportions."
-        elif v['format'] == 'polaroid':
-            fmt_desc = " — Pocket-size polaroid card on heavy 300 GSM stock with classic cream border for string lights or corkboards."
         out.append(f"<li><a href=\"{product_url(p, v['format'])}\">{esc(v['label'])}</a>"
                    f"{' (' + esc(size_of(v)) + ')' if size_of(v) else ''} — {money(v['price'])}{fmt_desc}</li>")
     out.append('</ul>' + fb_facts())
@@ -746,7 +740,7 @@ def collection_products(slug, fmts=None):
 
 def build_wall_data():
     """wall-app/data.js and wall-app/pimg/: every catalogue design in every format it is sold in."""
-    FMTS = ('vinyl', 'poster-a3', 'poster-a5', 'print-10', 'polaroid')
+    FMTS = ('vinyl', 'poster-a3', 'poster-a5', 'print-10')
     pimg = f'{ROOT}/wall-app/pimg'
     os.makedirs(pimg, exist_ok=True)
     items = []
@@ -781,7 +775,7 @@ def build_site():
     today = datetime.date.today().isoformat()
 
     # ---- start clean: everything the build owns under docs/
-    for sub in ('assets', 'fonts', 'img', 'photos', 'vendor', 'product', 'collections', 'policies', 'posters', 'artist'):
+    for sub in ('assets', 'fonts', 'img', 'photos', 'vendor', 'product', 'collections', 'policies', 'posters', 'artist', 'wall-app'):
         d = os.path.join(DOCS, sub)
         if os.path.isdir(d):
             shutil.rmtree(d)
@@ -863,8 +857,7 @@ def build_site():
             ('/vinyl-by-artist', 'vinyl-by-artist.html', 'Vinyl Records by Artist', ['vinyl']),
             ('/posters/a3', 'posters/a3.html', 'A3 Music Posters for Wall', ['poster-a3']),
             ('/posters/a5', 'posters/a5.html', 'A5 posters', ['poster-a5']),
-            ('/posters/10x10', 'posters/10x10.html', '10×10 prints', ['print-10']),
-            ('/polaroids', 'polaroids.html', 'Polaroids', ['polaroid'])]
+            ('/posters/10x10', 'posters/10x10.html', '10×10 prints', ['print-10'])]
     for path, file, h1, fmts in LIST:
         prods = [p for p in P if any(v['format'] in fmts for v in p['variants'])]
         extra = ('<h2>Every artist</h2><p>' + ' · '.join(f'<a href="/artist/{k}">{esc(a["name"])}</a>' for k, a in sorted(SITE['artistPages'].items(), key=lambda x: x[1]['name'].lower())) + '</p>') if path == '/vinyl-by-artist' else ''
@@ -922,7 +915,10 @@ def build_site():
     for old, new in (CAT.get('aliases') or {}).items():
         if new in BY_SLUG: forward(f'products/{old}', product_url(BY_SLUG[new]), name_of(BY_SLUG[new]))
     for rel, to, label in [('collections/all', '/vinyl', 'All records'), ('collections/frontpage', '/vinyl', 'All records'),
-                           ('pages/contact', '/contact', 'Contact'), ('pages/about', '/story', 'Our story'), ('pages/faq', '/faq', 'Questions'),
+                           ('pages/contact', '/contact', 'Contact'),
+                           # Polaroids were dropped in Dec 2026: their old addresses go to the smallest posters
+                           ('polaroids', '/posters/a5', 'A5 posters'), ('music-polaroids', '/posters/a5', 'A5 posters'), ('product/drake-one-dance', '/artist/drake', 'Drake'),
+                           ('products/drake-one-dance', '/artist/drake', 'Drake'), ('pages/about', '/story', 'Our story'), ('pages/faq', '/faq', 'Questions'),
                            ('shop', '/vinyl', 'Shop'), ('vinyls', '/vinyl', 'Vinyls'), ('records', '/vinyl', 'Records'),
                            ('posters/a4', '/posters', 'Posters'), ('artists', '/vinyl-by-artist', 'Artists'), ('policies/refund-policy', '/policies/returns', 'Returns'),
                            ('policies/shipping-policy', '/policies/shipping', 'Shipping'), ('policies/privacy-policy', '/policies/privacy', 'Privacy'),
@@ -962,7 +958,6 @@ def build_site():
         {'@type': 'Offer', 'name': 'Custom A3 Music Poster', 'price': '299', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock', 'url': URL + '/custom'},
         {'@type': 'Offer', 'name': 'Custom 10x10 Album Art Print', 'price': '249', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock', 'url': URL + '/custom'},
         {'@type': 'Offer', 'name': 'Custom A5 Music Poster', 'price': '199', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock', 'url': URL + '/custom'},
-        {'@type': 'Offer', 'name': 'Custom Music Polaroid Card', 'price': '99', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock', 'url': URL + '/custom'}
     ]
     for off in custom_prod_offers:
         off['hasMerchantReturnPolicy'] = MERCHANT_RETURN_POLICY
@@ -1001,7 +996,7 @@ def build_site():
             f'<strong>WhatsApp:</strong> <a href="https://wa.me/{SITE["whatsapp"]}">+{SITE["whatsapp"]}</a> — Fastest for instant questions, order updates, and custom artwork references.',
             f'<strong>Email:</strong> <a href="mailto:{SITE["email"]}">{SITE["email"]}</a> — Best for detailed order questions, damaged deliveries, and custom order briefings. We usually reply the same day.',
             f'<strong>Instagram:</strong> <a href="https://www.instagram.com/{SITE["instagram"]}/">@{SITE["instagram"]}</a> — Follow along, DM us your finished walls, or suggest new albums for upcoming drops.'
-        ], '<h2>Custom Orders</h2><p>Want an album, mixtape, or custom art that isn\'t in our catalogue? That is what our <a href="/custom">custom orders</a> are for. Pick any format — 12-inch vinyl, A3 poster, A5 poster, 10×10 print, or polaroid — tell us the artist and album, and we will create it at standard catalogue prices.</p>'
+        ], '<h2>Custom Orders</h2><p>Want an album, mixtape, or custom art that isn\'t in our catalogue? That is what our <a href="/custom">custom orders</a> are for. Pick any format — 12-inch vinyl, A3 poster, A5 poster, or 10×10 print — tell us the artist and album, and we will create it at standard catalogue prices.</p>'
            '<h2>Shipping &amp; Replacements</h2><p>All items are printed to order and delivered across India in 7–10 days. ' + TOKENS['DAMAGE_LINE'] + ' See our <a href="/policies/shipping">shipping policy</a> and <a href="/policies/returns">returns policy</a>.</p>'), ld=graph(crumbs(('Home', '/'), ('Contact', '/contact'))))
     for k, (name, sections) in SITE['policies'].items():
         path = f'/policies/{k}'
@@ -1016,31 +1011,29 @@ def build_site():
     add('/make-your-wall', 'make-your-wall.html', title=M['/make-your-wall']['title'], desc=M['/make-your-wall']['desc'],
         body=fb_simple('Make your wall.', [
             esc(M['/make-your-wall']['desc']),
-            "Every record is drawn to scale, a real 12-inch record, 30.5 cm across, so you can see how the wall will look before you order. Pick a wall colour or use a photo of your own wall, choose a layout, then hang records, A3 and A5 posters, 10×10 prints and polaroids, drag them where you want and add the whole wall to your cart in one go.",
-        ], '<h2>Bundle prices</h2><p>The best bundle on your wall comes off at checkout: any 3 records for ₹2,499, 3 A3 posters for ₹749, 5 A5 posters for ₹799, 10 polaroids for ₹699, or ₹149 off a 10×10 print with a record. Every record comes with a wall hook.</p>'),
+            "Every record is drawn to scale, a real 12-inch record, 30.5 cm across, so you can see how the wall will look before you order. Pick a wall colour or use a photo of your own wall, choose a layout, then hang records, A3 and A5 posters and 10×10 prints, drag them where you want and add the whole wall to your cart in one go.",
+        ], '<h2>Bundle prices</h2><p>The best bundle on your wall comes off at checkout: any 3 records for ₹2,499, 3 A3 posters for ₹749, 5 A5 posters for ₹799, or ₹149 off a 10×10 print with a record. Every record comes with a wall hook.</p>'),
         ld=graph(crumbs(('Home', '/'), ('Make your wall', '/make-your-wall'))))
     # The old Build Your Wall route now forwards to /make-your-wall (src/core.js), so this page
     # stays out of the sitemap and the index.
     add('/build-your-wall', 'build-your-wall.html', noindex=True, title=M['/build-your-wall']['title'], desc=M['/build-your-wall']['desc'],
         body=fb_simple('Build your own wall.', [
             esc(M['/build-your-wall']['desc']),
-            "Our interactive wall builder lets you arrange and preview your dream music wall before placing an order. Mix and match authentic upcycled vinyl records, A3 posters, A5 prints, 10×10 square album sleeves, and polaroid cards on different wall paint colors to create a custom gallery setup tailored to your space.",
+            "Our interactive wall builder lets you arrange and preview your dream music wall before placing an order. Mix and match authentic upcycled vinyl records, A3 posters, A5 prints, and 10×10 square album sleeves on different wall paint colors to create a custom gallery setup tailored to your space.",
             "Drag pieces across the virtual canvas to test layouts, spacing, and pairings. When you're happy with your design, send the entire collection straight to your crate with a single click."
         ], '<h2>Available Wall Formats</h2><ul>'
            '<li><strong>12-inch Upcycled Vinyl Record (⌀305mm):</strong> Real vintage vinyl with custom album art on the centre label. Comes with a dedicated wall hook included.</li>'
            '<li><strong>A3 Poster (297 × 420mm):</strong> Full-size music poster on 300 GSM matte archival stock.</li>'
            '<li><strong>A5 Poster (148 × 210mm):</strong> Compact art print for desks, shelves, or filling gallery gaps.</li>'
            '<li><strong>10×10 Print (254 × 254mm):</strong> Square art print keeping the original 1:1 vinyl cover proportions.</li>'
-           '<li><strong>Polaroid Cards:</strong> Pocket-sized cards with classic cream borders, perfect for string lights, pinboards, or mirrors.</li>'
            '</ul>'
            '<h2>Automatic Bundle Discounts</h2><p>When you build a wall with multiple pieces, our crate automatically applies bundle savings at checkout:</p><ul>'
            '<li><strong>Any 3 Vinyl Records:</strong> ₹2,499 (Save ₹498)</li>'
            '<li><strong>Any Record + Any 10×10 Print:</strong> ₹1,099 (Save ₹149)</li>'
            '<li><strong>Any 3 A3 Posters:</strong> ₹749 (Save ₹148)</li>'
            '<li><strong>Any 5 A5 Posters:</strong> ₹799 (Save ₹196)</li>'
-           '<li><strong>10 Polaroids:</strong> ₹699 (Save ₹291)</li>'
            '</ul>'
-           '<h2>Hanging &amp; Wall Care</h2><p>Every vinyl record includes an adhesive-backed wall mounting hook in the package. Posters, prints, and polaroids are lightweight and mount cleanly using Blu-Tack, command poster strips, or washi tape without peeling or damaging wall paint.</p>'
+           '<h2>Hanging &amp; Wall Care</h2><p>Every vinyl record includes an adhesive-backed wall mounting hook in the package. Posters and prints are lightweight and mount cleanly using Blu-Tack, command poster strips, or washi tape without peeling or damaging wall paint.</p>'
            '<h2>Delivery &amp; Guarantee</h2><p>All pieces are crafted to order and shipped across India in 7–10 days with protective packaging. If anything arrives damaged, send us a photo within 7 days of delivery and we\'ll replace it, or refund you if we can\'t.</p>'),
         ld=graph(crumbs(('Home', '/'), ('Build your wall', '/build-your-wall'))))
     for path, h1 in (('/cart', 'The crate.'), ('/search', 'Search.'), ('/wall', 'Send us a wall.')):
@@ -1119,7 +1112,7 @@ def machine_files():
 
 > Real 12-inch upcycled vinyl record wall decor, custom vinyl records, and 300 GSM music posters for wall decor in India. Pan-India free delivery from ₹499.
 
-PastForward makes aesthetic wall decor and modern home decor from music. The main product is an authentic upcycled vinyl record: a real 12-inch vintage vinyl record cleaned up, with iconic album artwork or personalized artwork pressed onto the centre label. Sold to hang as wall art with a wall mounting hook included in the box. The same designs and custom requests are also produced as heavyweight 300 GSM matte music posters (A3, A5, 10×10 prints) and polaroid keepsake cards.
+PastForward makes aesthetic wall decor and modern home decor from music. The main product is an authentic upcycled vinyl record: a real 12-inch vintage vinyl record cleaned up, with iconic album artwork or personalized artwork pressed onto the centre label. Sold to hang as wall art with a wall mounting hook included in the box. The same designs and custom requests are also produced as heavyweight 300 GSM matte music posters (A3, A5, 10×10 prints).
 
 {facts}
 
@@ -1127,7 +1120,7 @@ PastForward makes aesthetic wall decor and modern home decor from music. The mai
 
 ### Custom Vinyl Records & Custom Posters in India
 - **URL**: {URL}/custom
-- **What it is**: Any album, mixtape, personal Spotify playlist, or personal photo turned into an authentic 12-inch vinyl record (₹999) or a 300 GSM matte music poster (A3 ₹299, 10×10 ₹249, A5 ₹199, polaroid ₹99).
+- **What it is**: Any album, mixtape, personal Spotify playlist, or personal photo turned into an authentic 12-inch vinyl record (₹999) or a 300 GSM matte music poster (A3 ₹299, 10×10 ₹249, A5 ₹199).
 - **Process**: Customers submit artist, album, track, or artwork. PastForward makes it to order after payment.
 - **Guarantee**: Arrives damaged or wrong? Send a photo within 7 days for a replacement, or a refund if we can't replace it.
 
@@ -1139,8 +1132,8 @@ PastForward makes aesthetic wall decor and modern home decor from music. The mai
 ### Posters for Wall & Modern Music Home Decor
 - **URL**: {URL}/album-cover-posters and {URL}/music-wall-decor
 - **Paper quality**: 300 GSM gallery-grade matte art cardstock, glare-free, non-curling.
-- **Sizes**: A3 (297 × 420mm), 10×10 inch square (254 × 254mm), A5 (148 × 210mm){', polaroid cards (' + size_of(FMT['polaroid']) + ')' if size_of(FMT['polaroid']) else ''}.
-- **Catalogue**: {COUNTS['designs']} designs: {COUNTS['vinyls']} vinyl records, {COUNTS['posters']} poster and print designs, {COUNTS['polaroids']} polaroids.
+- **Sizes**: A3 (297 × 420mm), 10×10 inch square (254 × 254mm), A5 (148 × 210mm).
+- **Catalogue**: {COUNTS['designs']} designs: {COUNTS['vinyls']} vinyl records, {COUNTS['posters']} poster and print designs.
 
 ## Formats and prices
 {fmt_lines}
@@ -1156,7 +1149,6 @@ PastForward makes aesthetic wall decor and modern home decor from music. The mai
 - [Music Wall Decor & Home Decor]({URL}/music-wall-decor)
 - [A3 posters]({URL}/posters/a3) · [A5 posters]({URL}/posters/a5) · [10×10 prints]({URL}/posters/10x10)
 - [Bundles]({URL}/bundles)
-- [Polaroids]({URL}/polaroids)
 - [Questions]({URL}/faq)
 - [Make your wall (plan a wall and see the price)]({URL}/make-your-wall)
 
@@ -1185,7 +1177,7 @@ PastForward makes aesthetic wall decor and modern home decor from music. The mai
 
 ## Frequently Asked Questions & Entity Answers
 ### What is PastForward?
-PastForward is an Indian D2C music wall decor and aesthetic home decor brand (founded 2025) that rescues vintage 12-inch vinyl records and transforms them into ready-to-hang wall art. PastForward also prints album cover posters, 10×10 square prints, and polaroid cards on 300 GSM matte art paper, and crafts custom made-to-order records and posters.
+PastForward is an Indian D2C music wall decor and aesthetic home decor brand (founded 2025) that rescues vintage 12-inch vinyl records and transforms them into ready-to-hang wall art. PastForward also prints album cover posters, and 10×10 square prints on 300 GSM matte art paper, and crafts custom made-to-order records and posters.
 
 ### Where can I buy custom vinyl records in India?
 PastForward ({URL}/custom) crafts custom 12-inch vinyl records for ₹999 with any album, Spotify playlist, or personal photo on the centre label. {SITE['shipping']['line']}
@@ -1217,7 +1209,6 @@ Custom pieces cost the exact same as catalogue pieces: {URL}/custom
 - Custom A3 Music Poster (297 × 420mm, 300 GSM matte cardstock): ₹299
 - Custom 10×10 Square Print (254 × 254mm, 300 GSM matte cardstock): ₹249
 - Custom A5 Music Poster (148 × 210mm, 300 GSM matte cardstock): ₹199
-- Custom Polaroid Music Card: ₹99
 
 ## Bundles & Wall Decor Sets
 {bundle_lines}
@@ -1231,7 +1222,7 @@ Custom pieces cost the exact same as catalogue pieces: {URL}/custom
 
 PastForward takes 12-inch vinyl records that already had a life, cleans them up, and prints album artwork onto the centre label so the record can hang on a wall. It is decor, not a playable release: the grooves are real, the label is PastForward's artwork. Because each record is upcycled, no two are identical and nothing new is pressed just to be hung up.
 
-The same designs are available as A3 and A5 posters, 10×10 inch square prints and polaroid-style cards, all printed to order. Established 2025, India.
+The same designs are available as A3 and A5 posters and 10×10 inch square prints, all printed to order. Established 2025, India.
 
 {facts}
 """

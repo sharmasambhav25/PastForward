@@ -145,14 +145,12 @@ html[data-light] #field{opacity:.22; filter:invert(1)}
   background:var(--ink); box-shadow:inset 0 1px 2px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.12)}
 .record__rim{position:absolute; inset:0; border-radius:50%; pointer-events:none;}
 
-/* ---------- print frame + polaroid ---------- */
+/* ---------- print frame ---------- */
 .frame{position:relative; box-shadow:var(--sh-card); background:#0d0b0c;
   outline:1px solid var(--border); outline-offset:0}
 .frame img{width:100%; height:100%; object-fit:contain; background:#0d0b0c}
 .frame::after{content:""; position:absolute; inset:0; pointer-events:none;
   background:linear-gradient(160deg,rgba(243,233,222,.07),transparent 34%)}
-.polaroid{position:relative; box-shadow:var(--sh-card); border-radius:6px; overflow:hidden; background:#efe7dc}
-.polaroid img{width:100%; height:auto; display:block}
 .badge{font-family:var(--mono); letter-spacing:.16em; text-transform:uppercase;
   padding:3px 7px; border:1px solid var(--border-2); color:var(--muted); border-radius:2px;
   background:rgba(10,7,8,.6); backdrop-filter:blur(4px)}
@@ -639,7 +637,6 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream);
              width 760ms cubic-bezier(.25,1,.5,1);
 }
 .wb:hover{transform:rotate(0deg) translateY(calc(var(--py,0px) - 12px)) scale(1.02); z-index:50!important}
-.wb--pola:hover .polaroid{box-shadow:var(--sh-lift)}
 
 
 @media(max-width:767px){
@@ -1178,7 +1175,7 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
    THE ARTWORK WALL
    The paper chapter used to be phone photographs in a lot of empty
    space. It is now the thing we actually sell: real album artwork,
-   posters, polaroids and records, hung the way a wall is hung.
+   posters and records, hung the way a wall is hung.
    Pieces hang from a shared baseline and keep their true proportions —
    a poster is never cropped.
    ================================================================ */
@@ -1188,8 +1185,8 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
 .shelf:first-child{margin-top:0}
 .hw{position:relative; display:block; flex:none;
   transition:transform 420ms var(--e-weight), filter 420ms var(--e-ui)}
-.hw > .frame,.hw > .polaroid,.hw > .record{width:100%}
-.hw .frame img,.hw .polaroid img{width:100%; height:auto; display:block; object-fit:contain}
+.hw > .frame,.hw > .record{width:100%}
+.hw .frame img{width:100%; height:auto; display:block; object-fit:contain}
 .hw:hover{transform:translateY(-10px) rotate(0deg) scale(1.02); z-index:8}
 .hw__t{position:absolute; left:0; top:calc(100% + 7px); font-family:var(--mono);
   font-size:.55rem; letter-spacing:.16em; text-transform:uppercase;
@@ -1619,7 +1616,7 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
 .crate--live .crate__bg::after{display:none}
 .crate--flat{height:auto}
 
-/* ---------- artist groups on the vinyl / posters / polaroids pages ---------- */
+/* ---------- artist groups on the vinyl / posters pages ---------- */
 .ag-grid{align-items:start}
 .ag{position:relative;}
 .ag__head{all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-direction:column; position:relative;}
@@ -1924,7 +1921,7 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
 /* taps never trigger double-tap zoom */
 html{touch-action:manipulation; -webkit-text-size-adjust:100%}
 /* fixed card shapes: the image fits inside, rows line up */
-.ag__media>img,.ag__media .frame img,.ag__media .polaroid img{max-width:100%; max-height:100%; object-fit:contain}
+.ag__media>img,.ag__media .frame img{max-width:100%; max-height:100%; object-fit:contain}
 @media(max-width:767px){
 
 
@@ -2237,13 +2234,10 @@ html{overflow-x:hidden}
 .mwall__i--vinyl{width:31%}
 .mwall__i--poster-a3{width:27%}
 .mwall__i--poster-a5{width:17%}
-.mwall__i--polaroid{width:15%}
-.mwall__i .frame,.mwall__i .polaroid{width:100%; height:auto; box-shadow:0 8px 20px rgba(0,0,0,.35)}
-.mwall__i--polaroid:nth-child(odd){transform:rotate(-4deg)} .mwall__i--polaroid:nth-child(even){transform:rotate(3deg) translateY(8%)}
+.mwall__i .frame{width:100%; height:auto; box-shadow:0 8px 20px rgba(0,0,0,.35)}
 .mwall--pair .mwall__i--vinyl{width:40%} .mwall--pair .mwall__i--poster-a3{width:30%}
 .mwall--a5x5{flex-wrap:wrap; gap:4%} .mwall--pol10{flex-wrap:wrap; gap:3%}
 .bcard:hover .mwall__i,.wset:hover .mwall__i{transform:translateY(-4px)}
-.bcard:hover .mwall__i--polaroid:nth-child(odd){transform:rotate(-6deg) translateY(-4px)}
 
 /* bundles page */
 .bgrid{display:grid; gap:16px; margin-top:40px; grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
@@ -2374,7 +2368,6 @@ button.pdpb{width:100%; font:inherit; text-align:left; cursor:pointer}
   box-shadow:10px 14px 16px rgba(0,0,0,.42)}
 .wp--vinyl .wp__in::before{left:auto; right:auto; bottom:auto; height:auto; transform:none}
 .wp.is-drag .wp__paper{box-shadow:8px 14px 18px rgba(0,0,0,.24), 30px 46px 50px rgba(0,0,0,.24)}
-.wp--polaroid .wp__paper{border-radius:2px}
 .wp__tape{position:absolute; z-index:2; width:26%; min-width:14px; height:7%; min-height:7px; top:-3%; left:37%; transform:rotate(-3deg);
   background:rgba(238,226,190,.78); box-shadow:0 1px 2px rgba(0,0,0,.22); backdrop-filter:blur(1px)}
 .wp__tape--l{left:-7%; top:-1.5%; width:20%; height:4%; transform:rotate(-42deg)}
@@ -2431,7 +2424,7 @@ button.pdpb{width:100%; font:inherit; text-align:left; cursor:pointer}
 .bwopt__b{font-family:var(--display); font-size:var(--fs-15); line-height:1.2}
 /* Safari sizes grid columns from their content; never let a card push its column wider than its share */
 .grid>*,.shelf>*,.scatter>*,.card,.card__media{min-width:0}
-.card__media img,.card__media .frame,.card__media .polaroid,.card__media .record{max-width:100%}
+.card__media img,.card__media .frame,.card__media .record{max-width:100%}
 
 /* ---------- phone hero: two tiles above Shop now (option O3) ---------- */
 .htiles{display:none}
@@ -2897,9 +2890,7 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 .card__media>*{transition:transform .5s var(--e-out-expo)}
 .card--art .card__media .frame{max-height:100%; max-width:100%; box-shadow:0 10px 26px rgba(0,0,0,.55)}
 .card--art .card__media .frame img{width:100%; height:100%; object-fit:cover}
-.card--pol .card__media .polaroid{box-shadow:0 10px 26px rgba(0,0,0,.55); transform:rotate(-3deg)}
-.card:hover .card__media>.frame,.card:hover .card__media>.polaroid{transform:scale(1.035)}
-.card--pol:hover .card__media>.polaroid{transform:rotate(-3deg) scale(1.035)}
+.card:hover .card__media>.frame{transform:scale(1.035)}
 /* a record, close up: the disc runs past the tile so the label is big enough to read */
 .card--rec .card__media,.ag__media:has(.record){padding:0; position:relative}
 .card--rec .card__media .record,.ag__media .record{position:absolute; left:50%; top:50%; width:150%; max-width:none; margin:0; transform:translate(-50%,-50%)}
@@ -2956,12 +2947,8 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 .cat__t small{font-size:var(--fs-12); color:rgba(255,255,255,.78)}
 .cat:hover .cat__img{transform:scale(1.05)}
 .cat--bun:hover .cat__img{transform:scale(1.5)}
-.cat__fan{position:absolute; inset:0; display:grid; place-items:center; background:radial-gradient(90% 70% at 50% 35%, #2a1517, #100d0e)}
-.cat__fan img{grid-area:1/1; width:46%; max-width:none; border-radius:2px; box-shadow:0 8px 22px rgba(0,0,0,.6); transform:translateY(-12%) rotate(-13deg) translateX(-34%)}
-.cat__fan img:nth-child(2){transform:translateY(-15%)}
-.cat__fan img:nth-child(3){transform:translateY(-12%) rotate(13deg) translateX(34%)}
 @media(min-width:900px){
-  .cats__row{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; overflow:visible; max-width:var(--maxw); margin-inline:auto}
+  .cats__row{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; overflow:visible; max-width:var(--maxw); margin-inline:auto}
   .cat{flex:none; max-width:none; aspect-ratio:4/5}
   .cat__t{left:16px; bottom:15px} .cat__t b{font-size:var(--fs-22)} .cat__t small{font-size:var(--fs-14)}
 }
@@ -2997,7 +2984,7 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 .ag__media{background:var(--tile); border:0; border-radius:var(--r-tile); overflow:hidden; box-shadow:none}
 .ag__head:hover .ag__media{box-shadow:none}
 .ag__media:not(:has(.record)){padding:9%; display:grid; place-items:center}
-.ag__media .frame,.ag__media .polaroid{box-shadow:0 10px 26px rgba(0,0,0,.55)}
+.ag__media .frame{box-shadow:0 10px 26px rgba(0,0,0,.55)}
 .ag__media--stack{overflow:hidden}
 .ag__media--stack::before{content:none}
 .ag__meta{gap:2px; padding:0 2px}
@@ -3474,8 +3461,6 @@ p,.body-l,.body-s,.measure{text-wrap:pretty}
 .sc .record::before{box-shadow:0 12px 18px -6px rgba(0,0,0,.5), 0 3px 5px rgba(0,0,0,.28) !important}   /* a record hung on a light wall: a tight shadow, not the halo it gets on the dark site */
 .sc__p--paper{background:#f4efe6; padding:0; box-shadow:0 14px 22px -8px rgba(0,0,0,.45), 0 2px 4px rgba(0,0,0,.2)}
 .sc__p--paper img{width:100%; height:100%; object-fit:cover; display:block}
-.sc__pol{display:block; background:#fbf8f2; padding:6% 6% 22%; box-shadow:0 10px 16px -6px rgba(0,0,0,.4)}
-.sc__pol img{width:100%; aspect-ratio:1; object-fit:cover; display:block}
 .sc__p--pol:nth-child(odd){transform:rotate(-3deg)} .sc__p--pol:nth-child(even){transform:rotate(2.5deg) translateY(4%)}
 .sc__skirt{position:absolute; z-index:1; left:0; right:0; bottom:11%; height:2.6%; background:linear-gradient(180deg,#faf6ef,#e3dbcd 70%,#b9b0a1); box-shadow:0 -1px 0 rgba(0,0,0,.08)}
 .sc__floor{position:absolute; z-index:1; left:0; right:0; bottom:0; height:11%;
@@ -3503,9 +3488,9 @@ p,.body-l,.body-s,.measure{text-wrap:pretty}
 .boffer:hover .sc__p{transform:translateY(-3px)}
 .boffer:hover .boffer__cta{background:#fff} .boffer:hover .boffer__cta svg{transform:translateX(3px)}
 .boffer__cta:focus-visible{outline:2px solid var(--ember); outline-offset:3px}
-@media(min-width:700px){ .boffers{grid-template-columns:1fr 1fr} .boffer--lead{grid-column:1/-1} .boffer--lead .sc{aspect-ratio:16/8} }
+@media(min-width:700px){ .boffers{grid-template-columns:1fr 1fr} .boffer--lead{grid-column:1/-1} .boffer:last-child:nth-child(even){grid-column:1/-1} .boffer--lead .sc{aspect-ratio:16/8} }
 @media(min-width:1100px){
-  .boffers{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .boffers{grid-template-columns:repeat(3,minmax(0,1fr))} .boffer:last-child:nth-child(even){grid-column:auto}
   .boffer--lead{flex-direction:row; align-items:stretch}
   .boffer--lead .boffer__pic{flex:0 0 64%}
   .boffer--lead .sc{aspect-ratio:16/8.4; height:100%}

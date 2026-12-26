@@ -79,7 +79,6 @@ img{max-width:100%}
 .is-dark .rec.pc{filter:drop-shadow(2px 3px 3px rgba(0,0,0,.09))}
 .rec.pc .art{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .rec.pc::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12);pointer-events:none}
-.rec.pc--polaroid .art{object-fit:fill}
 .rec.sel{outline:2px solid var(--ember);outline-offset:3px;z-index:3}
 .rec.out{outline:1.5px dashed #D9A441;outline-offset:2px}
 .rec.drag{cursor:grabbing;z-index:10;transition:none;filter:drop-shadow(6px 12px 10px rgba(0,0,0,.3))}
@@ -389,7 +388,6 @@ input[type=range]{accent-color:var(--ember);height:28px}
 
 /* critic round 3 */
 .fmt{min-height:44px}
-.shape--pol{border-bottom-width:3px}
 .stage :focus-visible{outline:2px solid #060506;outline-offset:3px;box-shadow:0 0 0 5px #F3EFE8}
 #sheetTitle:focus{outline:none}
 .chips{padding-right:24px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}

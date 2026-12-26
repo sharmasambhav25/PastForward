@@ -58,27 +58,6 @@ A5-POSTER-TRAVIS-UTOPIA.webp	poster-a5 · Travis · Utopia
 A5-POSTER-Taylor Swift-Reputation.webp	poster-a5 · Taylor Swift · Reputation
 A5-POSTER-The Beatles-Members.webp	poster-a5 · The Beatles · Members
 A5-POSTER-The Weeknd-After Hours.webp	poster-a5 · The Weeknd · After Hours
-POLAROID-ARIANA GRANDE-THANK YOU NEXT.webp	polaroid · Ariana Grande · thank u, next
-POLAROID-BILLIE EILISH-BAD GUY.webp	polaroid · Billie Eilish · Bad Guy
-POLAROID-BILLY JOEL-THE STRANGER.webp	polaroid · Billy Joel · The Stranger
-POLAROID-COLDPLAY-PARACHUTES-YELLOW.webp	polaroid · Coldplay · Parachutes / Yellow
-POLAROID-DILJIT DOSANJH-DON.webp	polaroid · Diljit Dosanjh · Don
-POLAROID-DRAKE-ONE DANCE.webp	polaroid · Drake · One Dance
-POLAROID-EMINEM-THE DEATH OF SLIM SHADY.webp	polaroid · Eminem · The Death of Slim Shady
-POLAROID-LANA DEL REY-BLUEBIRD.webp	polaroid · Lana Del Rey · Bluebird
-POLAROID-MARSHMELLO-HAPPIER.webp	polaroid · Marshmello · Happier
-POLAROID-MGK-TICKETS TO MY DOWNFALL.webp	polaroid · MGK · Tickets to My Downfall
-POLAROID-NIRVANA-SMELLS LIKE TEEN SPIRIT.webp	polaroid · Nirvana · Nevermind
-POLAROID-PINK FLOYD-THE DARK SIDE OF THE MOON (1973).webp	polaroid · Pink Floyd · The Dark Side of the Moon (1973)
-POLAROID-POST MALONE-CHEMICAL.webp	polaroid · Post Malone · Chemical
-POLAROID-ROSE-APT.webp	polaroid · Rosé · APT.
-POLAROID-SABRINA CARPENTER-ESPRESSO.webp	polaroid · Sabrina Carpenter · Espresso
-POLAROID-TAYLOR SWIFT-1989.webp	polaroid · Taylor Swift · 1989
-POLAROID-TAYLOR SWIFT-LOVER.webp	polaroid · Taylor Swift · Lover
-POLAROID-TAYLOR SWIFT-REPUTATION.webp	polaroid · Taylor Swift · Reputation
-POLAROID-THE BEATLES-MEMBER.webp	polaroid · The Beatles · Members
-POLAROID-THE WEEKND-AFTER HOURS.webp	polaroid · The Weeknd · After Hours
-POLAROID-TRAVIS SCOTT-UTOPIA.webp	polaroid · Travis Scott · Utopia
 PastForward Logo.webp	brand asset — not a product
 Table banner.webp	brand asset — not a product
 VINYL -TAYLOR SWIFT-1989.webp	vinyl · Taylor Swift · 1989

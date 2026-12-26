@@ -102,7 +102,6 @@ for (let i = 1; i < lines.length; i++) {
     else if (optVal.includes('A3') || sku === 'PF-CUSTOM-POSTER-A3') map['PF-CUSTOM-POSTER-A3'] = id;
     else if (optVal.includes('10×10') || optVal.includes('10x10') || sku === 'PF-CUSTOM-PRINT-10') map['PF-CUSTOM-PRINT-10'] = id;
     else if (optVal.includes('A5') || sku === 'PF-CUSTOM-POSTER-A5') map['PF-CUSTOM-POSTER-A5'] = id;
-    else if (optVal.includes('Polaroid') || sku === 'PF-CUSTOM-POLAROID') map['PF-CUSTOM-POLAROID'] = id;
   }
 }
 

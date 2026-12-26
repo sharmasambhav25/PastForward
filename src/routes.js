@@ -8,12 +8,12 @@ const figure = (k, cap, cls = '') => photo(k) ? `<figure class="shot ${cls}">
   <figcaption class="mono-xs dim">${esc(cap)}</figcaption></figure>` : '';
 
 const FORMAT_PHOTO = { 'poster-a3':'wall-white', 'poster-a5':'wall-white',
-                       'print-10':'wall-full', 'polaroid':'stall-red' };
+                       'print-10':'wall-full' };
 /* extra photos per record, per format: [photo key, alt text] in scroll order */
 const GALLERY = {
   'sabrina-carpenter-espresso': { vinyl: [
     ['sabrina-espresso-wall', 'Espresso vinyl by PastForward hung on a bedroom wall in evening light'],
-    ['sabrina-espresso-bed', 'Espresso vinyl by PastForward on a bed with polaroids and a lilac lamp'],
+    ['sabrina-espresso-bed', 'Espresso vinyl by PastForward on a bed with a lilac lamp'],
   ] },
 };
 const galleryOf = (p, f) => ((GALLERY[p.slug] || {})[f] || []).filter(([k]) => photo(k));
@@ -51,13 +51,12 @@ const plate = (key, cap, cls = '', style = '') => photo(key)
 const hangShelf = (items, cls = '') => `<div class="shelf ${cls}">
   ${items.map(([p, kind, w, rot, dy], i) => {
     if (!p) return '';
-    const v = kind === 'pola' ? variant(p, 'polaroid')
-            : kind === 'rec' ? variant(p, 'vinyl')
+    const v = kind === 'rec' ? variant(p, 'vinyl')
             : (variant(p, 'poster-a3') || variant(p, 'poster-a5') || variant(p, 'print-10'));
     if (!v) return '';
     const inner = kind === 'rec'
       ? recordHTML(p, { size: 300, style: 'width:100%' })
-      : kind === 'pola' ? polaroidHTML(v) : frameHTML(v);
+      : frameHTML(v);
     return `<a class="hw hw--${kind} ${i > 2 ? 'hw--hide' : ''}" href="/product/${p.slug}"
        data-cursor="VIEW" style="width:${w}%;--rot:${rot || 0}deg;--dy:${dy || 0}px;--d:${i * 60}ms">
       ${inner}<span class="hw__t">${esc(p.artist)}</span></a>`;
@@ -104,15 +103,13 @@ const TAGLINE = `<span class="tagline">designed from <em>memory,</em> made for <
 function viewHome() {
   const feat = withVinyl.filter(p => p.featured).sort((a, b) => a.rank - b.rank);
   const pickers = feat.slice(0, 8);
-  const posters = [], polas = [];   /* filled for the catalogue wall */
+  const posters = [];   /* filled for the catalogue wall */
   const pickStart = pickers.find(p => p.slug === 'pink-floyd-the-dark-side-of-the-moon-1973') || pickers[2];
   const closeRec  = pickers.find(p => p.slug === 'karan-aujla-at-peace') || pickers[3];
 
   const seenArt = new Set();
   P.filter(p => variant(p, 'poster-a3') && !seenArt.has(p.artist))
    .slice(0, 3).forEach(p => { posters.push(p); seenArt.add(p.artist); });
-  P.filter(p => variant(p, 'polaroid') && p.artist !== 'The Weeknd' && !seenArt.has(p.artist))
-   .slice(0, 5).forEach(p => { polas.push(p); seenArt.add(p.artist); });
 
   return `
   <h1 class="sr-only">PastForward — Upcycled Vinyl Records & Custom Music Album Art</h1>
@@ -143,8 +140,6 @@ function viewHome() {
   ${railHTML('Posters', '/posters', homePicks(['poster-a3'], 10).map(p => cardHTML(p, 'poster-a3')), 'A3 ' + money(FMT['poster-a3'].price) + ' · A5 ' + money(FMT['poster-a5'].price))}
 
   ${formatsHTML()}
-
-  ${railHTML('Polaroids', '/polaroids', homePicks(['polaroid'], 10).map(p => cardHTML(p, 'polaroid')), money(FMT.polaroid.price) + ' each · 10 for ' + money(699))}
 
   <!-- THE CUT / MARQUEE: two lines of typography running opposite ways -->
   <section data-section="THE OBJECT" style="padding-block:clamp(34px,6vw,74px);position:relative;overflow:hidden">
@@ -219,7 +214,6 @@ function railHTML(title, href, cards, sub) {
 }
 function homeCatsHTML() {
   const im = (slug, f) => { const p = bySlug[slug], v = p && variant(p, f); return v ? imgSrc(v.image) : ''; };
-  const pol = P.filter(p => variant(p, 'polaroid')).slice(0, 3).map(p => imgSrc(variant(p, 'polaroid').image));
   const tile = (href, label, sub, inner, cls = '') => `<a class="cat ${cls}" href="${href}">${inner}<span class="cat__t"><b>${label}</b><small>${sub}</small></span></a>`;
   const ph = (k, pos = '50% 50%') => `<img class="cat__img" src="${photo(k)}" alt="" loading="lazy" decoding="async" style="object-position:${pos}">`;
   return `
@@ -228,8 +222,7 @@ function homeCatsHTML() {
       ${tile('/vinyl', 'Vinyls', money(FMT.vinyl.price), ph('vinyl-wall', '30% 50%'))}
       ${tile('/posters', 'Posters', 'from ' + money(FMT['poster-a5'].price), ph('wall-white', '50% 30%'))}
       ${tile('/custom', 'Custom vinyl', 'any album', ph('record-in-hand', '50% 40%'))}
-      ${tile('/polaroids', 'Polaroids', money(FMT.polaroid.price), `<span class="cat__fan" aria-hidden="true">${pol.map(u => `<img src="${u}" alt="" loading="lazy" decoding="async">`).join('')}</span>`, 'cat--fan')}
-      ${tile('/bundles', 'Bundles', 'save up to 30%', ph('bundles-wall', '50% 0'), 'cat--bun')}
+      ${tile('/bundles', 'Bundles', 'save up to ' + money(BUNDLE_MAX), ph('bundles-wall', '50% 0'), 'cat--bun')}
     </div>
     ${trustLineHTML('trustline--home', 'Real 12-inch records, ' + money(FMT.vinyl.price))}
   </section>`;
@@ -257,13 +250,13 @@ function homeBundlesHTML() {
     <div class="wrap">
       <div class="home-bundles__layout">
         <div class="home-bundles__visual">
-          <img class="home-bundles__img" src="${photo('bundles-wall')}" alt="Buy Bundles 30% Off" loading="lazy">
+          <img class="home-bundles__img" src="${photo('bundles-wall')}" alt="Buy bundles, save up to ${money(BUNDLE_MAX)}" loading="lazy">
         </div>
         <div class="home-bundles__content">
           <div class="home-bundles__intro">
             <span class="mono-xs home-bundles__eyebrow">Wall Bundles · Automatic Savings</span>
-            <h2 class="d-l home-bundles__title">Mix your wall.<br>Save up to 30%.</h2>
-            <p class="body-l dim home-bundles__sub">Combine vinyl records, A3 posters, and polaroids. Pick your favorite albums and the best bundle discount is applied automatically in your crate at checkout.</p>
+            <h2 class="d-l home-bundles__title">Mix your wall.<br>Save up to ${money(BUNDLE_MAX)}.</h2>
+            <p class="body-l dim home-bundles__sub">Combine vinyl records, posters and prints. Pick your favorite albums and the best bundle discount is applied automatically in your crate at checkout.</p>
           </div>
           <div class="home-bundles__deals">
             <a class="home-bundles__deal" href="/vinyl">
@@ -274,14 +267,14 @@ function homeBundlesHTML() {
               <span class="home-bundles__deal-name">Record + 10×10 Print Pair</span>
               <span class="home-bundles__deal-price"><b class="num">${money(FMT.vinyl.price + FMT['print-10'].price - 149)}</b> <s class="dim num">${money(FMT.vinyl.price + FMT['print-10'].price)}</s></span>
             </a>
-            <a class="home-bundles__deal" href="/polaroids">
-              <span class="home-bundles__deal-name">10 Music Polaroids Pack</span>
-              <span class="home-bundles__deal-price"><b class="num">${money(699)}</b> <span class="home-bundles__tag">30% OFF</span></span>
+            <a class="home-bundles__deal" href="/posters/a5">
+              <span class="home-bundles__deal-name">Any 5 A5 Posters</span>
+              <span class="home-bundles__deal-price"><b class="num">${money(799)}</b> <s class="dim num">${money(FMT['poster-a5'].price * 5)}</s></span>
             </a>
           </div>
 
           <div class="home-bundles__btnwrap">
-            ${ctaShop('Shop all bundles', '/bundles', 'Up to 30% off')}
+            ${ctaShop('Shop all bundles', '/bundles', 'Save up to ' + money(BUNDLE_MAX))}
           </div>
         </div>
       </div>
@@ -293,7 +286,7 @@ function homeBundlesHTML() {
    A diagonal row of records you flip through by scrolling (see vinylcrate.js).
    Real catalogue data only: artist, album, price, formats, collection. */
 const CRATE_SCROLL = 3;   // records the page scroll moves through before carrying on down
-const FMT_SHORT = { 'poster-a3': 'POSTER', 'poster-a5': 'POSTER', 'print-10': 'PRINT', 'polaroid': 'POLAROID' };
+const FMT_SHORT = { 'poster-a3': 'POSTER', 'poster-a5': 'POSTER', 'print-10': 'PRINT' };
 function crateList() {
   // best-selling artists from the 2025 run lead, then the rest of the featured records
   const TOP = ['The Weeknd', 'Travis Scott', 'Taylor Swift', 'Billie Eilish'];
@@ -319,8 +312,8 @@ function crateFacts(p) {
 /* the rest of the wall: a full-bleed slider, one slide per format (blurred photo, big title, framed thumbnail strip) */
 // the slides are the designs themselves: the poster is the thumbnail and, blurred, the background
 const FORMAT_SLIDES = () => {
-  const plan = [['poster-a3', 4], ['print-10', 3], ['poster-a5', 3], ['polaroid', 2]], used = new Set(), out = [];
-  const label = { 'poster-a3': 'A3 poster', 'poster-a5': 'A5 poster', 'print-10': '10×10 print', polaroid: 'Polaroid' };
+  const plan = [['poster-a3', 4], ['print-10', 3], ['poster-a5', 3]], used = new Set(), out = [];
+  const label = { 'poster-a3': 'A3 poster', 'poster-a5': 'A5 poster', 'print-10': '10×10 print' };
   plan.forEach(([f, n]) => {
     P.filter(p => !used.has(p.slug) && variant(p, f)).slice(0, n).forEach(p => {
       used.add(p.slug); const v = variant(p, f);
@@ -333,12 +326,12 @@ const FORMAT_SLIDES = () => {
 function formatsHTML() {
   const S = FORMAT_SLIDES(), reps = 3;
   return `
-  <section class="fmts" id="fmts" data-section="THE REST OF THE WALL" aria-roledescription="carousel" aria-label="Posters and polaroids">
+  <section class="fmts" id="fmts" data-section="THE REST OF THE WALL" aria-roledescription="carousel" aria-label="Posters and prints">
     <div class="fmts__bgs" aria-hidden="true">${S.map((x, i) => `<img class="fmts__bg${i === 0 ? ' is-on' : ''}" src="${x.img}" alt="" loading="lazy" decoding="async">`).join('')}</div>
     <i class="fmts__plus fmts__plus--tl" aria-hidden="true"></i><i class="fmts__plus fmts__plus--tr" aria-hidden="true"></i>
     <i class="fmts__plus fmts__plus--bl" aria-hidden="true"></i><i class="fmts__plus fmts__plus--br" aria-hidden="true"></i>
     <div class="fmts__in">
-      <div class="cap fmts__cap">EVERYTHING · POSTERS &amp; POLAROIDS · <span data-fn>01</span> / ${String(S.length).padStart(2, '0')}</div>
+      <div class="cap fmts__cap">EVERYTHING · POSTERS &amp; PRINTS · <span data-fn>01</span> / ${String(S.length).padStart(2, '0')}</div>
       <div class="fmts__titles">${S.map((x, i) => `<h2 class="fmts__t${i === 0 ? ' is-on' : ''}"${i ? ' aria-hidden="true"' : ''}>${esc(x.t)}</h2>`).join('')}</div>
       <div class="fmts__strip">
         <button class="fmts__arr fmts__arr--prev" type="button" data-fp aria-label="Previous design"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -559,7 +552,7 @@ function mountCrateSection(onUnmount) {
 }
 
 /* ============================== CATALOGUE ============================== */
-const FORMAT_ROUTES = { vinyl: ['vinyl'], posters: ['poster-a3', 'poster-a5', 'print-10'], prints: ['print-10'], polaroids: ['polaroid'] };
+const FORMAT_ROUTES = { vinyl: ['vinyl'], posters: ['poster-a3', 'poster-a5', 'print-10'], prints: ['print-10'] };
 function filterProducts(params, routeFormats, requiredTag, only) {
   const fmts = (params.getAll('format').length ? params.getAll('format') : routeFormats) || [];
   const cols = params.getAll('collection');
@@ -594,11 +587,11 @@ function filterProducts(params, routeFormats, requiredTag, only) {
   else list.sort((a, b) => (b.featured - a.featured) || a.artist.localeCompare(b.artist));
   return list;
 }
-/* ---------- artist groups (vinyl, posters, polaroids pages) ----------
+/* ---------- artist groups (vinyl and posters pages) ----------
    One card per artist instead of one per album: the artist's first design as the
    cover, their name, how many albums, and a dropdown of the albums. Each album opens
    its product page in the format being browsed. */
-const FMT_TAG = { 'poster-a3': 'A3', 'poster-a5': 'A5', 'print-10': '10×10', vinyl: '12″', polaroid: 'POLAROID' };
+const FMT_TAG = { 'poster-a3': 'A3', 'poster-a5': 'A5', 'print-10': '10×10', vinyl: '12″' };
 function artistGroups(list) {
   const map = new Map();
   list.forEach(p => { if (!map.has(p.artist)) map.set(p.artist, []); map.get(p.artist).push(p); });
@@ -607,15 +600,14 @@ function artistGroups(list) {
 function artistCardHTML([artist, items], routeFormats, idx) {
   const first = items[0];
   const v0 = routeFormats.map(f => variant(first, f)).find(Boolean) || primary(first);
-  const ar = v0.format === 'vinyl' || v0.format === 'print-10' ? 1 : v0.format === 'polaroid' ? '4/5' : '3/4';
+  const ar = v0.format === 'vinyl' || v0.format === 'print-10' ? 1 : '3/4';
   // artist cover photos for the vinyl section (photos/artist-<slug>.webp)
   const artistPhoto = null;   // artist cover photos retired: the record reads better
   const cover = v0.format === 'vinyl' && artistPhoto ? `<img class="ag__photo" src="${artistPhoto}" alt="${esc(artist)} wall" loading="lazy" decoding="async">`
     : v0.format === 'vinyl' ? recordHTML(first, { size: 210 })
-    : v0.format === 'polaroid' ? polaroidHTML(v0, { style: 'width:78%' })
     : frameHTML(v0, { style: 'height:100%;width:auto;aspect-ratio:' + v0.ratio });
   const prices = items.flatMap(p => routeFormats.map(f => variant(p, f)).filter(Boolean).map(v => v.price));
-  const arh = v0.format === 'vinyl' || v0.format === 'print-10' ? 1 : v0.format === 'polaroid' ? 1.25 : 1.3333;   // tile height ÷ width, for the add chip
+  const arh = v0.format === 'vinyl' || v0.format === 'print-10' ? 1 : 1.3333;   // tile height ÷ width, for the add chip
   const from = Math.min(...prices), id = 'ag' + idx;
   const n = items.length, word = n === 1 ? 'album' : 'albums';
   // one artist, one piece: nothing to pick between, so the card IS the product (no dropdown step)
@@ -699,11 +691,6 @@ function viewCatalog(category, subType, params) {
     sub = subType === 'artists'
       ? 'Every artist we make records for. Pick one, then the album. ' + money(FMT.vinyl.price) + ' each, wall hook included.'
       : 'Authentic 12-inch upcycled records with iconic album art on the centre label. Made to hang, not to play. Wall hook included, ' + money(FMT.vinyl.price) + ' each, with free delivery across India over ' + money(SHIP.freeFrom) + '.';
-  } else if (category === 'polaroids') {
-    routeFormats = ['polaroid'];
-    targetFormat = 'polaroid';
-    h1 = 'Polaroids.';
-    sub = `Small, cheap, and the reason a wall stops looking planned. ${money(FMT.polaroid.price)} each.`;
   } else if (category === 'posters') {
     h1 = 'Posters.';
     sub = 'A3 and A5 posters, and 10×10 square prints of the albums that mattered.';
@@ -713,7 +700,6 @@ function viewCatalog(category, subType, params) {
       if (subType === 'a3' || subType === 'poster-a3') selSizes = ['poster-a3'];
       else if (subType === 'a5' || subType === 'poster-a5') selSizes = ['poster-a5'];
       else if (subType === '10x10' || subType === 'print-10' || subType === 'prints') selSizes = ['print-10'];
-      else if (subType === 'polaroid' || subType === 'polaroids') selSizes = ['polaroid'];
     }
     if (!selSizes.length) selSizes = ['poster-a3'];   // no "all posters" view: the posters page opens on A3
 
@@ -765,14 +751,14 @@ function viewCatalog(category, subType, params) {
   const on = (k, v) => params.getAll(k).includes(v) ? 'checked' : '';
   const shown = +(params.get('n') || 100);
   // vinyl shows every record; the artist view lives at /vinyl-by-artist
-  const byArtist = (category === 'vinyl' && subType === 'artists') || category === 'posters' || category === 'polaroids';
+  const byArtist = (category === 'vinyl' && subType === 'artists') || category === 'posters';
   const groups = byArtist ? artistGroups(list) : null;
   const total = byArtist ? groups.length : list.length;
 
   let railContentHTML = '';
   if (category === 'landing') {
     const inPage = P.filter(p => only.has(p.slug));
-    const fmtOpts = [['vinyl', 'Vinyls'], ['poster-a3', 'A3 Poster'], ['poster-a5', 'A5 Poster'], ['print-10', '10×10 Format'], ['polaroid', 'Polaroids']]
+    const fmtOpts = [['vinyl', 'Vinyls'], ['poster-a3', 'A3 Poster'], ['poster-a5', 'A5 Poster'], ['print-10', '10×10 Format']]
       .filter(([v]) => !(landing.formats || []).length || landing.formats.includes(v))
       .map(([v, l]) => [v, l, inPage.filter(p => p.variants.some(x => x.format === v)).length]).filter(x => x[2]);
     railContentHTML = fmtOpts.length > 1 ? `<div class="rail__grp"><p class="lbl">Format</p>
@@ -796,8 +782,7 @@ function viewCatalog(category, subType, params) {
           ['vinyl', 'Vinyls', countInCol('vinyl')],
           ['poster-a3', 'A3 Poster', countInCol('poster-a3')],
           ['poster-a5', 'A5 Poster', countInCol('poster-a5')],
-          ['print-10', '10×10 Format', countInCol('print-10')],
-          ['polaroid', 'Polaroids', countInCol('polaroid')]
+          ['print-10', '10×10 Format', countInCol('print-10')]
         ].map(([v, l, count]) => `
           <label class="chk">
             <input type="checkbox" data-f="format" value="${v}" ${on('format', v)}>
@@ -850,9 +835,8 @@ function viewCatalog(category, subType, params) {
   }
 
   let topContentHTML = '';
-  if ((category === 'posters' || category === 'polaroids') && photo('poster-wall')) {
-    // posters lead with the real prints; polaroids keep the wall shot
-    const heroPic = (category === 'posters' && photo('prints-spread')) || photo('poster-wall');
+  if (category === 'posters' && photo('poster-wall')) {
+    const heroPic = photo('prints-spread') || photo('poster-wall');
     const heroAlt = heroPic === photo('poster-wall') ? 'Album cover posters hung on a bedroom wall' : 'PastForward album posters spread across a table';
     topContentHTML = `
       <div class="posters-hero">
@@ -906,7 +890,7 @@ function viewCatalog(category, subType, params) {
     ${topContentHTML}
     ${landing && landing.copyFirst ? landingCopyHTML(landing) + `<h2 class="mono-xs dim lcopy__shophead">${esc(landing.shopHeading || 'The pieces')}</h2>` : ''}
     ${category === 'vinyl' ? vinylTabsHTML(subType === 'artists' ? 'artists' : 'all', list) : ''}
-    ${category === 'posters' || category === 'polaroids' ? sizeTabsHTML(category === 'polaroids' ? 'polaroid' : (SIZE_TABS.find(t => t.f === routeFormats[0]) || {}).key) : ''}
+    ${category === 'posters' ? sizeTabsHTML((SIZE_TABS.find(t => t.f === routeFormats[0]) || {}).key) : ''}
     <div class="shop">
       <aside class="rail" id="rail" aria-label="Filters">
         ${railContentHTML}
@@ -963,7 +947,7 @@ function activePills(params) {
     if (v !== 'all') items.push(['size', v, lbl]);
   });
   params.getAll('format').forEach(v => {
-    const lbl = v === 'vinyl' ? 'Vinyls' : v === 'poster-a3' ? 'A3 Poster' : v === 'poster-a5' ? 'A5 Poster' : v === 'print-10' ? '10×10 Format' : v === 'polaroid' ? 'Polaroids' : (FMT[v] ? FMT[v].label : v);
+    const lbl = v === 'vinyl' ? 'Vinyls' : v === 'poster-a3' ? 'A3 Poster' : v === 'poster-a5' ? 'A5 Poster' : v === 'print-10' ? '10×10 Format' : (FMT[v] ? FMT[v].label : v);
     items.push(['format', v, lbl]);
   });
   params.getAll('collection').forEach(v => { const c = COLS.find(c => c.slug === v); items.push(['collection', v, c ? c.name : v]); });
@@ -1023,7 +1007,7 @@ function viewProduct(p, params) {
   return `<div class="pliq" id="pliq" aria-hidden="true"></div>
   <div class="wrap sec pdp-wrap" style="padding-top:calc(var(--nav-h) + 24px)">
     <div class="pdp__top dim">
-      <span><a href="/">Home</a> / <a href="${sel === 'vinyl' ? '/vinyl' : sel === 'polaroid' ? '/polaroids' : '/posters'}" id="pdpcrumb">${sel === 'vinyl' ? 'Vinyls' : sel === 'polaroid' ? 'Polaroids' : 'Posters'}</a> / <span>${esc(albumText(p))}</span></span>
+      <span><a href="/">Home</a> / <a href="${sel === 'vinyl' ? '/vinyl' : '/posters'}" id="pdpcrumb">${sel === 'vinyl' ? 'Vinyls' : 'Posters'}</a> / <span>${esc(albumText(p))}</span></span>
       <button class="pdp__share" type="button" data-share>Share <span aria-hidden="true">↗</span></button>
     </div>
     <div class="pdp${P.filter(x => x.artist === p.artist).length > 1 ? ' pdp--pick' : ''}">
@@ -1054,7 +1038,7 @@ function viewProduct(p, params) {
             const has = variant(p, k);
             return `<button data-fmt="${k}" class="${k === sel ? 'is-on' : ''}" ${has ? '' : 'disabled'} aria-pressed="${k === sel}">
               <span class="f-name">${esc(f.label)}</span>
-              <span class="f-size">${sizeOf(f) ? esc(sizeOf(f)) : 'Polaroid-style'}</span>
+              <span class="f-size">${esc(sizeOf(f))}</span>
               <span class="f-price num">${has ? priceHTML(k, f.price) : '—'}</span></button>`;
           }).join('')}
         </div>
@@ -1073,7 +1057,7 @@ function viewProduct(p, params) {
         <p class="payline mono-xs dim">${payLine()}</p>
 
         <div class="spec" style="margin-top:28px">
-          <div id="whatyouget">${sel === 'vinyl' ? 'Upcycled 12-inch record, printed centre label' : sel === 'polaroid' ? 'Polaroid-style card, cream border, 300 GSM' : FMT[sel].label + ', printed to order on 300 GSM paper'}</div>
+          <div id="whatyouget">${sel === 'vinyl' ? 'Upcycled 12-inch record, printed centre label' : FMT[sel].label + ', printed to order on 300 GSM paper'}</div>
           <div id="hangnote">${sel === 'vinyl' ? 'Free no-drill wall hook included' : 'Ready for your wall'}</div>
         </div>
 
@@ -1118,13 +1102,12 @@ function moreLinksHTML(p, col) {
 function stageMedia(p, fmt) {
   const v = variant(p, fmt);
   if (fmt === 'vinyl') return recordHTML(p, { size: 400, sheen: true, big: true, cls: 'pdp-record' });
-  if (fmt === 'polaroid') return polaroidHTML(v, { big: true, style: 'width:min(300px,72vw)' });
   return frameHTML(v, { big: true, style: `width:min(${fmt === 'print-10' ? 380 : 330}px,72vw);aspect-ratio:${v.ratio}` });
 }
 function scaleSVG(sel) {
   const O = { 'poster-a3': [297, 420, 'A3 POSTER', '297 × 420 MM'], 'poster-a5': [148, 210, 'A5 POSTER', '148 × 210 MM'],
     'print-10': [254, 254, '10×10 PRINT', '254 × 254 MM'], vinyl: [305, 305, '12-INCH RECORD', '12-INCH'],
-  };   // polaroid card left out until its size is measured
+  };
   const baseline = 440, order = [];
   if (O[sel] && sel !== 'vinyl' && sel !== 'poster-a3') order.push(sel);
   order.push('poster-a3', 'vinyl');
@@ -1133,7 +1116,7 @@ function scaleSVG(sel) {
     const [w, h, name, dim] = O[k]; const y = baseline - h; const on = k === sel;
     if (k === 'vinyl') nodes.push(`<circle class="obj ${on ? 'is-on' : ''}" cx="${x + w / 2}" cy="${y + h / 2}" r="${w / 2}"/>
       <circle cx="${x + w / 2}" cy="${y + h / 2}" r="${w * .15}" fill="none" stroke="${on ? 'var(--oxblood)' : 'var(--border-2)'}"/>`);
-    else nodes.push(`<rect class="obj ${on ? 'is-on' : ''}" x="${x}" y="${y}" width="${w}" height="${h}" ${k === 'polaroid' ? 'stroke-dasharray="6 5"' : ''}/>`);
+    else nodes.push(`<rect class="obj ${on ? 'is-on' : ''}" x="${x}" y="${y}" width="${w}" height="${h}"/>`);
     nodes.push(`<path class="dim-line" d="M${x} ${baseline + 14} L${x} ${baseline + 30} M${x + w} ${baseline + 14} L${x + w} ${baseline + 30}"/>
       <path class="dim-line" d="M${x} ${baseline + 22} L${x + w} ${baseline + 22}" marker-start="url(#a)" marker-end="url(#a)"/>
       <text class="${on ? 'on' : ''}" x="${x}" y="${baseline + 58}">${name}</text>
@@ -1171,7 +1154,7 @@ function viewCustom() {
       <style>#customgrid{grid-template-columns:1fr} @media(min-width:1000px){#customgrid{grid-template-columns:1fr 320px;gap:80px}}</style>
       <div>
         <h1 class="d-l" style="max-width:22ch">Custom Vinyl Records &amp; Custom Posters</h1>
-        <p class="body-l dim measure" style="margin-top:18px">Not in the catalogue? Say the word. Turn any artist, album, playlist or personal artwork into custom vinyl records, custom posters (A3, A5, 10×10), or polaroid cards. Hand-crafted and delivered across India in ${DELIVERY}.</p>
+        <p class="body-l dim measure" style="margin-top:18px">Not in the catalogue? Say the word. Turn any artist, album, playlist or personal artwork into custom vinyl records, or custom posters (A3, A5, 10×10). Hand-crafted and delivered across India in ${DELIVERY}.</p>
         <form data-form="custom" data-success="Got it. We'll be in touch." class="customform">
           <div class="frow">
             <label class="field"><span>Artist <i class="req">*</i></span><input name="artist" required placeholder="e.g. Travis Scott" autocomplete="off"></label>
@@ -1335,7 +1318,7 @@ function viewStory() {
   <div class="wrap" style="max-width:1120px">
     <div class="pair">
       <figure class="pair__a reveal"><img src="${photo('wall-person')}" alt="Someone looking at a finished PastForward wall" loading="lazy"></figure>
-      <figure class="pair__b reveal"><img src="${photo('board-closeup')}" alt="Prints and polaroids up close" loading="lazy"></figure>
+      <figure class="pair__b reveal"><img src="${photo('board-closeup')}" alt="Prints up close" loading="lazy"></figure>
     </div>
   </div>
 
@@ -1488,7 +1471,7 @@ window.__mount = function (seg, params) {
       onCrate();
     }
   }
-  if (page === 'vinyl' || page === 'vinyl-by-artist' || page === 'posters' || page === 'polaroids' || page === 'shop' || page === 'collections'
+  if (page === 'vinyl' || page === 'vinyl-by-artist' || page === 'posters' || page === 'shop' || page === 'collections'
       || page === 'artist' || (SITE.landing || {})['/' + page]) mountCatalog(seg, params);
   if (page === 'product') mountProduct(bySlug[seg[1]], params);
   if (page === 'collections') mountCollection();
@@ -1930,7 +1913,7 @@ function mountCatalog(seg, params) {
         let cur = pp.getAll('size').filter(v => v !== 'all' && v !== inp.value);
         if (!pp.has('size') && path.startsWith('/posters/')) {
           const sub = path.split('/')[2];
-          const map = { 'a3': 'poster-a3', 'a5': 'poster-a5', '10x10': 'print-10', 'polaroid': 'polaroid' };
+          const map = { 'a3': 'poster-a3', 'a5': 'poster-a5', '10x10': 'print-10' };
           if (map[sub] && map[sub] !== inp.value) cur.push(map[sub]);
         }
         if (inp.checked) cur.push(inp.value);
@@ -2008,7 +1991,7 @@ function mountProduct(p, params) {
   playFlip($('#stagemedia'));
   let qty = 1, sel = formatFromParams(p, params);
   if (sel === 'vinyl') setTimeout(() => Sound.needleDrop(), 260);
-  /* a subtle WebGL ripple on the framed/polaroid stage photo — vinyl stays a real
+  /* a subtle WebGL ripple on the framed stage photo — vinyl stays a real
      composited record, not an <img>, so it's untouched */
   let rippleCleanup = null;
   const mountRipple = () => {
@@ -2035,10 +2018,9 @@ function mountProduct(p, params) {
     if (!RM()) mountRipple();
     $('#pdpprice').innerHTML = priceHTML(v.format, v.price) + (v.confirmPrice ? ' ' + CONFIRM('Price for this format not set yet') : '');
     const bf = $('#barfmt'); if (bf) bf.textContent = FMT[f].label;
-    const cr = $('#pdpcrumb'); if (cr) { cr.textContent = f === 'vinyl' ? 'Vinyls' : f === 'polaroid' ? 'Polaroids' : 'Posters'; cr.setAttribute('href', f === 'vinyl' ? '/vinyl' : f === 'polaroid' ? '/polaroids' : '/posters'); }
+    const cr = $('#pdpcrumb'); if (cr) { cr.textContent = f === 'vinyl' ? 'Vinyls' : 'Posters'; cr.setAttribute('href', f === 'vinyl' ? '/vinyl' : '/posters'); }
     setAmt();
     $('#whatyouget').innerHTML = f === 'vinyl' ? 'Upcycled 12-inch record, printed centre label'
-      : f === 'polaroid' ? 'Polaroid-style card, cream border, 300 GSM'
       : FMT[f].label + ', printed to order on 300 GSM paper';
     const hn = $('#hangnote'); if (hn) hn.textContent = f === 'vinyl' ? 'Free no-drill wall hook included' : 'Ready for your wall';
     const bl = $('#pdpblurb'); if (bl) bl.textContent = (p.blurbs || {})[f] || '';
@@ -2223,12 +2205,12 @@ function addMany(items, originEl) {
   flyToCart(originEl, () => {});
   if (drawerOpens) openDrawer();
 }
-/* a small picture of the pieces: records, posters and polaroids as they'd hang */
+/* a small picture of the pieces: records and posters as they'd hang */
 function miniWallHTML(lines, cls = '') {
   return `<div class="mwall ${cls}">${lines.map((l, i) => {
     const p = bySlug[l.slug], v = variant(p, l.format);
     const inner = l.format === 'vinyl' ? recordHTML(p, { size: 120 })
-      : l.format === 'polaroid' ? polaroidHTML(v) : frameHTML(v, { style: 'aspect-ratio:' + v.ratio });
+      : frameHTML(v, { style: 'aspect-ratio:' + v.ratio });
     return `<span class="mwall__i mwall__i--${l.format}" style="--i:${i}">${inner}</span>`;
   }).join('')}</div>`;
 }
@@ -2236,17 +2218,16 @@ const BUNDLE_PICS = {
   records3: () => ['taylor-swift-1989', 'the-weeknd-after-hours', 'frank-ocean-blonde'].map(s => wallLine(s, 'vinyl')),
   pair: () => [wallLine('travis-scott-utopia', 'vinyl'), wallLine('travis-scott-utopia', 'print-10')],
   a3x3: () => ['travis-scott-utopia', 'sabrina-carpenter-espresso', 'pink-floyd-the-dark-side-of-the-moon-1973'].map(s => wallLine(s, 'poster-a3')),
-  a5x5: () => P.filter(p => variant(p, 'poster-a5')).slice(0, 5).map(p => wallLine(p.slug, 'poster-a5')),
-  pol10: () => P.filter(p => variant(p, 'polaroid')).slice(0, 6).map(p => wallLine(p.slug, 'polaroid'))
+  a5x5: () => P.filter(p => variant(p, 'poster-a5')).slice(0, 5).map(p => wallLine(p.slug, 'poster-a5'))
 };
 /* ---------- bundles page (Nov 2026 redesign) ----------
    Every bundle is drawn as a real wall: the pieces at their true sizes (a record is 305mm, an A3
    poster 297 × 420mm ...), hung on a painted wall above a skirting board and a floor, so a buyer
    sees what the set will look like at home instead of a few thumbnails floating in a box. */
-const SCENE_MM = { vinyl: [305, 305], 'poster-a3': [297, 420], 'poster-a5': [148, 210], 'print-10': [254, 254], polaroid: [86, 134] };
+const SCENE_MM = { vinyl: [305, 305], 'poster-a3': [297, 420], 'poster-a5': [148, 210], 'print-10': [254, 254] };
 function sceneHTML(items, o = {}) {
   items = items.filter(Boolean);
-  const per = items.some(l => l.format === 'polaroid') ? 5 : items.length > 3 && items.every(l => l.format === 'poster-a5') ? 5 : 6;
+  const per = items.length > 3 && items.every(l => l.format === 'poster-a5') ? 5 : 6;
   const rows = []; for (let i = 0; i < items.length; i += per) rows.push(items.slice(i, i + per));
   const W = o.mm || 1500;
   const piece = (l, i) => {
@@ -2254,7 +2235,6 @@ function sceneHTML(items, o = {}) {
     const st = `--w:${(w / W * 100).toFixed(2)}%;--i:${i}`;
     if (l.format === 'vinyl') return `<span class="sc__p sc__p--vinyl" style="${st}">${recordHTML(pr, { size: 220 })}</span>`;
     const img = `<img src="${imgSrc(v.image)}" alt="${esc(v.alt)}" loading="lazy" decoding="async">`;
-    if (l.format === 'polaroid') return `<span class="sc__p sc__p--pol" style="${st}"><span class="sc__pol">${img}</span></span>`;
     return `<span class="sc__p sc__p--paper" style="${st};aspect-ratio:${w}/${h}">${img}</span>`;
   };
   let n = 0;
@@ -2267,8 +2247,7 @@ const OFFER_SCENES = {
   records3: { wall: '#E4DCCD', lines: () => ['taylor-swift-1989', 'the-weeknd-after-hours', 'frank-ocean-blonde'].map(s => wallLine(s, 'vinyl')), cta: 'Pick your 3 records', unit: 3, unitWord: 'a record', mm: 1180 },
   pair: { wall: '#A9B39C', lines: () => [wallLine('travis-scott-utopia', 'vinyl'), wallLine('travis-scott-utopia', 'print-10')], cta: 'Pick a record, then its print', mm: 980 },
   a3x3: { wall: '#C48A6A', lines: () => ['frank-ocean-blonde', 'travis-scott-utopia', 'pink-floyd-the-dark-side-of-the-moon-1973'].map(s => wallLine(s, 'poster-a3')), cta: 'Pick 3 posters', unit: 3, unitWord: 'a poster', mm: 1180 },
-  a5x5: { wall: '#2E2A2B', lines: () => P.filter(p => variant(p, 'poster-a5')).slice(0, 5).map(p => wallLine(p.slug, 'poster-a5')), cta: 'Pick 5 posters', unit: 5, unitWord: 'a poster', mm: 960 },
-  pol10: { wall: '#D9CFC0', lines: () => P.filter(p => variant(p, 'polaroid')).slice(0, 10).map(p => wallLine(p.slug, 'polaroid')), cta: 'Pick 10 polaroids', unit: 10, unitWord: 'a polaroid', mm: 640 }
+  a5x5: { wall: '#2E2A2B', lines: () => P.filter(p => variant(p, 'poster-a5')).slice(0, 5).map(p => wallLine(p.slug, 'poster-a5')), cta: 'Pick 5 posters', unit: 5, unitWord: 'a poster', mm: 960 }
 };
 const pctOff = b => Math.round(b.off / (b.price + b.off) * 100);
 function bundleCardHTML(b, i) {
@@ -2312,7 +2291,7 @@ function viewBundles() {
   /* edge to edge, like a lookbook: three real photos of the pieces at home, the headline set over them */
   const shots = [['wall-person', 'Someone looking at a wall of PastForward records and posters'],
                  ['sabrina-espresso-wall', 'A PastForward record and poster above a bed in evening light'],
-                 ['sabrina-espresso-bed', 'A PastForward record on a bed with a poster and polaroids']].filter(([k]) => photo(k));
+                 ['sabrina-espresso-bed', 'A PastForward record on a bed with a poster']].filter(([k]) => photo(k));
   return `<div class="bpage">
   <section class="bhero2${shots.length ? '' : ' bhero2--plain'}">
     ${shots.length ? `<div class="bhero2__band bhero2__band--${shots.length}">${shots.map(([k, alt], i) => `<figure class="bhero2__shot"><img src="${photo(k)}" alt="${esc(alt)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></figure>`).join('')}</div>
@@ -2392,8 +2371,7 @@ const WALL_PIECE = {
   vinyl: { w: 305, h: 305, one: 'record', a: 'a record' },
   'poster-a3': { w: 297, h: 420, one: 'A3 poster', a: 'an A3 poster' },
   'poster-a5': { w: 148, h: 210, one: 'A5 poster', a: 'an A5 poster' },
-  'print-10': { w: 254, h: 254, one: '10×10 print', a: 'a 10×10 print' },
-  polaroid: { w: 102, h: 165, one: 'polaroid', a: 'a polaroid' }
+  'print-10': { w: 254, h: 254, one: '10×10 print', a: 'a 10×10 print' }
 };
 const WALL_KEY = 'pf_wall_v1';
 function viewBuildWall() {
@@ -2401,7 +2379,7 @@ function viewBuildWall() {
   <div class="wrap" style="padding-top:calc(var(--nav-h) + 48px)">
     <p class="cap">Build your own wall</p>
     <h1 class="shout-h">Build your wall.</h1>
-    <p class="body-l dim measure" style="margin:12px 0 0">A blank wall. Hang as many records, posters and polaroids as you like, drag them where you want them, then send the whole wall to your crate.</p>
+    <p class="body-l dim measure" style="margin:12px 0 0">A blank wall. Hang as many records, posters and prints as you like, drag them where you want them, then send the whole wall to your crate.</p>
   </div>
   <section class="bw__build" id="builder" aria-label="Wall builder">
     <div class="wrap">
@@ -2451,11 +2429,11 @@ function mountBuildWall() {
     const free = c.find(([x, y]) => pieces.every(p => { const e = dims(p.format); return Math.abs(p.x - x) > (d.w + e.w) / 2 + gap || Math.abs(p.y - y) > (d.h + e.h) / 2 + gap * 2; }));
     return free ? { x: free[0], y: free[1] } : fit(.5 + (Math.random() - .5) * .5, .45 + (Math.random() - .5) * .4, f);
   }
-  const tilt = f => +(((Math.random() - .5) * (f === 'polaroid' ? 9 : f === 'vinyl' ? 0 : 2.4))).toFixed(2);
+  const tilt = f => +(((Math.random() - .5) * (f === 'vinyl' ? 0 : 2.4))).toFixed(2);
   function pieceHTML(x, i) {
     const p = bySlug[x.slug], v = variant(p, x.format), d = WALL_PIECE[x.format];
     const art = x.format === 'vinyl' ? recordHTML(p, { size: 300 })
-      : `<span class="wp__paper"><img src="${imgSrc(v.image, !isPhone())}" alt="" draggable="false" decoding="async"></span>${x.format === 'polaroid' ? '<i class="wp__tape"></i>' : '<i class="wp__tape wp__tape--l"></i><i class="wp__tape wp__tape--r"></i>'}`;
+      : `<span class="wp__paper"><img src="${imgSrc(v.image, !isPhone())}" alt="" draggable="false" decoding="async"></span><i class="wp__tape wp__tape--l"></i><i class="wp__tape wp__tape--r"></i>`;
     return `<div class="wp wp--${x.format}${i === sel ? ' is-sel' : ''}" data-i="${i}" role="button" tabindex="0"
       aria-label="${esc(p.artist)}, ${esc(albumText(p))}, ${esc(d.one)}" style="left:${(x.x * 100).toFixed(2)}%;top:${(x.y * 100).toFixed(2)}%;width:${(d.w / MM * 100).toFixed(3)}%;aspect-ratio:${d.w}/${d.h};--r:${x.r || 0}deg">
       <div class="wp__in">${art}</div>
@@ -2551,7 +2529,7 @@ function mountBuildWall() {
   }));
   room.addEventListener('click', e => {
     if (!e.target.closest('[data-wsurprise]')) return;
-    const want = isPhone() ? ['vinyl', 'vinyl', 'poster-a3', 'polaroid', 'polaroid'] : ['vinyl', 'vinyl', 'vinyl', 'poster-a3', 'poster-a3', 'polaroid', 'polaroid', 'polaroid'];
+    const want = isPhone() ? ['vinyl', 'vinyl', 'poster-a3', 'poster-a5'] : ['vinyl', 'vinyl', 'vinyl', 'poster-a3', 'poster-a3', 'poster-a5', 'poster-a5'];
     const used = new Set();
     want.forEach(f => { const pool = options(f).filter(p => !used.has(p.slug)); const p = pool[Math.floor(Math.random() * Math.min(pool.length, 14))]; if (!p) return; used.add(p.slug); const s = spot(f); pieces.push({ slug: p.slug, format: f, x: s.x, y: s.y, r: tilt(f) }); });
     draw(); Sound.tick();
@@ -2576,11 +2554,11 @@ function mountBuildWall() {
    Pink Matter's frequently-bought-together). A3 next to a record notes the pair price. */
 function pdpAddonsHTML(p, f) {
   const cur = variant(p, f); if (!cur) return '';
-  const rows = ['poster-a3', 'poster-a5', 'polaroid'].filter(x => x !== f).map(x => variant(p, x))
+  const rows = ['poster-a3', 'poster-a5'].filter(x => x !== f).map(x => variant(p, x))
     .filter(v => v && v.price < cur.price).slice(0, 2);
   if (!rows.length) return '';
   return `<div class="paos"><p class="paos__k">Goes with it</p>${rows.map(v => {
-    const note = sizeOf(v) || (v.format === 'polaroid' ? 'Polaroid-style card' : '');
+    const note = sizeOf(v);
     return `<div class="pao">
       <span class="pao__img"><img src="${imgSrc(v.image)}" alt="" loading="lazy" decoding="async"></span>
       <span class="pao__t"><b>${esc(v.label)}</b><i>${esc(note)}</i></span>

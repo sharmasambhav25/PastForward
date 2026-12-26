@@ -83,7 +83,7 @@ const decode = s => (s || '').replace(/&amp;/g, '&').replace(/&#x27;/g, "'").rep
     userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36' };
   const SMALL = { viewport: { width: 360, height: 640 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
   const LAPTOP = { viewport: { width: 1440, height: 900 } };
-  const ROUTES = ['/', '/vinyl', '/posters', '/posters/a5', '/posters/10x10', '/polaroids', '/collections/three-am', '/product/the-weeknd-after-hours',
+  const ROUTES = ['/', '/vinyl', '/posters', '/posters/a5', '/posters/10x10', '/collections/three-am', '/product/the-weeknd-after-hours',
     '/product/nirvana-nevermind?format=poster-a3', '/product/sabrina-carpenter-espresso', '/custom', '/story', '/faq', '/contact', '/cart', '/search?q=taylor',
     '/wall', '/policies/shipping', '/policies/returns', '/policies/privacy', '/policies/terms', '/not-a-page'];
 

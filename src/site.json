@@ -71,20 +71,6 @@
         "live": true,
         "href": "/posters/a5",
         "blurb": "Five A5 posters for a desk, a shelf or a small gallery wall."
-      },
-      {
-        "id": "pol10",
-        "code": "BUNDLE10POL",
-        "name": "10 polaroids",
-        "short": "10 polaroids",
-        "need": {
-          "polaroid": 10
-        },
-        "price": 699,
-        "off": 291,
-        "live": true,
-        "href": "/polaroids",
-        "blurb": "Ten polaroid-style cards for a string of lights, a mirror or a corkboard."
       }
     ]
   },
@@ -119,7 +105,7 @@
   "meta": {
     "/": {
       "title": "PastForward — Upcycled Vinyl Record Wall Decor & Music Posters India",
-      "desc": "Shop real 12-inch upcycled vinyl record wall decor ({{PRICE_VINYL}}), 300 GSM album cover posters (from {{PRICE_A5}}), 10×10 prints ({{PRICE_10}}) and music polaroids ({{PRICE_POLAROID}}). Free delivery across India from ₹499."
+      "desc": "Shop real 12-inch upcycled vinyl record wall decor ({{PRICE_VINYL}}), 300 GSM album cover posters (from {{PRICE_A5}}) and 10×10 prints ({{PRICE_10}}). Free delivery across India from ₹499."
     },
     "/vinyl": {
       "title": "Buy Decorative Vinyl Records Online India | 65+ Albums {{PRICE_VINYL}} | PastForward",
@@ -145,13 +131,9 @@
       "title": "10×10 Square Album Cover Prints India (300 GSM Matte) — {{PRICE_10}} | PastForward",
       "desc": "True 1:1 vinyl sleeve proportion 10×10 inch square album art prints (254×254mm) on 300 GSM matte card. {{PRICE_10}} each. Perfect for music gallery walls."
     },
-    "/polaroids": {
-      "title": "Music Polaroid Cards & Custom Retro Album Prints India — {{PRICE_POLAROID}} | PastForward",
-      "desc": "Heavyweight 300 GSM music polaroid cards with vintage cream borders. {{PRICE_POLAROID}} each or 10-Pack for ₹699. {{N_POLAROIDS}} albums or custom Spotify tracks. Delivered across India."
-    },
     "/custom": {
       "title": "Custom Vinyl Records India: Any Album on a Real 12-inch Record, {{PRICE_VINYL}} | PastForward",
-      "desc": "Custom vinyl records made in India: any album, song, Spotify playlist or your own photo on the centre label of a real upcycled 12-inch record ({{PRICE_VINYL}}). Also as A3 posters ({{PRICE_A3}}) and polaroids ({{PRICE_POLAROID}}). Free delivery from ₹499."
+      "desc": "Custom vinyl records made in India: any album, song, Spotify playlist or your own photo on the centre label of a real upcycled 12-inch record ({{PRICE_VINYL}}). Also as A3 posters ({{PRICE_A3}}) and A5 posters ({{PRICE_A5}}). Free delivery from ₹499."
     },
     "/story": {
       "title": "Our Story | PastForward",
@@ -172,7 +154,7 @@
     },
     "/cart": {
       "title": "Your Crate | PastForward",
-      "desc": "The records, posters and polaroids in your crate.",
+      "desc": "The records, posters and prints in your crate.",
       "noindex": true
     },
     "/bundles": {
@@ -181,7 +163,7 @@
     },
     "/make-your-wall": {
       "title": "Make Your Wall: Plan a Record and Poster Wall | PastForward",
-      "desc": "Plan your music wall before you order. Enter your wall size, pick a layout, hang real 12-inch PastForward records, posters, prints and polaroids, and see the total price."
+      "desc": "Plan your music wall before you order. Enter your wall size, pick a layout, hang real 12-inch PastForward records, posters and prints, and see the total price."
     },
     "/build-your-wall": {
       "title": "Build Your Own Vinyl Record Wall | PastForward",
@@ -349,7 +331,7 @@
       [
         [
           "Who we are",
-          "PastForward makes wall decor from music: upcycled vinyl records with album art at the centre, posters, prints and polaroid cards. By ordering from this site you agree to these terms."
+          "PastForward makes wall decor from music: upcycled vinyl records with album art at the centre, posters and prints. By ordering from this site you agree to these terms."
         ],
         [
           "The products",
@@ -396,19 +378,19 @@
     "_note": "Search titles for collection pages. The collection's own name and line stay as they are on the page.",
     "desi-lineage": {
       "title": "Punjabi & Desi Hip-Hop Posters and Vinyl Wall Art | PastForward",
-      "desc": "AP Dhillon, Diljit Dosanjh, Karan Aujla and Anuv Jain as upcycled vinyl records, posters and polaroids. Delivered across India in {{DELIVERY}}."
+      "desc": "AP Dhillon, Diljit Dosanjh, Karan Aujla and Anuv Jain as upcycled vinyl records, posters and prints. Delivered across India in {{DELIVERY}}."
     },
     "the-classics": {
       "title": "Classic Rock Posters & Vinyl Wall Art: Queen, Pink Floyd, Beatles | PastForward",
-      "desc": "Queen, Pink Floyd, The Beatles, Nirvana, Arctic Monkeys, Guns N' Roses and more as upcycled vinyl records, posters and polaroids. Delivered across India."
+      "desc": "Queen, Pink Floyd, The Beatles, Nirvana, Arctic Monkeys, Guns N' Roses and more as upcycled vinyl records, posters and prints. Delivered across India."
     },
     "pop-canon": {
       "title": "Pop Music Posters & Vinyl Wall Art: Taylor Swift, Billie Eilish, Harry Styles | PastForward",
-      "desc": "Taylor Swift, Billie Eilish, Harry Styles, Dua Lipa, Olivia Rodrigo, Sabrina Carpenter and more as upcycled vinyl records, posters and polaroids. Delivered across India."
+      "desc": "Taylor Swift, Billie Eilish, Harry Styles, Dua Lipa, Olivia Rodrigo, Sabrina Carpenter and more as upcycled vinyl records, posters and prints. Delivered across India."
     },
     "k-wave": {
       "title": "K-Pop Posters & Vinyl Wall Art: BLACKPINK, NewJeans, Jennie, Lisa, Rosé | PastForward",
-      "desc": "BLACKPINK, NewJeans, Jennie, Lisa, Rosé and RM album art as upcycled vinyl records, posters and polaroids. Delivered across India in {{DELIVERY}}."
+      "desc": "BLACKPINK, NewJeans, Jennie, Lisa, Rosé and RM album art as upcycled vinyl records, posters and prints. Delivered across India in {{DELIVERY}}."
     },
     "drop-zone": {
       "title": "Hip-Hop & Rap Posters: Travis Scott, Kanye, Drake, Eminem | PastForward",
@@ -416,11 +398,11 @@
     },
     "three-am": {
       "title": "The Weeknd, Frank Ocean & Lana Del Rey Posters and Vinyl Wall Art | PastForward",
-      "desc": "Late-night records from The Weeknd, Frank Ocean, Lana Del Rey, Billie Eilish and Juice WRLD as upcycled vinyl records, posters and polaroids. Delivered across India."
+      "desc": "Late-night records from The Weeknd, Frank Ocean, Lana Del Rey, Billie Eilish and Juice WRLD as upcycled vinyl records, posters and prints. Delivered across India."
     },
     "main-stage": {
       "title": "EDM Posters & Vinyl Wall Art: Avicii, Martin Garrix, Marshmello | PastForward",
-      "desc": "Avicii, Martin Garrix, Marshmello and Swedish House Mafia as upcycled vinyl records, posters and polaroids. Delivered across India."
+      "desc": "Avicii, Martin Garrix, Marshmello and Swedish House Mafia as upcycled vinyl records, posters and prints. Delivered across India."
     },
     "off-genre": {
       "title": "Stranger Things, Spider-Verse & WWE Posters and Wall Art | PastForward",
@@ -476,18 +458,18 @@
     },
     "/music-wall-decor": {
       "title": "Music Wall Decor & Modern Home Decor for Music Lovers | PastForward",
-      "desc": "Music wall decor and aesthetic home decor for music lovers in India: upcycled vinyl records, A3 and A5 wall posters, 10×10 prints and polaroids from {{PRICE_POLAROID}}. Free delivery across India from ₹499.",
+      "desc": "Music wall decor and aesthetic home decor for music lovers in India: upcycled vinyl records, A3 and A5 wall posters and 10×10 prints from {{PRICE_A5}}. Free delivery across India from ₹499.",
       "h1": "Music wall decor & home decor.",
-      "sub": "Records, posters, prints and polaroids of the albums that mattered. Mix them on one wall for modern music home decor.",
+      "sub": "Records, posters and prints of the albums that mattered. Mix them on one wall for modern music home decor.",
       "formats": [],
       "sections": [
         [
           "Five ways to put an album on a wall",
-          "An upcycled 12-inch vinyl record ({{PRICE_VINYL}}), an A3 poster ({{PRICE_A3}}), an A5 poster ({{PRICE_A5}}), a 10×10 square print ({{PRICE_10}}) or a polaroid-style card ({{PRICE_POLAROID}}). Most albums come in several of these, so one artist can fill a whole wall."
+          "An upcycled 12-inch vinyl record ({{PRICE_VINYL}}), an A3 poster ({{PRICE_A3}}), an A5 poster ({{PRICE_A5}}) or a 10×10 square print ({{PRICE_10}}). Most albums come in several of these, so one artist can fill a whole wall."
         ],
         [
           "Building a music wall that doesn't look planned",
-          "Start with one record as the anchor, put two posters either side, then scatter polaroids around the edges. Keep it to one genre or one era and it looks curated. Mix eras and it looks like a life."
+          "Start with one record as the anchor, put two posters either side, then scatter A5 posters around the edges. Keep it to one genre or one era and it looks curated. Mix eras and it looks like a life."
         ],
         [
           "Delivery",
@@ -497,7 +479,7 @@
       "faq": [
         [
           "Are the posters framed?",
-          "No. Posters, prints and polaroids come unframed, so they fit whatever frame or tape you already like."
+          "No. Posters and prints come unframed, so they fit whatever frame or tape you already like."
         ],
         [
           "Do you deliver everywhere in India?",
@@ -537,15 +519,15 @@
       ]
     },
     "/gifts-for-music-lovers": {
-      "title": "Gifts for Music Lovers in India: Custom Vinyls, Posters & Polaroids | PastForward",
-      "desc": "Unique gifts for music lovers in India from {{PRICE_POLAROID}} to ₹2,499. Gift their favourite album or Spotify playlist on a real 12-inch upcycled vinyl record or A3 poster.",
-      "h1": "Thoughtful Gifts for Music Lovers in India (₹99 – ₹2,499).",
-      "sub": "Their favourite album, on their wall. From {{PRICE_POLAROID}}.",
+      "title": "Gifts for Music Lovers in India: Custom Vinyls & Posters | PastForward",
+      "desc": "Unique gifts for music lovers in India from {{PRICE_A5}} to ₹2,499. Gift their favourite album or Spotify playlist on a real 12-inch upcycled vinyl record or A3 poster.",
+      "h1": "Thoughtful Gifts for Music Lovers in India (₹199 – ₹2,499).",
+      "sub": "Their favourite album, on their wall. From {{PRICE_A5}}.",
       "formats": [],
       "sections": [
         [
           "Pick by budget",
-          "A polaroid card ({{PRICE_POLAROID}}) or an A5 poster ({{PRICE_A5}}) for a small surprise. An A3 poster ({{PRICE_A3}}) for a birthday. An upcycled vinyl record ({{PRICE_VINYL}}) when you want them to keep it for years."
+          "An A5 poster ({{PRICE_A5}}) for a small surprise. An A3 poster ({{PRICE_A3}}) for a birthday. An upcycled vinyl record ({{PRICE_VINYL}}) when you want them to keep it for years."
         ],
         [
           "Not sure which album?",
@@ -564,20 +546,19 @@
       ]
     },
     "/aesthetic-room-decor": {
-      "title": "Aesthetic Room Decor: Music Posters, Polaroids & Vinyl | PastForward",
-      "desc": "Aesthetic room decor for music people: album posters, polaroid cards and upcycled vinyl records. Polaroids {{PRICE_POLAROID}}, posters from {{PRICE_A5}}. Delivered across India.",
+      "title": "Aesthetic Room Decor: Music Posters & Vinyl | PastForward",
+      "desc": "Aesthetic room decor for music people: album posters, square prints and upcycled vinyl records. Posters from {{PRICE_A5}}. Delivered across India.",
       "h1": "Room decor.",
-      "sub": "Posters and polaroids of the albums on repeat. Small enough to start with one, cheap enough to cover a wall.",
+      "sub": "Posters and prints of the albums on repeat. Small enough to start with one, cheap enough to cover a wall.",
       "formats": [
         "poster-a3",
         "poster-a5",
-        "polaroid",
         "vinyl"
       ],
       "sections": [
         [
-          "The polaroid wall",
-          "Polaroid-style album cards at {{PRICE_POLAROID}} each are the quickest way to make a room feel like yours. Ten of them in a grid above the bed, or scattered round a mirror."
+          "The A5 wall",
+          "A5 album posters at {{PRICE_A5}} each are the quickest way to make a room feel like yours. Five of them in a row above the bed, or scattered round a mirror."
         ],
         [
           "One statement piece",
@@ -592,20 +573,19 @@
     },
     "/wall-decor-under-500": {
       "title": "Aesthetic Room & Wall Decor Under ₹500 in India | PastForward",
-      "desc": "Upgrade your bedroom or hostel wall on a budget: music polaroids ({{PRICE_POLAROID}}), A5 posters ({{PRICE_A5}}), 10×10 square album prints ({{PRICE_10}}) & A3 posters ({{PRICE_A3}}). Free delivery from ₹499.",
+      "desc": "Upgrade your bedroom or hostel wall on a budget: A5 posters ({{PRICE_A5}}), 10×10 square album prints ({{PRICE_10}}) & A3 posters ({{PRICE_A3}}). Free delivery from ₹499.",
       "h1": "Wall decor under ₹500.",
-      "sub": "Every poster, print and polaroid here costs less than ₹500, with free delivery on orders from ₹499.",
+      "sub": "Every poster and print here costs less than ₹500, with free delivery on orders from ₹499.",
       "formats": [
         "poster-a3",
         "poster-a5",
-        "print-10",
-        "polaroid"
+        "print-10"
       ],
       "maxPrice": 500,
       "sections": [
         [
           "What ₹500 gets you",
-          "One A3 poster ({{PRICE_A3}}) with change left for a polaroid. Or two A5 posters. Or five polaroid cards for a small wall of your own."
+          "One A3 poster ({{PRICE_A3}}) with change left over. Or two A5 posters. Or an A5 poster and a 10×10 print side by side."
         ],
         [
           "Delivery",
@@ -639,8 +619,7 @@
         "poster-a3",
         "poster-a5",
         "print-10",
-        "vinyl",
-        "polaroid"
+        "vinyl"
       ],
       "sections": [
         [
@@ -659,43 +638,6 @@
       "faq": [
         [
           "Can I get a rapper or album you don't list?",
-          "Yes, through <a href=\"/custom\">custom orders</a>."
-        ]
-      ]
-    },
-    "/music-polaroids": {
-      "title": "Polaroid Cards of Album Covers: Music Polaroids, {{PRICE_POLAROID}} each | PastForward",
-      "desc": "Album cover polaroid cards of Taylor Swift, The Weeknd, Travis Scott, Billie Eilish, Rosé, Diljit Dosanjh and more. {{PRICE_POLAROID}} each, delivered across India.",
-      "h1": "Music polaroids.",
-      "sub": "Album covers as polaroid-style cards, {{PRICE_POLAROID}} each. Start a wall with five.",
-      "formats": [
-        "polaroid"
-      ],
-      "sections": [
-        [
-          "What they are",
-          "Polaroid-style cards printed with an album cover, with the white border and thick bottom edge you know from instant photos. They are printed to order, not instant film."
-        ],
-        [
-          "How people use them",
-          "In a tight grid above a bed or desk, round the edge of a mirror, on a string with clips, or tucked into the corner of a frame next to a poster of the same album."
-        ],
-        [
-          "Mixing them with bigger pieces",
-          "A polaroid of the album next to its A3 poster or its upcycled record makes a small set. Most albums here come in more than one format."
-        ],
-        [
-          "Delivery",
-          "{{SHIPPING_LINE}} Orders reach anywhere in India in {{DELIVERY}}."
-        ]
-      ],
-      "faq": [
-        [
-          "Are these real instant film photos?",
-          "No. They are printed cards in the polaroid shape, made to put on a wall."
-        ],
-        [
-          "Can I get a polaroid of an album you don't list?",
           "Yes, through <a href=\"/custom\">custom orders</a>."
         ]
       ]
@@ -823,7 +765,7 @@
       "copyFirst": true,
       "shopHeading": "Pieces for a wall like this",
       "title": "Poster Wall Ideas for Your Bedroom: 6 Layouts That Work | PastForward",
-      "desc": "Six poster wall layouts for a bedroom, with sizes and spacing: the single statement, the row, the grid, the gallery mix, the polaroid wall, and records with posters.",
+      "desc": "Six poster wall layouts for a bedroom, with sizes and spacing: the single statement, the row, the grid, the gallery mix, the A5 wall, and records with posters.",
       "h1": "Poster wall ideas for your bedroom.",
       "sub": "Six layouts, with the sizes and spacing that make each one work.",
       "formats": [],
@@ -831,7 +773,6 @@
         "poster-a3",
         "print-10",
         "poster-a5",
-        "polaroid",
         "vinyl"
       ],
       "sections": [
@@ -852,8 +793,8 @@
           "One A3 as the anchor, with A5s and 10×10s around it. Lay everything out on the floor first, then copy it to the wall with paper templates and removable putty."
         ],
         [
-          "5. The polaroid wall",
-          "Fifteen to twenty <a href=\"/music-polaroids\">polaroid cards</a> in a tight grid, or clipped to a string across the wall. The cheapest way to cover a lot of wall."
+          "5. The A5 wall",
+          "Ten to fifteen <a href=\"/posters/a5\">A5 posters</a> in a tight grid, edge to edge or with a finger's width between them. The cheapest way to cover a lot of wall."
         ],
         [
           "6. Records with posters",
@@ -873,26 +814,24 @@
     },
     "/gifts-under-500": {
       "title": "Gifts Under ₹500 for Music Lovers: Secret Santa & Christmas Gift Ideas India | PastForward",
-      "desc": "Secret Santa and Christmas gifts under ₹500 for music lovers in India: album polaroid cards ({{PRICE_POLAROID}}), A5 posters ({{PRICE_A5}}), 10×10 prints ({{PRICE_10}}) and A3 posters ({{PRICE_A3}}). Delivered in {{DELIVERY}}.",
+      "desc": "Secret Santa and Christmas gifts under ₹500 for music lovers in India: A5 posters ({{PRICE_A5}}), 10×10 prints ({{PRICE_10}}) and A3 posters ({{PRICE_A3}}). Delivered in {{DELIVERY}}.",
       "h1": "Gifts under ₹500.",
-      "sub": "Their favourite album as a poster, print or polaroid. Good for Secret Santa, a birthday or a just-because.",
+      "sub": "Their favourite album as a poster or a print. Good for Secret Santa, a birthday or a just-because.",
       "formats": [
         "poster-a3",
         "poster-a5",
-        "print-10",
-        "polaroid"
+        "print-10"
       ],
       "maxPrice": 500,
       "cardFormats": [
         "poster-a5",
         "poster-a3",
-        "print-10",
-        "polaroid"
+        "print-10"
       ],
       "sections": [
         [
           "What ₹500 gets you",
-          "An A3 poster ({{PRICE_A3}}), an A5 poster ({{PRICE_A5}}), a 10×10 square print ({{PRICE_10}}) or a polaroid card ({{PRICE_POLAROID}}). Two A5 posters, or an A5 and two polaroids, also stay under ₹500."
+          "An A3 poster ({{PRICE_A3}}), an A5 poster ({{PRICE_A5}}) or a 10×10 square print ({{PRICE_10}}). Two A5 posters, or an A5 and a 10×10 print, also stay under ₹500."
         ],
         [
           "Picking the album",
@@ -906,7 +845,7 @@
       "faq": [
         [
           "Is there a gift under ₹200?",
-          "Yes. An A5 poster is {{PRICE_A5}} and a polaroid card is {{PRICE_POLAROID}}."
+          "Yes. An A5 poster is {{PRICE_A5}}."
         ],
         [
           "Can I pay cash on delivery?",
@@ -915,14 +854,13 @@
       ]
     },
     "/hostel-room-decor": {
-      "title": "Hostel Room Decor Ideas: Music Posters, Polaroids & Vinyl for Your Wall | PastForward",
-      "desc": "Hostel and dorm room decor for music people in India: album posters from {{PRICE_A5}}, polaroid cards {{PRICE_POLAROID}} and real 12-inch records with a no-drill hook. Easy to put up, easy to take down. Delivered across India.",
+      "title": "Hostel Room Decor Ideas: Music Posters & Vinyl for Your Wall | PastForward",
+      "desc": "Hostel and dorm room decor for music people in India: album posters from {{PRICE_A5}} and real 12-inch records with a no-drill hook. Easy to put up, easy to take down. Delivered across India.",
       "h1": "Hostel room decor.",
-      "sub": "Posters, polaroids and records that go up without drilling and come down at the end of the semester.",
+      "sub": "Posters, prints and records that go up without drilling and come down at the end of the semester.",
       "formats": [],
       "cardFormats": [
         "poster-a5",
-        "polaroid",
         "poster-a3",
         "vinyl",
         "print-10"
@@ -934,11 +872,11 @@
         ],
         [
           "Walls you cannot drill",
-          "Every record comes with a self-adhesive wall hook, so there are no nails. Posters and polaroids go up with poster tape or putty and come off at the end of the year."
+          "Every record comes with a self-adhesive wall hook, so there are no nails. Posters and prints go up with poster tape or putty and come off at the end of the year."
         ],
         [
           "On a hostel budget",
-          "Polaroid cards are {{PRICE_POLAROID}} each, and ten of them make a small wall around a mirror or a study table. See everything under ₹500 on <a href=\"/wall-decor-under-500\">this page</a>."
+          "A5 posters are {{PRICE_A5}} each, and five of them make a small wall around a mirror or a study table. See everything under ₹500 on <a href=\"/wall-decor-under-500\">this page</a>."
         ],
         [
           "Delivery to campus",
@@ -966,7 +904,7 @@
       ],
       [
         "Custom posters for wall: A3, A5 & 10×10 square art prints",
-        "The same custom order works across every poster format: a statement A3 poster ({{PRICE_A3}}), a compact A5 poster ({{PRICE_A5}}), a 1:1 vinyl sleeve proportion 10×10 square print ({{PRICE_10}}), or a retro polaroid card ({{PRICE_POLAROID}}). All custom posters are printed on heavyweight 300 GSM gallery-grade matte art cardstock with glare-free pigment inks. Mix and match formats to build your music wall."
+        "The same custom order works across every poster format: a statement A3 poster ({{PRICE_A3}}), a compact A5 poster ({{PRICE_A5}}), or a 1:1 vinyl sleeve proportion 10×10 square print ({{PRICE_10}}). All custom posters are printed on heavyweight 300 GSM gallery-grade matte art cardstock with glare-free pigment inks. Mix and match formats to build your music wall."
       ],
       [
         "How custom vinyl and custom poster orders work in India",
@@ -976,7 +914,7 @@
     "faq": [
       [
         "How do custom vinyl records and custom posters work?",
-        "For custom vinyl records, we take authentic vintage 12-inch vinyl records, restore their surface, and press high-definition custom album art directly onto the centre label, complete with a wall hook. For custom posters, we reproduce your requested album art or personal photo on 300 GSM matte art paper in A3, A5, 10×10, or polaroid sizes."
+        "For custom vinyl records, we take authentic vintage 12-inch vinyl records, restore their surface, and press high-definition custom album art directly onto the centre label, complete with a wall hook. For custom posters, we reproduce your requested album art or personal photo on 300 GSM matte art paper in A3, A5, or 10×10 sizes."
       ],
       [
         "Are custom vinyl records playable on a turntable?",
@@ -1000,7 +938,7 @@
       ],
       [
         "Does a custom order cost extra?",
-        "No. Custom pieces cost the exact same as catalogue pieces: {{PRICE_VINYL}} for a 12-inch vinyl record, {{PRICE_A3}} for an A3 poster, {{PRICE_10}} for a 10×10 print, {{PRICE_A5}} for an A5 poster, and {{PRICE_POLAROID}} for a polaroid card."
+        "No. Custom pieces cost the exact same as catalogue pieces: {{PRICE_VINYL}} for a 12-inch vinyl record, {{PRICE_A3}} for an A3 poster, {{PRICE_10}} for a 10×10 print, and {{PRICE_A5}} for an A5 poster."
       ]
     ]
   },
@@ -1014,7 +952,7 @@
       "sections": [
         [
           "Punjabi, Hindi and desi hip-hop on your wall",
-          "Diljit Dosanjh's Don, AP Dhillon's Dil Nu, Karan Aujla's At Peace and Anuv Jain's Alag Aasman, as upcycled records, posters and polaroids."
+          "Diljit Dosanjh's Don, AP Dhillon's Dil Nu, Karan Aujla's At Peace and Anuv Jain's Alag Aasman, as upcycled records, posters and prints."
         ],
         [
           "Delivery",
@@ -1026,7 +964,7 @@
       "sections": [
         [
           "Classic rock and the records your parents played",
-          "Pink Floyd's The Dark Side of the Moon, Nirvana's Nevermind, Guns N' Roses' Appetite for Destruction, Queen, The Beatles, Billy Joel's The Stranger, ABBA, Arctic Monkeys' AM and The Strokes, as upcycled records, posters and polaroids."
+          "Pink Floyd's The Dark Side of the Moon, Nirvana's Nevermind, Guns N' Roses' Appetite for Destruction, Queen, The Beatles, Billy Joel's The Stranger, ABBA, Arctic Monkeys' AM and The Strokes, as upcycled records, posters and prints."
         ],
         [
           "Delivery",
@@ -1050,7 +988,7 @@
       "sections": [
         [
           "K-pop posters and records",
-          "BLACKPINK's The Album, Rosé's APT., Jennie's Mantra, Lisa's Rockstar, NewJeans' Super Shy and RM's Indigo, as upcycled records, posters and polaroids."
+          "BLACKPINK's The Album, Rosé's APT., Jennie's Mantra, Lisa's Rockstar, NewJeans' Super Shy and RM's Indigo, as upcycled records, posters and prints."
         ],
         [
           "Delivery",

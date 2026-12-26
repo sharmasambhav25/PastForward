@@ -42,14 +42,13 @@ function escapeCSV(val) {
 
 const rows = [headers.join(',')];
 
-// 1. Add the Single "Custom Design Piece" Product with 5 Variants
+// 1. Add the Single "Custom Design Piece" Product with 4 Variants
 const customHandle = 'custom-album-artwork';
 const customVariants = [
   { name: 'Vinyl (12-inch upcycled record)', price: 999, sku: 'PF-CUSTOM-VINYL' },
   { name: 'A3 Poster (297 × 420mm)', price: 299, sku: 'PF-CUSTOM-POSTER-A3' },
   { name: '10×10 Format (254 × 254mm)', price: 249, sku: 'PF-CUSTOM-PRINT-10' },
-  { name: 'A5 Poster (148 × 210mm)', price: 199, sku: 'PF-CUSTOM-POSTER-A5' },
-  { name: 'Polaroid Card', price: 99, sku: 'PF-CUSTOM-POLAROID' }
+  { name: 'A5 Poster (148 × 210mm)', price: 199, sku: 'PF-CUSTOM-POSTER-A5' }
 ];
 
 customVariants.forEach((v, idx) => {

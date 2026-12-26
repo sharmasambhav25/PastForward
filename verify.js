@@ -15,7 +15,7 @@ const ROUTES = [
   ['collection', '/collections/three-am'], ['custom', '/custom'], ['story', '/story'],
   ['faq', '/faq'], ['contact', '/contact'], ['search', '/search'], ['cart', '/cart'],
   ['wall', '/wall'], ['policy', '/policies/returns'], ['policy-privacy', '/policies/privacy'], ['posters-a5', '/posters/a5'],
-  ['polaroids', '/polaroids'], ['renamed', '/product/arctic-monkeys'], ['404', '/nope']
+  ['old-polaroids', '/polaroids'], ['renamed', '/product/arctic-monkeys'], ['404', '/nope']
 ];
 const SIZES = [[390, 844, 'm'], [768, 1024, 't'], [1440, 900, 'd']];
 const BANNED = /\b(elevate|transform your room|curated collection|premium|aesthetic|vibes|discover)\b/i;

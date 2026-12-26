@@ -1,6 +1,6 @@
 # PastForward
 
-The storefront at [pastforward.shop](https://pastforward.shop): upcycled 12-inch records with album art on the centre label, plus posters, prints and polaroid cards.
+The storefront at [pastforward.shop](https://pastforward.shop): upcycled 12-inch records with album art on the centre label, plus posters and prints.
 
 The site is custom-built and static. It is hosted on GitHub Pages from `docs/` on `main`. Shopify sits behind it for products, checkout and orders (`shop.pastforward.shop`), with Razorpay taking payment.
 

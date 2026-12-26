@@ -21,13 +21,12 @@ const SHIP = SITE.shipping || {};
 const MRP = SITE.mrp || {};
 const priceHTML = (format, price) => MRP[format] && MRP[format] > price
   ? `<s class="mrp num">${money(MRP[format])}</s> <span class="sale num">${money(price)}</span>` : money(price);
-// sizes not measured yet (the polaroid card) show nothing rather than a placeholder
+// a size not measured yet shows nothing rather than a placeholder
 // the poster family, one heading per size (header menu + tabs on the posters pages)
 const SIZE_TABS = [
   { key: 'a3', name: 'A3 Posters', short: 'A3', f: 'poster-a3', href: '/posters/a3', dim: '297 × 420mm' },
   { key: 'a5', name: 'A5 Posters', short: 'A5', f: 'poster-a5', href: '/posters/a5', dim: '148 × 210mm' },
   { key: '10x10', name: '10×10 Prints', short: '10×10', f: 'print-10', href: '/posters/10x10', dim: '254 × 254mm' },
-  { key: 'polaroid', name: 'Polaroids', short: 'Polaroid', f: 'polaroid', href: '/polaroids', dim: 'Pocket-size prints' },
 ];
 const sizeOf = f => (f && f.size && f.size !== '[CONFIRM]') ? f.size : '';
 /* custom page: the record is just "12-inch", no millimetres */
@@ -162,14 +161,9 @@ function frameHTML(v, o = {}) {
     <img src="${imgSrc(v.image, o.big)}" alt="${esc(v.alt)}" loading="lazy" decoding="async">
     ${o.badge === false ? '' : ''}</div>`;
 }
-function polaroidHTML(v, o = {}) {
-  return `<div class="polaroid ${o.cls || ''}" style="${o.style || ''}">
-    <img src="${imgSrc(v.image, o.big)}" alt="${esc(v.alt)}" loading="lazy" decoding="async"></div>`;
-}
 function mediaHTML(p, size) {
   const v = primary(p);
   if (v.format === 'vinyl') return recordHTML(p, { size });
-  if (v.format === 'polaroid') return polaroidHTML(v, { style: `width:${size * .62}px` });
   return frameHTML(v, { style: `width:${size * .72}px;aspect-ratio:${v.ratio}` });
 }
 
@@ -189,12 +183,11 @@ function cardHTML(p, targetFormat) {
 
   /* Clean card (Nov 2026): the picture, then album, artist and price in plain type, and a round
      add button on the picture's corner. A record is shown close up so its label can be read. */
-  const kind = v.format === 'vinyl' ? '' : v.format === 'polaroid' ? 'Polaroid' : esc(v.label);
+  const kind = v.format === 'vinyl' ? '' : esc(v.label);
   const bag = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/><path d="M12 12v4M10 14h4"/></svg>';
-  return `<a class="card card--${v.format === 'vinyl' ? 'rec' : v.format === 'polaroid' ? 'pol' : 'art'}" href="/product/${p.slug}?format=${v.format}" data-card="${p.slug}" data-cursor="VIEW">
+  return `<a class="card card--${v.format === 'vinyl' ? 'rec' : 'art'}" href="/product/${p.slug}?format=${v.format}" data-card="${p.slug}" data-cursor="VIEW">
     <div class="card__media" style="aspect-ratio:${v.format === 'vinyl' ? 1 : '4/5'}" data-media>
       ${v.format === 'vinyl' ? recordHTML(p, { size: 210 })
-        : v.format === 'polaroid' ? polaroidHTML(v, { style: 'width:62%' })
         : frameHTML(v, { style: 'height:100%;width:auto;aspect-ratio:' + ar })}
     </div>
     <div class="card__meta">
@@ -276,6 +269,7 @@ function flyToCart(originEl, onLand) {
    so the crate gets the single bundle that saves the most. */
 const BUNDLES = ((SITE.bundles || {}).list || []);
 const LIVE_BUNDLES = BUNDLES.filter(b => b.live);
+const BUNDLE_MAX = Math.max(0, ...LIVE_BUNDLES.map(b => b.off));   // the biggest saving on sale, so "save up to" is always true
 function bundleCounts(lines) {
   const n = {}; lines.forEach(l => { n[l.format] = (n[l.format] || 0) + l.qty; }); return n;
 }
@@ -300,7 +294,7 @@ function bundleNudge(lines, current) {
   return best;
 }
 function bundleWord(f, k) {
-  const w = { vinyl: ['record', 'records'], 'poster-a3': ['A3 poster', 'A3 posters'], 'poster-a5': ['A5 poster', 'A5 posters'], 'print-10': ['10×10 print', '10×10 prints'], polaroid: ['polaroid', 'polaroids'] }[f] || ['piece', 'pieces'];
+  const w = { vinyl: ['record', 'records'], 'poster-a3': ['A3 poster', 'A3 posters'], 'poster-a5': ['A5 poster', 'A5 posters'], 'print-10': ['10×10 print', '10×10 prints'] }[f] || ['piece', 'pieces'];
   return k === 1 ? w[0] : w[1];
 }
 function cartMaths() {
@@ -410,7 +404,7 @@ function cartAddon() {
     const opts = [];
     for (const l of cart) {
       const p = bySlug[l.slug];
-      ['polaroid', 'poster-a5', 'print-10', 'poster-a3', 'vinyl'].forEach(f => { const x = variant(p, f);
+      ['poster-a5', 'print-10', 'poster-a3', 'vinyl'].forEach(f => { const x = variant(p, f);
         if (x && x.price >= gap && !cart.some(c => c.slug === p.slug && c.format === x.format)) opts.push({ p, v: x, clears: true }); });
     }
     opts.sort((a, b) => a.v.price - b.v.price);
@@ -418,7 +412,7 @@ function cartAddon() {
   }
   for (const l of cart) {
     const p = bySlug[l.slug];
-    const v = ['polaroid', 'poster-a5', 'poster-a3', 'print-10'].map(f => variant(p, f))
+    const v = ['poster-a5', 'poster-a3', 'print-10'].map(f => variant(p, f))
       .find(x => x && x.price < l.price && !cart.some(c => c.slug === p.slug && c.format === x.format));
     if (v) return { p, v };
   }
@@ -596,10 +590,6 @@ function chromeHTML() {
     <a href="/posters/10x10" class="mega__format-link">
       <span class="mega__format-title">10×10 Format</span>
       <span class="mega__format-size">254 × 254mm</span>
-    </a>
-    <a href="/polaroids" class="mega__format-link">
-      <span class="mega__format-title">Polaroids</span>
-      <span class="mega__format-size">Pocket-size prints</span>
     </a>
   </div>
 
@@ -859,7 +849,7 @@ function footerHTML() {
       </div>
       <div><p class="lbl">Shop</p>
         <a href="/vinyl">Vinyls</a><a href="/posters/a3">A3 posters</a><a href="/posters/a5">A5 posters</a>
-        <a href="/posters/10x10">10×10 prints</a><a href="/polaroids">Polaroids</a><a href="/custom">Custom vinyls</a></div>
+        <a href="/posters/10x10">10×10 prints</a><a href="/custom">Custom vinyls</a></div>
       <div><p class="lbl">Help</p>
         <a href="/faq">Questions</a><a href="/policies/shipping">Shipping</a><a href="/policies/returns">Returns</a>
         <a href="/contact">Contact</a><a href="/story">Our story</a></div>
@@ -1158,8 +1148,7 @@ const SHOPIFY_CONFIG = {
     'vinyl': (window.__SHOPIFY_VARIANTS__ && (window.__SHOPIFY_VARIANTS__['PF-CUSTOM-VINYL'] || window.__SHOPIFY_VARIANTS__['vinyl'])) || '46630610108460',
     'poster-a3': (window.__SHOPIFY_VARIANTS__ && (window.__SHOPIFY_VARIANTS__['PF-CUSTOM-POSTER-A3'] || window.__SHOPIFY_VARIANTS__['poster-a3'])) || '46630610141228',
     'print-10': (window.__SHOPIFY_VARIANTS__ && (window.__SHOPIFY_VARIANTS__['PF-CUSTOM-PRINT-10'] || window.__SHOPIFY_VARIANTS__['print-10'])) || '46630610173996',
-    'poster-a5': (window.__SHOPIFY_VARIANTS__ && (window.__SHOPIFY_VARIANTS__['PF-CUSTOM-POSTER-A5'] || window.__SHOPIFY_VARIANTS__['poster-a5'])) || '46630610206764',
-    'polaroid': (window.__SHOPIFY_VARIANTS__ && (window.__SHOPIFY_VARIANTS__['PF-CUSTOM-POLAROID'] || window.__SHOPIFY_VARIANTS__['polaroid'])) || '46630610239532'
+    'poster-a5': (window.__SHOPIFY_VARIANTS__ && (window.__SHOPIFY_VARIANTS__['PF-CUSTOM-POSTER-A5'] || window.__SHOPIFY_VARIANTS__['poster-a5'])) || '46630610206764'
   }
 };
 window.SHOPIFY_CONFIG = SHOPIFY_CONFIG;
@@ -1233,7 +1222,7 @@ const Track = (() => {
     } catch (e) {}
   };
   const pageType = seg => !seg || !seg[0] ? 'index' : seg[0] === 'product' ? 'product' : seg[0] === 'search' ? 'search' : seg[0] === 'cart' ? 'cart'
-    : seg[0] === 'policies' ? 'policy' : seg[0] === '404' ? '404' : ['vinyl', 'posters', 'polaroids', 'collections', 'artist', 'bundles'].includes(seg[0]) ? 'collection' : 'page';
+    : seg[0] === 'policies' ? 'policy' : seg[0] === '404' ? '404' : ['vinyl', 'posters', 'collections', 'artist', 'bundles'].includes(seg[0]) ? 'collection' : 'page';
   return {
     on: !!id,
     page: (seg, p, v) => {
@@ -1463,7 +1452,8 @@ function render(opt = {}) {
     out = viewCatalog('posters', seg[1], params);
     if (!seg[1]) { m = M['/posters/a3'] || m; canonical = ORIGIN + '/posters/a3'; }
   }
-  else if (seg[0] === 'polaroids') out = viewCatalog('polaroids', null, params);
+  else if (seg[0] === 'polaroids' || seg[0] === 'music-polaroids') { replaceUrl('/posters/a5'); return render(opt); }   // no longer sold (Dec 2026): old links land on the smallest posters
+  else if (seg[0] === 'product' && seg[1] === 'drake-one-dance') { replaceUrl('/artist/drake'); return render(opt); }   // came only as a polaroid
   else if (seg[0] === 'shop') { replaceUrl('/vinyl'); return render(opt); }
   else if (seg[0] === 'product' && bySlug[seg[1]]) {
     const p = currentProduct = bySlug[seg[1]];
@@ -1815,7 +1805,7 @@ function lev(a, b) {
     d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
   return d[m][n];
 }
-const FMT_WORDS = [[/\b(vinyls?|records?|lps?)\b/, 'vinyl'], [/\ba3\b/, 'poster-a3'], [/\ba5\b/, 'poster-a5'], [/\b(10x10|square|prints?)\b/, 'print-10'], [/\bpolaroids?\b/, 'polaroid'], [/\bposters?\b/, 'poster']];
+const FMT_WORDS = [[/\b(vinyls?|records?|lps?)\b/, 'vinyl'], [/\ba3\b/, 'poster-a3'], [/\ba5\b/, 'poster-a5'], [/\b(10x10|square|prints?)\b/, 'print-10'], [/\bposters?\b/, 'poster']];
 function searchFormat(q) {   // the format a search names, and the words left once it's taken out
   let s = norm(q), f = null;
   for (const [re, k] of FMT_WORDS) if (re.test(s)) { if (!f) f = k; s = s.replace(re, ' '); }

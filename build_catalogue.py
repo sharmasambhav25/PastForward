@@ -16,7 +16,6 @@ FORMATS = {
     'poster-a3': dict(label='A3 poster',    size='297 × 420mm',            price=299, ratio=1/1.414, badge='A3'),
     'poster-a5': dict(label='A5 poster',    size='148 × 210mm',            price=199, ratio=1/1.414, badge='A5'),
     'print-10':  dict(label='10×10 print',  size='254 × 254mm',            price=249, ratio=1.0,    badge='10×10″'),
-    'polaroid':  dict(label='Polaroid card',size='[CONFIRM]',              price=99, ratio=630/1020, badge='POLAROID'),
 }
 CONFIRM_PRICE = set()   # all prices confirmed by PastForward, Nov 2026
 
@@ -51,7 +50,6 @@ OVERRIDE = {
     'A3-POSTER-THE BEATLES-MEMBERS':            ('The Beatles', 'Members'),
     'A5-POSTER-The Beatles-Members':            ('The Beatles', 'Members'),
     '10X10INCH-THE BEATLES-MEMBERS':            ('The Beatles', 'Members'),
-    'POLAROID-THE BEATLES-MEMBER':              ('The Beatles', 'Members'),
     # Nov 2026: vinyl labels made from the official cover art
     'VINYL-KENDRICK LAMAR-GNX': ('Kendrick Lamar', 'GNX'),
     'VINYL-KENDRICK LAMAR-DAMN': ('Kendrick Lamar', 'DAMN.'),
@@ -172,7 +170,6 @@ FEATURED = [
 
 def detect_format(stem):
     s = stem.upper()
-    if s.startswith('POLAROID'): return 'polaroid', stem.split('-',1)[1] if '-' in stem else ''
     if s.startswith('10X10INCH') or s.startswith('10X10INCH POSTER') or s.startswith('10X10INCH-'):
         rest = re.sub(r'(?i)^10x10inch[ -]*(poster)?[ -]*', '', stem)
         return 'print-10', rest
@@ -286,7 +283,6 @@ def main():
         vinyl=sum(1 for p in plist for v in p['variants'] if v['format'] == 'vinyl'),
         posters=sum(1 for p in plist for v in p['variants'] if v['format'] in ('poster-a3','poster-a5')),
         prints=sum(1 for p in plist for v in p['variants'] if v['format'] == 'print-10'),
-        polaroids=sum(1 for p in plist for v in p['variants'] if v['format'] == 'polaroid'),
         variants=sum(len(p['variants']) for p in plist),
         artists=len({p['artist'] for p in plist}),
     )

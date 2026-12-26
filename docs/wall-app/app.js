@@ -34,13 +34,13 @@ const CUSTOM = 'custom';
 const MUSIC = {}, PHOTOS = {};
 const kindOf = d => !d ? null : d === CUSTOM ? 'custom' : d.startsWith('m:') ? 'music' : d.startsWith('p:') ? 'photo' : 'cat';
 const D = CONFIG.RECORD_CM;
-const SIZE = { vinyl: [30.5, 30.5], 'poster-a3': [29.7, 42], 'poster-a5': [14.8, 21], 'print-10': [25.4, 25.4], polaroid: [5.4, 8.7] };
+const SIZE = { vinyl: [30.5, 30.5], 'poster-a3': [29.7, 42], 'poster-a5': [14.8, 21], 'print-10': [25.4, 25.4] };
 const FMTS = Object.keys(SIZE).filter(f => (DATA.formats || {})[f]);
-const FNAME = { vinyl: ['record', 'records'], 'poster-a3': ['A3 poster', 'A3 posters'], 'poster-a5': ['A5 poster', 'A5 posters'], 'print-10': ['square print', 'square prints'], polaroid: ['polaroid', 'polaroids'] };
-const FTAB = { vinyl: 'Records', 'poster-a3': 'A3 posters', 'poster-a5': 'A5 posters', 'print-10': 'Square prints', polaroid: 'Polaroids' };
-const SHORT = { vinyl: 'record', 'poster-a3': 'poster', 'poster-a5': 'poster', 'print-10': 'print', polaroid: 'polaroid' };
-const SCALE = { vinyl: ['Record', '30 cm'], 'poster-a3': ['A3 poster', '30 × 42 cm'], 'poster-a5': ['A5 poster', '15 × 21 cm'], 'print-10': ['Square print', '25 cm'], polaroid: ['Polaroid', '5 × 9 cm'] };
-const FCODE = { vinyl: 'v', 'poster-a3': 'a3', 'poster-a5': 'a5', 'print-10': 't', polaroid: 'p' };
+const FNAME = { vinyl: ['record', 'records'], 'poster-a3': ['A3 poster', 'A3 posters'], 'poster-a5': ['A5 poster', 'A5 posters'], 'print-10': ['square print', 'square prints'] };
+const FTAB = { vinyl: 'Records', 'poster-a3': 'A3 posters', 'poster-a5': 'A5 posters', 'print-10': 'Square prints' };
+const SHORT = { vinyl: 'record', 'poster-a3': 'poster', 'poster-a5': 'poster', 'print-10': 'print' };
+const SCALE = { vinyl: ['Record', '30 cm'], 'poster-a3': ['A3 poster', '30 × 42 cm'], 'poster-a5': ['A5 poster', '15 × 21 cm'], 'print-10': ['Square print', '25 cm'] };
+const FCODE = { vinyl: 'v', 'poster-a3': 'a3', 'poster-a5': 'a5', 'print-10': 't' };
 const RCODE = Object.fromEntries(Object.entries(FCODE).map(([a, b]) => [b, a]));
 const fOf = s => (s && s.f) || 'vinyl';
 const dims = s => { const z = SIZE[fOf(s)]; return { w: z[0], h: z[1], round: fOf(s) === 'vinyl' }; };
@@ -174,20 +174,20 @@ function rehang() {
 }
 
 /* ===== starting walls ===== */
-const pol = [-8, -0.6, 6.8, 14.2, 21.6].flatMap(x => [-5.35, 5.35].map(y => ['polaroid', x, y, null]));
+const small = [-2, 16, 34].flatMap(x => [-11.5, 11.5].map(y => ['poster-a5', x, y, null]));
 const STARTERS = [
   { id: 'three-row', n: 'Three in a row', line: 'Three records over a bed.', ref: 'bed', p: [['vinyl', -36, 0, 'karan-aujla-at-peace'], ['vinyl', 0, 0, 'frank-ocean-blonde'], ['vinyl', 36, 0, 'pink-floyd-the-dark-side-of-the-moon-1973']] },
   { id: 'rec-print', n: 'Record and print', line: 'A record and a square print over a desk.', ref: 'desk', p: [['vinyl', -17, 0, 'the-weeknd-after-hours'], ['print-10', 17, 0, 'pink-floyd-the-dark-side-of-the-moon-1973']] },
-  { id: 'collage', n: 'Collage corner', line: 'Ten polaroids around an A3 poster.', ref: 'bed', p: [['poster-a3', -30, 0, 'travis-scott-utopia'], ...pol] },
+  { id: 'collage', n: 'Collage corner', line: 'Six A5 posters beside an A3 poster.', ref: 'bed', p: [['poster-a3', -30, 0, 'travis-scott-utopia'], ...small] },
   { id: 'hostel', n: 'Hostel wall', line: 'A record and five A5 posters.', ref: 'switch', size: [4, 7], p: [['vinyl', 0, 0, 'taylor-swift-1989'], ['poster-a5', -33, -11.5, null], ['poster-a5', -33, 11.5, null], ['poster-a5', 33, -11.5, null], ['poster-a5', 33, 11.5, null], ['poster-a5', 0, 32, null]] },
   { id: 'big', n: 'Big sofa wall', line: 'Six records in two rows over a sofa.', ref: 'sofa', size: [10, 9], p: [-36, 0, 36].flatMap(x => [-18, 18].map(y => ['vinyl', x, y, null])) }
 ];
 /* "Surprise me" mixes */
 const MIXES = [
   [['poster-a3', -74, 0], ['vinyl', -37, 0], ['vinyl', 0, 0], ['vinyl', 37, 0], ['poster-a3', 74, 0]],
-  [['poster-a3', 0, 0], ['vinyl', -37, -6], ['vinyl', 37, -6], ['poster-a5', -37, 26], ['poster-a5', 37, 26], ['polaroid', -8, 31], ['polaroid', 0, 31], ['polaroid', 8, 31]],
+  [['poster-a3', 0, 0], ['vinyl', -37, -6], ['vinyl', 37, -6], ['poster-a5', -37, 26], ['poster-a5', 37, 26], ['poster-a5', 0, 34]],
   [['vinyl', -19, -17], ['vinyl', 19, -17], ['vinyl', 0, 17], ['poster-a5', -40, 17], ['poster-a5', 40, 17]],
-  [['poster-a3', -37, 0], ['vinyl', 0, -12], ['vinyl', 0, 25], ['print-10', 34, -14], ['poster-a5', 30, 22], ['polaroid', 44, 16], ['polaroid', 44, 27]],
+  [['poster-a3', -37, 0], ['vinyl', 0, -12], ['vinyl', 0, 25], ['print-10', 34, -14], ['poster-a5', 30, 22]],
   [['vinyl', -37, -19], ['vinyl', 0, -19], ['vinyl', 37, -19], ['print-10', -35, 17], ['poster-a5', 0, 19], ['print-10', 35, 17]]
 ];
 function favsFirst(f) { const l = ITEMS.filter(i => i.fm[f]); return l.filter(i => i.f).concat(l.filter(i => !i.f)); }
@@ -259,6 +259,7 @@ function decode(hash) {
         const [x, y] = (ps[i] || '').split(':').map(Number), f = RCODE[fs[i]] || 'vinyl';
         const sl = { x: isFinite(x) ? x : S.W / 2, y: isFinite(y) ? y : S.H / 2, d };
         if (f !== 'vinyl') sl.f = f;
+        if (fs[i] && !RCODE[fs[i]]) sl.d = null;   // a format we no longer sell (polaroids, code p): the piece is left out
         if (d && kindOf(d) === 'cat' && !BY[d].fm[f]) sl.d = null;
         return sl;
       });
@@ -586,15 +587,12 @@ $('#wallBack').onclick = () => wide() ? openSheet('add') : closeSheet();
 
 /* ===== formats, collections, tiles ===== */
 const COLLINE = { 'desi-lineage': 'Punjabi, Hindi and desi hip-hop', 'the-classics': 'Rock and the old greats', 'pop-canon': 'Pop', 'k-wave': 'K-pop', 'drop-zone': 'Hip-hop and rap', 'three-am': 'Slow, late-night, a bit sad', 'main-stage': 'EDM', 'off-genre': 'Films, TV and wrestling' };
-function shape(f) { if (f === 'vinyl') return '<i class="shape shape--round" style="width:14px;height:14px"></i>'; const [w, h] = SIZE[f], H = 16; return `<i class="shape${f === 'polaroid' ? ' shape--pol' : ''}" style="width:${Math.round(H * w / h)}px;height:${H}px"></i>`; }
+function shape(f) { if (f === 'vinyl') return '<i class="shape shape--round" style="width:14px;height:14px"></i>'; const [w, h] = SIZE[f], H = 16; return `<i class="shape" style="width:${Math.round(H * w / h)}px;height:${H}px"></i>`; }
 function fmtChips() {
   const html = FMTS.map(f => `<button type="button" data-f="${f}" class="fmt ${f === fmt ? 'is-on' : ''}" aria-pressed="${f === fmt}">${shape(f)}<b>${FTAB[f].replace(/ (posters|prints)$/, ' <span class="fmt__long">$1</span>')}</b><span class="num">${money(fprice(f))}</span></button>`).join('');
   $('#fmtPeek').innerHTML = html; $('#fmtSheet').innerHTML = html;
   $$('.fmt').forEach(b => b.onclick = () => setFmt(b.dataset.f));
-  const pb = (DATA.bundles || []).find(b => b.need && b.need.polaroid);
-  const help = $('#fmtHelp');
-  help.hidden = fmt !== 'polaroid' || !pb;
-  if (pb) help.textContent = `Polaroids look best in a group. ${pb.need.polaroid} for ${money(pb.need.polaroid * fprice('polaroid') - pb.off)}.`;
+  const help = $('#fmtHelp'); if (help) help.hidden = true;
   peek();
 }
 function setFmt(f) {
@@ -831,7 +829,7 @@ function nextBundle(cnt) {
     if (b.pair) { if (!cnt.vinyl) return; f = 'print-10'; q = cnt['print-10'] ? 0 : 1; }
     else { const e = Object.entries(b.need || {})[0]; if (!e) return; f = e[0]; q = e[1] - (cnt[f] || 0); }
     const gain = b.off - curOff;
-    if (q <= 0 || gain <= 0 || q > (f === 'polaroid' ? 3 : 2) || !cnt[f] && !b.pair) return;
+    if (q <= 0 || gain <= 0 || q > 2 || !cnt[f] && !b.pair) return;
     if (!best || gain > best.gain) best = { b, f, q, gain };
   });
   return best;
