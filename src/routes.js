@@ -904,10 +904,10 @@ function viewCatalog(category, subType, params) {
             </button>
             <span class="mono dim num">${list.length} piece${list.length === 1 ? '' : 's'}</span>
           </div>
-          <select class="sort" id="sort" aria-label="Sort">
+          <span class="sortw"><select class="sort" id="sort" aria-label="Sort">
             ${[['featured', 'Featured'], ['price-asc', 'Price low→high'], ['price-desc', 'Price high→low'], ['artist', 'Artist A→Z']]
               .map(([v, l]) => `<option value="${v}" ${(params.get('sort') || 'featured') === v ? 'selected' : ''}>${l}</option>`).join('')}
-          </select>
+          </select></span>
         </div>
         ${activePills(params)}
         ${list.length ? `${byArtist

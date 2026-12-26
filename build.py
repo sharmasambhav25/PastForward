@@ -48,7 +48,7 @@ def money(n):
 
 # ------------------------------------------------------------------ sources
 css = read(f'{SRC}/style.css')
-JS_ORDER = ['shopifyanalytics.js', 'core.js', 'ripple.js', 'vinyllabel.js', 'albumscrub.js', 'liquid.js', 'wallpaper.js', 'dial.js', 'routes.js', 'boot.js']
+JS_ORDER = ['shopifyanalytics.js', 'core.js', 'ripple.js', 'vinyllabel.js', 'albumscrub.js', 'liquid.js', 'wallpaper.js', 'keys.js', 'dial.js', 'routes.js', 'boot.js']
 js_src = {n: read(f'{SRC}/{n}') for n in JS_ORDER}
 
 CAT = json.loads(read(f'{ROOT}/catalogue.json'))
@@ -320,6 +320,11 @@ for _dir, _keep in ((f'{ROOT}/photos', None), (f'{ROOT}/brand', {'col-g', 'col-r
         PHOTOS_DATA[_k] = 'data:image/webp;base64,' + base64.b64encode(read(os.path.join(_dir, _f), 'rb')).decode()
         PHOTO_FILES[_k] = os.path.join(_dir, _f)
 
+# the keys: every button's picture (brand/keys, rendered in Blender). The live site loads them as files; dist/ carries them inside.
+KEYS_DIR = f'{ROOT}/brand/keys'
+def css_inline(sheet):
+    return re.sub(r'url\(/photos/keys/([a-z-]+\.webp)\)', lambda m: 'url(data:image/webp;base64,' + base64.b64encode(read(f'{KEYS_DIR}/{m[1]}', 'rb')).decode() + ')', sheet)
+
 # ------------------------------------------------------------------ the WebGL module (desktop hero + crate)
 def vinyl3d_source(three_url):
     js = read(f'{SRC}/vinyl3d.js').replace('__THREE_IMPORT__', three_url)
@@ -374,7 +379,7 @@ HOME_META = SITE['meta']['/']
 def single_file(payload, standalone):
     head = head_common(HOME_META['title'], HOME_META['desc'], URL + '/', URL + '/og.jpg') + f'''
 <style>{font_css(True)}</style>
-<style>{css}</style>'''
+<style>{css_inline(css)}</style>'''
     body = f'''<script>{payload}</script>
 <script>{APP_JS}</script>
 <script type="module">{vinyl3d_source(THREE_DATA)}</script>'''
@@ -668,6 +673,8 @@ def page(*, title, desc, canonical, og_image, body, ld, noindex=False, head=''):
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="PastForward for AI assistants">
 {preload}
+<link rel="preload" href="/photos/keys/round-black-up.webp" as="image">
+<link rel="preload" href="/photos/keys/pill-alu-up.webp" as="image">
 <link rel="preload" href="/photos/wordmark-900.webp" as="image" media="(max-width:767px)" fetchpriority="high">
 <link rel="preload" href="/photos/wordmark.webp" as="image" media="(min-width:768px)" fetchpriority="high">
 {head}<link rel="stylesheet" href="{ASSET_CSS}">
@@ -796,6 +803,7 @@ def build_site():
         sizes = photo_sizes(k, path)
         if sizes:
             photo_sets[site_photos[k]] = sizes
+    shutil.copytree(KEYS_DIR, os.path.join(DOCS, 'photos', 'keys'))
     shutil.copy2(f'{ROOT}/brand/wordmark.webp', os.path.join(DOCS, 'photos', 'wordmark.webp'))
     shutil.copy2(f'{ROOT}/brand/wordmark-900.webp', os.path.join(DOCS, 'photos', 'wordmark-900.webp'))   # phones: same mark, 35 KB instead of 85
     # Make Your Wall designer: a self-contained app in wall-app/, served at /wall-app/ and framed by /make-your-wall.

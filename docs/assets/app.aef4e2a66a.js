@@ -561,7 +561,6 @@ function saleRibbon() {
 function ctaShop(label, href, alt = '', o = {}) {
   const roll = alt ? `<b>${label}</b><b aria-hidden="true">${alt}</b><b aria-hidden="true">${label}</b>` : `<b>${label}</b>`;
   return `<a class="cta-shop${o.sm ? ' cta-shop--sm' : ''}${o.cls ? ' ' + o.cls : ''}" href="${href}"${o.attrs || ''}>
-    <span class="cta-shop__fill" aria-hidden="true"></span>
     ${o.sm ? '' : '<span class="cta-shop__disc" aria-hidden="true"><i></i></span>'}
     <span class="cta-shop__txt"><span class="cta-shop__roll${alt ? ' cta-shop__roll--2' : ''}">${roll}</span></span>
     <span class="cta-shop__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
@@ -1093,33 +1092,6 @@ function bindEffects(root = document) {
   $$('.lines', root).forEach(el => revealIO.observe(el));
   $$('[data-txt]', root).forEach(el => { if (!el.textContent) el.textContent = el.dataset.txt || ''; scrambleIO.observe(el); });
   $$('[data-count]', root).forEach(el => countIO.observe(el));
-  $$('.btn--primary, .btn--secondary', root).forEach(btn => {
-    if (RM() || btn.__mag) return; btn.__mag = 1;
-    const inner = $('.btn__mag', btn); if (!inner) return;
-    btn.addEventListener('pointermove', e => {
-      const r = btn.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-      const d = Math.hypot(dx, dy);
-      if (d < 90) inner.style.transform = `translate(${dx * .06}px,${dy * .06}px)`;
-    });
-    btn.addEventListener('pointerleave', () => { inner.style.transform = ''; });
-  });
-  // the call-to-action pill: floods from where it's touched, and leans toward a mouse
-  $$('.cta-shop', root).forEach(b => {
-    if (b.__cta) return; b.__cta = 1;
-    const at = e => { const r = b.getBoundingClientRect(); b.style.setProperty('--mx', (e.clientX - r.left) + 'px'); b.style.setProperty('--my', (e.clientY - r.top) + 'px'); };
-    b.addEventListener('pointerenter', at);
-    b.addEventListener('pointerdown', e => { at(e); if (e.pointerType !== 'mouse') { b.classList.add('is-press'); clearTimeout(b.__pt); b.__pt = setTimeout(() => b.classList.remove('is-press'), 700); } });
-    b.addEventListener('pointercancel', () => b.classList.remove('is-press'));
-    if (RM()) return;
-    b.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      const r = b.getBoundingClientRect();
-      b.style.setProperty('--tx', ((e.clientX - (r.left + r.width / 2)) * .14).toFixed(1) + 'px');
-      b.style.setProperty('--ty', ((e.clientY - (r.top + r.height / 2)) * .22).toFixed(1) + 'px');
-    });
-    b.addEventListener('pointerleave', () => { b.style.removeProperty('--tx'); b.style.removeProperty('--ty'); });
-  });
 }
 
 /* ---------- FLIP: card → PDP ---------- */
@@ -2765,6 +2737,37 @@ function mountWallpaper(host, opts) {
 }
 window.mountWallpaper = mountWallpaper;
 
+/* ===== keys.js ===== */
+/* ============================== THE KEYS ==============================
+   Every button on the site is a hi-fi key (THE KEYS in style.css). This holds a key down while a finger or the mouse is on
+   it, and for at least KEY_MIN ms, because a quick tap is over before the eye has seen it move. One pair of listeners on the
+   document serves every button, including the ones drawn later. */
+const KEY_SEL = '.btn,.cta-shop,.card__add,.ag__quick,.ag__head,.chip,.vchip,.pill,.pao__add,.addon__b,.wset__add,.boffer__cta,.bw__addb,.bnudge,.stab,.fmt button,.pdpb,.home-bundles__deal,.adrop__btn,.cratebar__go,.anyalbum,.reach__a,'
+  + '.iconbtn,.pdp__zoom,.zoom__x,.ask__x,.hrail__nav button,.crate__arrow,.fmts__arr,.wafab,.qty button,.acc button';
+const KEY_MIN = 140;
+function initKeys() {
+  let held = null, since = 0;
+  const release = now => { if (!held) return; const k = held, left = now ? 0 : KEY_MIN - (performance.now() - since); held = null;
+    if (left > 0) setTimeout(() => { if (held !== k) k.classList.remove('is-down'); }, left); else k.classList.remove('is-down'); };
+  const press = k => { release(true); held = k; since = performance.now(); k.classList.add('is-down'); };
+  document.addEventListener('pointerdown', e => {
+    if (e.button || !e.target.closest) return;
+    const k = e.target.closest(KEY_SEL); if (!k || k.disabled) return;
+    press(k); Sound.tick();
+  }, { capture: true, passive: true });
+  document.addEventListener('pointerup', () => release(), { capture: true, passive: true });
+  document.addEventListener('pointercancel', () => release(true), { capture: true, passive: true });   // the finger turned out to be scrolling
+  addEventListener('blur', () => release(true));
+  // Enter and Space press the key too
+  document.addEventListener('keydown', e => { if (e.repeat || (e.key !== 'Enter' && e.key !== ' ')) return; const k = e.target.matches && e.target.matches(KEY_SEL) && !e.target.disabled ? e.target : null; if (k) press(k); }, true);
+  document.addEventListener('keyup', () => release(), true);
+  // the light on the metal follows the mouse
+  if (window.matchMedia('(hover:hover)').matches) document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || !e.target.closest) return;
+    const k = e.target.closest('.btn,.cta-shop'); if (k) k.style.setProperty('--mx', Math.round(e.clientX - k.getBoundingClientRect().left) + 'px');
+  }, { passive: true });
+}
+
 /* ===== dial.js ===== */
 /* ============================== THE DIAL ==============================
    Home: a hi-fi dial that tunes the row of records under it to one of the collections.
@@ -3790,10 +3793,10 @@ function viewCatalog(category, subType, params) {
             </button>
             <span class="mono dim num">${list.length} piece${list.length === 1 ? '' : 's'}</span>
           </div>
-          <select class="sort" id="sort" aria-label="Sort">
+          <span class="sortw"><select class="sort" id="sort" aria-label="Sort">
             ${[['featured', 'Featured'], ['price-asc', 'Price low→high'], ['price-desc', 'Price high→low'], ['artist', 'Artist A→Z']]
               .map(([v, l]) => `<option value="${v}" ${(params.get('sort') || 'featured') === v ? 'selected' : ''}>${l}</option>`).join('')}
-          </select>
+          </select></span>
         </div>
         ${activePills(params)}
         ${list.length ? `${byArtist
@@ -5626,7 +5629,7 @@ function pfStart() {
   main.id = 'main'; main.setAttribute('tabindex', '-1');
   document.body.appendChild(main);
   document.body.insertAdjacentHTML('beforeend', footerHTML());
-  initChrome(); initGrain(); initCursor(); initScroll(); grooveField(); initSound(); initGrounds();
+  initChrome(); initGrain(); initCursor(); initScroll(); grooveField(); initSound(); initKeys(); initGrounds();
   syncCart();
   cleanHomeUrl();
 

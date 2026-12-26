@@ -84,7 +84,7 @@ function pfStart() {
   main.id = 'main'; main.setAttribute('tabindex', '-1');
   document.body.appendChild(main);
   document.body.insertAdjacentHTML('beforeend', footerHTML());
-  initChrome(); initGrain(); initCursor(); initScroll(); grooveField(); initSound(); initGrounds();
+  initChrome(); initGrain(); initCursor(); initScroll(); grooveField(); initSound(); initKeys(); initGrounds();
   syncCart();
   cleanHomeUrl();
 

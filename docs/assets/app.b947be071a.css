@@ -168,17 +168,9 @@ html[data-light] #field{opacity:.22; filter:invert(1)}
   text-transform:uppercase; position:relative;
   transition:background var(--d-micro) var(--e-ui),transform 320ms var(--e-spring),box-shadow var(--d-std) var(--e-ui)}
 .btn--primary{background:var(--oxblood); color:var(--cream); box-shadow:var(--sh-card)}
-.btn--primary:hover{background:var(--ember); transform:translateY(-2px); box-shadow:var(--sh-lift)}
-.btn--primary:active{background:var(--crimson); transform:translateY(-1px) scale(.965); box-shadow:var(--sh-card)}
 .btn--secondary{background:transparent; color:var(--cream);}
-.btn--secondary:hover{ transform:translateY(-2px)}
-.btn--secondary:active{transform:translateY(-1px) scale(.965)}
 .btn--add{background:var(--elevated); color:var(--cream); box-shadow:inset 0 0 0 1.5px var(--border-2), var(--sh-card)}
-.btn--add:hover{background:var(--elevated-2); box-shadow:inset 0 0 0 1.5px var(--cream), var(--sh-lift); transform:translateY(-2px)}
-.btn--add:active{background:#000; transform:translateY(-1px) scale(.965); box-shadow:var(--sh-card)}
 .btn--buy{background:var(--oxblood); color:var(--cream); box-shadow:var(--sh-card)}
-.btn--buy:hover{background:var(--ember); transform:translateY(-2px); box-shadow:var(--sh-lift)}
-.btn--buy:active{background:var(--crimson); transform:translateY(-1px) scale(.965); box-shadow:var(--sh-card)}
 
 
 
@@ -240,8 +232,6 @@ html[data-confirm-mode] [data-confirm]{outline:1px dashed var(--ember); outline-
 .hdr__acts{display:flex; align-items:center; gap:6px}
 .iconbtn{background:none; border:0; cursor:pointer; width:46px; height:46px; min-width:46px; min-height:46px; display:grid; place-items:center;
   color:var(--cream); position:relative; transition:background var(--d-micro) var(--e-ui),transform 280ms var(--e-spring)}
-.iconbtn:hover{background:var(--elevated); transform:scale(1.12)}
-.iconbtn:active{transform:scale(.88)}
 .cartcount{position:absolute; top:3px; right:1px; min-width:19px; height:19px; padding:0 5px;
   background:var(--oxblood); color:var(--cream); border-radius:999px; font-family:var(--mono);
   font-size:.66rem; display:grid; place-items:center; line-height:1}
@@ -437,9 +427,11 @@ html[data-confirm-mode] [data-confirm]{outline:1px dashed var(--ember); outline-
 .pill:hover{border-color:var(--cream)}
 .shop__bar{display:flex; align-items:center; justify-content:space-between;}
 /* Safari draws an unstyled select as a white system control, which left this one blank on iPhones */
-select.sort{appearance:none; -webkit-appearance:none; color:var(--cream);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238E8781' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat:no-repeat; background-position:right 12px center; min-height:40px}
+select.sort{appearance:none; -webkit-appearance:none; color:var(--cream); min-height:40px}
+.sortw{position:relative; display:inline-flex; flex:none}
+.sortw::after{content:""; position:absolute; right:16px; top:50%; width:12px; height:12px; margin-top:-9px; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23F3EFE8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat}
 .filterbtn{display:inline-flex; align-items:center; gap:8px; border:1px solid var(--border-2);
   background:var(--elevated); color:var(--cream); cursor:pointer; transition:border-color var(--d-micro) var(--e-ui)}
 .filterbtn:hover{border-color:var(--cream)}
@@ -491,13 +483,11 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream);
 .acc button{width:100%; background:none; border:0; padding:16px 0; display:flex; justify-content:space-between;
   align-items:center; cursor:pointer;
   transition:opacity var(--d-micro) var(--e-ui)}
-.acc button:active{opacity:.6}
 .acc .panel{overflow:hidden; height:0; transition:height var(--d-std) var(--e-out-expo)}
 .acc .panel__in{padding-bottom:16px; color:var(--muted);}
 .qty{display:inline-flex; align-items:center; border:1px solid var(--border);}
 .qty button{ background:none; border:0; cursor:pointer; color:var(--cream); font-size:var(--fs-18);
   display:grid; place-items:center; transition:background var(--d-micro) var(--e-ui)}
-.qty button:active{background:var(--elevated)}
 .qty span{width:36px; text-align:center; font-variant-numeric:tabular-nums;}
 .buybar{position:fixed; left:0; right:0; bottom:0; z-index:180; background:rgba(10,7,8,.94);
   backdrop-filter:blur(12px); border-top:1px solid var(--border); padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom, 0px));
@@ -804,10 +794,7 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream);
   transition:all 180ms var(--e-ui);
 }
 #search .pill:hover{
-  background:var(--ink);
-  border-color:var(--ember);
   color:var(--cream);
-  transform:translateY(-1px);
 }
 #search .grid{
   display:grid;
@@ -999,7 +986,7 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream);
 }
 
 /* full-viewport photograph with the lockup laid over it, ad-card style */
-.stage{position:relative; width:100vw; margin-inline:calc(50% - 50vw); overflow:hidden;
+.stage{position:relative; width:100vw; margin-inline:calc(50% - 50vw); overflow:hidden; overflow:clip;
   min-height:min(78vh,760px); display:grid; place-items:center}
 .stage__img{position:absolute; inset:0; z-index:0}
 .stage__img img{width:100%; height:100%; object-fit:cover;}
@@ -1575,9 +1562,7 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
   background:var(--cream); border:2px solid var(--cream); color:var(--ink); box-shadow:0 8px 28px rgba(0,0,0,.55), 0 0 0 6px rgba(243,239,232,.08);
   transition:background .25s, border-color .25s, transform .35s var(--e-spring), opacity .25s; backdrop-filter:blur(6px)}
 .crate__arrow svg{width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
-.crate__arrow:hover:not(:disabled){background:var(--oxblood); border-color:var(--ember); color:var(--cream); transform:scale(1.08)}
-.crate__arrow:active:not(:disabled){transform:scale(.94)}
-.crate__arrow:disabled{opacity:.35; background:transparent; color:var(--cream); border-color:rgba(243,239,232,.45); box-shadow:none; cursor:default}
+.crate__arrow:disabled{opacity:.45; cursor:default}
 .crate__arrow:focus-visible{outline:2px solid var(--ember); outline-offset:3px}
 /* a real link to the record in front, for keyboards and screen readers */
 .sr-focus{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
@@ -1694,26 +1679,14 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
 [data-section="THE DROP"]::before{content:""; position:absolute; left:0; right:0; top:0; height:180px; z-index:1; pointer-events:none;}
 
 /* ---------- the call-to-action button ----------
-   A cream pill with a record turning in it. Three things keep it alive without a mouse: the label
-   rolls between two lines, a ring breathes out of it, and the arrow nudges. Under a pointer or a
-   finger it floods with oxblood from wherever it was touched, and on a laptop it leans toward the cursor. */
-.cta-shop{position:relative; display:inline-flex; align-items:center; gap:16px; height:68px; padding:0 8px 0 12px; border-radius:999px;
-  background:var(--cream); color:var(--ink); font-family:var(--shout); font-size:var(--fs-20); font-weight:400; letter-spacing:.07em; text-transform:uppercase; line-height:1;
-  text-decoration:none; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none;
-  box-shadow:0 14px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(243,239,232,.6); isolation:isolate;
-  transform:translate(var(--tx,0px),var(--ty,0px));
-  transition:color .3s var(--e-out-expo), transform .5s var(--e-spring), box-shadow .35s}
-/* the flood: a dot under the pointer that grows until it fills the pill */
-.cta-shop__fill{position:absolute; inset:0; border-radius:inherit; overflow:hidden; z-index:-1; pointer-events:none}
-.cta-shop__fill::before{content:""; position:absolute; left:var(--mx, calc(100% - 34px)); top:var(--my, 50%); width:12px; height:12px; margin:-6px;
-  border-radius:50%; background:var(--oxblood); transform:scale(0); transition:transform .65s var(--e-out-expo)}
-/* a soft ring breathes out from it, so the eye finds it */
-.cta-shop::after{content:""; position:absolute; inset:-1px; border-radius:inherit; pointer-events:none; z-index:-2;
-  border:2px solid rgba(192,53,63,.7); opacity:0; animation:ctaPulse 2.8s ease-out 1.2s infinite}
-@keyframes ctaPulse{0%{opacity:1; transform:scale(1)} 70%,100%{opacity:0; transform:scale(1.14,1.42)}}
-.cta-shop__disc{width:46px; height:46px; border-radius:50%; flex:none; position:relative;
-  background:var(--disc-img, #0b0a0b) center/100% 100%; box-shadow:0 2px 8px rgba(0,0,0,.45); animation:ctaSpin 3.2s linear infinite}
-.cta-shop__disc i{position:absolute; inset:33%; border-radius:50%; background:radial-gradient(circle,#0b0a0b 0 10%, var(--ember) 12% 100%)}
+   A brushed aluminium key with a small record turning in it and a red push button at its end (see THE KEYS). The label
+   rolls between two lines and the arrow nudges, so it stays alive without a mouse. */
+.cta-shop{display:inline-flex; align-items:center; gap:16px; height:var(--kh); padding:0 10px; --kh:68px;
+  font-family:var(--shout); font-size:var(--fs-20); font-weight:400; letter-spacing:.07em; text-transform:uppercase; line-height:1;
+  text-decoration:none; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none}
+.cta-shop__disc{width:48px; height:48px; border-radius:50%; flex:none; position:relative; background:#0b0a0b url(/photos/keys/disc.webp) center/100% 100%;
+  box-shadow:0 0 0 1px rgba(0,0,0,.55), 0 2px 5px rgba(0,0,0,.5), 0 1px 0 2px rgba(255,255,255,.35)}
+.cta-shop__disc i{position:absolute; inset:32%; border-radius:50%; background:var(--ember) url(/photos/keys/label.webp) center/100% 100%; animation:ctaSpin 3.2s linear infinite}
 @keyframes ctaSpin{to{transform:rotate(360deg)}}
 /* the label: two lines on a loop (the first is repeated at the end so the loop has no seam) */
 .cta-shop__txt{display:block; height:1.3em; overflow:hidden; padding:0 4px}
@@ -1721,36 +1694,20 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
 .cta-shop__roll b{flex:none; height:1.3em; line-height:1.3; font-weight:400; white-space:nowrap}
 .cta-shop__roll--2{animation:ctaRoll 7s cubic-bezier(.7,0,.2,1) 2.6s infinite}
 @keyframes ctaRoll{0%,36%{transform:translateY(0)} 44%,86%{transform:translateY(-1.3em)} 94%,100%{transform:translateY(-2.6em)}}
-.cta-shop__arrow{width:48px; height:48px; border-radius:50%; flex:none; display:grid; place-items:center; overflow:hidden; background:var(--oxblood); color:var(--cream);
-  transition:background .3s, color .3s, transform .45s var(--e-spring)}
-.cta-shop__arrow svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; animation:ctaNudge 2.8s ease-in-out 1s infinite}
-@keyframes ctaNudge{0%,62%,100%{transform:none} 74%{transform:translateX(5px)} 86%{transform:translateX(-1px)}}
-@keyframes ctaArrow{0%{transform:none} 45%{transform:translateX(34px)} 46%{transform:translateX(-34px)} 100%{transform:none}}
-@media(hover:hover){
-  .cta-shop:hover{color:var(--cream); transform:translate(var(--tx,0px),calc(var(--ty,0px) - 3px)) scale(1.03); box-shadow:0 22px 54px rgba(142,31,43,.5), 0 0 0 1px var(--oxblood)}
-  .cta-shop:hover .cta-shop__fill::before{transform:scale(90)}
-  .cta-shop:hover .cta-shop__disc{animation-duration:.8s}
-  .cta-shop:hover .cta-shop__arrow{background:var(--cream); color:var(--oxblood)}
-  .cta-shop:hover .cta-shop__arrow svg{animation:ctaArrow .55s var(--e-out-expo)}
-}
-/* a finger: the same flood, from where it landed */
-.cta-shop.is-press{color:var(--cream); transform:scale(.96)}
-.cta-shop.is-press .cta-shop__fill::before{transform:scale(90); transition-duration:.4s}
-.cta-shop.is-press .cta-shop__disc{animation-duration:.6s}
-.cta-shop.is-press .cta-shop__arrow{background:var(--cream); color:var(--oxblood)}
-.cta-shop:active{transform:translate(var(--tx,0px),var(--ty,0px)) scale(.96)}
+.cta-shop__arrow{width:46px; height:46px; border-radius:50%; flex:none; display:grid; place-items:center; padding-bottom:5px; color:var(--cream);
+  background:#7c1a26 url(/photos/keys/round-red-up.webp) center/100% 100%}
+.cta-shop__arrow svg{width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 1px rgba(0,0,0,.5)); animation:ctaNudge 2.8s ease-in-out 1s infinite}
+@keyframes ctaNudge{0%,62%,100%{transform:none} 74%{transform:translateX(4px)} 86%{transform:translateX(-1px)}}
 .cta-shop:focus-visible{outline:2px solid var(--cream); outline-offset:5px}
-/* the smaller cut, without the record (on the poster slides) */
-.cta-shop--sm{height:54px; gap:12px; padding:0 7px 0 24px; font-size:var(--fs-16)}
-.cta-shop--sm::after{display:none}
-.cta-shop--sm .cta-shop__arrow{width:40px; height:40px}
-.cta-shop--sm .cta-shop__arrow svg{width:17px; height:17px}
+/* the small one, in the picture slider */
+.cta-shop--sm{--kh:54px; gap:12px; padding:0 8px 0 24px; font-size:var(--fs-16)}
+.cta-shop--sm .cta-shop__arrow{width:38px; height:38px; padding-bottom:4px} .cta-shop--sm .cta-shop__arrow svg{width:16px; height:16px}
 @media(max-width:767px){
-  .cta-shop{height:62px; font-size:var(--fs-18)} .cta-shop__disc{width:42px; height:42px} .cta-shop__arrow{width:44px; height:44px}
-  .cta-shop--sm{height:52px; font-size:var(--fs-16)} .cta-shop--sm .cta-shop__arrow{width:38px; height:38px}
+  .cta-shop{--kh:62px; font-size:var(--fs-18)} .cta-shop__disc{width:44px; height:44px} .cta-shop__arrow{width:43px; height:43px}
+  .cta-shop--sm{--kh:52px; font-size:var(--fs-16)} .cta-shop--sm .cta-shop__arrow{width:37px; height:37px}
 }
-@media(max-width:380px){ .cta-shop:not(.cta-shop--sm){height:58px; font-size:var(--fs-16); gap:8px; padding:0 8px 0 8px} .cta-shop__disc{width:38px; height:38px} .cta-shop:not(.cta-shop--sm) .cta-shop__arrow{width:40px; height:40px} }
-@media(prefers-reduced-motion:reduce){ .cta-shop::after,.cta-shop__disc,.cta-shop__roll--2,.cta-shop__arrow svg{animation:none} .cta-shop,.cta-shop__fill::before{transition:none} }
+@media(max-width:380px){ .cta-shop:not(.cta-shop--sm){--kh:58px; font-size:var(--fs-16); gap:8px} .cta-shop__disc{width:40px; height:40px} .cta-shop:not(.cta-shop--sm) .cta-shop__arrow{width:40px; height:40px} }
+@media(prefers-reduced-motion:reduce){ .cta-shop__disc i,.cta-shop__roll--2,.cta-shop__arrow svg{animation:none} }
 /* the red band's collage fades in under the wall photo instead of starting on a line */
 
 /* phones: an opened artist becomes a full-width panel, cover beside the name, albums below */
@@ -2041,7 +1998,6 @@ html{touch-action:manipulation; -webkit-text-size-adjust:100%}
 .fmts__arr{position:absolute; top:50%; z-index:3; width:52px; height:52px; margin-top:-24px; border-radius:50%; border:0; cursor:pointer;
   display:grid; place-items:center; background:var(--cream); color:#0d0b0c; box-shadow:0 10px 30px rgba(0,0,0,.45); transition:background .2s, color .2s, transform .2s}
 .fmts__arr svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
-.fmts__arr:hover{background:var(--oxblood); color:var(--cream); transform:scale(1.06)}
 .fmts__arr:focus-visible{outline:2px solid var(--ember); outline-offset:3px}
 .fmts__arr--prev{left:calc(50% - clamp(170px,16vw,240px) * .375 - 13px - 78px)}
 .fmts__arr--next{right:calc(50% - clamp(170px,16vw,240px) * .375 - 13px - 78px)}
@@ -2116,7 +2072,6 @@ html{touch-action:manipulation; -webkit-text-size-adjust:100%}
 .pdp__share:hover{color:var(--cream)}
 .pdp__share:focus-visible{outline:2px solid var(--ember); outline-offset:3px}
 .pdp__blurb{margin:16px 0 0; line-height:1.6; max-width:54ch}
-.btn.is-done,.btn.is-done:hover{background:var(--success)}
 
 /* ---- the crate drawer: one add-on that belongs with what's in it ---- */
 .addon{display:flex; align-items:center; gap:12px; padding:8px 12px; margin-bottom:16px; border:1px dashed var(--border-2);
@@ -2141,8 +2096,6 @@ html{touch-action:manipulation; -webkit-text-size-adjust:100%}
 .reach__a{display:flex; flex-direction:column; gap:6px; padding:16px 16px; border:1px solid var(--border-2);
   font-family:var(--display); font-size:var(--fs-17); line-height:1.2; overflow-wrap:anywhere;
   transition:border-color .2s, transform .28s var(--e-spring)}
-.reach__a:hover{border-color:var(--ember); transform:translateY(-2px)}
-.reach__a:active{transform:scale(.985)}
 @media(max-width:640px){.reach{grid-template-columns:minmax(0,1fr)}}
 
 /* ---- footer / the list ---- */
@@ -2225,7 +2178,6 @@ html{overflow-x:hidden}
 .receipt .bundle-row{color:var(--success)}
 .bnudge{display:flex; gap:8px; align-items:center; justify-content:space-between; margin:6px 0 2px; padding:8px 12px; border:1px dashed rgba(224,166,160,.45); color:var(--rose); text-decoration:none; line-height:1.3; transition:background var(--d-std) var(--e-ui)}
 .bnudge b{font-weight:600; color:var(--cream)}
-.bnudge:hover{background:rgba(224,166,160,.08)}
 
 /* mini walls: pieces as they'd hang */
 .mwall{display:flex; align-items:center; justify-content:center; gap:6%; width:100%; height:100%; padding:10% 8%}
@@ -2293,8 +2245,6 @@ button.pdpb{width:100%; font:inherit; text-align:left; cursor:pointer}
 .bw__addb b{display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--oxblood); font:400 1rem/1 var(--body)}
 .bw__addb span{display:inline-block} .bw__addb span::first-letter{text-transform:uppercase}
 .bw__addb i{font-style:normal; color:var(--muted); font-size:var(--fs-12)}
-.bw__addb:hover{transform:translateY(-2px); border-color:var(--rose); background:var(--elevated-2)}
-.bw__addb:active{transform:scale(.95)}
 .bw__cols{display:flex; gap:8px}
 .bw__cols button{width:30px; height:30px; border-radius:50%; background:var(--c); border:2px solid var(--border-2); cursor:pointer; transition:transform var(--d-std) var(--e-spring)}
 .bw__cols button.is-on{border-color:var(--cream); transform:scale(1.15)}
@@ -2488,20 +2438,19 @@ button.pdpb{width:100%; font:inherit; text-align:left; cursor:pointer}
   letter-spacing:.07em; line-height:1; white-space:nowrap; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none}
 
 .btn--secondary{box-shadow:inset 0 0 0 1.5px var(--border-2)}
-.btn--secondary:hover{box-shadow:inset 0 0 0 1.5px var(--cream)}
 .btn:focus-visible{outline:2px solid var(--cream); outline-offset:3px}
 .btn[disabled]{box-shadow:none}
 .btn--primary[disabled]:not(.is-loading){background:var(--elevated-2); color:var(--muted); opacity:1}
 .btn.is-loading[disabled]{opacity:1}
-.ftr a.btn{font-size:var(--fs-16); padding:0 24px}
+.ftr a.btn{font-size:var(--fs-16); padding-inline:24px}
 /* the amount rides inside the button: "Add to cart | ₹999" */
 .btn__amt{display:inline-block; margin-left:16px; padding-left:16px; border-left:1px solid rgba(255,255,255,.3); font-variant-numeric:tabular-nums; letter-spacing:.04em}
 /* loading: a tiny record spins where the label starts */
 .btn.is-loading{pointer-events:none}
-.btn.is-loading::before{content:""; flex:none; width:18px; height:18px; border-radius:50%;
+.btn.is-loading::after{content:""; position:static; z-index:1; order:-1; flex:none; width:18px; height:18px; opacity:1; mix-blend-mode:normal; border-radius:50%;
   background:conic-gradient(from 0deg, rgba(255,255,255,.9) 0 9%, transparent 9% 50%, rgba(255,255,255,.55) 50% 57%, transparent 57%),
     radial-gradient(circle, var(--cream) 0 20%, #0b0a0b 21%);
-  box-shadow:0 0 0 1.5px rgba(255,255,255,.55); animation:btnSpin .7s linear infinite}
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.55); animation:btnSpin .7s linear infinite; animation-timeline:auto}
 @keyframes btnSpin{to{transform:rotate(360deg)}}
 .qty{height:52px; border-radius:999px; border-color:var(--border-2); overflow:hidden}
 .qty button{width:48px; height:52px}
@@ -2515,7 +2464,6 @@ button.pdpb{width:100%; font:inherit; text-align:left; cursor:pointer}
 @media(hover:none){
   .card__add{width:44px; height:44px; right:6px; bottom:6px}
   .card__add::before{font-size:var(--fs-22)}
-  .card__add.is-added::before{content:"✓"; font-size:var(--fs-17)}
 }
 @media(max-width:767px){
   .ftr a{padding:12px 0}
@@ -2571,7 +2519,6 @@ button.pdpb{width:100%; font:inherit; text-align:left; cursor:pointer}
 .cratebar__go{flex:none; display:grid; align-content:center; justify-items:center; gap:3px; min-width:104px; padding:0 16px; border:0; border-radius:18px; cursor:pointer;
   background:var(--cream); color:#0b0809; font:400 1rem/1 var(--shout); letter-spacing:.06em; text-transform:uppercase; transition:transform 200ms var(--e-spring)}
 .cratebar__go .num{font-family:var(--mono); font-size:var(--fs-11); letter-spacing:.04em}
-.cratebar__go:active{transform:scale(.95)}
 .cratebar__go.is-loading span:first-child{opacity:.5}
 body.has-cratebar .ftr{padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
 body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
@@ -2582,12 +2529,11 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 .buybar__t{flex:1; min-width:0; display:grid; gap:2px}
 .buybar__t b{ line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .buybar__t i{font-style:normal; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.buybar .btn{flex:none; height:48px; padding:0 16px}
+.buybar .btn{flex:none; --kh:48px; padding-inline:20px}
 
 /* ---------- 6. the menu is a solid sheet, not a veil over the page ---------- */
 .menu{background:rgba(8,6,7,.985)}
 @media(max-width:767px){.ag__quick{}}
-.ag__quick.is-added{ border-color:var(--success); font-size:0}
 
 /* ---------- 7. size diagram: readable at phone width ---------- */
 .scaleview{border-radius:18px; padding:clamp(18px,4vw,44px)}
@@ -2692,7 +2638,7 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 }
 
 /* 12. Homepage Bundles spotlight */
-.home-bundles{position:relative; padding-block:clamp(36px, 6vw, 72px); overflow:hidden}
+.home-bundles{position:relative; padding-block:clamp(36px, 6vw, 72px); overflow:hidden; overflow:clip}
 .home-bundles::before{
   content:"";
   position:absolute;
@@ -2774,10 +2720,6 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
   text-decoration:none;
   color:var(--cream);
   transition:border-color .15s, background .15s;
-}
-.home-bundles__deal:hover{
-  border-color:var(--border-2);
-  background:rgba(28,22,25,.8);
 }
 .home-bundles__deal-name{
   font-family:var(--body);
@@ -2910,14 +2852,10 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 .card__add svg{display:block}
 .card__add:hover{background:#fff; transform:scale(1.07)}
 .card__add:active{transform:scale(.92)}
-.card__add.is-added{background:var(--success); color:#fff}
-.card__add.is-added svg{display:none}
-.card__add.is-added::after{content:"✓"; font-size:var(--fs-17); font-family:var(--ui)}
 @media(max-width:1023px){
   /* 44px to tap, 36px to look at */
   .card__add,.card:hover .card__add{width:44px; height:44px; right:3px; bottom:3px; box-shadow:none;
     background:radial-gradient(circle at 50% 50%, var(--cream) 0 17.5px, transparent 18.2px); filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
-  .card__add.is-added{background:radial-gradient(circle at 50% 50%, var(--success) 0 17.5px, transparent 18.2px)}
   .card__add svg{width:16px; height:16px}
 }
 .card__price .mrp,.ag__sub .mrp{font-family:inherit}
@@ -2954,7 +2892,7 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 }
 
 /* ---- 5. Full-width photo that introduces a category ---- */
-.hbanner{position:relative; overflow:hidden; background:var(--tile); aspect-ratio:4/5; max-height:86svh; width:100%; isolation:isolate}
+.hbanner{position:relative; overflow:hidden; overflow:clip; background:var(--tile); aspect-ratio:4/5; max-height:86svh; width:100%; isolation:isolate}
 .hbanner__img{position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover}
 .hbanner::after{content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(to top, rgba(6,5,6,.9) 0%, rgba(6,5,6,.35) 48%, rgba(6,5,6,.05) 75%)}
 .hbanner__in{position:absolute; z-index:2; left:var(--gutter); right:var(--gutter); bottom:clamp(22px,4vw,56px); display:flex; flex-direction:column; align-items:flex-start; gap:8px; max-width:560px}
@@ -2963,7 +2901,6 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 .hbanner__p{margin:0 0 8px; font-size:var(--fs-16); line-height:1.45; color:rgba(255,255,255,.86)}
 @media(min-width:900px){.hbanner{aspect-ratio:auto; height:min(78vh,720px)} .hbanner__img{object-position:50% 42%}}
 .btn--light{background:var(--cream); color:#141112}
-.btn--light:hover{background:#fff; transform:translateY(-2px)}
 
 /* ---- 6. Home hero: balanced wall photo with centered lockup ---- */
 .stage--hero{display:grid; place-items:center; isolation:isolate}
@@ -2997,9 +2934,6 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 .ag__quick{top:calc(100cqw * var(--arh,1) - 47px); bottom:auto; right:3px; width:44px; height:44px; border:0; color:#141112; font-size:0; display:grid; place-items:center;
   background:radial-gradient(circle at 50% 50%, var(--cream) 0 17.5px, transparent 18.2px); filter:drop-shadow(0 2px 6px rgba(0,0,0,.5)); transition:transform .18s var(--e-ui)}
 .ag__quick:hover{background:radial-gradient(circle at 50% 50%, #fff 0 17.5px, transparent 18.2px); border:0; transform:scale(1.07)}
-.ag__quick.is-added{background:radial-gradient(circle at 50% 50%, var(--success) 0 17.5px, transparent 18.2px); color:#fff}
-.ag__quick.is-added svg{display:none}
-.ag__quick.is-added::before{content:"✓"; font-size:var(--fs-16); font-family:var(--ui)}
 
 /* ---- 8. The one-line manifesto, in plain type ---- */
 
@@ -3032,7 +2966,6 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 .fmt .f-price{font-family:var(--ui); font-size:var(--fs-14); font-weight:500; margin-top:3px; display:flex; gap:6px; align-items:baseline}
 .fmt .f-price .mrp{display:inline; order:2; margin:0; font-family:inherit; font-size:.86em; color:var(--muted)}
 .pdpb{border-radius:12px; background:rgba(243,239,232,.05); border:1px solid var(--border-2); font-size:var(--fs-14)}
-.pdpb:hover{background:rgba(243,239,232,.09)}
 .pdpb__k,.pdpb__s{font-family:var(--ui); letter-spacing:0; text-transform:none; font-size:var(--fs-12)}
 .pdpb__k{background:var(--ember); font-weight:600}
 .assure{font-family:var(--ui); font-size:var(--fs-14); letter-spacing:0; text-transform:none; grid-template-columns:1fr; gap:8px; color:rgba(243,239,232,.86); margin-top:20px}
@@ -3067,7 +3000,6 @@ select.sort{font-family:var(--ui); font-size:var(--fs-14); letter-spacing:0; tex
 .fmt button.is-on .f-price,.fmt button.is-on .f-name{color:#141112}
 .stabs{border-bottom:0; padding-bottom:0; margin:16px 0 24px; gap:8px}
 .stab{border-radius:12px; border-color:var(--border-2); padding:8px 16px 8px; gap:1px}
-.stab:hover{border-color:var(--cream); transform:none}
 .stab__name{font-family:var(--ui); font-size:var(--fs-15); font-weight:600; letter-spacing:0}
 .stab__meta{font-family:var(--ui); font-size:var(--fs-13); letter-spacing:0; text-transform:none}
 .stab.is-on{background:var(--cream); border-color:var(--cream); color:#141112}
@@ -3080,7 +3012,6 @@ select.sort{font-family:var(--ui); font-size:var(--fs-14); letter-spacing:0; tex
   .hm--rail{position:relative}
   .hrail__nav{display:flex; gap:8px; position:absolute; right:calc(var(--gutter) + 92px); top:clamp(34px,5.2vw,76px); z-index:3}
   .hrail__nav button{width:38px; height:38px; border-radius:50%; border:1px solid var(--border-2); background:none; color:var(--cream); cursor:pointer; font-size:var(--fs-16); transition:background .2s, color .2s}
-  .hrail__nav button:hover{background:var(--cream); color:#141112}
 }
 .fmt button.is-on .sale,.fmt button.is-on .f-price *{color:#141112}
 .fmt button.is-on .f-price .mrp{color:rgba(20,17,18,.55)}
@@ -3102,21 +3033,17 @@ select.sort{font-family:var(--ui); font-size:var(--fs-14); letter-spacing:0; tex
    ===================================================================================== */
 /* ---- 1. The add button under every card ---- */
 .card{display:flex; flex-direction:column}
-.card__add,.card:hover .card__add,.ag__quick,.ag__quick:hover{position:static; inset:auto; top:auto; right:auto; bottom:auto; left:auto;
+.card__add,.card:hover .card__add,.ag__quick,.ag__quick:hover{position:relative; inset:auto; top:auto; right:auto; bottom:auto; left:auto;
   width:100%; height:40px; margin-top:auto; padding:0 12px; border-radius:999px; border:1px solid var(--border-2); background:transparent;
   color:var(--cream); filter:none; box-shadow:none; transform:none; opacity:1; display:inline-flex; align-items:center; justify-content:center; gap:7px;
   font-family:var(--ui); font-size:var(--fs-13); font-weight:600; letter-spacing:0; text-transform:none; cursor:pointer;
   transition:background .18s var(--e-ui), color .18s var(--e-ui), border-color .18s var(--e-ui), transform .12s var(--e-ui)}
 .card__meta,.ag__meta{margin-bottom:8px}
 .card__add svg,.ag__quick svg{display:block; width:16px; height:16px; flex:none}
-.card__add:hover,.ag__quick:hover{background:var(--cream); color:#141112; border-color:var(--cream); transform:none}
-.card__add:active,.ag__quick:active{transform:scale(.97)}
 .card__add:focus-visible,.ag__quick:focus-visible{outline:2px solid var(--ember); outline-offset:2px}
-.card__add.is-added,.ag__quick.is-added{background:var(--success); border-color:var(--success); color:#fff}
 .card__add.is-added svg,.ag__quick.is-added svg{display:none}
 .card__add.is-added .card__addt,.ag__quick.is-added .card__addt{display:none}
-.card__add.is-added::after,.ag__quick.is-added::before{content:"Added ✓"; font-size:var(--fs-13); font-family:var(--ui)}
-.ag__quick.is-added::after{content:none}
+.card__add.is-added::after,.ag__quick.is-added::after{content:"Added ✓"; font-size:var(--fs-13); font-family:var(--ui)}
 @media(max-width:1023px){.card__add,.ag__quick{height:42px}}
 /* the catalogue card is a column so every button in a row lines up */
 .ag{display:flex; flex-direction:column; align-self:stretch}
@@ -3124,7 +3051,6 @@ select.sort{font-family:var(--ui); font-size:var(--fs-14); letter-spacing:0; tex
 .ag__choose{display:inline-flex; align-items:center; justify-content:center; gap:6px; width:100%; height:40px; margin-top:2px; border-radius:999px;
   border:1px solid var(--border-2); font-family:var(--ui); font-size:var(--fs-13); font-weight:600; color:var(--cream); transition:background .18s, color .18s}
 .ag__choose i{font-style:normal; transition:transform .2s}
-.ag__head:hover .ag__choose{background:var(--cream); color:#141112; border-color:var(--cream)}
 .ag__head:hover .ag__choose i{transform:translateX(3px)}
 .ag--go .ag__head{display:flex; flex-direction:column}
 .ag--go .ag__meta{flex:1}
@@ -3134,7 +3060,6 @@ select.sort{font-family:var(--ui); font-size:var(--fs-14); letter-spacing:0; tex
 .chip{flex:1; min-width:0; height:34px; padding:0 4px; border-radius:999px; border:1px solid var(--border-2); background:transparent; color:var(--muted);
   font-family:var(--ui); font-size:var(--fs-12); font-weight:600; cursor:pointer; transition:background .15s, color .15s, border-color .15s; position:relative}
 .chip::after{content:""; position:absolute; inset:-5px -2px}   /* 44px tap area */
-.chip:hover{color:var(--cream); border-color:var(--cream)}
 .chip.is-on{background:var(--cream); border-color:var(--cream); color:#141112}
 .chip:focus-visible{outline:2px solid var(--ember); outline-offset:2px}
 
@@ -3159,9 +3084,8 @@ select.sort{font-family:var(--ui); font-size:var(--fs-14); letter-spacing:0; tex
 .pao__add{flex:none; height:36px; min-width:64px; padding:0 16px; border-radius:999px; border:1px solid var(--cream); background:transparent; color:var(--cream);
   font-family:var(--ui); font-size:var(--fs-13); font-weight:600; cursor:pointer; position:relative; transition:background .15s, color .15s}
 .pao__add::after{content:""; position:absolute; inset:-4px}
-.pao__add:hover{background:var(--cream); color:#141112}
-.pao__add.is-added{background:var(--success); border-color:var(--success); color:#fff; font-size:0}
-.pao__add.is-added::before{content:"✓"; font-size:var(--fs-15)}
+.pao__add.is-added{font-size:0}
+.pao__add.is-added::after{content:"✓"; position:static; font-size:var(--fs-15)}
 .pdp__stage{cursor:zoom-in}
 .pdp__zoom{position:absolute; left:12px; top:12px; z-index:3; width:40px; height:40px; border-radius:50%; border:0; display:grid; place-items:center;
   background:rgba(10,8,9,.6); color:var(--cream); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); cursor:zoom-in}
@@ -3209,7 +3133,6 @@ html.is-zoom,html.is-zoom body{overflow:hidden}
 .ask__h:focus{outline:none}
 .ask .btn{width:100%; margin-top:8px}
 .ask__x{position:absolute; top:8px; right:8px; width:44px; height:44px; border:0; background:none; color:var(--cream); font-size:24px; cursor:pointer}
-.addon__b:hover{background:var(--cream); color:#141112}
 .bnudge{font-family:var(--ui); font-size:var(--fs-13); letter-spacing:0; text-transform:none; border-style:solid; border-radius:12px}
 .drawer .payline,.payline{font-family:var(--ui); letter-spacing:0; text-transform:none; font-size:var(--fs-12)}
 
@@ -3271,7 +3194,6 @@ html.is-zoom,html.is-zoom body{overflow:hidden}
 .stabs--vinyl{margin-bottom:16px; padding-bottom:0; border-bottom:0}
 .vchips{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 40px; padding-bottom:24px; border-bottom:1px solid var(--border)}
 .vchip{padding:7px 16px; border:1px solid var(--border-2); border-radius:999px; color:var(--cream); text-decoration:none; font-size:var(--fs-14); white-space:nowrap; transition:border-color .2s, background .2s}
-.vchip:hover{border-color:var(--ember)}
 .vchip--all{border-color:transparent; color:var(--muted)}
 .vchip--all:hover{color:var(--cream)}
 .stabs--vinyl.stabs--solo{margin-bottom:40px; padding-bottom:24px; border-bottom:1px solid var(--border)}
@@ -3293,8 +3215,6 @@ html.is-zoom,html.is-zoom body{overflow:hidden}
 picture.pic{display:contents}
 
 /* ================= craft v2 ================= */
-/* every press answers within a frame */
-.btn:active,.cta-shop:active,.addon__b:active,.vchip:active,.stab:active{transform:scale(.98); transition-duration:80ms}
 
 /* type that sets itself well: balanced headings, no lonely last words */
 h1,h2,h3,.d-l,.d-s{text-wrap:balance}
@@ -3344,9 +3264,6 @@ p,.body-l,.body-s,.measure{text-wrap:pretty}
 .anyalbum__t .num{color:var(--muted)}
 .anyalbum__go{grid-column:2; grid-row:1/3; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--ember); color:var(--cream); transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .anyalbum__go svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
-.anyalbum:hover{border-color:var(--cream)}
-.anyalbum:hover .anyalbum__go{transform:translateX(3px)}
-.anyalbum:active{transform:scale(.98)}
 .anyalbum:focus-visible{outline:2px solid var(--ember); outline-offset:4px}
 #searchres .anyalbum,#pagesearchres .anyalbum{margin-top:28px}
 #search a.anyalbum{display:grid; padding:20px 22px}   /* the search panel shares the menu's link styles */
@@ -3486,7 +3403,7 @@ p,.body-l,.body-s,.measure{text-wrap:pretty}
 .boffer__cta svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; transition:transform .25s ease}
 .boffer:hover{border-color:rgba(243,233,222,.28)}
 .boffer:hover .sc__p{transform:translateY(-3px)}
-.boffer:hover .boffer__cta{background:#fff} .boffer:hover .boffer__cta svg{transform:translateX(3px)}
+.boffer:hover .boffer__cta svg{transform:translateX(3px)}
 .boffer__cta:focus-visible{outline:2px solid var(--ember); outline-offset:3px}
 @media(min-width:700px){ .boffers{grid-template-columns:1fr 1fr} .boffer--lead{grid-column:1/-1} .boffer:last-child:nth-child(even){grid-column:1/-1} .boffer--lead .sc{aspect-ratio:16/8} }
 @media(min-width:1100px){
@@ -3519,8 +3436,6 @@ p,.body-l,.body-s,.measure{text-wrap:pretty}
 .wset__add{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border:0; border-radius:999px; background:var(--ember); color:var(--cream); font:600 var(--fs-13)/1 var(--body); cursor:pointer; white-space:nowrap;
   box-shadow:0 6px 16px rgba(192,53,63,.3); transition:background .25s ease, transform .2s ease}
 .wset__add svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
-.wset__add:hover{background:#d23f49} .wset__add:active{transform:scale(.96)}
-.wset__add.is-added{background:var(--cream); color:#140f0f}
 .wset__add:focus-visible{outline:2px solid var(--cream); outline-offset:3px}
 @media(max-width:1099px){ .bsets__row{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media(max-width:699px){
@@ -3630,3 +3545,133 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
   .tune .hrail>.card{flex-basis:clamp(180px,17vw,240px)}
 }
 @media(prefers-reduced-motion:reduce){.tune__rail,.tune__pic{transition:none}.tune__rail.is-in>*{animation:none}}
+
+/* =====================================================================================
+   THE KEYS (Dec 2026)
+   Every button is a part of the same hi-fi as the dial: a machined key in its own slot, modelled and lit in Blender
+   (~/claude-sessions-export/pastforward-3d/buttons). Each key has a raised and a pressed picture:
+     red    oxblood anodised: buttons that take the money (Add to cart, Buy now, Checkout)
+     alu    brushed aluminium, like the dial: the main invitations
+     black  black metal: every other action
+     lit    a cream key lit from behind: what is chosen now, or what has just been added
+   A long key is its two round ends plus an even middle that stretches, so one picture fits any width. The colour behind
+   the picture is the plain button, for the moment before the picture arrives.
+   --kh is the button's height; --s is how far the key travels, so its label rides up and down with it.
+   src/keys.js adds .is-down for as long as a key is held (and at least long enough to be seen).
+   ===================================================================================== */
+.btn,.cta-shop,.card__add,.card:hover .card__add,.ag__quick,.ag__quick:hover,.ag__choose,.chip,.vchip:not(.vchip--all),.pill,#search .pill,.pao__add,.addon__b,.wset__add,.boffer__cta,.bw__addb,select.sort{
+  --up:url(/photos/keys/pill-black-up.webp); --dn:url(/photos/keys/pill-black-down.webp); --s:calc(var(--kh) * .063);
+  height:var(--kh); min-height:0; border:0 solid transparent; border-radius:999px; box-shadow:none; background-color:var(--elevated-2); color:var(--cream);
+  border-image:var(--up) 0 108 fill / 0 calc(var(--kh) / 2 + 2px) / 2px stretch; padding-block:0 calc(var(--s) * 2); text-shadow:0 1px 1px rgba(0,0,0,.55);
+  transition:padding .16s var(--e-ui), color .2s var(--e-ui), filter .2s var(--e-ui); cursor:pointer}
+.btn,.cta-shop,.ag__choose,.chip,.vchip,.pill,.pao__add,.addon__b,.wset__add,.boffer__cta,.bw__addb{position:relative; isolation:isolate}
+.card__add,.ag__quick{isolation:isolate}
+.btn::before,.cta-shop::before,.card__add::before,.ag__quick::before,.ag__choose::before,.chip::before,.vchip:not(.vchip--all)::before,.pill::before,.pao__add::before,.addon__b::before,.wset__add::before,.boffer__cta::before,.bw__addb::before{
+  content:""; position:absolute; inset:-2px; z-index:-1; pointer-events:none; border:0 solid transparent; opacity:0; transition:opacity .16s var(--e-ui);
+  border-image:var(--dn) 0 108 fill / 0 calc(var(--kh) / 2 + 2px) stretch}
+/* heights */
+.btn{--kh:52px} .filterbtn,select.sort,.bw__addb,.boffer__cta{--kh:44px} .card__add,.ag__quick,.ag__choose,.vchip,.wset__add{--kh:42px}
+.addon__b,.pao__add{--kh:40px} .chip,.pill{--kh:38px}
+/* finishes */
+.btn--primary,.btn--buy,.wset__add{--up:url(/photos/keys/pill-red-up.webp); --dn:url(/photos/keys/pill-red-down.webp); background-color:var(--oxblood)}
+.cta-shop,.btn--light,.boffer__cta{--up:url(/photos/keys/pill-alu-up.webp); --dn:url(/photos/keys/pill-alu-down.webp); background-color:#cfc7be; color:#120e0f; text-shadow:0 1px 0 rgba(255,255,255,.42)}
+/* pressed */
+.btn.is-down,.cta-shop.is-down,.card__add.is-down,.ag__quick.is-down,.chip.is-down,.vchip.is-down,.pill.is-down,.pao__add.is-down,.addon__b.is-down,.wset__add.is-down,.boffer__cta.is-down,.bw__addb.is-down,.ag__head.is-down .ag__choose,
+.btn.is-loading,.btn.is-done,.card__add.is-added,.ag__quick.is-added,.pao__add.is-added,.addon__b.is-added,.wset__add.is-added,.chip.is-on{padding-bottom:0; transition-duration:.05s,.2s,.2s}
+.btn.is-down::before,.cta-shop.is-down::before,.card__add.is-down::before,.ag__quick.is-down::before,.vchip.is-down::before,.pill.is-down::before,.pao__add.is-down::before,.addon__b.is-down::before,.wset__add.is-down::before,.boffer__cta.is-down::before,.bw__addb.is-down::before,
+.ag__head.is-down .ag__choose::before,.btn.is-loading::before{opacity:1; transition-duration:.05s}
+/* lit: chosen, or just added */
+.chip{--dn:url(/photos/keys/pill-lit-down.webp)} .chip.is-down,.chip.is-on{--up:url(/photos/keys/pill-black-down.webp)}
+.btn.is-done,.card__add.is-added,.ag__quick.is-added,.pao__add.is-added,.addon__b.is-added,.wset__add.is-added{--dn:url(/photos/keys/pill-lit-down.webp)}
+.chip.is-on,.btn.is-done,.card__add.is-added,.ag__quick.is-added,.pao__add.is-added,.addon__b.is-added,.wset__add.is-added{background-color:var(--cream); color:#1b1210; text-shadow:none}
+.chip.is-on::before,.btn.is-done::before,.card__add.is-added::before,.ag__quick.is-added::before,.pao__add.is-added::before,.addon__b.is-added::before,.wset__add.is-added::before{opacity:1; transition-duration:.22s;
+  background:linear-gradient(#f0e7dd,#f0e7dd) center/calc(100% - var(--kh) * .7) 83% no-repeat}   /* a cream sheet under the picture: in-between screen densities never show a hairline where it is cut */
+/* off */
+.btn[disabled]:not(.is-loading){--up:url(/photos/keys/pill-black-down.webp); background-color:var(--elevated); color:var(--muted); padding-bottom:0; opacity:1; text-shadow:none}
+/* what each one holds */
+.chip,.vchip:not(.vchip--all),.pill,.pao__add,.addon__b{display:inline-flex; align-items:center; justify-content:center; line-height:1}
+.chip{color:rgba(243,239,232,.78); padding-inline:4px} .chip::after{inset:-3px -2px}
+.vchip:not(.vchip--all){padding-inline:18px; font-family:var(--ui); font-weight:500}
+.vchip--all{display:inline-flex; align-items:center; min-height:42px}
+.pill,#search .pill{padding-inline:16px; gap:6px; font-family:var(--ui); font-size:var(--fs-13); font-weight:500; letter-spacing:0; text-transform:none; color:var(--cream)}
+.pao__add{padding-inline:18px; min-width:70px} .addon__b{padding-inline:18px}
+.wset__add{padding-inline:18px; justify-content:center} .boffer__cta{padding-inline:22px 18px}
+.bw__addb{padding-inline:10px 18px}
+.ag__choose{margin-top:0}
+.btn__amt{border-left-color:rgba(255,255,255,.24); box-shadow:-1px 0 0 rgba(0,0,0,.5)}
+@media(hover:hover){
+  .btn:hover,.cta-shop:hover,.card__add:hover,.ag__quick:hover,.ag__head:hover .ag__choose,.chip:not(.is-on):hover,.vchip:not(.vchip--all):hover,.pill:hover,.pao__add:hover,.addon__b:hover,.wset__add:hover,.boffer__cta:hover,.bw__addb:hover,.bnudge:hover,select.sort:hover{filter:brightness(1.16)}
+  .cta-shop:hover,.btn--light:hover,.boffer__cta:hover{filter:brightness(1.06)}
+}
+
+/* the light on the metal. On a laptop it follows the pointer; on a phone it slides along the key as the page scrolls */
+.btn,.cta-shop{overflow:hidden; overflow:clip}
+.btn::after,.cta-shop::after{content:""; position:absolute; z-index:-1; top:0; bottom:0; left:0; width:40%; pointer-events:none; opacity:0;
+  mix-blend-mode:color-dodge; background:linear-gradient(90deg,transparent,rgb(112,100,95) 50%,transparent); transition:opacity .3s var(--e-ui); transform:translateX(calc(var(--mx,0px) - 50%))}
+.btn--primary::after,.btn--buy::after{background:linear-gradient(90deg,transparent,rgb(76,68,66) 50%,transparent)}
+@media(hover:hover){ .btn:hover::after,.cta-shop:hover::after{opacity:1} }
+@media(prefers-reduced-motion:no-preference){ @supports(animation-timeline:view()){ @media(hover:none){
+  .btn:not(.is-loading)::after,.cta-shop::after{opacity:1; animation:keyLight linear both; animation-timeline:view()}
+} } }
+@keyframes keyLight{from{transform:translateX(-100%)} to{transform:translateX(250%)}}
+
+/* ---- wide keys with square corners: tabs, sizes, rows that lead somewhere ---- */
+.stab,.pdpb,.home-bundles__deal,.adrop__btn,.cratebar__go,.bnudge,.fmt button,.anyalbum,#search a.anyalbum,.reach__a{
+  --up:url(/photos/keys/tile-black-up.webp); --dn:url(/photos/keys/tile-black-down.webp); --cut:62; --cw:20px; --s:3px; position:relative; isolation:isolate;
+  border:0 solid transparent; border-radius:14px; box-shadow:none; background:var(--elevated-2); color:var(--cream); -webkit-backdrop-filter:none; backdrop-filter:none;
+  border-image:var(--up) var(--cut) fill / var(--cw) / 2px stretch; padding:calc(var(--pt) - var(--s)) var(--pi) calc(var(--pt) + var(--s)); transition:padding .16s var(--e-ui), color .2s var(--e-ui), filter .2s var(--e-ui)}
+.stab::before,.pdpb::before,.home-bundles__deal::before,.adrop__btn::before,.cratebar__go::before,.bnudge::before,.fmt button::before,.anyalbum::before,.reach__a::before{
+  content:""; position:absolute; inset:-2px; z-index:-1; pointer-events:none; border:0 solid transparent; opacity:0; transition:opacity .16s var(--e-ui); border-image:var(--dn) var(--cut) fill / var(--cw) stretch}
+.fmt button,.anyalbum,#search a.anyalbum{--up:url(/photos/keys/plate-black-up.webp); --dn:url(/photos/keys/plate-black-down.webp); --cut:75; --cw:24px; --s:3.5px}
+.stab{--pt:10px; --pi:18px} .fmt button{--pt:14px; --pi:16px} .pdpb{--pt:13px; --pi:18px} .home-bundles__deal{--pt:16px; --pi:20px; gap:12px} .adrop__btn{--pt:9px; --pi:12px} .anyalbum,#search a.anyalbum{--pt:22px; --pi:24px} .reach__a{--pt:18px; --pi:20px}
+.bnudge{--pt:10px; --pi:13px; --s:2.5px; min-height:41px; margin:4px 0 0; color:var(--rose)}   /* grows when its sentence needs two lines */
+.adrop__btn{padding-inline-end:22px}
+.cratebar__go{--up:url(/photos/keys/tile-red-up.webp); --dn:url(/photos/keys/tile-red-down.webp); --pt:0px; --pi:18px; background:var(--oxblood); padding-block:0 6px; text-shadow:0 1px 1px rgba(0,0,0,.5)}
+.stab.is-down,.pdpb.is-down,.home-bundles__deal.is-down,.adrop__btn.is-down,.adrop.is-open .adrop__btn,.bnudge.is-down,.fmt button.is-down,.fmt button.is-on,.stab.is-on,.anyalbum.is-down,#search a.anyalbum.is-down,.reach__a.is-down{padding-block:var(--pt); transition-duration:.05s,.2s,.2s}
+.cratebar__go.is-down,.cratebar__go.is-loading{padding-block:0; transition-duration:.05s,.2s,.2s}
+.pdpb.is-down::before,.home-bundles__deal.is-down::before,.adrop__btn.is-down::before,.adrop.is-open .adrop__btn::before,.bnudge.is-down::before,.cratebar__go.is-down::before,.cratebar__go.is-loading::before,.anyalbum.is-down::before,.reach__a.is-down::before{opacity:1; transition-duration:.05s}
+.stab{--dn:url(/photos/keys/tile-lit-down.webp)} .stab.is-down,.stab.is-on{--up:url(/photos/keys/tile-black-down.webp)}
+.fmt button{--dn:url(/photos/keys/plate-lit-down.webp)} .fmt button.is-down,.fmt button.is-on{--up:url(/photos/keys/plate-black-down.webp)}
+.stab.is-on,.fmt button.is-on{background:var(--cream); color:#1b1210}
+.stab.is-on::before,.fmt button.is-on::before{opacity:1; transition-duration:.22s; background:linear-gradient(#ede1d5,#ede1d5) 6px 7px/calc(100% - 12px) calc(100% - 11.5px) no-repeat}
+.stab.is-on .stab__meta,.fmt button.is-on .f-size,.fmt button.is-on .f-price .mrp{color:rgba(27,18,16,.72)}
+/* small print on black metal: lighter than on the page, so it stays readable */
+.stab:not(.is-on) .stab__meta,.fmt button:not(.is-on) .f-size,.fmt button:not(.is-on) .f-price .mrp,.home-bundles__deal s,.home-bundles__deal .mrp,.reach__a .mono,.reach__a .mono-xs,.anyalbum__t .num{color:rgba(243,239,232,.68)} .anyalbum__k{color:var(--rose)}
+.adrop__btn:hover,.adrop.is-open .adrop__btn{border-color:transparent}
+@media(max-width:480px){ .home-bundles__deal{--pi:16px} .home-bundles__deal-name{font-size:var(--fs-14)} .home-bundles__deal-price{gap:6px} }
+@media(hover:hover){ .stab:not(.is-on):hover,.fmt button:not(.is-on):hover,.pdpb:hover,.home-bundles__deal:hover,.adrop__btn:hover,.anyalbum:hover,.reach__a:hover,.cratebar__go:hover{filter:brightness(1.18)} }
+
+/* ---- round keys: icons, arrows, close, the plus on a question ---- */
+.iconbtn,.pdp__zoom,.zoom__x,.ask__x,.hrail__nav button,.crate__arrow,.fmts__arr,.wafab,.qty button,.acc button span,.anyalbum__go,.hrail__end i{
+  --up:url(/photos/keys/round-black-up.webp); --dn:url(/photos/keys/round-black-down.webp); --rd:44px; isolation:isolate; border:0; border-radius:50%; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none;
+  display:grid; place-items:center; line-height:1; background:var(--up) center/var(--rd) var(--rd) no-repeat, radial-gradient(circle closest-side,var(--plain,var(--elevated-2)) 74%,transparent 76%); padding:0 0 calc(var(--rd) * .125); color:var(--cream); transition:padding .16s var(--e-ui), color .2s var(--e-ui), filter .2s var(--e-ui), opacity .25s, bottom .3s var(--e-out-expo)}
+.iconbtn::before,.pdp__zoom::before,.zoom__x::before,.ask__x::before,.hrail__nav button::before,.crate__arrow::before,.fmts__arr::before,.wafab::before,.acc button span::before,.qty button::before{
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:var(--dn) center/var(--rd) var(--rd) no-repeat; opacity:0; transition:opacity .16s var(--e-ui)}
+.acc button span,.hrail__nav button,.qty button{position:relative}
+.pdp__zoom,.zoom__x,.ask__x,.fmts__arr,.crate__arrow,.wafab,.anyalbum__go,.hrail__end i{--rd:100%; padding-bottom:5.5px}
+.crate__arrow,.fmts__arr,.hrail__end i{--up:url(/photos/keys/round-alu-up.webp); --dn:url(/photos/keys/round-alu-down.webp); --plain:#c6beb5; color:#120e0f}
+.wafab{--up:url(/photos/keys/round-green-up.webp); --dn:url(/photos/keys/round-green-down.webp); --plain:#1c9a4b; color:#fff; padding-bottom:6px; filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+.anyalbum__go{--up:url(/photos/keys/round-red-up.webp); --plain:var(--oxblood)}
+.crate__arrow{padding-bottom:8px}
+.pdp__zoom{width:44px; height:44px; left:8px; top:8px} .hrail__nav button{width:44px; height:44px; --rd:44px} .hrail__end i{width:44px; height:44px}
+.hrail__nav{gap:4px; margin-top:-3px}
+.iconbtn,.ask__x,.zoom__x{font-size:var(--fs-24)}
+.iconbtn svg,.pdp__zoom svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+.iconbtn.is-down,.pdp__zoom.is-down,.zoom__x.is-down,.ask__x.is-down,.hrail__nav button.is-down,.crate__arrow.is-down,.fmts__arr.is-down,.wafab.is-down,.qty button.is-down,.acc button.is-down span,.acc button[aria-expanded="true"] span{padding-bottom:0; transition-duration:.05s,.2s,.2s,.25s,.3s}
+.iconbtn.is-down::before,.pdp__zoom.is-down::before,.zoom__x.is-down::before,.ask__x.is-down::before,.hrail__nav button.is-down::before,.crate__arrow.is-down::before,.fmts__arr.is-down::before,.wafab.is-down::before,.qty button.is-down::before,.acc button.is-down span::before,.acc button[aria-expanded="true"] span::before{opacity:1; transition-duration:.05s}
+.acc button span{--rd:38px; width:38px; height:38px; margin-block:-4px; font-size:var(--fs-17); color:var(--cream); text-shadow:0 1px 1px rgba(0,0,0,.6)}
+.acc button[aria-expanded="true"] span{--dn:url(/photos/keys/round-lit-down.webp); color:#1b1210; text-shadow:none}
+@media(hover:hover){
+  .iconbtn:hover,.pdp__zoom:hover,.zoom__x:hover,.ask__x:hover,.hrail__nav button:hover,.qty button:hover,.acc button:hover span{filter:brightness(1.3)}
+  .crate__arrow:hover:not(:disabled),.fmts__arr:hover,.hrail__end:hover i{filter:brightness(1.07)}
+  .wafab:hover{transform:none; filter:brightness(1.1) drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+}
+
+/* how many: a smoked glass window with a key at each end */
+.qty{--kh:52px; height:var(--kh); border:0 solid transparent; overflow:visible; background:#0a0809; border-image:url(/photos/keys/pill-glass-down.webp) 0 108 fill / 0 calc(var(--kh) / 2 + 2px) / 2px stretch}
+.qty button{width:48px; height:var(--kh); --rd:43px; font-size:var(--fs-18)}
+.qty span{width:34px; color:#ffe6c9; text-shadow:0 0 9px rgba(255,170,96,.6)}
+.line .qty{--kh:44px; height:44px} .line .qty button{width:44px; height:44px; --rd:37px}
+@media(prefers-reduced-motion:reduce){ .btn,.btn::before,.cta-shop,.cta-shop::before,.card__add,.card__add::before,.stab,.stab::before,.fmt button,.fmt button::before,.iconbtn,.iconbtn::before{transition:none} }
+/* Windows high contrast: pictures are dropped, so the buttons get a plain outline back */
+@media(forced-colors:active){ .btn,.cta-shop,.card__add,.ag__quick,.chip,.vchip,.pill,.pao__add,.addon__b,.wset__add,.boffer__cta,.stab,.fmt button,.qty,.iconbtn,.fmts__arr,.crate__arrow{border-width:1px; border-image:none} .btn::after,.cta-shop::after{display:none} }

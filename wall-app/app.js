@@ -1220,4 +1220,9 @@ if (wide()) { openSheet('add'); }
 refreshAll();
 post('planner_view');
 { const need = [...new Set(S.slots.map(s => s.d).filter(d => kindOf(d) === 'music').map(d => d.slice(2)))]; if (need.length) restoreMusic(need); }
+/* the keys go down while they are held, and long enough to be seen (same as src/keys.js in the shop) */
+{ let held = null, since = 0;
+  const up = now => { if (!held) return; const k = held; held = null; setTimeout(() => { if (held !== k) k.classList.remove('is-down'); }, now ? 0 : Math.max(0, 140 - (performance.now() - since))); };
+  document.addEventListener('pointerdown', e => { const k = !e.button && e.target.closest && e.target.closest('.cta,.btnline,.viewbtn,.fmt,.chip,.ucard,.units button'); if (!k || k.disabled) return; up(true); held = k; since = performance.now(); k.classList.add('is-down'); }, { capture: true, passive: true });
+  document.addEventListener('pointerup', () => up(), true); document.addEventListener('pointercancel', () => up(true), true); }
 })();

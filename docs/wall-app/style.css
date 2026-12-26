@@ -416,3 +416,33 @@ input[type=range]{accent-color:var(--ember);height:28px}
   .fmt__long,.fmt .shape{display:none}
   .fmt{padding:0 9px}
 }
+
+/* ---- the keys: the same hi-fi buttons as the rest of the shop (src/style.css, THE KEYS). Pictures in /photos/keys ---- */
+.cta,.btnline,.viewbtn,.fmt,.chip{--up:url(/photos/keys/pill-black-up.webp);--dn:url(/photos/keys/pill-black-down.webp);--kh:44px;--s:calc(var(--kh)*.063);position:relative;isolation:isolate;
+  display:inline-flex;align-items:center;justify-content:center;height:var(--kh);min-height:0;padding:0 20px calc(var(--s)*2);border:0 solid transparent;border-radius:999px;background-color:#1b1718;color:var(--cream);text-shadow:0 1px 1px rgba(0,0,0,.55);
+  border-image:var(--up) 0 108 fill/0 calc(var(--kh)/2 + 2px)/2px stretch;transition:padding .16s var(--ease),color .2s,filter .2s}
+.cta::before,.btnline::before,.viewbtn::before,.fmt::before,.chip::before{content:"";position:absolute;inset:-2px;z-index:-1;pointer-events:none;border:0 solid transparent;opacity:0;transition:opacity .16s var(--ease);border-image:var(--dn) 0 108 fill/0 calc(var(--kh)/2 + 2px) stretch}
+.viewbtn{position:absolute;--kh:42px;top:6px;right:6px}
+.cta{--kh:50px;--up:url(/photos/keys/pill-red-up.webp);--dn:url(/photos/keys/pill-red-down.webp);background-color:var(--ox);padding-inline:24px;letter-spacing:.05em}
+.cta:hover{background-color:var(--ox)}
+.cta:disabled{--up:url(/photos/keys/pill-black-down.webp);background-color:var(--ink3);padding-bottom:0;text-shadow:none}
+.fmt,.chip{--dn:url(/photos/keys/pill-lit-down.webp)}
+.fmt{padding-inline:16px;flex:0 0 auto}.chip{--kh:42px;padding-inline:16px;flex:0 0 auto}
+.fmt.is-down,.fmt.is-on,.chip.is-down,.chip.is-on{--up:url(/photos/keys/pill-black-down.webp)}
+.fmt.is-on,.chip.is-on{color:#1b1210;background-color:var(--cream);text-shadow:none}
+.emptywall .btnline{color:var(--cream)}
+.cta.is-down,.btnline.is-down,.viewbtn.is-down,.fmt.is-down,.fmt.is-on,.chip.is-down,.chip.is-on{padding-bottom:0;transition-duration:.05s,.2s,.2s}
+.cta.is-down::before,.btnline.is-down::before,.viewbtn.is-down::before,.fmt.is-on::before,.chip.is-on::before{opacity:1;transition-duration:.05s}
+.fmt.is-on::before,.chip.is-on::before{transition-duration:.22s;background:linear-gradient(#f0e7dd,#f0e7dd) center/calc(100% - 32px) 83% no-repeat}
+.ucard,.block--wall .ucard,.under--sheet .ucard{--up:url(/photos/keys/tile-black-up.webp);--dn:url(/photos/keys/tile-lit-down.webp);position:relative;isolation:isolate;border:0 solid transparent;border-radius:14px;box-shadow:none;background-color:#1b1718;border-image:var(--up) 62 fill/20px/2px stretch;padding:9px 18px 15px;min-height:58px;transition:padding .16s var(--ease),color .2s,filter .2s}
+.ucard::before{content:"";position:absolute;inset:-2px;z-index:-1;pointer-events:none;border:0 solid transparent;opacity:0;transition:opacity .22s var(--ease);border-image:var(--dn) 62 fill/20px stretch}
+.ucard.is-down,.ucard.is-on,.block--wall .ucard.is-down,.block--wall .ucard.is-on,.under--sheet .ucard.is-on{--up:url(/photos/keys/tile-black-down.webp);padding-block:12px;box-shadow:none;transition-duration:.05s,.2s,.2s}
+.ucard.is-on{color:#1b1210}.ucard.is-on::before{opacity:1;background:linear-gradient(#ede1d5,#ede1d5) 6px 7px/calc(100% - 12px) calc(100% - 11.5px) no-repeat}.ucard.is-on svg,.ucard.is-on span{color:rgba(27,18,16,.74)}
+.under,.fmts,.chips{padding-block:4px 5px}.chips{padding-top:12px}
+.units{gap:4px}.units button,.units button:first-child,.units button:last-child,.units button+button{--up:url(/photos/keys/pill-black-up.webp);--dn:url(/photos/keys/pill-lit-down.webp);position:relative;isolation:isolate;width:56px;height:46px;min-height:0;border:0 solid transparent;border-radius:999px;border-image:var(--up) 0 108 fill/0 25px/2px stretch;padding:0 0 6px;color:var(--cream)}
+.units button::before{content:"";position:absolute;inset:-2px;z-index:-1;pointer-events:none;border:0 solid transparent;opacity:0;transition:opacity .22s;border-image:var(--dn) 0 108 fill/0 25px stretch}
+.units button.is-on,.units button.is-down{--up:url(/photos/keys/pill-black-down.webp);padding-bottom:0;background:none}.units button.is-on{color:#1b1210}.units button.is-on::before{opacity:1}
+@media (hover:hover){.cta:not(:disabled):hover,.btnline:hover,.viewbtn:hover,.fmt:not(.is-on):hover,.chip:not(.is-on):hover,.ucard:not(.is-on):hover,.units button:not(.is-on):hover{filter:brightness(1.18)}}
+@media (max-width:389px){.cta{padding-inline:18px}}
+@media (prefers-reduced-motion:reduce){.cta,.btnline,.viewbtn,.fmt,.chip,.ucard,.cta::before,.fmt::before,.chip::before,.ucard::before{transition:none}}
+@media (forced-colors:active){.cta,.btnline,.viewbtn,.fmt,.chip,.ucard,.units button{border-width:1px;border-image:none}}
