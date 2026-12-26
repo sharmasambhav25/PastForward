@@ -48,7 +48,7 @@ def money(n):
 
 # ------------------------------------------------------------------ sources
 css = read(f'{SRC}/style.css')
-JS_ORDER = ['shopifyanalytics.js', 'core.js', 'ripple.js', 'vinyllabel.js', 'albumscrub.js', 'liquid.js', 'wallpaper.js', 'routes.js', 'boot.js']
+JS_ORDER = ['shopifyanalytics.js', 'core.js', 'ripple.js', 'vinyllabel.js', 'albumscrub.js', 'liquid.js', 'wallpaper.js', 'dial.js', 'routes.js', 'boot.js']
 js_src = {n: read(f'{SRC}/{n}') for n in JS_ORDER}
 
 CAT = json.loads(read(f'{ROOT}/catalogue.json'))
@@ -312,7 +312,7 @@ def font_css(inline):
 # ------------------------------------------------------------------ images
 WORDMARK_DATA = 'data:image/webp;base64,' + base64.b64encode(read(f'{ROOT}/brand/wordmark.webp', 'rb')).decode()
 PHOTOS_DATA, PHOTO_FILES = {}, {}
-for _dir, _keep in ((f'{ROOT}/photos', None), (f'{ROOT}/brand', {'col-g', 'col-r', 'flex-mark', 'disc', 'build-your-wall-btn'})):
+for _dir, _keep in ((f'{ROOT}/photos', None), (f'{ROOT}/brand', {'col-g', 'col-r', 'flex-mark', 'disc', 'build-your-wall-btn', 'dial'})):
     if not os.path.isdir(_dir):
         continue
     for _f in sorted(os.listdir(_dir)):

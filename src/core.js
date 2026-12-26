@@ -535,14 +535,14 @@ function saleTapeRun(n = 4) {
   // "SALE" and a struck price only while site.json has a real MRP above the selling price
   const onSale = MRP.vinyl > FMT.vinyl.price;
   const one = onSale
-    ? `<span class="tape__i"><b>Christmas vinyl sale</b><span>Records <s>${money(MRP.vinyl)}</s> <em>${money(FMT.vinyl.price)}</em></span>${ship}</span>`
-    : `<span class="tape__i"><b>Christmas record shop</b><span><em>${money(FMT.vinyl.price)}</em></span><b>Wall hook</b><span>included</span>${ship}</span>`;
+    ? `<span class="tape__i"><b>SALE</b><span>Vinyls <s>${money(MRP.vinyl)}</s> <em>${money(FMT.vinyl.price)}</em></span><b>SALE</b><span>Every record</span>${ship}</span>`
+    : `<span class="tape__i"><b>Every record</b><span><em>${money(FMT.vinyl.price)}</em></span><b>Wall hook</b><span>included</span>${ship}</span>`;
   const b = LIVE_BUNDLES[0];
-  const bun = b ? `<span class="tape__i"><b>Gift bundles</b><span>${esc(b.name)} <em>${money(b.price)}</em></span></span>` : '';
+  const bun = b ? `<span class="tape__i"><b>BUNDLE</b><span>${esc(b.name)} <em>${money(b.price)}</em></span></span>` : '';
   return (one + bun).repeat(n);
 }
 function saleRibbon() {
-  return `<a class="salebar tape" href="/vinyl" aria-label="${MRP.vinyl > FMT.vinyl.price ? `Christmas vinyl sale: every record ${money(FMT.vinyl.price)}, was ${money(MRP.vinyl)}` : `Every record ${money(FMT.vinyl.price)}`}${SHIP.label ? '. ' + esc(SHIP.label) : ''}"><span class="tape__t" aria-hidden="true">${saleTapeRun()}${saleTapeRun()}</span></a>`;
+  return `<a class="salebar tape" href="/vinyl" aria-label="${MRP.vinyl > FMT.vinyl.price ? `Vinyl sale: every record ${money(FMT.vinyl.price)}, was ${money(MRP.vinyl)}` : `Every record ${money(FMT.vinyl.price)}`}${SHIP.label ? '. ' + esc(SHIP.label) : ''}"><span class="tape__t" aria-hidden="true">${saleTapeRun()}${saleTapeRun()}</span></a>`;
 }
 /* The call-to-action pill. `alt` is a second line the label rolls to (decoration: the link is named by `label`). */
 function ctaShop(label, href, alt = '', o = {}) {
@@ -555,11 +555,6 @@ function ctaShop(label, href, alt = '', o = {}) {
   </a>`;
 }
 /* ---------- chrome ---------- */
-/* String lights, after the classic pure-CSS Christmas lights (a wire of glass bulbs that flash in turn).
-   Markup is an empty holder; initLights() hangs the bulbs along swags sized to the holder's width. */
-function christmasLights(cls = '', extra = '') {
-  return `<div class="xlights ${cls}" aria-hidden="true"><svg class="xlights__wire" preserveAspectRatio="none"><path/></svg>${extra}</div>`;
-}
 function chromeHTML() {
   return `
   <a class="skip" href="#main">Skip to content</a>
@@ -571,13 +566,7 @@ function chromeHTML() {
       <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.45" result="holes"/>
       <feComposite in="rough" in2="holes" operator="in"/>
     </filter></defs></svg>
-  <div id="xsnow" aria-hidden="true"></div>
-  <div class="xsleigh" aria-hidden="true" title="Tap the sleigh"><canvas class="xsleigh__full"></canvas><canvas class="xsleigh__no"></canvas></div>
-  <div class="xfaller" aria-hidden="true"><canvas></canvas></div>
-  <header class="hdr" id="hdr"><div class="christmas-ribbon">${saleRibbon()}
-    <button class="christmas-music" type="button" aria-pressed="false" aria-label="Play Christmas music" title="Play Christmas music" hidden><span class="christmas-music__b" aria-hidden="true"><i></i><i></i><i></i></span><span class="christmas-music__l">Music</span></button>
-    <button class="christmas-motion" type="button" aria-label="Pause Christmas animations" title="Pause Christmas animations"></button>
-  </div><div class="wrap hdr__in">
+  <header class="hdr" id="hdr">${saleRibbon()}<div class="wrap hdr__in">
     <a class="hdr__mark" href="/" aria-label="PastForward home"><img src="${window.__WORDMARK__}" alt="PastForward"></a>
     <nav class="hdr__nav" aria-label="Main">
       <a class="navlink" href="/vinyl" data-nav="vinyl">Vinyls${wave('wave--under')}</a>
@@ -592,9 +581,7 @@ function chromeHTML() {
       <button class="iconbtn" id="menubtn" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
     </div>
     <div class="hdr__prog" id="hdrprog"></div>
-  </div>
-    ${christmasLights('xlights--hdr', '<div class="xsanta"><canvas></canvas></div>')}
-  </header>
+  </div></header>
 
   <div class="mega mega--posters" id="megaposters">
     <p class="lbl">Poster Formats</p>
@@ -667,19 +654,6 @@ function chromeHTML() {
   <canvas id="grain" aria-hidden="true"></canvas><div id="vignette" aria-hidden="true"></div>
   <div id="field" aria-hidden="true"></div>
   <div id="corners" aria-hidden="false">
-  </div>
-  <div class="xgiftzone">
-    <canvas class="xdrift" aria-hidden="true"></canvas>
-    <div class="xdozer" title="Clearing the snow"><canvas></canvas></div>
-    <button class="xgift" type="button" aria-expanded="false" aria-label="Open a Christmas present: a record picked for you" title="Open me"><canvas></canvas></button>
-    <div class="xpick" role="dialog" aria-label="Your Christmas pick" hidden>
-      <button class="xpick__x" type="button" aria-label="Close">&times;</button>
-      <p class="xpick__eyebrow">Your Christmas pick</p>
-      <div class="xpick__row"><div class="xpick__rec"></div>
-        <div><p class="xpick__album"></p><p class="xpick__artist"></p><p class="xpick__price num"></p></div></div>
-      <div class="xpick__btns"><button class="xpick__add" type="button">Add to cart</button><a class="xpick__see" href="/vinyl">See it</a></div>
-      <button class="xpick__again" type="button">Open another</button>
-    </div>
   </div>
   <a class="wallfab" href="/make-your-wall" aria-label="Build your wall: plan a record wall to scale"><img src="${photo('build-your-wall-btn')}" width="240" height="231" alt="" decoding="async"></a>
   ${SITE.whatsapp ? `<a class="wafab" href="${waLink('Hi PastForward, I have a question: ')}" target="_blank" rel="noopener" aria-label="Questions? Message us on WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5.1 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg></a>` : ''}`;
@@ -876,9 +850,7 @@ function popularLinksHTML() {
   return l.length ? `<nav class="ftr__more" aria-label="Popular"><p class="lbl">Popular</p><div class="ftr__morel">${l.map(([n, u]) => `<a href="${u}">${esc(n)}</a>`).join('')}</div></nav>` : '';
 }
 function footerHTML() {
-  return `<footer class="ftr">
-    ${christmasLights('xlights--ftr')}
-    <div class="wrap">
+  return `<footer class="ftr"><div class="wrap">
     <div class="ftr__grid">
       <div>
         <div class="hdr__mark hdr__mark--ftr"><img src="${window.__WORDMARK__}" alt="PastForward"></div>
@@ -902,7 +874,6 @@ function footerHTML() {
       <a href="${IG_URL}" target="_blank" rel="noopener">@${esc(SITE.instagram)}</a>
       <span class="ftr__legal">
         <a href="/policies/privacy">Privacy</a><a href="/policies/terms">Terms</a></span>
-      <span class="xcredit">Christmas music: “Jingle Bells (Calm)” by Kevin MacLeod (incompetech.com), licensed under CC BY 3.0.</span>
     </div></div></footer>`;
 }
 

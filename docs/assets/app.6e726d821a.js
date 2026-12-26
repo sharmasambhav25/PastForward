@@ -2,13 +2,13 @@ window.__SITE__ = {"url":"https://pastforward.shop","shopDomain":"shop.pastforwa
 window.__CATALOGUE__ = {"products":[{"slug":"abba-little-things","artist":"ABBA","album":"Little Things","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-ABBA Little Things.webp","sku":"PF-ABBA-LITTLE-THINGS-VINYL","alt":"Little Things by ABBA — Vinyl by PastForward"}],"tags":["the-classics"],"featured":false,"from":999,"rank":999,"seo":{"title":"ABBA Little Things Vinyl Wall Art | PastForward","desc":"Little Things by ABBA wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Little Things by ABBA printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"anuv-jain-alag-aasman","artist":"Anuv Jain","album":"Alag Aasman","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-ANUV JAIN-ALAG AASMAN.webp","sku":"PF-ANUV-JAIN-ALAG-AASMAN-VINYL","alt":"Alag Aasman by Anuv Jain — Vinyl by PastForward"}],"tags":["desi-lineage"],"featured":false,"from":999,"rank":999,"seo":{"title":"Anuv Jain Alag Aasman Vinyl Wall Art | PastForward","desc":"Alag Aasman by Anuv Jain wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Alag Aasman by Anuv Jain printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"ap-dhillon-two-hearts-never-break-the-same","artist":"AP Dhillon","album":"Two Hearts Never Break the Same","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-AP DHILLON-TWO HEARTS NEVER BREAK THE SAME.webp","sku":"PF-AP-DHILLON-TWO-HEARTS-NEVER-BREAK-THE-SAME-VINYL","alt":"Two Hearts Never Break the Same by AP Dhillon — Vinyl by PastForward"}],"tags":["desi-lineage"],"featured":false,"from":999,"rank":999,"seo":{"title":"AP Dhillon Two Hearts Never Break the Same Vinyl Wall Art | PastForward","desc":"Two Hearts Never Break the Same by AP Dhillon wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Two Hearts Never Break the Same by AP Dhillon printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"arctic-monkeys-am","artist":"Arctic Monkeys","album":"AM","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYLS-ARCTIC MONKEYS.webp","sku":"PF-ARCTIC-MONKEYS-NA-VINYL","alt":"AM by Arctic Monkeys — Vinyl by PastForward"}],"tags":["the-classics"],"featured":false,"from":999,"rank":999,"seo":{"title":"Arctic Monkeys AM Vinyl Wall Art | PastForward","desc":"AM by Arctic Monkeys wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with AM by Arctic Monkeys printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"ariana-grande-thank-u-next","artist":"Ariana Grande","album":"thank u, next","variants":[{"format":"poster-a5","label":"A5 poster","size":"148 × 210mm","price":199,"confirmPrice":false,"ratio":0.7072,"badge":"A5","image":"A5-POSTER-Ariana Grande-thank u, next.webp","sku":"PF-ARIANA-GRANDE-THANK-U-NEXT-POSTER-A5","alt":"thank u, next by Ariana Grande — A5 poster by PastForward"},{"format":"print-10","label":"10×10 print","size":"254 × 254mm","price":249,"confirmPrice":false,"ratio":1.0,"badge":"10×10″","image":"10X10INCH-THANK U NEXT-ARIANA GRANDE.webp","sku":"PF-ARIANA-GRANDE-THANK-U-NEXT-PRINT-10","alt":"thank u, next by Ariana Grande — 10×10 print by PastForward"},{"format":"polaroid","label":"Polaroid card","size":"[CONFIRM]","price":99,"confirmPrice":false,"ratio":0.6176,"badge":"POLAROID","image":"POLAROID-ARIANA GRANDE-THANK YOU NEXT.webp","sku":"PF-ARIANA-GRANDE-THANK-U-NEXT-POLAROID","alt":"thank u, next by Ariana Grande — Polaroid card by PastForward"}],"tags":["pop-canon"],"featured":false,"from":99,"rank":999,"seo":{"title":"Ariana Grande thank u, next Poster, Print & Polaroid | PastForward","desc":"thank u, next by Ariana Grande wall art: an A5 poster (₹199), a 10×10 print (₹249) or a Polaroid card (₹99). Delivered across India in 7–10 days."},"blurbs":{"poster-a5":"thank u, next by Ariana Grande as an A5 poster, 148 × 210mm. Printed to order.","print-10":"thank u, next by Ariana Grande as a 10×10 print, 254 × 254mm. Printed to order.","polaroid":"thank u, next by Ariana Grande as a polaroid-style card with a cream border. Printed to order."}},{"slug":"avicii-avici-01","artist":"Avicii","album":"Avīci (01)","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-AVICII-AVICI(01).webp","sku":"PF-AVICII-AVICI-01-VINYL","alt":"Avīci (01) by Avicii — Vinyl by PastForward"}],"tags":["main-stage"],"featured":false,"from":999,"rank":999,"seo":{"title":"Avicii Avīci (01) Vinyl Wall Art | PastForward","desc":"Avīci (01) by Avicii wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Avīci (01) by Avicii printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"billie-eilish-bad-guy","artist":"Billie Eilish","album":"Bad Guy","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-BILLIE EILISH-BAD GUY.webp","sku":"PF-BILLIE-EILISH-BAD-GUY-VINYL","alt":"Bad Guy by Billie Eilish — Vinyl by PastForward"},{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-BILLIE EILISH-BAD GUY.webp","sku":"PF-BILLIE-EILISH-BAD-GUY-POSTER-A3","alt":"Bad Guy by Billie Eilish — A3 poster by PastForward"},{"format":"poster-a5","label":"A5 poster","size":"148 × 210mm","price":199,"confirmPrice":false,"ratio":0.7072,"badge":"A5","image":"A5 POSTER-BILLIE EILISH-BAD GUY.webp","sku":"PF-BILLIE-EILISH-BAD-GUY-POSTER-A5","alt":"Bad Guy by Billie Eilish — A5 poster by PastForward"},{"format":"print-10","label":"10×10 print","size":"254 × 254mm","price":249,"confirmPrice":false,"ratio":1.0,"badge":"10×10″","image":"10X10INCH-BILLIE EILISH-BAD GUY.webp","sku":"PF-BILLIE-EILISH-BAD-GUY-PRINT-10","alt":"Bad Guy by Billie Eilish — 10×10 print by PastForward"},{"format":"polaroid","label":"Polaroid card","size":"[CONFIRM]","price":99,"confirmPrice":false,"ratio":0.6176,"badge":"POLAROID","image":"POLAROID-BILLIE EILISH-BAD GUY.webp","sku":"PF-BILLIE-EILISH-BAD-GUY-POLAROID","alt":"Bad Guy by Billie Eilish — Polaroid card by PastForward"}],"tags":["pop-canon","three-am"],"featured":false,"from":99,"rank":999,"seo":{"title":"Billie Eilish Bad Guy Vinyl Wall Art, Poster, Print & Polaroid | PastForward","desc":"Bad Guy by Billie Eilish wall art: an upcycled 12-inch vinyl record (₹999), an A3 poster (₹299), an A5 poster (₹199), a 10×10 print (₹249) or a Polaroid card (₹99). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Bad Guy by Billie Eilish printed on the centre label. Made to hang, not to play. A wall hook comes in the box.","poster-a3":"Bad Guy by Billie Eilish as an A3 poster, 297 × 420mm. Printed to order.","poster-a5":"Bad Guy by Billie Eilish as an A5 poster, 148 × 210mm. Printed to order.","print-10":"Bad Guy by Billie Eilish as a 10×10 print, 254 × 254mm. Printed to order.","polaroid":"Bad Guy by Billie Eilish as a polaroid-style card with a cream border. Printed to order."}},{"slug":"billie-eilish-happier-than-ever","artist":"Billie Eilish","album":"Happier Than Ever","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-BILLIE EILISH-HAPPIER THAN EVER.webp","sku":"PF-BILLIE-EILISH-HAPPIER-THAN-EVER-VINYL","alt":"Happier Than Ever by Billie Eilish — Vinyl by PastForward"}],"tags":["pop-canon","three-am"],"featured":false,"from":999,"rank":999,"seo":{"title":"Billie Eilish Happier Than Ever Vinyl Wall Art | PastForward","desc":"Happier Than Ever by Billie Eilish wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Happier Than Ever by Billie Eilish printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"billie-eilish-hit-me-hard-and-soft","artist":"Billie Eilish","album":"Hit Me Hard and Soft","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-BILLIE EILISH-HIT ME HARD AND SOFT.webp","sku":"PF-BILLIE-EILISH-HIT-ME-HARD-AND-SOFT-VINYL","alt":"Hit Me Hard and Soft by Billie Eilish — Vinyl by PastForward"}],"tags":["pop-canon","three-am"],"featured":false,"from":999,"rank":999,"seo":{"title":"Billie Eilish Hit Me Hard and Soft Vinyl Wall Art | PastForward","desc":"Hit Me Hard and Soft by Billie Eilish wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Hit Me Hard and Soft by Billie Eilish printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"billy-joel-the-stranger","artist":"Billy Joel","album":"The Stranger","variants":[{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-BILLY JOEL-THE STRANGER.webp","sku":"PF-BILLY-JOEL-THE-STRANGER-POSTER-A3","alt":"The Stranger by Billy Joel — A3 poster by PastForward"},{"format":"poster-a5","label":"A5 poster","size":"148 × 210mm","price":199,"confirmPrice":false,"ratio":0.7072,"badge":"A5","image":"A5-POSTER-BILLY JOEL-THE STRANGER.webp","sku":"PF-BILLY-JOEL-THE-STRANGER-POSTER-A5","alt":"The Stranger by Billy Joel — A5 poster by PastForward"},{"format":"print-10","label":"10×10 print","size":"254 × 254mm","price":249,"confirmPrice":false,"ratio":1.0,"badge":"10×10″","image":"10X10INCH-BILLY JOEL-THE STRANGER.webp","sku":"PF-BILLY-JOEL-THE-STRANGER-PRINT-10","alt":"The Stranger by Billy Joel — 10×10 print by PastForward"},{"format":"polaroid","label":"Polaroid card","size":"[CONFIRM]","price":99,"confirmPrice":false,"ratio":0.6176,"badge":"POLAROID","image":"POLAROID-BILLY JOEL-THE STRANGER.webp","sku":"PF-BILLY-JOEL-THE-STRANGER-POLAROID","alt":"The Stranger by Billy Joel — Polaroid card by PastForward"}],"tags":["the-classics"],"featured":false,"from":99,"rank":999,"seo":{"title":"Billy Joel The Stranger Poster, Print & Polaroid | PastForward","desc":"The Stranger by Billy Joel wall art: an A3 poster (₹299), an A5 poster (₹199), a 10×10 print (₹249) or a Polaroid card (₹99). Delivered across India in 7–10 days."},"blurbs":{"poster-a3":"The Stranger by Billy Joel as an A3 poster, 297 × 420mm. Printed to order.","poster-a5":"The Stranger by Billy Joel as an A5 poster, 148 × 210mm. Printed to order.","print-10":"The Stranger by Billy Joel as a 10×10 print, 254 × 254mm. Printed to order.","polaroid":"The Stranger by Billy Joel as a polaroid-style card with a cream border. Printed to order."}},{"slug":"blackpink-the-album","artist":"BLACKPINK","album":"The Album","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-BLACKPINK-THE ALBUM.webp","sku":"PF-BLACKPINK-THE-ALBUM-VINYL","alt":"The Album by BLACKPINK — Vinyl by PastForward"}],"tags":["k-wave"],"featured":false,"from":999,"rank":999,"seo":{"title":"BLACKPINK The Album Vinyl Wall Art | PastForward","desc":"The Album by BLACKPINK wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with The Album by BLACKPINK printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"buckethead-soothsayer","artist":"Buckethead","album":"Soothsayer","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-BUCKETHEAD-SOOTHSAYER.webp","sku":"PF-BUCKETHEAD-SOOTHSAYER-VINYL","alt":"Soothsayer by Buckethead — Vinyl by PastForward"}],"tags":["the-classics"],"featured":false,"from":999,"rank":999,"seo":{"title":"Buckethead Soothsayer Vinyl Wall Art | PastForward","desc":"Soothsayer by Buckethead wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Soothsayer by Buckethead printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"charli-xcx-crash","artist":"Charli XCX","album":"Crash","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-CHARLI XCX-CRASH.webp","sku":"PF-CHARLI-XCX-CRASH-VINYL","alt":"Crash by Charli XCX — Vinyl by PastForward"}],"tags":["pop-canon"],"featured":false,"from":999,"rank":999,"seo":{"title":"Charli XCX Crash Vinyl Wall Art | PastForward","desc":"Crash by Charli XCX wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Crash by Charli XCX printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"charlie-puth-nine-track-mind","artist":"Charlie Puth","album":"Nine Track Mind","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-CHARLIE PUTH-NINE TRACK MIND.webp","sku":"PF-CHARLIE-PUTH-NINE-TRACK-MIND-VINYL","alt":"Nine Track Mind by Charlie Puth — Vinyl by PastForward"}],"tags":["pop-canon"],"featured":false,"from":999,"rank":999,"seo":{"title":"Charlie Puth Nine Track Mind Vinyl Wall Art | PastForward","desc":"Nine Track Mind by Charlie Puth wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Nine Track Mind by Charlie Puth printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"cochise-tell-em","artist":"Cochise","album":"Tell Em'","variants":[{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-COCHISE-TELL EM'.webp","sku":"PF-COCHISE-TELL-EM-POSTER-A3","alt":"Tell Em' by Cochise — A3 poster by PastForward"}],"tags":["drop-zone"],"featured":false,"from":299,"rank":999,"seo":{"title":"Cochise Tell Em' Poster | PastForward","desc":"Tell Em' by Cochise wall art: an A3 poster (₹299). Delivered across India in 7–10 days."},"blurbs":{"poster-a3":"Tell Em' by Cochise as an A3 poster, 297 × 420mm. Printed to order."}},{"slug":"coldplay-music-of-the-spheres","artist":"Coldplay","album":"Music of the Spheres","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-COLDPLAY-MUSIC OF THE SPHERES.webp","sku":"PF-COLDPLAY-MUSIC-OF-THE-SPHERES-VINYL","alt":"Music of the Spheres by Coldplay — Vinyl by PastForward"}],"tags":["pop-canon"],"featured":false,"from":999,"rank":999,"seo":{"title":"Coldplay Music of the Spheres Vinyl Wall Art | PastForward","desc":"Music of the Spheres by Coldplay wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Music of the Spheres by Coldplay printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"coldplay-parachutes-yellow","artist":"Coldplay","album":"Parachutes / Yellow","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-COLDPLAY-PARACHUTES-YELLOW.webp","sku":"PF-COLDPLAY-PARACHUTES-YELLOW-VINYL","alt":"Parachutes / Yellow by Coldplay — Vinyl by PastForward"},{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-COLDPLAY-PARACHUTES-YELLOW.webp","sku":"PF-COLDPLAY-PARACHUTES-YELLOW-POSTER-A3","alt":"Parachutes / Yellow by Coldplay — A3 poster by PastForward"},{"format":"poster-a5","label":"A5 poster","size":"148 × 210mm","price":199,"confirmPrice":false,"ratio":0.7072,"badge":"A5","image":"A5-POSTER-COLDPLAY-PARACHUTES-YELLOW.webp","sku":"PF-COLDPLAY-PARACHUTES-YELLOW-POSTER-A5","alt":"Parachutes / Yellow by Coldplay — A5 poster by PastForward"},{"format":"print-10","label":"10×10 print","size":"254 × 254mm","price":249,"confirmPrice":false,"ratio":1.0,"badge":"10×10″","image":"10X10INCH-COLDPLAY-PARACHUTES-YELLOW.webp","sku":"PF-COLDPLAY-PARACHUTES-YELLOW-PRINT-10","alt":"Parachutes / Yellow by Coldplay — 10×10 print by PastForward"},{"format":"polaroid","label":"Polaroid card","size":"[CONFIRM]","price":99,"confirmPrice":false,"ratio":0.6176,"badge":"POLAROID","image":"POLAROID-COLDPLAY-PARACHUTES-YELLOW.webp","sku":"PF-COLDPLAY-PARACHUTES-YELLOW-POLAROID","alt":"Parachutes / Yellow by Coldplay — Polaroid card by PastForward"}],"tags":["pop-canon"],"featured":false,"from":99,"rank":999,"seo":{"title":"Coldplay Parachutes / Yellow Vinyl Wall Art, Poster, Print & Polaroid | PastForward","desc":"Parachutes / Yellow by Coldplay wall art: an upcycled 12-inch vinyl record (₹999), an A3 poster (₹299), an A5 poster (₹199), a 10×10 print (₹249) or a Polaroid card (₹99). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Parachutes / Yellow by Coldplay printed on the centre label. Made to hang, not to play. A wall hook comes in the box.","poster-a3":"Parachutes / Yellow by Coldplay as an A3 poster, 297 × 420mm. Printed to order.","poster-a5":"Parachutes / Yellow by Coldplay as an A5 poster, 148 × 210mm. Printed to order.","print-10":"Parachutes / Yellow by Coldplay as a 10×10 print, 254 × 254mm. Printed to order.","polaroid":"Parachutes / Yellow by Coldplay as a polaroid-style card with a cream border. Printed to order."}},{"slug":"diljit-dosanjh-don","artist":"Diljit Dosanjh","album":"Don","variants":[{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-DILJIT DOSANJH-DON.webp","sku":"PF-DILJIT-DOSANJH-DON-POSTER-A3","alt":"Don by Diljit Dosanjh — A3 poster by PastForward"},{"format":"polaroid","label":"Polaroid card","size":"[CONFIRM]","price":99,"confirmPrice":false,"ratio":0.6176,"badge":"POLAROID","image":"POLAROID-DILJIT DOSANJH-DON.webp","sku":"PF-DILJIT-DOSANJH-DON-POLAROID","alt":"Don by Diljit Dosanjh — Polaroid card by PastForward"}],"tags":["desi-lineage"],"featured":true,"from":99,"rank":10,"seo":{"title":"Diljit Dosanjh Don Poster & Polaroid | PastForward","desc":"Don by Diljit Dosanjh wall art: an A3 poster (₹299) or a Polaroid card (₹99). Delivered across India in 7–10 days."},"blurbs":{"poster-a3":"Don by Diljit Dosanjh as an A3 poster, 297 × 420mm. Printed to order.","polaroid":"Don by Diljit Dosanjh as a polaroid-style card with a cream border. Printed to order."}},{"slug":"diljit-dosanjh-goat","artist":"Diljit Dosanjh","album":"G.O.A.T.","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-DILJIT DOSANJH-GOAT.webp","sku":"PF-DILJIT-DOSANJH-GOAT-VINYL","alt":"G.O.A.T. by Diljit Dosanjh — Vinyl by PastForward"}],"tags":["desi-lineage"],"featured":false,"from":999,"rank":999,"seo":{"title":"Diljit Dosanjh G.O.A.T. Vinyl Wall Art | PastForward","desc":"G.O.A.T. by Diljit Dosanjh wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with G.O.A.T. by Diljit Dosanjh printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"drake-one-dance","artist":"Drake","album":"One Dance","variants":[{"format":"polaroid","label":"Polaroid card","size":"[CONFIRM]","price":99,"confirmPrice":false,"ratio":0.6176,"badge":"POLAROID","image":"POLAROID-DRAKE-ONE DANCE.webp","sku":"PF-DRAKE-ONE-DANCE-POLAROID","alt":"One Dance by Drake — Polaroid card by PastForward"}],"tags":["drop-zone"],"featured":false,"from":99,"rank":999,"seo":{"title":"Drake One Dance Polaroid | PastForward","desc":"One Dance by Drake wall art: a Polaroid card (₹99). Delivered across India in 7–10 days."},"blurbs":{"polaroid":"One Dance by Drake as a polaroid-style card with a cream border. Printed to order."}},{"slug":"drake-take-care","artist":"Drake","album":"Take Care","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-DRAKE-TAKE CARE.webp","sku":"PF-DRAKE-TAKE-CARE-VINYL","alt":"Take Care by Drake — Vinyl by PastForward"}],"tags":["drop-zone"],"featured":false,"from":999,"rank":999,"seo":{"title":"Drake Take Care Vinyl Wall Art | PastForward","desc":"Take Care by Drake wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Take Care by Drake printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"drake-views","artist":"Drake","album":"Views","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-DRAKE-VIEWS.webp","sku":"PF-DRAKE-VIEWS-VINYL","alt":"Views by Drake — Vinyl by PastForward"}],"tags":["drop-zone"],"featured":false,"from":999,"rank":999,"seo":{"title":"Drake Views Vinyl Wall Art | PastForward","desc":"Views by Drake wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Views by Drake printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"dua-lipa-future-nostalgia","artist":"Dua Lipa","album":"Future Nostalgia","variants":[{"format":"poster-a5","label":"A5 poster","size":"148 × 210mm","price":199,"confirmPrice":false,"ratio":0.7072,"badge":"A5","image":"A5-POSTER-Dua Lipa-Future Nostalgia.webp","sku":"PF-DUA-LIPA-FUTURE-NOSTALGIA-POSTER-A5","alt":"Future Nostalgia by Dua Lipa — A5 poster by PastForward"}],"tags":["pop-canon"],"featured":false,"from":199,"rank":999,"seo":{"title":"Dua Lipa Future Nostalgia Poster | PastForward","desc":"Future Nostalgia by Dua Lipa wall art: an A5 poster (₹199). Delivered across India in 7–10 days."},"blurbs":{"poster-a5":"Future Nostalgia by Dua Lipa as an A5 poster, 148 × 210mm. Printed to order."}},{"slug":"dua-lipa-houdini","artist":"Dua Lipa","album":"Houdini","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-DUA LIPA-HOUDINI.webp","sku":"PF-DUA-LIPA-HOUDINI-VINYL","alt":"Houdini by Dua Lipa — Vinyl by PastForward"}],"tags":["pop-canon"],"featured":false,"from":999,"rank":999,"seo":{"title":"Dua Lipa Houdini Vinyl Wall Art | PastForward","desc":"Houdini by Dua Lipa wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Houdini by Dua Lipa printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"ed-sheeran-sapphire","artist":"Ed Sheeran","album":"Sapphire","variants":[{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-SAPPHIRE-Ed Sheeran.webp","sku":"PF-ED-SHEERAN-SAPPHIRE-POSTER-A3","alt":"Sapphire by Ed Sheeran — A3 poster by PastForward"}],"tags":["pop-canon"],"featured":false,"from":299,"rank":999,"seo":{"title":"Ed Sheeran Sapphire Poster | PastForward","desc":"Sapphire by Ed Sheeran wall art: an A3 poster (₹299). Delivered across India in 7–10 days."},"blurbs":{"poster-a3":"Sapphire by Ed Sheeran as an A3 poster, 297 × 420mm. Printed to order."}},{"slug":"eminem-the-death-of-slim-shady","artist":"Eminem","album":"The Death of Slim Shady","variants":[{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-EMINEM-THE DEATH OF SLIM SHADY.webp","sku":"PF-EMINEM-THE-DEATH-OF-SLIM-SHADY-POSTER-A3","alt":"The Death of Slim Shady by Eminem — A3 poster by PastForward"},{"format":"poster-a5","label":"A5 poster","size":"148 × 210mm","price":199,"confirmPrice":false,"ratio":0.7072,"badge":"A5","image":"A5 POSTER-EMINEM-DEATH OF SLIM SHADY.webp","sku":"PF-EMINEM-THE-DEATH-OF-SLIM-SHADY-POSTER-A5","alt":"The Death of Slim Shady by Eminem — A5 poster by PastForward"},{"format":"print-10","label":"10×10 print","size":"254 × 254mm","price":249,"confirmPrice":false,"ratio":1.0,"badge":"10×10″","image":"10X10INCH-EMINEM-THE DEATH OF SLIM SHADY.webp","sku":"PF-EMINEM-THE-DEATH-OF-SLIM-SHADY-PRINT-10","alt":"The Death of Slim Shady by Eminem — 10×10 print by PastForward"},{"format":"polaroid","label":"Polaroid card","size":"[CONFIRM]","price":99,"confirmPrice":false,"ratio":0.6176,"badge":"POLAROID","image":"POLAROID-EMINEM-THE DEATH OF SLIM SHADY.webp","sku":"PF-EMINEM-THE-DEATH-OF-SLIM-SHADY-POLAROID","alt":"The Death of Slim Shady by Eminem — Polaroid card by PastForward"}],"tags":["drop-zone"],"featured":false,"from":99,"rank":999,"seo":{"title":"Eminem The Death of Slim Shady Poster, Print & Polaroid | PastForward","desc":"The Death of Slim Shady by Eminem wall art: an A3 poster (₹299), an A5 poster (₹199), a 10×10 print (₹249) or a Polaroid card (₹99). Delivered across India in 7–10 days."},"blurbs":{"poster-a3":"The Death of Slim Shady by Eminem as an A3 poster, 297 × 420mm. Printed to order.","poster-a5":"The Death of Slim Shady by Eminem as an A5 poster, 148 × 210mm. Printed to order.","print-10":"The Death of Slim Shady by Eminem as a 10×10 print, 254 × 254mm. Printed to order.","polaroid":"The Death of Slim Shady by Eminem as a polaroid-style card with a cream border. Printed to order."}},{"slug":"frank-ocean-blonde","artist":"Frank Ocean","album":"Blonde","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-FRANK OCEAN-BLONDE.webp","sku":"PF-FRANK-OCEAN-BLONDE-VINYL","alt":"Blonde by Frank Ocean — Vinyl by PastForward"},{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-FRANK OCEAN-BLONDE.webp","sku":"PF-FRANK-OCEAN-BLONDE-POSTER-A3","alt":"Blonde by Frank Ocean — A3 poster by PastForward"},{"format":"poster-a5","label":"A5 poster","size":"148 × 210mm","price":199,"confirmPrice":false,"ratio":0.7072,"badge":"A5","image":"A5-POSTER-FRANK OCEAN-BLONDE.webp","sku":"PF-FRANK-OCEAN-BLONDE-POSTER-A5","alt":"Blonde by Frank Ocean — A5 poster by PastForward"}],"tags":["three-am"],"featured":true,"from":199,"rank":8,"seo":{"title":"Frank Ocean Blonde Vinyl Wall Art & Poster | PastForward","desc":"Blonde by Frank Ocean wall art: an upcycled 12-inch vinyl record (₹999), an A3 poster (₹299) or an A5 poster (₹199). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Blonde by Frank Ocean printed on the centre label. Made to hang, not to play. A wall hook comes in the box.","poster-a3":"Blonde by Frank Ocean as an A3 poster, 297 × 420mm. Printed to order.","poster-a5":"Blonde by Frank Ocean as an A5 poster, 148 × 210mm. Printed to order."}},{"slug":"guns-n-roses-appetite-for-destruction","artist":"Guns N' Roses","album":"Appetite for Destruction","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-GUNS N' ROSES-APPETITE FOR DESTRUCTION.webp","sku":"PF-GUNS-N-ROSES-APPETITE-FOR-DESTRUCTION-VINYL","alt":"Appetite for Destruction by Guns N' Roses — Vinyl by PastForward"}],"tags":["the-classics"],"featured":false,"from":999,"rank":999,"seo":{"title":"Guns N' Roses Appetite for Destruction Vinyl Wall Art | PastForward","desc":"Appetite for Destruction by Guns N' Roses wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Appetite for Destruction by Guns N' Roses printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"harry-styles-fine-line","artist":"Harry Styles","album":"Fine Line","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-HARRY STYLES-FINE LINE.webp","sku":"PF-HARRY-STYLES-FINE-LINE-VINYL","alt":"Fine Line by Harry Styles — Vinyl by PastForward"}],"tags":["pop-canon"],"featured":false,"from":999,"rank":999,"seo":{"title":"Harry Styles Fine Line Vinyl Wall Art | PastForward","desc":"Fine Line by Harry Styles wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Fine Line by Harry Styles printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"harry-styles-fine-line-watermelon-sugar","artist":"Harry Styles","album":"Fine Line / Watermelon Sugar","variants":[{"format":"poster-a5","label":"A5 poster","size":"148 × 210mm","price":199,"confirmPrice":false,"ratio":0.7072,"badge":"A5","image":"A5-POSTER-HARRY STYLES-FINE LINE-WATERMELON SUGAR.webp","sku":"PF-HARRY-STYLES-FINE-LINE-WATERMELON-SUGAR-POSTER-A5","alt":"Fine Line / Watermelon Sugar by Harry Styles — A5 poster by PastForward"}],"tags":["pop-canon"],"featured":false,"from":199,"rank":999,"seo":{"title":"Harry Styles Fine Line / Watermelon Sugar Poster | PastForward","desc":"Fine Line / Watermelon Sugar by Harry Styles wall art: an A5 poster (₹199). Delivered across India in 7–10 days."},"blurbs":{"poster-a5":"Fine Line / Watermelon Sugar by Harry Styles as an A5 poster, 148 × 210mm. Printed to order."}},{"slug":"harry-styles-harrys-house","artist":"Harry Styles","album":"Harry's House","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-HARRY STYLES-HARRYS HOUSE.webp","sku":"PF-HARRY-STYLES-HARRYS-HOUSE-VINYL","alt":"Harry's House by Harry Styles — Vinyl by PastForward"}],"tags":["pop-canon"],"featured":false,"from":999,"rank":999,"seo":{"title":"Harry Styles Harry's House Vinyl Wall Art | PastForward","desc":"Harry's House by Harry Styles wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Harry's House by Harry Styles printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"jennie-mantra","artist":"Jennie","album":"Mantra","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-JENNIE-MANTRA.webp","sku":"PF-JENNIE-MANTRA-VINYL","alt":"Mantra by Jennie — Vinyl by PastForward"}],"tags":["k-wave"],"featured":false,"from":999,"rank":999,"seo":{"title":"Jennie Mantra Vinyl Wall Art | PastForward","desc":"Mantra by Jennie wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Mantra by Jennie printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"juice-wrld-goodbye-good-riddance","artist":"Juice WRLD","album":"Goodbye & Good Riddance","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-JUICE WRLD-GOODBYE AND GOOD RIDDANCE.webp","sku":"PF-JUICE-WRLD-GOODBYE-GOOD-RIDDANCE-VINYL","alt":"Goodbye & Good Riddance by Juice WRLD — Vinyl by PastForward"}],"tags":["drop-zone","three-am"],"featured":false,"from":999,"rank":999,"seo":{"title":"Juice WRLD Goodbye & Good Riddance Vinyl Wall Art | PastForward","desc":"Goodbye & Good Riddance by Juice WRLD wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Goodbye & Good Riddance by Juice WRLD printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"justin-bieber-changes","artist":"Justin Bieber","album":"Changes","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-JUSTIN BIEBER-CHANGES.webp","sku":"PF-JUSTIN-BIEBER-CHANGES-VINYL","alt":"Changes by Justin Bieber — Vinyl by PastForward"}],"tags":["pop-canon"],"featured":false,"from":999,"rank":999,"seo":{"title":"Justin Bieber Changes Vinyl Wall Art | PastForward","desc":"Changes by Justin Bieber wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Changes by Justin Bieber printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"kanye-west-graduation","artist":"Kanye West","album":"Graduation","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-KANYE WEST-GRADUATION.webp","sku":"PF-KANYE-WEST-GRADUATION-VINYL","alt":"Graduation by Kanye West — Vinyl by PastForward"}],"tags":["drop-zone"],"featured":false,"from":999,"rank":999,"seo":{"title":"Kanye West Graduation Vinyl Wall Art | PastForward","desc":"Graduation by Kanye West wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Graduation by Kanye West printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"karan-aujla-at-peace","artist":"Karan Aujla","album":"At Peace","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-KARAN AUJLA-AT PEACE.webp","sku":"PF-KARAN-AUJLA-AT-PEACE-VINYL","alt":"At Peace by Karan Aujla — Vinyl by PastForward"}],"tags":["desi-lineage"],"featured":true,"from":999,"rank":4,"seo":{"title":"Karan Aujla At Peace Vinyl Wall Art | PastForward","desc":"At Peace by Karan Aujla wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with At Peace by Karan Aujla printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"karan-aujla-making-memories","artist":"Karan Aujla","album":"Making Memories","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-KARAN AUJLA-MAKING MEMORIES.webp","sku":"PF-KARAN-AUJLA-MAKING-MEMORIES-VINYL","alt":"Making Memories by Karan Aujla — Vinyl by PastForward"}],"tags":["desi-lineage"],"featured":false,"from":999,"rank":999,"seo":{"title":"Karan Aujla Making Memories Vinyl Wall Art | PastForward","desc":"Making Memories by Karan Aujla wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Making Memories by Karan Aujla printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"kendrick-lamar-damn","artist":"Kendrick Lamar","album":"DAMN.","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-KENDRICK LAMAR-DAMN.webp","sku":"PF-KENDRICK-LAMAR-DAMN-VINYL","alt":"DAMN. by Kendrick Lamar — Vinyl by PastForward"}],"tags":["drop-zone"],"featured":false,"from":999,"rank":999,"seo":{"title":"Kendrick Lamar DAMN. Vinyl Wall Art | PastForward","desc":"DAMN. by Kendrick Lamar wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with DAMN. by Kendrick Lamar printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"kendrick-lamar-gnx","artist":"Kendrick Lamar","album":"GNX","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-KENDRICK LAMAR-GNX.webp","sku":"PF-KENDRICK-LAMAR-GNX-VINYL","alt":"GNX by Kendrick Lamar — Vinyl by PastForward"}],"tags":["drop-zone"],"featured":false,"from":999,"rank":999,"seo":{"title":"Kendrick Lamar GNX Vinyl Wall Art | PastForward","desc":"GNX by Kendrick Lamar wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with GNX by Kendrick Lamar printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"lana-del-rey-bluebird","artist":"Lana Del Rey","album":"Bluebird","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-LANA DEL REY-BLUEBIRD.webp","sku":"PF-LANA-DEL-REY-BLUEBIRD-VINYL","alt":"Bluebird by Lana Del Rey — Vinyl by PastForward"},{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3 POSTER-LANA DEL REY-BLUE BIRD.webp","sku":"PF-LANA-DEL-REY-BLUEBIRD-POSTER-A3","alt":"Bluebird by Lana Del Rey — A3 poster by PastForward"},{"format":"poster-a5","label":"A5 poster","size":"148 × 210mm","price":199,"confirmPrice":false,"ratio":0.7072,"badge":"A5","image":"A5-LANA DEL REY-BLUEBIRD.webp","sku":"PF-LANA-DEL-REY-BLUEBIRD-POSTER-A5","alt":"Bluebird by Lana Del Rey — A5 poster by PastForward"},{"format":"print-10","label":"10×10 print","size":"254 × 254mm","price":249,"confirmPrice":false,"ratio":1.0,"badge":"10×10″","image":"10X10INCH-LANA DEL REY-BLUEBIRD.webp","sku":"PF-LANA-DEL-REY-BLUEBIRD-PRINT-10","alt":"Bluebird by Lana Del Rey — 10×10 print by PastForward"},{"format":"polaroid","label":"Polaroid card","size":"[CONFIRM]","price":99,"confirmPrice":false,"ratio":0.6176,"badge":"POLAROID","image":"POLAROID-LANA DEL REY-BLUEBIRD.webp","sku":"PF-LANA-DEL-REY-BLUEBIRD-POLAROID","alt":"Bluebird by Lana Del Rey — Polaroid card by PastForward"}],"tags":["three-am"],"featured":false,"from":99,"rank":999,"seo":{"title":"Lana Del Rey Bluebird Vinyl Wall Art, Poster, Print & Polaroid | PastForward","desc":"Bluebird by Lana Del Rey wall art: an upcycled 12-inch vinyl record (₹999), an A3 poster (₹299), an A5 poster (₹199), a 10×10 print (₹249) or a Polaroid card (₹99). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Bluebird by Lana Del Rey printed on the centre label. Made to hang, not to play. A wall hook comes in the box.","poster-a3":"Bluebird by Lana Del Rey as an A3 poster, 297 × 420mm. Printed to order.","poster-a5":"Bluebird by Lana Del Rey as an A5 poster, 148 × 210mm. Printed to order.","print-10":"Bluebird by Lana Del Rey as a 10×10 print, 254 × 254mm. Printed to order.","polaroid":"Bluebird by Lana Del Rey as a polaroid-style card with a cream border. Printed to order."}},{"slug":"lana-del-rey-born-to-die","artist":"Lana Del Rey","album":"Born to Die","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-LANA DEL REY-BORN TO DIE.webp","sku":"PF-LANA-DEL-REY-BORN-TO-DIE-VINYL","alt":"Born to Die by Lana Del Rey — Vinyl by PastForward"}],"tags":["three-am"],"featured":false,"from":999,"rank":999,"seo":{"title":"Lana Del Rey Born to Die Vinyl Wall Art | PastForward","desc":"Born to Die by Lana Del Rey wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Born to Die by Lana Del Rey printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"lana-del-rey-ultraviolence","artist":"Lana Del Rey","album":"Ultraviolence","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-LANA DEL REY-ULTRAVIOLENCE.webp","sku":"PF-LANA-DEL-REY-ULTRAVIOLENCE-VINYL","alt":"Ultraviolence by Lana Del Rey — Vinyl by PastForward"}],"tags":["three-am"],"featured":false,"from":999,"rank":999,"seo":{"title":"Lana Del Rey Ultraviolence Vinyl Wall Art | PastForward","desc":"Ultraviolence by Lana Del Rey wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Ultraviolence by Lana Del Rey printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"lisa-rockstar","artist":"Lisa","album":"Rockstar","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-LISA-ROCKSTAR.webp","sku":"PF-LISA-ROCKSTAR-VINYL","alt":"Rockstar by Lisa — Vinyl by PastForward"}],"tags":["k-wave"],"featured":false,"from":999,"rank":999,"seo":{"title":"Lisa Rockstar Vinyl Wall Art | PastForward","desc":"Rockstar by Lisa wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Rockstar by Lisa printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"luca-brassi-neni-stress","artist":"Luca Brassi","album":"Neni Stress","variants":[{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-LUCA BRASSI-NENI STRESS.webp","sku":"PF-LUCA-BRASSI-NENI-STRESS-POSTER-A3","alt":"Neni Stress by Luca Brassi — A3 poster by PastForward"}],"tags":["drop-zone"],"featured":false,"from":299,"rank":999,"seo":{"title":"Luca Brassi Neni Stress Poster | PastForward","desc":"Neni Stress by Luca Brassi wall art: an A3 poster (₹299). Delivered across India in 7–10 days."},"blurbs":{"poster-a3":"Neni Stress by Luca Brassi as an A3 poster, 297 × 420mm. Printed to order."}},{"slug":"maroon-5-love-is-like","artist":"Maroon 5","album":"Love Is Like","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-MAROON-LOVE IS LIKE.webp","sku":"PF-MAROON-5-LOVE-IS-LIKE-VINYL","alt":"Love Is Like by Maroon 5 — Vinyl by PastForward"}],"tags":[],"featured":false,"from":999,"rank":999,"seo":{"title":"Maroon 5 Love Is Like Vinyl Wall Art | PastForward","desc":"Love Is Like by Maroon 5 wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Love Is Like by Maroon 5 printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"marshmello-happier","artist":"Marshmello","album":"Happier","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-MARSHMELLO-HAPPIER.webp","sku":"PF-MARSHMELLO-HAPPIER-VINYL","alt":"Happier by Marshmello — Vinyl by PastForward"},{"format":"polaroid","label":"Polaroid card","size":"[CONFIRM]","price":99,"confirmPrice":false,"ratio":0.6176,"badge":"POLAROID","image":"POLAROID-MARSHMELLO-HAPPIER.webp","sku":"PF-MARSHMELLO-HAPPIER-POLAROID","alt":"Happier by Marshmello — Polaroid card by PastForward"}],"tags":["main-stage"],"featured":false,"from":99,"rank":999,"seo":{"title":"Marshmello Happier Vinyl Wall Art & Polaroid | PastForward","desc":"Happier by Marshmello wall art: an upcycled 12-inch vinyl record (₹999) or a Polaroid card (₹99). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Happier by Marshmello printed on the centre label. Made to hang, not to play. A wall hook comes in the box.","polaroid":"Happier by Marshmello as a polaroid-style card with a cream border. Printed to order."}},{"slug":"martin-garrix-sentio","artist":"Martin Garrix","album":"Sentio","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-MARTIN GARRIX-SENTIO.webp","sku":"PF-MARTIN-GARRIX-SENTIO-VINYL","alt":"Sentio by Martin Garrix — Vinyl by PastForward"}],"tags":["main-stage"],"featured":false,"from":999,"rank":999,"seo":{"title":"Martin Garrix Sentio Vinyl Wall Art | PastForward","desc":"Sentio by Martin Garrix wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Sentio by Martin Garrix printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"mgk-lost-americana","artist":"MGK","album":"Lost Americana","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-MGK-LOST AMERICANA.webp","sku":"PF-MGK-LOST-AMERICANA-VINYL","alt":"Lost Americana by MGK — Vinyl by PastForward"}],"tags":["drop-zone"],"featured":false,"from":999,"rank":999,"seo":{"title":"MGK Lost Americana Vinyl Wall Art | PastForward","desc":"Lost Americana by MGK wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Lost Americana by MGK printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"mgk-tickets-to-my-downfall","artist":"MGK","album":"Tickets to My Downfall","variants":[{"format":"print-10","label":"10×10 print","size":"254 × 254mm","price":249,"confirmPrice":false,"ratio":1.0,"badge":"10×10″","image":"10x10inch POSTER-TICKETS TO MY DOWNFALL-MGK.webp","sku":"PF-MGK-TICKETS-TO-MY-DOWNFALL-PRINT-10","alt":"Tickets to My Downfall by MGK — 10×10 print by PastForward"},{"format":"polaroid","label":"Polaroid card","size":"[CONFIRM]","price":99,"confirmPrice":false,"ratio":0.6176,"badge":"POLAROID","image":"POLAROID-MGK-TICKETS TO MY DOWNFALL.webp","sku":"PF-MGK-TICKETS-TO-MY-DOWNFALL-POLAROID","alt":"Tickets to My Downfall by MGK — Polaroid card by PastForward"}],"tags":["drop-zone"],"featured":false,"from":99,"rank":999,"seo":{"title":"MGK Tickets to My Downfall Print & Polaroid | PastForward","desc":"Tickets to My Downfall by MGK wall art: a 10×10 print (₹249) or a Polaroid card (₹99). Delivered across India in 7–10 days."},"blurbs":{"print-10":"Tickets to My Downfall by MGK as a 10×10 print, 254 × 254mm. Printed to order.","polaroid":"Tickets to My Downfall by MGK as a polaroid-style card with a cream border. Printed to order."}},{"slug":"newjeans-super-shy","artist":"NewJeans","album":"Super Shy","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-NEW JEANS-SUPER SHY.webp","sku":"PF-NEWJEANS-SUPER-SHY-VINYL","alt":"Super Shy by NewJeans — Vinyl by PastForward"}],"tags":["k-wave"],"featured":false,"from":999,"rank":999,"seo":{"title":"NewJeans Super Shy Vinyl Wall Art | PastForward","desc":"Super Shy by NewJeans wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Super Shy by NewJeans printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"nirvana-nevermind","artist":"Nirvana","album":"Nevermind","variants":[{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-NIRVANA-NEVERMIND-SMELLS LIKE TEEN SPIRIT.webp","sku":"PF-NIRVANA-NEVERMIND-POSTER-A3","alt":"Nevermind by Nirvana — A3 poster by PastForward"},{"format":"poster-a5","label":"A5 poster","size":"148 × 210mm","price":199,"confirmPrice":false,"ratio":0.7072,"badge":"A5","image":"A5-POSTER-NIRVANA-NEVERMIND-Smells Like Teen Spirit.webp","sku":"PF-NIRVANA-NEVERMIND-POSTER-A5","alt":"Nevermind by Nirvana — A5 poster by PastForward"},{"format":"polaroid","label":"Polaroid card","size":"[CONFIRM]","price":99,"confirmPrice":false,"ratio":0.6176,"badge":"POLAROID","image":"POLAROID-NIRVANA-SMELLS LIKE TEEN SPIRIT.webp","sku":"PF-NIRVANA-NEVERMIND-POLAROID","alt":"Nevermind by Nirvana — Polaroid card by PastForward"}],"tags":["the-classics"],"featured":true,"from":99,"rank":3,"seo":{"title":"Nirvana Nevermind Poster & Polaroid | PastForward","desc":"Nevermind by Nirvana wall art: an A3 poster (₹299), an A5 poster (₹199) or a Polaroid card (₹99). Delivered across India in 7–10 days."},"blurbs":{"poster-a3":"Nevermind by Nirvana as an A3 poster, 297 × 420mm. Printed to order.","poster-a5":"Nevermind by Nirvana as an A5 poster, 148 × 210mm. Printed to order.","polaroid":"Nevermind by Nirvana as a polaroid-style card with a cream border. Printed to order."}},{"slug":"olivia-rodrigo-guts-bad-idea-right","artist":"Olivia Rodrigo","album":"GUTS / Bad Idea Right","variants":[{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-OLIVIA RODRIGO-GUTS-BAD IDEA RIGHT.webp","sku":"PF-OLIVIA-RODRIGO-GUTS-BAD-IDEA-RIGHT-POSTER-A3","alt":"GUTS / Bad Idea Right by Olivia Rodrigo — A3 poster by PastForward"}],"tags":["pop-canon"],"featured":true,"from":299,"rank":9,"seo":{"title":"Olivia Rodrigo GUTS / Bad Idea Right Poster | PastForward","desc":"GUTS / Bad Idea Right by Olivia Rodrigo wall art: an A3 poster (₹299). Delivered across India in 7–10 days."},"blurbs":{"poster-a3":"GUTS / Bad Idea Right by Olivia Rodrigo as an A3 poster, 297 × 420mm. Printed to order."}},{"slug":"olivia-rodrigo-sour","artist":"Olivia Rodrigo","album":"SOUR","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-OLIVIA RODRIGO-SOUR.webp","sku":"PF-OLIVIA-RODRIGO-SOUR-VINYL","alt":"SOUR by Olivia Rodrigo — Vinyl by PastForward"}],"tags":["pop-canon"],"featured":false,"from":999,"rank":999,"seo":{"title":"Olivia Rodrigo SOUR Vinyl Wall Art | PastForward","desc":"SOUR by Olivia Rodrigo wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with SOUR by Olivia Rodrigo printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"pink-floyd-the-dark-side-of-the-moon-1973","artist":"Pink Floyd","album":"The Dark Side of the Moon (1973)","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-Pink Floyd (The Darkside of the Moon 1973).webp","sku":"PF-PINK-FLOYD-THE-DARK-SIDE-OF-THE-MOON-1973-VINYL","alt":"The Dark Side of the Moon (1973) by Pink Floyd — Vinyl by PastForward"},{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-PINK FLOYD-THE DARKSIDE OF THE MOON(1973).webp","sku":"PF-PINK-FLOYD-THE-DARK-SIDE-OF-THE-MOON-1973-POSTER-A3","alt":"The Dark Side of the Moon (1973) by Pink Floyd — A3 poster by PastForward"},{"format":"poster-a5","label":"A5 poster","size":"148 × 210mm","price":199,"confirmPrice":false,"ratio":0.7072,"badge":"A5","image":"A5-POSTER-Pink Floyd-The Darkside of The Moon(1973).webp","sku":"PF-PINK-FLOYD-THE-DARK-SIDE-OF-THE-MOON-1973-POSTER-A5","alt":"The Dark Side of the Moon (1973) by Pink Floyd — A5 poster by PastForward"},{"format":"print-10","label":"10×10 print","size":"254 × 254mm","price":249,"confirmPrice":false,"ratio":1.0,"badge":"10×10″","image":"10X10INCH-PINK FLOYD-THE DARKSIDE OF THE MOON(1973).webp","sku":"PF-PINK-FLOYD-THE-DARK-SIDE-OF-THE-MOON-1973-PRINT-10","alt":"The Dark Side of the Moon (1973) by Pink Floyd — 10×10 print by PastForward"},{"format":"polaroid","label":"Polaroid card","size":"[CONFIRM]","price":99,"confirmPrice":false,"ratio":0.6176,"badge":"POLAROID","image":"POLAROID-PINK FLOYD-THE DARK SIDE OF THE MOON (1973).webp","sku":"PF-PINK-FLOYD-THE-DARK-SIDE-OF-THE-MOON-1973-POLAROID","alt":"The Dark Side of the Moon (1973) by Pink Floyd — Polaroid card by PastForward"}],"tags":["the-classics"],"featured":true,"from":99,"rank":2,"seo":{"title":"Pink Floyd The Dark Side of the Moon (1973) Vinyl Wall Art, Poster, Print & Polaroid | PastForward","desc":"The Dark Side of the Moon (1973) by Pink Floyd wall art: an upcycled 12-inch vinyl record (₹999), an A3 poster (₹299), an A5 poster (₹199), a 10×10 print (₹249) or a Polaroid card (₹99). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with The Dark Side of the Moon (1973) by Pink Floyd printed on the centre label. Made to hang, not to play. A wall hook comes in the box.","poster-a3":"The Dark Side of the Moon (1973) by Pink Floyd as an A3 poster, 297 × 420mm. Printed to order.","poster-a5":"The Dark Side of the Moon (1973) by Pink Floyd as an A5 poster, 148 × 210mm. Printed to order.","print-10":"The Dark Side of the Moon (1973) by Pink Floyd as a 10×10 print, 254 × 254mm. Printed to order.","polaroid":"The Dark Side of the Moon (1973) by Pink Floyd as a polaroid-style card with a cream border. Printed to order."}},{"slug":"post-malone-chemical","artist":"Post Malone","album":"Chemical","variants":[{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-POST MALONE-CHEMICAL.webp","sku":"PF-POST-MALONE-CHEMICAL-POSTER-A3","alt":"Chemical by Post Malone — A3 poster by PastForward"},{"format":"polaroid","label":"Polaroid card","size":"[CONFIRM]","price":99,"confirmPrice":false,"ratio":0.6176,"badge":"POLAROID","image":"POLAROID-POST MALONE-CHEMICAL.webp","sku":"PF-POST-MALONE-CHEMICAL-POLAROID","alt":"Chemical by Post Malone — Polaroid card by PastForward"}],"tags":["pop-canon"],"featured":false,"from":99,"rank":999,"seo":{"title":"Post Malone Chemical Poster & Polaroid | PastForward","desc":"Chemical by Post Malone wall art: an A3 poster (₹299) or a Polaroid card (₹99). Delivered across India in 7–10 days."},"blurbs":{"poster-a3":"Chemical by Post Malone as an A3 poster, 297 × 420mm. Printed to order.","polaroid":"Chemical by Post Malone as a polaroid-style card with a cream border. Printed to order."}},{"slug":"post-malone-hollywoods-bleeding","artist":"Post Malone","album":"Hollywood's Bleeding","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-POST MALONE-HOLLYWOODS BLEEDING.webp","sku":"PF-POST-MALONE-HOLLYWOODS-BLEEDING-VINYL","alt":"Hollywood's Bleeding by Post Malone — Vinyl by PastForward"}],"tags":["pop-canon"],"featured":false,"from":999,"rank":999,"seo":{"title":"Post Malone Hollywood's Bleeding Vinyl Wall Art | PastForward","desc":"Hollywood's Bleeding by Post Malone wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Hollywood's Bleeding by Post Malone printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"post-malone-sunflower","artist":"Post Malone","album":"Sunflower","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-POST MALONE-SUNFLOWER.webp","sku":"PF-POST-MALONE-SUNFLOWER-VINYL","alt":"Sunflower by Post Malone — Vinyl by PastForward"},{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-SUNFLOWER-POST MALONE.webp","sku":"PF-POST-MALONE-SUNFLOWER-POSTER-A3","alt":"Sunflower by Post Malone — A3 poster by PastForward"},{"format":"poster-a5","label":"A5 poster","size":"148 × 210mm","price":199,"confirmPrice":false,"ratio":0.7072,"badge":"A5","image":"A5-POSTER-SUNFLOWER-POST MALONE.webp","sku":"PF-POST-MALONE-SUNFLOWER-POSTER-A5","alt":"Sunflower by Post Malone — A5 poster by PastForward"}],"tags":["pop-canon"],"featured":false,"from":199,"rank":999,"seo":{"title":"Post Malone Sunflower Vinyl Wall Art & Poster | PastForward","desc":"Sunflower by Post Malone wall art: an upcycled 12-inch vinyl record (₹999), an A3 poster (₹299) or an A5 poster (₹199). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Sunflower by Post Malone printed on the centre label. Made to hang, not to play. A wall hook comes in the box.","poster-a3":"Sunflower by Post Malone as an A3 poster, 297 × 420mm. Printed to order.","poster-a5":"Sunflower by Post Malone as an A5 poster, 148 × 210mm. Printed to order."}},{"slug":"prateek-kuhad-coldmess","artist":"Prateek Kuhad","album":"cold/mess","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-PRATEEK KUHAD-COLD MESS.webp","sku":"PF-PRATEEK-KUHAD-COLDMESS-VINYL","alt":"cold/mess by Prateek Kuhad — Vinyl by PastForward"}],"tags":["desi-lineage"],"featured":false,"from":999,"rank":999,"seo":{"title":"Prateek Kuhad cold/mess Vinyl Wall Art | PastForward","desc":"cold/mess by Prateek Kuhad wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with cold/mess by Prateek Kuhad printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"queen-bohemian-rhapsody","artist":"Queen","album":"Bohemian Rhapsody","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-QUEEN-BOHEMIAN RHAPSODY.webp","sku":"PF-QUEEN-BOHEMIAN-RHAPSODY-VINYL","alt":"Bohemian Rhapsody by Queen — Vinyl by PastForward"}],"tags":["the-classics"],"featured":true,"from":999,"rank":6,"seo":{"title":"Queen Bohemian Rhapsody Vinyl Wall Art | PastForward","desc":"Bohemian Rhapsody by Queen wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Bohemian Rhapsody by Queen printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"rm-indigo","artist":"RM","album":"Indigo","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-INDIGO-RM.webp","sku":"PF-RM-INDIGO-VINYL","alt":"Indigo by RM — Vinyl by PastForward"}],"tags":["k-wave"],"featured":false,"from":999,"rank":999,"seo":{"title":"RM Indigo Vinyl Wall Art | PastForward","desc":"Indigo by RM wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Indigo by RM printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"rose-apt","artist":"Rosé","album":"APT.","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-ROSE-APT.webp","sku":"PF-ROSE-APT-VINYL","alt":"APT. by Rosé — Vinyl by PastForward"},{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-ROSE-APT.webp","sku":"PF-ROSE-APT-POSTER-A3","alt":"APT. by Rosé — A3 poster by PastForward"},{"format":"poster-a5","label":"A5 poster","size":"148 × 210mm","price":199,"confirmPrice":false,"ratio":0.7072,"badge":"A5","image":"A5-POSTER-ROSE-APT.webp","sku":"PF-ROSE-APT-POSTER-A5","alt":"APT. by Rosé — A5 poster by PastForward"},{"format":"print-10","label":"10×10 print","size":"254 × 254mm","price":249,"confirmPrice":false,"ratio":1.0,"badge":"10×10″","image":"10X10INCH-ROSE-APT.webp","sku":"PF-ROSE-APT-PRINT-10","alt":"APT. by Rosé — 10×10 print by PastForward"},{"format":"polaroid","label":"Polaroid card","size":"[CONFIRM]","price":99,"confirmPrice":false,"ratio":0.6176,"badge":"POLAROID","image":"POLAROID-ROSE-APT.webp","sku":"PF-ROSE-APT-POLAROID","alt":"APT. by Rosé — Polaroid card by PastForward"}],"tags":["k-wave"],"featured":false,"from":99,"rank":999,"seo":{"title":"Rosé APT. Vinyl Wall Art, Poster, Print & Polaroid | PastForward","desc":"APT. by Rosé wall art: an upcycled 12-inch vinyl record (₹999), an A3 poster (₹299), an A5 poster (₹199), a 10×10 print (₹249) or a Polaroid card (₹99). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with APT. by Rosé printed on the centre label. Made to hang, not to play. A wall hook comes in the box.","poster-a3":"APT. by Rosé as an A3 poster, 297 × 420mm. Printed to order.","poster-a5":"APT. by Rosé as an A5 poster, 148 × 210mm. Printed to order.","print-10":"APT. by Rosé as a 10×10 print, 254 × 254mm. Printed to order.","polaroid":"APT. by Rosé as a polaroid-style card with a cream border. Printed to order."}},{"slug":"sabrina-carpenter-espresso","artist":"Sabrina Carpenter","album":"Espresso","variants":[{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-SABRINA CARPENTER-ESPRESSO.webp","sku":"PF-SABRINA-CARPENTER-ESPRESSO-POSTER-A3","alt":"Espresso by Sabrina Carpenter — A3 poster by PastForward"},{"format":"poster-a5","label":"A5 poster","size":"148 × 210mm","price":199,"confirmPrice":false,"ratio":0.7072,"badge":"A5","image":"A5-POSTER-Sabrina Carpenter-Espresso.webp","sku":"PF-SABRINA-CARPENTER-ESPRESSO-POSTER-A5","alt":"Espresso by Sabrina Carpenter — A5 poster by PastForward"},{"format":"print-10","label":"10×10 print","size":"254 × 254mm","price":249,"confirmPrice":false,"ratio":1.0,"badge":"10×10″","image":"10x10inch-SABRINA CARPENTER-ESPRESSO.webp","sku":"PF-SABRINA-CARPENTER-ESPRESSO-PRINT-10","alt":"Espresso by Sabrina Carpenter — 10×10 print by PastForward"},{"format":"polaroid","label":"Polaroid card","size":"[CONFIRM]","price":99,"confirmPrice":false,"ratio":0.6176,"badge":"POLAROID","image":"POLAROID-SABRINA CARPENTER-ESPRESSO.webp","sku":"PF-SABRINA-CARPENTER-ESPRESSO-POLAROID","alt":"Espresso by Sabrina Carpenter — Polaroid card by PastForward"}],"tags":["pop-canon"],"featured":false,"from":99,"rank":999,"seo":{"title":"Sabrina Carpenter Espresso Poster, Print & Polaroid | PastForward","desc":"Espresso by Sabrina Carpenter wall art: an A3 poster (₹299), an A5 poster (₹199), a 10×10 print (₹249) or a Polaroid card (₹99). Delivered across India in 7–10 days."},"blurbs":{"poster-a3":"Espresso by Sabrina Carpenter as an A3 poster, 297 × 420mm. Printed to order.","poster-a5":"Espresso by Sabrina Carpenter as an A5 poster, 148 × 210mm. Printed to order.","print-10":"Espresso by Sabrina Carpenter as a 10×10 print, 254 × 254mm. Printed to order.","polaroid":"Espresso by Sabrina Carpenter as a polaroid-style card with a cream border. Printed to order."}},{"slug":"sabrina-carpenter-short-n-sweet","artist":"Sabrina Carpenter","album":"Short n' Sweet","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-SABRINA CARPENTER-SHORT N SWEET.webp","sku":"PF-SABRINA-CARPENTER-SHORT-N-SWEET-VINYL","alt":"Short n' Sweet by Sabrina Carpenter — Vinyl by PastForward"}],"tags":["pop-canon"],"featured":false,"from":999,"rank":999,"seo":{"title":"Sabrina Carpenter Short n' Sweet Vinyl Wall Art | PastForward","desc":"Short n' Sweet by Sabrina Carpenter wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Short n' Sweet by Sabrina Carpenter printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"spider-verse-am-i-dreaming","artist":"Spider-Verse","album":"Am I Dreaming","variants":[{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-Am I Dreaming-Spiderman.webp","sku":"PF-SPIDER-VERSE-AM-I-DREAMING-POSTER-A3","alt":"Am I Dreaming by Spider-Verse — A3 poster by PastForward"}],"tags":["drop-zone","off-genre"],"featured":false,"colourway":[{"name":"Black","image":"A3-POSTER-Am I Dreaming-Spiderman-Black.webp"}],"from":299,"rank":999,"seo":{"title":"Spider-Verse Am I Dreaming Poster | PastForward","desc":"Am I Dreaming by Spider-Verse wall art: an A3 poster (₹299). Delivered across India in 7–10 days."},"blurbs":{"poster-a3":"Am I Dreaming by Spider-Verse as an A3 poster, 297 × 420mm. Printed to order."}},{"slug":"stranger-things-season-4","artist":"Stranger Things","album":"Season 4","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-STRANGER THINGS-SEASON 4.webp","sku":"PF-STRANGER-THINGS-SEASON-4-VINYL","alt":"Season 4 by Stranger Things — Vinyl by PastForward"}],"tags":["off-genre"],"featured":false,"from":999,"rank":999,"seo":{"title":"Stranger Things Season 4 Vinyl Wall Art | PastForward","desc":"Season 4 by Stranger Things wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Season 4 by Stranger Things printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"swedish-house-mafia-dont-you-worry-child","artist":"Swedish House Mafia","album":"Don't You Worry Child","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-SWEDISH HOUSE MAFIA-DON'T YOU WORRY CHILD.webp","sku":"PF-SWEDISH-HOUSE-MAFIA-DONT-YOU-WORRY-CHILD-VINYL","alt":"Don't You Worry Child by Swedish House Mafia — Vinyl by PastForward"}],"tags":["main-stage"],"featured":false,"from":999,"rank":999,"seo":{"title":"Swedish House Mafia Don't You Worry Child Vinyl Wall Art | PastForward","desc":"Don't You Worry Child by Swedish House Mafia wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Don't You Worry Child by Swedish House Mafia printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"sza-sos","artist":"SZA","album":"SOS","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-SZA-SOS.webp","sku":"PF-SZA-SOS-VINYL","alt":"SOS by SZA — Vinyl by PastForward"}],"tags":["three-am"],"featured":false,"from":999,"rank":999,"seo":{"title":"SZA SOS Vinyl Wall Art | PastForward","desc":"SOS by SZA wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with SOS by SZA printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"tame-impala-the-slow-rush","artist":"Tame Impala","album":"The Slow Rush","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-TAME IMPALA-THE SLOW RUSH.webp","sku":"PF-TAME-IMPALA-THE-SLOW-RUSH-VINYL","alt":"The Slow Rush by Tame Impala — Vinyl by PastForward"}],"tags":["three-am"],"featured":false,"from":999,"rank":999,"seo":{"title":"Tame Impala The Slow Rush Vinyl Wall Art | PastForward","desc":"The Slow Rush by Tame Impala wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with The Slow Rush by Tame Impala printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"taylor-swift-1989","artist":"Taylor Swift","album":"1989","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL -TAYLOR SWIFT-1989.webp","sku":"PF-TAYLOR-SWIFT-1989-VINYL","alt":"1989 by Taylor Swift — Vinyl by PastForward"},{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-TAYLOR SWIFT-1989.webp","sku":"PF-TAYLOR-SWIFT-1989-POSTER-A3","alt":"1989 by Taylor Swift — A3 poster by PastForward"},{"format":"polaroid","label":"Polaroid card","size":"[CONFIRM]","price":99,"confirmPrice":false,"ratio":0.6176,"badge":"POLAROID","image":"POLAROID-TAYLOR SWIFT-1989.webp","sku":"PF-TAYLOR-SWIFT-1989-POLAROID","alt":"1989 by Taylor Swift — Polaroid card by PastForward"}],"tags":["pop-canon"],"featured":true,"from":99,"rank":5,"seo":{"title":"Taylor Swift 1989 Vinyl Wall Art, Poster & Polaroid | PastForward","desc":"1989 by Taylor Swift wall art: an upcycled 12-inch vinyl record (₹999), an A3 poster (₹299) or a Polaroid card (₹99). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with 1989 by Taylor Swift printed on the centre label. Made to hang, not to play. A wall hook comes in the box.","poster-a3":"1989 by Taylor Swift as an A3 poster, 297 × 420mm. Printed to order.","polaroid":"1989 by Taylor Swift as a polaroid-style card with a cream border. Printed to order."}},{"slug":"taylor-swift-lover","artist":"Taylor Swift","album":"Lover","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-TAYLOR SWIFT-LOVER.webp","sku":"PF-TAYLOR-SWIFT-LOVER-VINYL","alt":"Lover by Taylor Swift — Vinyl by PastForward"},{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3 POSTER-TAYLOR SWIFT-LOVER.webp","sku":"PF-TAYLOR-SWIFT-LOVER-POSTER-A3","alt":"Lover by Taylor Swift — A3 poster by PastForward"},{"format":"poster-a5","label":"A5 poster","size":"148 × 210mm","price":199,"confirmPrice":false,"ratio":0.7072,"badge":"A5","image":"A5 POSTER-TALOR SWIFT-LOVER.webp","sku":"PF-TAYLOR-SWIFT-LOVER-POSTER-A5","alt":"Lover by Taylor Swift — A5 poster by PastForward"},{"format":"print-10","label":"10×10 print","size":"254 × 254mm","price":249,"confirmPrice":false,"ratio":1.0,"badge":"10×10″","image":"10X10INCH-TAYLOR SWIFT-LOVER.webp","sku":"PF-TAYLOR-SWIFT-LOVER-PRINT-10","alt":"Lover by Taylor Swift — 10×10 print by PastForward"},{"format":"polaroid","label":"Polaroid card","size":"[CONFIRM]","price":99,"confirmPrice":false,"ratio":0.6176,"badge":"POLAROID","image":"POLAROID-TAYLOR SWIFT-LOVER.webp","sku":"PF-TAYLOR-SWIFT-LOVER-POLAROID","alt":"Lover by Taylor Swift — Polaroid card by PastForward"}],"tags":["pop-canon"],"featured":false,"from":99,"rank":999,"seo":{"title":"Taylor Swift Lover Vinyl Wall Art, Poster, Print & Polaroid | PastForward","desc":"Lover by Taylor Swift wall art: an upcycled 12-inch vinyl record (₹999), an A3 poster (₹299), an A5 poster (₹199), a 10×10 print (₹249) or a Polaroid card (₹99). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Lover by Taylor Swift printed on the centre label. Made to hang, not to play. A wall hook comes in the box.","poster-a3":"Lover by Taylor Swift as an A3 poster, 297 × 420mm. Printed to order.","poster-a5":"Lover by Taylor Swift as an A5 poster, 148 × 210mm. Printed to order.","print-10":"Lover by Taylor Swift as a 10×10 print, 254 × 254mm. Printed to order.","polaroid":"Lover by Taylor Swift as a polaroid-style card with a cream border. Printed to order."}},{"slug":"taylor-swift-reputation","artist":"Taylor Swift","album":"Reputation","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-TAYLOR SWIFT-REPUTATION.webp","sku":"PF-TAYLOR-SWIFT-REPUTATION-VINYL","alt":"Reputation by Taylor Swift — Vinyl by PastForward"},{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-TAYLOR SWIFT-REPUTATION.webp","sku":"PF-TAYLOR-SWIFT-REPUTATION-POSTER-A3","alt":"Reputation by Taylor Swift — A3 poster by PastForward"},{"format":"poster-a5","label":"A5 poster","size":"148 × 210mm","price":199,"confirmPrice":false,"ratio":0.7072,"badge":"A5","image":"A5-POSTER-Taylor Swift-Reputation.webp","sku":"PF-TAYLOR-SWIFT-REPUTATION-POSTER-A5","alt":"Reputation by Taylor Swift — A5 poster by PastForward"},{"format":"print-10","label":"10×10 print","size":"254 × 254mm","price":249,"confirmPrice":false,"ratio":1.0,"badge":"10×10″","image":"10x10INCH-TAYLOR SWIFT-REPUTATION.webp","sku":"PF-TAYLOR-SWIFT-REPUTATION-PRINT-10","alt":"Reputation by Taylor Swift — 10×10 print by PastForward"},{"format":"polaroid","label":"Polaroid card","size":"[CONFIRM]","price":99,"confirmPrice":false,"ratio":0.6176,"badge":"POLAROID","image":"POLAROID-TAYLOR SWIFT-REPUTATION.webp","sku":"PF-TAYLOR-SWIFT-REPUTATION-POLAROID","alt":"Reputation by Taylor Swift — Polaroid card by PastForward"}],"tags":["pop-canon"],"featured":false,"from":99,"rank":999,"seo":{"title":"Taylor Swift Reputation Vinyl Wall Art, Poster, Print & Polaroid | PastForward","desc":"Reputation by Taylor Swift wall art: an upcycled 12-inch vinyl record (₹999), an A3 poster (₹299), an A5 poster (₹199), a 10×10 print (₹249) or a Polaroid card (₹99). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Reputation by Taylor Swift printed on the centre label. Made to hang, not to play. A wall hook comes in the box.","poster-a3":"Reputation by Taylor Swift as an A3 poster, 297 × 420mm. Printed to order.","poster-a5":"Reputation by Taylor Swift as an A5 poster, 148 × 210mm. Printed to order.","print-10":"Reputation by Taylor Swift as a 10×10 print, 254 × 254mm. Printed to order.","polaroid":"Reputation by Taylor Swift as a polaroid-style card with a cream border. Printed to order."}},{"slug":"taylor-swift-the-tortured-poets-department","artist":"Taylor Swift","album":"The Tortured Poets Department","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-TAYLOR SWIFT-THE TORTURED POETS DEPARTMENT.webp","sku":"PF-TAYLOR-SWIFT-THE-TORTURED-POETS-DEPARTMENT-VINYL","alt":"The Tortured Poets Department by Taylor Swift — Vinyl by PastForward"}],"tags":["pop-canon"],"featured":false,"from":999,"rank":999,"seo":{"title":"Taylor Swift The Tortured Poets Department Vinyl Wall Art | PastForward","desc":"The Tortured Poets Department by Taylor Swift wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with The Tortured Poets Department by Taylor Swift printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"the-beatles-members","artist":"The Beatles","album":"Members","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-The Beatles MEMBERS.webp","sku":"PF-THE-BEATLES-MEMBERS-VINYL","alt":"Members by The Beatles — Vinyl by PastForward"},{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-THE BEATLES-MEMBERS.webp","sku":"PF-THE-BEATLES-MEMBERS-POSTER-A3","alt":"Members by The Beatles — A3 poster by PastForward"},{"format":"poster-a5","label":"A5 poster","size":"148 × 210mm","price":199,"confirmPrice":false,"ratio":0.7072,"badge":"A5","image":"A5-POSTER-The Beatles-Members.webp","sku":"PF-THE-BEATLES-MEMBERS-POSTER-A5","alt":"Members by The Beatles — A5 poster by PastForward"},{"format":"print-10","label":"10×10 print","size":"254 × 254mm","price":249,"confirmPrice":false,"ratio":1.0,"badge":"10×10″","image":"10X10INCH-THE BEATLES-MEMBERS.webp","sku":"PF-THE-BEATLES-MEMBERS-PRINT-10","alt":"Members by The Beatles — 10×10 print by PastForward"},{"format":"polaroid","label":"Polaroid card","size":"[CONFIRM]","price":99,"confirmPrice":false,"ratio":0.6176,"badge":"POLAROID","image":"POLAROID-THE BEATLES-MEMBER.webp","sku":"PF-THE-BEATLES-MEMBERS-POLAROID","alt":"Members by The Beatles — Polaroid card by PastForward"}],"tags":["the-classics"],"featured":false,"from":99,"rank":999,"seo":{"title":"The Beatles Members Vinyl Wall Art, Poster, Print & Polaroid | PastForward","desc":"Members by The Beatles wall art: an upcycled 12-inch vinyl record (₹999), an A3 poster (₹299), an A5 poster (₹199), a 10×10 print (₹249) or a Polaroid card (₹99). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Members by The Beatles printed on the centre label. Made to hang, not to play. A wall hook comes in the box.","poster-a3":"Members by The Beatles as an A3 poster, 297 × 420mm. Printed to order.","poster-a5":"Members by The Beatles as an A5 poster, 148 × 210mm. Printed to order.","print-10":"Members by The Beatles as a 10×10 print, 254 × 254mm. Printed to order.","polaroid":"Members by The Beatles as a polaroid-style card with a cream border. Printed to order."}},{"slug":"the-strokes-comedown-machine","artist":"The Strokes","album":"Comedown Machine","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-THE STROKES-COMEDOWN MACHINE.webp","sku":"PF-THE-STROKES-COMEDOWN-MACHINE-VINYL","alt":"Comedown Machine by The Strokes — Vinyl by PastForward"}],"tags":["the-classics"],"featured":false,"from":999,"rank":999,"seo":{"title":"The Strokes Comedown Machine Vinyl Wall Art | PastForward","desc":"Comedown Machine by The Strokes wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Comedown Machine by The Strokes printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"the-strokes-is-this-it","artist":"The Strokes","album":"Is This It","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-THE STROKES-IS THIS IT.webp","sku":"PF-THE-STROKES-IS-THIS-IT-VINYL","alt":"Is This It by The Strokes — Vinyl by PastForward"}],"tags":["the-classics"],"featured":true,"from":999,"rank":7,"seo":{"title":"The Strokes Is This It Vinyl Wall Art | PastForward","desc":"Is This It by The Strokes wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Is This It by The Strokes printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"the-weeknd-after-hours","artist":"The Weeknd","album":"After Hours","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-THE WEEKND-AFTER HOURS.webp","sku":"PF-THE-WEEKND-AFTER-HOURS-VINYL","alt":"After Hours by The Weeknd — Vinyl by PastForward"},{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-THE WEEKND-AFTER HOURS.webp","sku":"PF-THE-WEEKND-AFTER-HOURS-POSTER-A3","alt":"After Hours by The Weeknd — A3 poster by PastForward"},{"format":"poster-a5","label":"A5 poster","size":"148 × 210mm","price":199,"confirmPrice":false,"ratio":0.7072,"badge":"A5","image":"A5-POSTER-The Weeknd-After Hours.webp","sku":"PF-THE-WEEKND-AFTER-HOURS-POSTER-A5","alt":"After Hours by The Weeknd — A5 poster by PastForward"},{"format":"polaroid","label":"Polaroid card","size":"[CONFIRM]","price":99,"confirmPrice":false,"ratio":0.6176,"badge":"POLAROID","image":"POLAROID-THE WEEKND-AFTER HOURS.webp","sku":"PF-THE-WEEKND-AFTER-HOURS-POLAROID","alt":"After Hours by The Weeknd — Polaroid card by PastForward"}],"tags":["three-am"],"featured":true,"from":99,"rank":0,"seo":{"title":"The Weeknd After Hours Vinyl Wall Art, Poster & Polaroid | PastForward","desc":"After Hours by The Weeknd wall art: an upcycled 12-inch vinyl record (₹999), an A3 poster (₹299), an A5 poster (₹199) or a Polaroid card (₹99). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with After Hours by The Weeknd printed on the centre label. Made to hang, not to play. A wall hook comes in the box.","poster-a3":"After Hours by The Weeknd as an A3 poster, 297 × 420mm. Printed to order.","poster-a5":"After Hours by The Weeknd as an A5 poster, 148 × 210mm. Printed to order.","polaroid":"After Hours by The Weeknd as a polaroid-style card with a cream border. Printed to order."}},{"slug":"the-weeknd-starboy","artist":"The Weeknd","album":"Starboy","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-THE WEEKND-STARBOY.webp","sku":"PF-THE-WEEKND-STARBOY-VINYL","alt":"Starboy by The Weeknd — Vinyl by PastForward"}],"tags":["three-am"],"featured":false,"from":999,"rank":999,"seo":{"title":"The Weeknd Starboy Vinyl Wall Art | PastForward","desc":"Starboy by The Weeknd wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Starboy by The Weeknd printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"travis-utopia","artist":"Travis Scott","album":"Utopia","variants":[{"format":"poster-a5","label":"A5 poster","size":"148 × 210mm","price":199,"confirmPrice":false,"ratio":0.7072,"badge":"A5","image":"A5-POSTER-TRAVIS-UTOPIA.webp","sku":"PF-TRAVIS-UTOPIA-POSTER-A5","alt":"Utopia by Travis — A5 poster by PastForward"}],"tags":[],"featured":false,"from":199,"rank":999,"seo":{"title":"Travis Scott Utopia Poster | PastForward","desc":"Utopia by Travis Scott wall art: an A5 poster (₹199). Delivered across India in 7–10 days."},"blurbs":{"poster-a5":"Utopia by Travis Scott as an A5 poster, 148 × 210mm. Printed to order."}},{"slug":"travis-scott-astroworld","artist":"Travis Scott","album":"Astroworld","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-TRAVIS SCOTT-ASTROWORLD.webp","sku":"PF-TRAVIS-SCOTT-ASTROWORLD-VINYL","alt":"Astroworld by Travis Scott — Vinyl by PastForward"}],"tags":["drop-zone"],"featured":false,"from":999,"rank":999,"seo":{"title":"Travis Scott Astroworld Vinyl Wall Art | PastForward","desc":"Astroworld by Travis Scott wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Astroworld by Travis Scott printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"travis-scott-rodeo","artist":"Travis Scott","album":"Rodeo","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-TRAVIS SCOTT-RODEO.webp","sku":"PF-TRAVIS-SCOTT-RODEO-VINYL","alt":"Rodeo by Travis Scott — Vinyl by PastForward"}],"tags":["drop-zone"],"featured":false,"from":999,"rank":999,"seo":{"title":"Travis Scott Rodeo Vinyl Wall Art | PastForward","desc":"Rodeo by Travis Scott wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Rodeo by Travis Scott printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"travis-scott-utopia","artist":"Travis Scott","album":"Utopia","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-TRAVIS SCOTT-UTOPIA.webp","sku":"PF-TRAVIS-SCOTT-UTOPIA-VINYL","alt":"Utopia by Travis Scott — Vinyl by PastForward"},{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3-POSTER-TRAVIS SCOTT-UTOPIA.webp","sku":"PF-TRAVIS-SCOTT-UTOPIA-POSTER-A3","alt":"Utopia by Travis Scott — A3 poster by PastForward"},{"format":"print-10","label":"10×10 print","size":"254 × 254mm","price":249,"confirmPrice":false,"ratio":1.0,"badge":"10×10″","image":"10X10INCH-TRAVIS SCOTT-UTOPIA.webp","sku":"PF-TRAVIS-SCOTT-UTOPIA-PRINT-10","alt":"Utopia by Travis Scott — 10×10 print by PastForward"},{"format":"polaroid","label":"Polaroid card","size":"[CONFIRM]","price":99,"confirmPrice":false,"ratio":0.6176,"badge":"POLAROID","image":"POLAROID-TRAVIS SCOTT-UTOPIA.webp","sku":"PF-TRAVIS-SCOTT-UTOPIA-POLAROID","alt":"Utopia by Travis Scott — Polaroid card by PastForward"}],"tags":["drop-zone"],"featured":true,"from":99,"rank":1,"seo":{"title":"Travis Scott Utopia Vinyl Wall Art, Poster, Print & Polaroid | PastForward","desc":"Utopia by Travis Scott wall art: an upcycled 12-inch vinyl record (₹999), an A3 poster (₹299), a 10×10 print (₹249) or a Polaroid card (₹99). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with Utopia by Travis Scott printed on the centre label. Made to hang, not to play. A wall hook comes in the box.","poster-a3":"Utopia by Travis Scott as an A3 poster, 297 × 420mm. Printed to order.","print-10":"Utopia by Travis Scott as a 10×10 print, 254 × 254mm. Printed to order.","polaroid":"Utopia by Travis Scott as a polaroid-style card with a cream border. Printed to order."}},{"slug":"tyler-the-creator-chromakopia","artist":"Tyler, The Creator","album":"CHROMAKOPIA","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-TYLER THE CREATOR-CHROMAKOPIA.webp","sku":"PF-TYLER-THE-CREATOR-CHROMAKOPIA-VINYL","alt":"CHROMAKOPIA by Tyler, The Creator — Vinyl by PastForward"}],"tags":["drop-zone"],"featured":false,"from":999,"rank":999,"seo":{"title":"Tyler, The Creator CHROMAKOPIA Vinyl Wall Art | PastForward","desc":"CHROMAKOPIA by Tyler, The Creator wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with CHROMAKOPIA by Tyler, The Creator printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"wwe-the-rock","artist":"WWE","album":"The Rock","variants":[{"format":"vinyl","label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"confirmPrice":false,"ratio":1.0,"badge":"12″","image":"VINYL-WWE-ELECTRIFYING THE ROCK.webp","sku":"PF-WWE-THE-ROCK-VINYL","alt":"The Rock by WWE — Vinyl by PastForward"}],"tags":["off-genre"],"featured":false,"from":999,"rank":999,"seo":{"title":"WWE The Rock Vinyl Wall Art | PastForward","desc":"The Rock by WWE wall art: an upcycled 12-inch vinyl record (₹999). Delivered across India in 7–10 days."},"blurbs":{"vinyl":"A real 12-inch record that already had a life, cleaned up, with The Rock by WWE printed on the centre label. Made to hang, not to play. A wall hook comes in the box."}},{"slug":"wwe-triple-h","artist":"WWE","album":"Triple H","variants":[{"format":"poster-a3","label":"A3 poster","size":"297 × 420mm","price":299,"confirmPrice":false,"ratio":0.7072,"badge":"A3","image":"A3 POSTER-WWE-TRIPLE H.webp","sku":"PF-WWE-TRIPLE-H-POSTER-A3","alt":"Triple H by WWE — A3 poster by PastForward"}],"tags":["off-genre"],"featured":false,"from":299,"rank":999,"seo":{"title":"WWE Triple H Poster | PastForward","desc":"Triple H by WWE wall art: an A3 poster (₹299). Delivered across India in 7–10 days."},"blurbs":{"poster-a3":"Triple H by WWE as an A3 poster, 297 × 420mm. Printed to order."}}],"collections":[{"slug":"desi-lineage","name":"Desi Lineage","desc":"The ones that only hit if you grew up here.","members":["Diljit Dosanjh","AP Dhillon","Karan Aujla","Anuv Jain","Prateek Kuhad"],"seo":{"title":"Punjabi & Desi Hip-Hop Posters and Vinyl Wall Art | PastForward","desc":"AP Dhillon, Diljit Dosanjh, Karan Aujla and Anuv Jain as upcycled vinyl records, posters and polaroids. Delivered across India in 7–10 days."}},{"slug":"the-classics","name":"The Classics","desc":"Records that were on a wall before you were born.","members":["Pink Floyd","Nirvana","Queen","The Beatles","Guns N' Roses","Billy Joel","ABBA","The Strokes","Arctic Monkeys","Buckethead"],"seo":{"title":"Classic Rock Posters & Vinyl Wall Art: Queen, Pink Floyd, Beatles | PastForward","desc":"Queen, Pink Floyd, The Beatles, Nirvana, Arctic Monkeys, Guns N' Roses and more as upcycled vinyl records, posters and polaroids. Delivered across India."}},{"slug":"pop-canon","name":"Pop Canon","desc":"The choruses everyone in the room already knows.","members":["Taylor Swift","Billie Eilish","Sabrina Carpenter","Ariana Grande","Dua Lipa","Harry Styles","Olivia Rodrigo","Post Malone","Charlie Puth","Charli XCX","Justin Bieber","Coldplay","Ed Sheeran"],"seo":{"title":"Pop Music Posters & Vinyl Wall Art: Taylor Swift, Billie Eilish, Harry Styles | PastForward","desc":"Taylor Swift, Billie Eilish, Harry Styles, Dua Lipa, Olivia Rodrigo, Sabrina Carpenter and more as upcycled vinyl records, posters and polaroids. Delivered across India."}},{"slug":"k-wave","name":"K-Wave","desc":"Sleeve art built to be looked at, not just heard.","members":["BLACKPINK","Jennie","Lisa","Rosé","NewJeans","RM"],"seo":{"title":"K-Pop Posters & Vinyl Wall Art: BLACKPINK, NewJeans, Jennie, Lisa, Rosé | PastForward","desc":"BLACKPINK, NewJeans, Jennie, Lisa, Rosé and RM album art as upcycled vinyl records, posters and polaroids. Delivered across India in 7–10 days."}},{"slug":"drop-zone","name":"The Drop Zone","desc":"Rap covers that were always meant to be posters.","members":["Kanye West","Travis Scott","Eminem","Drake","MGK","Juice WRLD","Cochise","Luca Brassi","Spider-Verse","Kendrick Lamar","Tyler, The Creator"],"seo":{"title":"Hip-Hop & Rap Posters: Travis Scott, Kanye, Drake, Eminem | PastForward","desc":"Travis Scott, Kanye West, Drake, Eminem, Juice WRLD and MGK album covers as posters, prints and upcycled vinyl records. Delivered across India."}},{"slug":"three-am","name":"3 A.M.","desc":"For the records that only make sense after midnight.","members":["The Weeknd","Frank Ocean","Lana Del Rey","Juice WRLD","Billie Eilish","SZA","Tame Impala"],"seo":{"title":"The Weeknd, Frank Ocean & Lana Del Rey Posters and Vinyl Wall Art | PastForward","desc":"Late-night records from The Weeknd, Frank Ocean, Lana Del Rey, Billie Eilish and Juice WRLD as upcycled vinyl records, posters and polaroids. Delivered across India."}},{"slug":"main-stage","name":"Main Stage","desc":"Festival sets, printed and hung up.","members":["Avicii","Martin Garrix","Swedish House Mafia","Marshmello"],"seo":{"title":"EDM Posters & Vinyl Wall Art: Avicii, Martin Garrix, Marshmello | PastForward","desc":"Avicii, Martin Garrix, Marshmello and Swedish House Mafia as upcycled vinyl records, posters and polaroids. Delivered across India."}},{"slug":"off-genre","name":"Off Genre","desc":"Not music. Still the reason someone stops walking.","members":["Stranger Things","WWE","Spider-Verse"],"seo":{"title":"Stranger Things, Spider-Verse & WWE Posters and Wall Art | PastForward","desc":"Stranger Things, Spider-Verse and WWE as posters and upcycled vinyl wall art. Delivered across India in 7–10 days."}}],"formats":{"vinyl":{"label":"Vinyl","size":"12-inch record, ⌀305mm","price":999,"badge":"12″","ratio":1.0,"confirmPrice":false},"poster-a3":{"label":"A3 poster","size":"297 × 420mm","price":299,"badge":"A3","ratio":0.7072,"confirmPrice":false},"poster-a5":{"label":"A5 poster","size":"148 × 210mm","price":199,"badge":"A5","ratio":0.7072,"confirmPrice":false},"print-10":{"label":"10×10 print","size":"254 × 254mm","price":249,"badge":"10×10″","ratio":1.0,"confirmPrice":false},"polaroid":{"label":"Polaroid card","size":"[CONFIRM]","price":99,"badge":"POLAROID","ratio":0.6176,"confirmPrice":false}},"counts":{"products":84,"vinyl":66,"posters":44,"prints":14,"polaroids":21,"variants":145,"artists":58},"aliases":{"arctic-monkeys":"arctic-monkeys-am","sabrina-carpenter":"sabrina-carpenter-espresso","ap-dhillon-dil-nu":"ap-dhillon-two-hearts-never-break-the-same","taylor-swift-august":"taylor-swift-lover"},"unresolved":[]};
 window.__SHOPIFY_VARIANTS__ = {"PF-ABBA-LITTLE-THINGS-VINYL":46613006188588,"PF-ANUV-JAIN-ALAG-AASMAN-VINYL":46613006221356,"PF-AP-DHILLON-TWO-HEARTS-NEVER-BREAK-THE-SAME-VINYL":46768989863980,"PF-ARCTIC-MONKEYS-NA-VINYL":46613006286892,"PF-ARIANA-GRANDE-THANK-U-NEXT-POLAROID":46613006417964,"PF-ARIANA-GRANDE-THANK-U-NEXT-POSTER-A5":46613006352428,"PF-ARIANA-GRANDE-THANK-U-NEXT-PRINT-10":46613006385196,"PF-AVICII-AVICI-01-VINYL":46613006450732,"PF-BILLIE-EILISH-BAD-GUY-POLAROID":46613006614572,"PF-BILLIE-EILISH-BAD-GUY-POSTER-A3":46613006516268,"PF-BILLIE-EILISH-BAD-GUY-POSTER-A5":46613006549036,"PF-BILLIE-EILISH-BAD-GUY-PRINT-10":46613006581804,"PF-BILLIE-EILISH-BAD-GUY-VINYL":46613006483500,"PF-BILLIE-EILISH-HAPPIER-THAN-EVER-VINYL":46613006647340,"PF-BILLIE-EILISH-HIT-ME-HARD-AND-SOFT-VINYL":46768989929516,"PF-BILLY-JOEL-THE-STRANGER-POLAROID":46613006811180,"PF-BILLY-JOEL-THE-STRANGER-POSTER-A3":46613006712876,"PF-BILLY-JOEL-THE-STRANGER-POSTER-A5":46613006745644,"PF-BILLY-JOEL-THE-STRANGER-PRINT-10":46613006778412,"PF-BLACKPINK-THE-ALBUM-VINYL":46613006843948,"PF-BUCKETHEAD-SOOTHSAYER-VINYL":46613006876716,"PF-CHARLI-XCX-CRASH-VINYL":46613006909484,"PF-CHARLIE-PUTH-NINE-TRACK-MIND-VINYL":46613006942252,"PF-COCHISE-TELL-EM-POSTER-A3":46613006975020,"PF-COLDPLAY-MUSIC-OF-THE-SPHERES-VINYL":46768989962284,"PF-COLDPLAY-PARACHUTES-YELLOW-POLAROID":46613007138860,"PF-COLDPLAY-PARACHUTES-YELLOW-POSTER-A3":46613007040556,"PF-COLDPLAY-PARACHUTES-YELLOW-POSTER-A5":46613007073324,"PF-COLDPLAY-PARACHUTES-YELLOW-PRINT-10":46613007106092,"PF-COLDPLAY-PARACHUTES-YELLOW-VINYL":46613007007788,"PF-CUSTOM-POLAROID":46630610239532,"PF-CUSTOM-POSTER-A3":46630610141228,"PF-CUSTOM-POSTER-A5":46630610206764,"PF-CUSTOM-PRINT-10":46630610173996,"PF-CUSTOM-VINYL":46630610108460,"PF-DILJIT-DOSANJH-DON-POLAROID":46613007204396,"PF-DILJIT-DOSANJH-DON-POSTER-A3":46613007171628,"PF-DILJIT-DOSANJH-GOAT-VINYL":46768989995052,"PF-DRAKE-ONE-DANCE-POLAROID":46613007269932,"PF-DRAKE-TAKE-CARE-VINYL":46768990027820,"PF-DRAKE-VIEWS-VINYL":46769068539948,"PF-DUA-LIPA-FUTURE-NOSTALGIA-POSTER-A5":46613007302700,"PF-DUA-LIPA-HOUDINI-VINYL":46613007335468,"PF-ED-SHEERAN-SAPPHIRE-POSTER-A3":46613007368236,"PF-EMINEM-THE-DEATH-OF-SLIM-SHADY-POLAROID":46613007532076,"PF-EMINEM-THE-DEATH-OF-SLIM-SHADY-POSTER-A3":46613007433772,"PF-EMINEM-THE-DEATH-OF-SLIM-SHADY-POSTER-A5":46613007466540,"PF-EMINEM-THE-DEATH-OF-SLIM-SHADY-PRINT-10":46613007499308,"PF-FRANK-OCEAN-BLONDE-POSTER-A3":46613007597612,"PF-FRANK-OCEAN-BLONDE-POSTER-A5":46613007630380,"PF-FRANK-OCEAN-BLONDE-VINYL":46613007564844,"PF-GUNS-N-ROSES-APPETITE-FOR-DESTRUCTION-VINYL":46613007663148,"PF-HARRY-STYLES-FINE-LINE-VINYL":46613007695916,"PF-HARRY-STYLES-FINE-LINE-WATERMELON-SUGAR-POSTER-A5":46613007728684,"PF-HARRY-STYLES-HARRYS-HOUSE-VINYL":46768990060588,"PF-JENNIE-MANTRA-VINYL":46613007761452,"PF-JUICE-WRLD-GOODBYE-GOOD-RIDDANCE-VINYL":46613007794220,"PF-JUSTIN-BIEBER-CHANGES-VINYL":46613007826988,"PF-KANYE-WEST-GRADUATION-VINYL":46613007892524,"PF-KARAN-AUJLA-AT-PEACE-VINYL":46613007925292,"PF-KARAN-AUJLA-MAKING-MEMORIES-VINYL":46768990093356,"PF-KENDRICK-LAMAR-DAMN-VINYL":46768990126124,"PF-KENDRICK-LAMAR-GNX-VINYL":46768990158892,"PF-LANA-DEL-REY-BLUEBIRD-POLAROID":46613008089132,"PF-LANA-DEL-REY-BLUEBIRD-POSTER-A3":46613007990828,"PF-LANA-DEL-REY-BLUEBIRD-POSTER-A5":46613008023596,"PF-LANA-DEL-REY-BLUEBIRD-PRINT-10":46613008056364,"PF-LANA-DEL-REY-BLUEBIRD-VINYL":46613007958060,"PF-LANA-DEL-REY-BORN-TO-DIE-VINYL":46768990191660,"PF-LANA-DEL-REY-ULTRAVIOLENCE-VINYL":46613008121900,"PF-LISA-ROCKSTAR-VINYL":46613008154668,"PF-LUCA-BRASSI-NENI-STRESS-POSTER-A3":46613008187436,"PF-MAROON-5-LOVE-IS-LIKE-VINYL":46613008220204,"PF-MARSHMELLO-HAPPIER-POLAROID":46613008285740,"PF-MARSHMELLO-HAPPIER-VINYL":46613008252972,"PF-MARTIN-GARRIX-SENTIO-VINYL":46613008318508,"PF-MGK-LOST-AMERICANA-VINYL":46613008351276,"PF-MGK-TICKETS-TO-MY-DOWNFALL-POLAROID":46613008449580,"PF-MGK-TICKETS-TO-MY-DOWNFALL-PRINT-10":46613008416812,"PF-NEWJEANS-SUPER-SHY-VINYL":46613008482348,"PF-NIRVANA-NEVERMIND-POLAROID":46613008580652,"PF-NIRVANA-NEVERMIND-POSTER-A3":46613008515116,"PF-NIRVANA-NEVERMIND-POSTER-A5":46613008547884,"PF-OLIVIA-RODRIGO-GUTS-BAD-IDEA-RIGHT-POSTER-A3":46613008613420,"PF-OLIVIA-RODRIGO-SOUR-VINYL":46768990289964,"PF-PINK-FLOYD-THE-DARK-SIDE-OF-THE-MOON-1973-POLAROID":46613008777260,"PF-PINK-FLOYD-THE-DARK-SIDE-OF-THE-MOON-1973-POSTER-A3":46613008678956,"PF-PINK-FLOYD-THE-DARK-SIDE-OF-THE-MOON-1973-POSTER-A5":46613008711724,"PF-PINK-FLOYD-THE-DARK-SIDE-OF-THE-MOON-1973-PRINT-10":46613008744492,"PF-PINK-FLOYD-THE-DARK-SIDE-OF-THE-MOON-1973-VINYL":46613008646188,"PF-POST-MALONE-CHEMICAL-POLAROID":46613008908332,"PF-POST-MALONE-CHEMICAL-POSTER-A3":46613008875564,"PF-POST-MALONE-HOLLYWOODS-BLEEDING-VINYL":46768990322732,"PF-POST-MALONE-SUNFLOWER-POSTER-A3":46613008973868,"PF-POST-MALONE-SUNFLOWER-POSTER-A5":46613009006636,"PF-POST-MALONE-SUNFLOWER-VINYL":46613008941100,"PF-PRATEEK-KUHAD-COLDMESS-VINYL":46768990355500,"PF-QUEEN-BOHEMIAN-RHAPSODY-VINYL":46613009039404,"PF-RM-INDIGO-VINYL":46613009104940,"PF-ROSE-APT-POLAROID":46613009268780,"PF-ROSE-APT-POSTER-A3":46613009170476,"PF-ROSE-APT-POSTER-A5":46613009203244,"PF-ROSE-APT-PRINT-10":46613009236012,"PF-ROSE-APT-VINYL":46613009137708,"PF-SABRINA-CARPENTER-ESPRESSO-POLAROID":46613009432620,"PF-SABRINA-CARPENTER-ESPRESSO-POSTER-A3":46613009334316,"PF-SABRINA-CARPENTER-ESPRESSO-POSTER-A5":46613009367084,"PF-SABRINA-CARPENTER-ESPRESSO-PRINT-10":46613009399852,"PF-SABRINA-CARPENTER-SHORT-N-SWEET-VINYL":46768990388268,"PF-SPIDER-VERSE-AM-I-DREAMING-POSTER-A3":46613009563692,"PF-STRANGER-THINGS-SEASON-4-VINYL":46613009596460,"PF-SWEDISH-HOUSE-MAFIA-DONT-YOU-WORRY-CHILD-VINYL":46613009629228,"PF-SZA-SOS-VINYL":46768990421036,"PF-TAME-IMPALA-THE-SLOW-RUSH-VINYL":46768990453804,"PF-TAYLOR-SWIFT-1989-POLAROID":46613009727532,"PF-TAYLOR-SWIFT-1989-POSTER-A3":46613009694764,"PF-TAYLOR-SWIFT-1989-VINYL":46613009661996,"PF-TAYLOR-SWIFT-LOVER-POLAROID":46613009924140,"PF-TAYLOR-SWIFT-LOVER-POSTER-A3":46613009825836,"PF-TAYLOR-SWIFT-LOVER-POSTER-A5":46613009858604,"PF-TAYLOR-SWIFT-LOVER-PRINT-10":46613009891372,"PF-TAYLOR-SWIFT-LOVER-VINYL":46613009793068,"PF-TAYLOR-SWIFT-REPUTATION-POLAROID":46613010087980,"PF-TAYLOR-SWIFT-REPUTATION-POSTER-A3":46613009989676,"PF-TAYLOR-SWIFT-REPUTATION-POSTER-A5":46613010022444,"PF-TAYLOR-SWIFT-REPUTATION-PRINT-10":46613010055212,"PF-TAYLOR-SWIFT-REPUTATION-VINYL":46613009956908,"PF-TAYLOR-SWIFT-THE-TORTURED-POETS-DEPARTMENT-VINYL":46768990486572,"PF-THE-BEATLES-MEMBERS-POLAROID":46613010251820,"PF-THE-BEATLES-MEMBERS-POSTER-A3":46613010153516,"PF-THE-BEATLES-MEMBERS-POSTER-A5":46613010186284,"PF-THE-BEATLES-MEMBERS-PRINT-10":46613010219052,"PF-THE-BEATLES-MEMBERS-VINYL":46613010120748,"PF-THE-STROKES-COMEDOWN-MACHINE-VINYL":46613010284588,"PF-THE-STROKES-IS-THIS-IT-VINYL":46613010317356,"PF-THE-WEEKND-AFTER-HOURS-POLAROID":46613010448428,"PF-THE-WEEKND-AFTER-HOURS-POSTER-A3":46613010382892,"PF-THE-WEEKND-AFTER-HOURS-POSTER-A5":46613010415660,"PF-THE-WEEKND-AFTER-HOURS-VINYL":46613010350124,"PF-THE-WEEKND-STARBOY-VINYL":46768990519340,"PF-TRAVIS-SCOTT-ASTROWORLD-VINYL":46768990552108,"PF-TRAVIS-SCOTT-RODEO-VINYL":46613010546732,"PF-TRAVIS-SCOTT-UTOPIA-POLAROID":46613010677804,"PF-TRAVIS-SCOTT-UTOPIA-POSTER-A3":46613010612268,"PF-TRAVIS-SCOTT-UTOPIA-PRINT-10":46613010645036,"PF-TRAVIS-SCOTT-UTOPIA-VINYL":46613010579500,"PF-TRAVIS-UTOPIA-POSTER-A5":46613010513964,"PF-TYLER-THE-CREATOR-CHROMAKOPIA-VINYL":46768990617644,"PF-VINYL-HOLDER":47310879424556,"PF-WWE-THE-ROCK-VINYL":46613010710572,"PF-WWE-TRIPLE-H-POSTER-A3":46613010743340};
 window.__WORDMARK__ = "/photos/wordmark.webp";
-window.__PHOTOS__ = {"album-posters": "/photos/album-posters.webp", "board-closeup": "/photos/board-closeup.webp", "board-display": "/photos/board-display.webp", "booth-standee": "/photos/booth-standee.webp", "bundles-wall": "/photos/bundles-wall.webp", "evergreen-ribbon-garland": "/photos/evergreen-ribbon-garland.webp", "glowing-paper-star": "/photos/glowing-paper-star.webp", "handling": "/photos/handling.webp", "poster-wall": "/photos/poster-wall.webp", "printer": "/photos/printer.webp", "prints-spread": "/photos/prints-spread.webp", "record-in-hand": "/photos/record-in-hand.webp", "record-shop-window": "/photos/record-shop-window.webp", "records-table": "/photos/records-table.webp", "ribbon-record-parcels": "/photos/ribbon-record-parcels.webp", "sabrina-espresso-bed": "/photos/sabrina-espresso-bed.webp", "sabrina-espresso-wall": "/photos/sabrina-espresso-wall.webp", "stall-red": "/photos/stall-red.webp", "stall-red2": "/photos/stall-red2.webp", "vinyl-ribbon-ornament": "/photos/vinyl-ribbon-ornament.webp", "vinyl-stand-sm": "/photos/vinyl-stand-sm.webp", "vinyl-stand-solo": "/photos/vinyl-stand-solo.webp", "vinyl-stand": "/photos/vinyl-stand.webp", "vinyl-wall": "/photos/vinyl-wall.webp", "wall-full": "/photos/wall-full.webp", "wall-person": "/photos/wall-person.webp", "wall-white": "/photos/wall-white.webp", "wooden-christmas-tree": "/photos/wooden-christmas-tree.webp", "build-your-wall-btn": "/photos/build-your-wall-btn.webp", "col-g": "/photos/col-g.webp", "col-r": "/photos/col-r.webp", "disc": "/photos/disc.webp", "flex-mark": "/photos/flex-mark.webp"};
+window.__PHOTOS__ = {"album-posters": "/photos/album-posters.webp", "board-closeup": "/photos/board-closeup.webp", "board-display": "/photos/board-display.webp", "booth-standee": "/photos/booth-standee.webp", "bundles-wall": "/photos/bundles-wall.webp", "handling": "/photos/handling.webp", "poster-wall": "/photos/poster-wall.webp", "printer": "/photos/printer.webp", "prints-spread": "/photos/prints-spread.webp", "record-in-hand": "/photos/record-in-hand.webp", "records-table": "/photos/records-table.webp", "sabrina-espresso-bed": "/photos/sabrina-espresso-bed.webp", "sabrina-espresso-wall": "/photos/sabrina-espresso-wall.webp", "stall-red": "/photos/stall-red.webp", "stall-red2": "/photos/stall-red2.webp", "vinyl-stand-sm": "/photos/vinyl-stand-sm.webp", "vinyl-stand-solo": "/photos/vinyl-stand-solo.webp", "vinyl-stand": "/photos/vinyl-stand.webp", "vinyl-wall": "/photos/vinyl-wall.webp", "wall-full": "/photos/wall-full.webp", "wall-person": "/photos/wall-person.webp", "wall-white": "/photos/wall-white.webp", "build-your-wall-btn": "/photos/build-your-wall-btn.webp", "col-g": "/photos/col-g.webp", "col-r": "/photos/col-r.webp", "dial": "/photos/dial.webp", "disc": "/photos/disc.webp", "flex-mark": "/photos/flex-mark.webp"};
 window.__IMG_BASE__ = "/img/";
 window.__IMG_BASE_LG__ = null;
 window.__CLEAN_URLS__ = true;
 window.__VINYL3D_URL__ = "/assets/vinyl3d.b939cedea6.js";
 window.__WORDMARK_SM__ = "/photos/wordmark-900.webp";
-window.__PHOTO_SETS__ = {"/photos/album-posters.webp": {"webp": "/photos/album-posters-640.webp 640w, /photos/album-posters-960.webp 960w, /photos/album-posters-1280.webp 1280w, /photos/album-posters-1600.webp 1600w, /photos/album-posters.webp 2048w", "avif": "/photos/album-posters-640.avif 640w, /photos/album-posters-960.avif 960w, /photos/album-posters-1280.avif 1280w, /photos/album-posters-1600.avif 1600w, /photos/album-posters-2048.avif 2048w"}, "/photos/bundles-wall.webp": {"webp": "/photos/bundles-wall-640.webp 640w, /photos/bundles-wall.webp 819w", "avif": "/photos/bundles-wall-640.avif 640w, /photos/bundles-wall-819.avif 819w"}, "/photos/evergreen-ribbon-garland.webp": {"webp": "/photos/evergreen-ribbon-garland.webp 588w", "avif": "/photos/evergreen-ribbon-garland-588.avif 588w"}, "/photos/poster-wall.webp": {"webp": "/photos/poster-wall-640.webp 640w, /photos/poster-wall-960.webp 960w, /photos/poster-wall-1280.webp 1280w, /photos/poster-wall-1600.webp 1600w, /photos/poster-wall.webp 2048w", "avif": "/photos/poster-wall-640.avif 640w, /photos/poster-wall-960.avif 960w, /photos/poster-wall-1280.avif 1280w, /photos/poster-wall-1600.avif 1600w, /photos/poster-wall-2048.avif 2048w"}, "/photos/printer.webp": {"webp": "/photos/printer-640.webp 640w, /photos/printer.webp 973w"}, "/photos/prints-spread.webp": {"webp": "/photos/prints-spread-640.webp 640w, /photos/prints-spread-960.webp 960w, /photos/prints-spread-1280.webp 1280w, /photos/prints-spread.webp 2400w"}, "/photos/ribbon-record-parcels.webp": {"webp": "/photos/ribbon-record-parcels.webp 260w", "avif": "/photos/ribbon-record-parcels-260.avif 260w"}, "/photos/vinyl-wall.webp": {"webp": "/photos/vinyl-wall-640.webp 640w, /photos/vinyl-wall-960.webp 960w, /photos/vinyl-wall-1280.webp 1280w, /photos/vinyl-wall-1600.webp 1600w, /photos/vinyl-wall.webp 2048w", "avif": "/photos/vinyl-wall-640.avif 640w, /photos/vinyl-wall-960.avif 960w, /photos/vinyl-wall-1280.avif 1280w, /photos/vinyl-wall-1600.avif 1600w, /photos/vinyl-wall-2048.avif 2048w"}, "/photos/wall-person.webp": {"webp": "/photos/wall-person-640.webp 640w, /photos/wall-person.webp 973w"}, "/photos/wall-white.webp": {"webp": "/photos/wall-white-640.webp 640w, /photos/wall-white.webp 978w"}, "/photos/disc.webp": {"webp": "/photos/disc-640.webp 640w, /photos/disc.webp 1200w"}};
+window.__PHOTO_SETS__ = {"/photos/album-posters.webp": {"webp": "/photos/album-posters-640.webp 640w, /photos/album-posters-960.webp 960w, /photos/album-posters-1280.webp 1280w, /photos/album-posters-1600.webp 1600w, /photos/album-posters.webp 2048w", "avif": "/photos/album-posters-640.avif 640w, /photos/album-posters-960.avif 960w, /photos/album-posters-1280.avif 1280w, /photos/album-posters-1600.avif 1600w, /photos/album-posters-2048.avif 2048w"}, "/photos/bundles-wall.webp": {"webp": "/photos/bundles-wall-640.webp 640w, /photos/bundles-wall.webp 819w", "avif": "/photos/bundles-wall-640.avif 640w, /photos/bundles-wall-819.avif 819w"}, "/photos/poster-wall.webp": {"webp": "/photos/poster-wall-640.webp 640w, /photos/poster-wall-960.webp 960w, /photos/poster-wall-1280.webp 1280w, /photos/poster-wall-1600.webp 1600w, /photos/poster-wall.webp 2048w", "avif": "/photos/poster-wall-640.avif 640w, /photos/poster-wall-960.avif 960w, /photos/poster-wall-1280.avif 1280w, /photos/poster-wall-1600.avif 1600w, /photos/poster-wall-2048.avif 2048w"}, "/photos/printer.webp": {"webp": "/photos/printer-640.webp 640w, /photos/printer.webp 973w"}, "/photos/prints-spread.webp": {"webp": "/photos/prints-spread-640.webp 640w, /photos/prints-spread-960.webp 960w, /photos/prints-spread-1280.webp 1280w, /photos/prints-spread.webp 2400w"}, "/photos/vinyl-wall.webp": {"webp": "/photos/vinyl-wall-640.webp 640w, /photos/vinyl-wall-960.webp 960w, /photos/vinyl-wall-1280.webp 1280w, /photos/vinyl-wall-1600.webp 1600w, /photos/vinyl-wall.webp 2048w", "avif": "/photos/vinyl-wall-640.avif 640w, /photos/vinyl-wall-960.avif 960w, /photos/vinyl-wall-1280.avif 1280w, /photos/vinyl-wall-1600.avif 1600w, /photos/vinyl-wall-2048.avif 2048w"}, "/photos/wall-person.webp": {"webp": "/photos/wall-person-640.webp 640w, /photos/wall-person.webp 973w"}, "/photos/wall-white.webp": {"webp": "/photos/wall-white-640.webp 640w, /photos/wall-white.webp 978w"}, "/photos/disc.webp": {"webp": "/photos/disc-640.webp 640w, /photos/disc.webp 1200w"}};
 /* ===== shopifyanalytics.js ===== */
 /* Shopify's own analytics helper (@shopify/hydrogen-react 2026.4.4: sendShopifyAnalytics, getClientBrowserParameters, buildUUID),
    bundled with esbuild. Lets Shopify Admin (sessions, reports, Live View) count visits to this site. Used by Track in core.js. */
@@ -554,14 +554,14 @@ function saleTapeRun(n = 4) {
   // "SALE" and a struck price only while site.json has a real MRP above the selling price
   const onSale = MRP.vinyl > FMT.vinyl.price;
   const one = onSale
-    ? `<span class="tape__i"><b>Christmas vinyl sale</b><span>Records <s>${money(MRP.vinyl)}</s> <em>${money(FMT.vinyl.price)}</em></span>${ship}</span>`
-    : `<span class="tape__i"><b>Christmas record shop</b><span><em>${money(FMT.vinyl.price)}</em></span><b>Wall hook</b><span>included</span>${ship}</span>`;
+    ? `<span class="tape__i"><b>SALE</b><span>Vinyls <s>${money(MRP.vinyl)}</s> <em>${money(FMT.vinyl.price)}</em></span><b>SALE</b><span>Every record</span>${ship}</span>`
+    : `<span class="tape__i"><b>Every record</b><span><em>${money(FMT.vinyl.price)}</em></span><b>Wall hook</b><span>included</span>${ship}</span>`;
   const b = LIVE_BUNDLES[0];
-  const bun = b ? `<span class="tape__i"><b>Gift bundles</b><span>${esc(b.name)} <em>${money(b.price)}</em></span></span>` : '';
+  const bun = b ? `<span class="tape__i"><b>BUNDLE</b><span>${esc(b.name)} <em>${money(b.price)}</em></span></span>` : '';
   return (one + bun).repeat(n);
 }
 function saleRibbon() {
-  return `<a class="salebar tape" href="/vinyl" aria-label="${MRP.vinyl > FMT.vinyl.price ? `Christmas vinyl sale: every record ${money(FMT.vinyl.price)}, was ${money(MRP.vinyl)}` : `Every record ${money(FMT.vinyl.price)}`}${SHIP.label ? '. ' + esc(SHIP.label) : ''}"><span class="tape__t" aria-hidden="true">${saleTapeRun()}${saleTapeRun()}</span></a>`;
+  return `<a class="salebar tape" href="/vinyl" aria-label="${MRP.vinyl > FMT.vinyl.price ? `Vinyl sale: every record ${money(FMT.vinyl.price)}, was ${money(MRP.vinyl)}` : `Every record ${money(FMT.vinyl.price)}`}${SHIP.label ? '. ' + esc(SHIP.label) : ''}"><span class="tape__t" aria-hidden="true">${saleTapeRun()}${saleTapeRun()}</span></a>`;
 }
 /* The call-to-action pill. `alt` is a second line the label rolls to (decoration: the link is named by `label`). */
 function ctaShop(label, href, alt = '', o = {}) {
@@ -574,11 +574,6 @@ function ctaShop(label, href, alt = '', o = {}) {
   </a>`;
 }
 /* ---------- chrome ---------- */
-/* String lights, after the classic pure-CSS Christmas lights (a wire of glass bulbs that flash in turn).
-   Markup is an empty holder; initLights() hangs the bulbs along swags sized to the holder's width. */
-function christmasLights(cls = '', extra = '') {
-  return `<div class="xlights ${cls}" aria-hidden="true"><svg class="xlights__wire" preserveAspectRatio="none"><path/></svg>${extra}</div>`;
-}
 function chromeHTML() {
   return `
   <a class="skip" href="#main">Skip to content</a>
@@ -590,13 +585,7 @@ function chromeHTML() {
       <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.45" result="holes"/>
       <feComposite in="rough" in2="holes" operator="in"/>
     </filter></defs></svg>
-  <div id="xsnow" aria-hidden="true"></div>
-  <div class="xsleigh" aria-hidden="true" title="Tap the sleigh"><canvas class="xsleigh__full"></canvas><canvas class="xsleigh__no"></canvas></div>
-  <div class="xfaller" aria-hidden="true"><canvas></canvas></div>
-  <header class="hdr" id="hdr"><div class="christmas-ribbon">${saleRibbon()}
-    <button class="christmas-music" type="button" aria-pressed="false" aria-label="Play Christmas music" title="Play Christmas music" hidden><span class="christmas-music__b" aria-hidden="true"><i></i><i></i><i></i></span><span class="christmas-music__l">Music</span></button>
-    <button class="christmas-motion" type="button" aria-label="Pause Christmas animations" title="Pause Christmas animations"></button>
-  </div><div class="wrap hdr__in">
+  <header class="hdr" id="hdr">${saleRibbon()}<div class="wrap hdr__in">
     <a class="hdr__mark" href="/" aria-label="PastForward home"><img src="${window.__WORDMARK__}" alt="PastForward"></a>
     <nav class="hdr__nav" aria-label="Main">
       <a class="navlink" href="/vinyl" data-nav="vinyl">Vinyls${wave('wave--under')}</a>
@@ -611,9 +600,7 @@ function chromeHTML() {
       <button class="iconbtn" id="menubtn" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
     </div>
     <div class="hdr__prog" id="hdrprog"></div>
-  </div>
-    ${christmasLights('xlights--hdr', '<div class="xsanta"><canvas></canvas></div>')}
-  </header>
+  </div></header>
 
   <div class="mega mega--posters" id="megaposters">
     <p class="lbl">Poster Formats</p>
@@ -686,19 +673,6 @@ function chromeHTML() {
   <canvas id="grain" aria-hidden="true"></canvas><div id="vignette" aria-hidden="true"></div>
   <div id="field" aria-hidden="true"></div>
   <div id="corners" aria-hidden="false">
-  </div>
-  <div class="xgiftzone">
-    <canvas class="xdrift" aria-hidden="true"></canvas>
-    <div class="xdozer" title="Clearing the snow"><canvas></canvas></div>
-    <button class="xgift" type="button" aria-expanded="false" aria-label="Open a Christmas present: a record picked for you" title="Open me"><canvas></canvas></button>
-    <div class="xpick" role="dialog" aria-label="Your Christmas pick" hidden>
-      <button class="xpick__x" type="button" aria-label="Close">&times;</button>
-      <p class="xpick__eyebrow">Your Christmas pick</p>
-      <div class="xpick__row"><div class="xpick__rec"></div>
-        <div><p class="xpick__album"></p><p class="xpick__artist"></p><p class="xpick__price num"></p></div></div>
-      <div class="xpick__btns"><button class="xpick__add" type="button">Add to cart</button><a class="xpick__see" href="/vinyl">See it</a></div>
-      <button class="xpick__again" type="button">Open another</button>
-    </div>
   </div>
   <a class="wallfab" href="/make-your-wall" aria-label="Build your wall: plan a record wall to scale"><img src="${photo('build-your-wall-btn')}" width="240" height="231" alt="" decoding="async"></a>
   ${SITE.whatsapp ? `<a class="wafab" href="${waLink('Hi PastForward, I have a question: ')}" target="_blank" rel="noopener" aria-label="Questions? Message us on WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.8 5.1 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.4z"/></svg></a>` : ''}`;
@@ -895,9 +869,7 @@ function popularLinksHTML() {
   return l.length ? `<nav class="ftr__more" aria-label="Popular"><p class="lbl">Popular</p><div class="ftr__morel">${l.map(([n, u]) => `<a href="${u}">${esc(n)}</a>`).join('')}</div></nav>` : '';
 }
 function footerHTML() {
-  return `<footer class="ftr">
-    ${christmasLights('xlights--ftr')}
-    <div class="wrap">
+  return `<footer class="ftr"><div class="wrap">
     <div class="ftr__grid">
       <div>
         <div class="hdr__mark hdr__mark--ftr"><img src="${window.__WORDMARK__}" alt="PastForward"></div>
@@ -921,7 +893,6 @@ function footerHTML() {
       <a href="${IG_URL}" target="_blank" rel="noopener">@${esc(SITE.instagram)}</a>
       <span class="ftr__legal">
         <a href="/policies/privacy">Privacy</a><a href="/policies/terms">Terms</a></span>
-      <span class="xcredit">Christmas music: “Jingle Bells (Calm)” by Kevin MacLeod (incompetech.com), licensed under CC BY 3.0.</span>
     </div></div></footer>`;
 }
 
@@ -2804,6 +2775,124 @@ function mountWallpaper(host, opts) {
 }
 window.mountWallpaper = mountWallpaper;
 
+/* ===== dial.js ===== */
+/* ============================== THE DIAL ==============================
+   Home: a hi-fi dial that tunes the row of records under it to one of the collections.
+   The picture is a Blender render (brand/dial.webp: 8 frames, one above the other). The dial has 96
+   ridges, so the picture repeats every 3.75 degrees and 8 frames cover every angle; the red line and
+   the lit tick are drawn on top, in the render's own perspective.
+   Thumbs that start in the middle of the dial and move up or down still scroll the page. */
+const DIAL_STOPS = ['desi-lineage', 'the-classics', 'pop-canon', 'drop-zone', 'three-am', 'k-wave', 'main-stage'];
+const DIAL_START = 'drop-zone';
+const DIAL_CAP = [[.222163, .195819], [.777837, .195819], [.790683, .747264], [.209317, .747264]];      // the dial's top face, -1..1
+const DIAL_PLATE = [[.085553, .103714], [.914447, .103714], [.943696, .938936], [.056304, .938936]];    // the panel round it, -1.6..1.6
+/* a point on a flat face of the render -> its place in the picture (0..1) */
+function dialPlane([[x0, y0], [x1, y1], [x2, y2], [x3, y3]], half) {
+  const a1 = x1 - x2, a2 = x3 - x2, sx = x0 - x1 + x2 - x3, b1 = y1 - y2, b2 = y3 - y2, sy = y0 - y1 + y2 - y3;
+  const d = a1 * b2 - a2 * b1, g = (sx * b2 - a2 * sy) / d, h = (a1 * sy - sx * b1) / d;
+  return (x, y) => { const u = (x / half + 1) / 2, v = (1 - y / half) / 2, w = g * u + h * v + 1;
+    return [((x1 - x0 + g * x1) * u + (x3 - x0 + h * x3) * v + x0) / w, ((y1 - y0 + g * y1) * u + (y3 - y0 + h * y3) * v + y0) / w]; };
+}
+const dialCap = dialPlane(DIAL_CAP, 1), dialPlate = dialPlane(DIAL_PLATE, 1.6);
+const dialAngle = (i, n) => -135 + 270 * i / (n - 1);
+const dialCols = () => DIAL_STOPS.map(s => COLS.find(c => c.slug === s)).filter(Boolean);
+const dialRecords = slug => P.filter(p => p.tags.includes(slug) && p.album !== '[CONFIRM]' && variant(p, 'vinyl'))
+  .sort((a, b) => (b.featured - a.featured) || (a.rank - b.rank));
+const dialRail = c => dialRecords(c.slug).slice(0, 12).map(p => cardHTML(p, 'vinyl')).join('')
+  + `<a class="hrail__end" href="/collections/${c.slug}"><span>All of<br>${esc(c.name)}</span><i aria-hidden="true">→</i></a>`;
+
+function dialHTML() {
+  const cols = dialCols(), at = Math.max(0, cols.findIndex(c => c.slug === DIAL_START)), c = cols[at];
+  if (cols.length < 3) return '';
+  const stops = cols.map((k, i) => {
+    const a = dialAngle(i, cols.length) * Math.PI / 180, [x, y] = dialPlate(Math.sin(a) * 1.56, Math.cos(a) * 1.56);
+    return `<button type="button" class="tune__stop" data-stop="${i}" aria-pressed="${i === at}" style="left:${(x * 100).toFixed(2)}%;top:${(y * 100).toFixed(2)}%;--tx:${((Math.sin(a) - 1) * 50).toFixed(1)}%;--ty:${((-Math.cos(a) - 1) * 50).toFixed(1)}%;text-align:${Math.sin(a) < -.1 ? 'right' : Math.sin(a) > .1 ? 'left' : 'center'}">${esc(k.name.replace('-', '\u2011'))}</button>`;   // a name never breaks at its hyphen
+  }).join('');
+  return `
+  <section class="tune sec ground hm" data-section="COLLECTIONS" id="tune">
+    <div class="tune__in">
+      <div class="tune__side">
+        ${secRow('What do you play?', '', 'Turn the dial')}
+        <div class="tune__dial">
+          <canvas class="tune__pic" aria-hidden="true"></canvas>
+          <div class="tune__knob" role="slider" tabindex="0" aria-label="Pick a collection" aria-valuemin="1" aria-valuemax="${cols.length}" aria-valuenow="${at + 1}" aria-valuetext="${esc(c.name)}"><i></i><i></i><i></i></div>
+          ${stops}
+        </div>
+      </div>
+      <div class="tune__out">
+        <div class="tune__now"><div aria-live="polite"><h3 class="tune__name">${esc(c.name)}</h3><p class="tune__say">${esc(c.desc)}</p></div>
+          <a class="secrow__all" href="/collections/${c.slug}">View all</a></div>
+        <div class="hrail tune__rail" tabindex="0" aria-label="Records in ${esc(c.name)}">${dialRail(c)}</div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function mountDial() {
+  const root = document.getElementById('tune'); if (!root) return;
+  const cols = dialCols(), n = cols.length, pic = root.querySelector('.tune__pic'), knob = root.querySelector('.tune__knob'), rail = root.querySelector('.tune__rail');
+  const name = root.querySelector('.tune__name'), say = root.querySelector('.tune__say'), all = root.querySelector('.tune__now .secrow__all'), stops = [...root.querySelectorAll('.tune__stop')];
+  const ctx = pic.getContext('2d'), calm = RM(), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  let at = Math.max(0, cols.findIndex(c => c.slug === DIAL_START)), shown = at, ang = dialAngle(at, n), goal = ang, vel = 0, drag = null, raf = 0, img = null, used = false, alive = true, swapT = 0;
+
+  const poly = (plane, w, r0, r1, a, W) => {   // a rounded bar lying on a face, turned to angle a
+    const s = Math.sin(a), c = Math.cos(a); ctx.beginPath();
+    for (let k = 0; k < 24; k++) { const t = Math.PI * 2 * k / 24, up = k < 12, x = w * Math.cos(t), y = (up ? r1 : r0) + w * Math.sin(t), [u, v] = plane(x * c + y * s, y * c - x * s); ctx.lineTo(u * W, v * W); }
+    ctx.closePath();
+  };
+  const draw = () => {
+    const W = Math.round(pic.clientWidth * Math.min(devicePixelRatio || 1, 2.4)); if (!W || !img) return;
+    if (pic.width !== W || pic.height !== W) pic.width = pic.height = W;
+    const f = Math.floor((((ang % 3.75) + 3.75) % 3.75) / 3.75 * 8) % 8, S = img.naturalWidth;
+    ctx.drawImage(img, 0, f * S, S, S, 0, 0, W, W);
+    ctx.save(); ctx.shadowColor = 'rgba(224,60,66,.95)'; ctx.shadowBlur = W * .022; ctx.fillStyle = '#F0646A';
+    poly(dialPlate, .013, 1.283, 1.407, dialAngle(at, n) * Math.PI / 180, W); ctx.fill(); ctx.restore();
+    const r = ang * Math.PI / 180; ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = W * .006; ctx.shadowOffsetY = W * .002; ctx.fillStyle = '#C8101C';
+    poly(dialCap, .021, .42, .75, r, W); ctx.fill(); ctx.restore();
+  };
+  const fill = () => {   // the row of records follows once the dial has settled on a stop
+    if (shown === at || !alive) return;
+    const c = cols[at], dir = at > shown ? 1 : -1; shown = at;
+    const put = () => { if (!alive) return; rail.innerHTML = dialRail(c); rail.scrollLeft = 0; rail.setAttribute('aria-label', 'Records in ' + c.name);
+      rail.style.setProperty('--dir', dir); [...rail.children].forEach((el, i) => el.style.setProperty('--i', Math.min(i, 6)));
+      rail.classList.remove('is-out'); if (!calm) { rail.classList.remove('is-in'); void rail.offsetWidth; rail.classList.add('is-in'); } };
+    if (calm) return put();
+    rail.style.setProperty('--dir', dir); rail.classList.add('is-out'); setTimeout(put, 130);
+  };
+  const tune = i => {
+    if (i === at) return; at = i; const c = cols[i];
+    name.textContent = c.name; say.textContent = c.desc; all.setAttribute('href', '/collections/' + c.slug);
+    stops.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    knob.setAttribute('aria-valuenow', i + 1); knob.setAttribute('aria-valuetext', c.name);
+    Sound.tick(); if (used) { try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} }
+    clearTimeout(swapT); swapT = setTimeout(fill, calm ? 0 : 110);
+  };
+  const step = () => {
+    raf = 0; if (!alive) return;
+    if (drag === null) { if (calm) { ang = goal; vel = 0; } else { vel = (vel + (goal - ang) * .16) * .68; ang += vel; } }
+    tune(clamp(Math.round((ang + 135) / 270 * (n - 1)), 0, n - 1)); draw();
+    if (drag !== null || Math.abs(goal - ang) > .04 || Math.abs(vel) > .04) wake(); else if (ang !== goal) { ang = goal; draw(); }
+  };
+  const wake = () => { if (!raf) raf = requestAnimationFrame(step); };
+  const go = i => { used = true; goal = dialAngle(clamp(i, 0, n - 1), n); wake(); };
+
+  const angleAt = e => { const r = knob.getBoundingClientRect(); return Math.atan2(e.clientX - r.left - r.width / 2, -(e.clientY - r.top - r.height / 2)) * 180 / Math.PI; };
+  knob.addEventListener('pointerdown', e => { if (e.button) return; used = true; drag = angleAt(e); try { knob.setPointerCapture(e.pointerId); } catch (x) {} knob.classList.add('is-held'); wake(); });
+  knob.addEventListener('pointermove', e => { if (drag === null) return; const a = angleAt(e); let d = a - drag; if (d > 180) d -= 360; if (d < -180) d += 360; drag = a; ang = clamp(ang + d, -135, 135); wake(); });
+  const drop = () => { if (drag === null) return; drag = null; vel = 0; goal = dialAngle(at, n); knob.classList.remove('is-held'); wake(); };
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => knob.addEventListener(t, drop));
+  knob.addEventListener('keydown', e => { const k = { ArrowRight: at + 1, ArrowUp: at + 1, ArrowLeft: at - 1, ArrowDown: at - 1, Home: 0, End: n - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); go(k); });
+  stops.forEach(b => b.addEventListener('click', () => go(+b.dataset.stop)));
+
+  const near = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; near.disconnect(); const im = new Image(); im.onload = () => { img = im; if (alive) { draw(); pic.classList.add('is-on'); } }; im.src = photo('dial'); }, { rootMargin: '700px 0px' });
+  near.observe(root);
+  // the first time it is properly in view, a small nudge shows that it turns
+  const hint = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; hint.disconnect(); if (!calm && !used) setTimeout(() => { if (alive && !used) { vel = 5.2; wake(); } }, 500); }, { threshold: .9 });
+  hint.observe(knob);
+  const ro = new ResizeObserver(draw); ro.observe(pic);
+  onUnmount(() => { alive = false; cancelAnimationFrame(raf); clearTimeout(swapT); near.disconnect(); hint.disconnect(); ro.disconnect(); });
+}
+
 /* ===== routes.js ===== */
 /* ============================================================
    PastForward — route views
@@ -2930,11 +3019,9 @@ function viewHome() {
   <section class="stage stage--hero" data-section="WALL DECOR">
     <div class="stage__img"><img class="stage__bg" src="${photo('wall-full')}" alt="" aria-hidden="true" decoding="async"><img class="stage__fg" src="${photo('wall-full')}" alt="A PastForward wall" fetchpriority="high"></div>
     <div class="stage__in">
-      ${MRP.vinyl > FMT.vinyl.price
-        ? lockup('Christmas', 'Record Sale', '', 'lockup--xmas') + `<p class="xsale"><span>Every vinyl</span> <b>${money(FMT.vinyl.price)}</b> <s>${money(MRP.vinyl)}</s></p>`
-        : lockup('Classic', 'Vinyl Records', 'Wall Decor')}
+      ${lockup('Classic', 'Vinyl Records', 'Wall Decor')}
       <div style="text-align:center;margin-top:24px">
-        ${ctaShop(MRP.vinyl > FMT.vinyl.price ? 'Shop the sale' : 'Shop vinyls', '/vinyl')}
+        ${ctaShop('Shop vinyls', '/vinyl')}
       </div>
     </div>
   </section>
@@ -2942,6 +3029,8 @@ function viewHome() {
   ${homeCatsHTML()}
 
   ${bestHTML(8)}
+
+  ${dialHTML()}
 
   ${homeBundlesHTML()}
 
@@ -4378,6 +4467,7 @@ function mountAccordions() {
 }
 
 function mountHome() {
+  mountDial();
   // the hero photo is what people tap first; it opens the records instead of doing nothing
   const hero = $('.stage--hero');
   if (hero) { hero.style.cursor = 'pointer'; hero.addEventListener('click', e => { if (!e.target.closest('a,button')) navigate('/vinyl'); }); }
@@ -5485,711 +5575,7 @@ function heroTilesHTML() {
 /* ============================================================
    PastForward — boot
    ============================================================ */
-/* ---------- Christmas: string lights and snowfall ----------
-   Lights follow the classic pure-CSS Christmas lights (glass bulbs on a wire, flashing in turn);
-   brushing a bulb sets it swinging and tapping one switches it off and on.
-   Snow is tsParticles' snow preset, loaded after the page is idle. */
-const XMAS_COLORS = ['#ffcf6b', '#ff5a4e', '#56d68f', '#5cb8ff', '#fff2cf'];
-function hangLights(el) {
-  const w = el.clientWidth;
-  if (!w || el.dataset.w == w) return;
-  el.dataset.w = w;
-  $$('.xbulb', el).forEach(b => b.parentNode.removeChild(b));
-  const swag = w < 600 ? 74 : 112, sag = w < 600 ? 12 : 17, top = 2;
-  const n = Math.max(2, Math.round(w / swag)), sw = w / n;
-  let d = `M0 ${top}`;
-  for (let i = 0; i < n; i++) d += ` Q${(i + .5) * sw} ${top + sag * 2} ${(i + 1) * sw} ${top}`;
-  const svg = $('svg', el);
-  svg.setAttribute('viewBox', `0 0 ${w} ${top + sag * 2}`);
-  $('path', svg).setAttribute('d', d);
-  const santa = $('.xsanta', el);
-  if (santa) santa.style.left = `${Math.round(n * .84) * sw}px`;
-  const per = w < 600 ? 2 : 3;
-  let k = 0;
-  for (let i = 0; i < n; i++) for (let j = 1; j <= per; j++) {
-    const t = j / (per + 1);                       // position along this swag
-    const x = (i + t) * sw;
-    const y = top + 2 * (1 - t) * t * sag * 2;     // quadratic Bezier, control point at depth 2*sag
-    const slope = (2 * (1 - 2 * t) * sag * 2) / sw;
-    const b = document.createElement('i');
-    b.className = 'xbulb';
-    b.style.cssText = `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--c:${XMAS_COLORS[k % XMAS_COLORS.length]};--r:${(Math.atan(slope) * 57.3).toFixed(1)}deg;--d:${((k * 5) % 7) * .37}s`;
-    b.innerHTML = '<b></b>';
-    el.appendChild(b); k++;
-  }
-}
-function initLights() {
-  const all = $$('.xlights');
-  const hang = () => all.forEach(hangLights);
-  hang(); addEventListener('resize', () => requestAnimationFrame(hang));
-  const fade = () => document.documentElement.classList.toggle('xl-low', scrollY > 140);
-  fade(); addEventListener('scroll', fade, { passive: true });
-  document.addEventListener('pointerover', e => {
-    const b = e.target.closest && e.target.closest('.xbulb');
-    if (!b || b.classList.contains('is-swing')) return;
-    b.classList.add('is-swing');
-    b.addEventListener('animationend', ev => { if (ev.animationName === 'xswing') b.classList.toggle('is-swing', false); }, { once: true });
-  });
-  document.addEventListener('click', e => {
-    const b = e.target.closest && e.target.closest('.xbulb');
-    if (!b) return;
-    b.classList.toggle('is-off');
-    try { Sound.tick(); } catch {}
-  });
-}
-let xSnow = null;
-function initSnow() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve(null);
-  if (xSnow) return xSnow;
-  xSnow = new Promise(res => {
-    const s = document.createElement('script');
-    s.src = 'https://cdn.jsdelivr.net/npm/@tsparticles/preset-snow@4.5.4/tsparticles.preset.snow.bundle.min.js';
-    s.async = true;
-    s.onerror = () => res(null);
-    s.onload = async () => {
-      try {
-        await loadSnowPreset(tsParticles);
-        const phone = innerWidth < 700;
-        const c = await tsParticles.load({ id: 'xsnow', options: {
-          preset: 'snow', fullScreen: { enable: false }, background: { color: 'transparent' },
-          detectRetina: true, fpsLimit: 60,
-          particles: {
-            number: { value: phone ? 36 : 70 },
-            paint: { fill: { enable: true, color: { value: ['#ffffff', '#fff8ea', '#f4f1ff'] } } },
-            opacity: { value: { min: .2, max: .75 } },
-            size: { value: { min: .8, max: phone ? 2.6 : 3.4 } },
-            move: { speed: { min: .5, max: 1.6 } },
-          },
-          interactivity: { detectsOn: 'window', events: { onHover: { enable: !phone, mode: 'repulse' } }, modes: { repulse: { distance: 90, speed: .6, duration: .5 } } },
-        } });
-        res(c);
-      } catch { res(null); }
-    };
-    document.head.appendChild(s);
-  });
-  return xSnow;
-}
-/* ---------- Christmas toys ----------
-   Animations are free LottieFiles animations (Lottie Simple License), played with LottieFiles' dotlottie-web:
-   Santa's sleigh and reindeer crossing the top of the screen, Santa swinging on a bauble from the lights,
-   and a present that bursts open into a record pick. The snowdrift in the corner fills with real
-   falling flakes; a cursor (or a tap) through it blows the snow away. */
-const XLOTTIE = {
-  sleigh: 'https://assets-v2.lottiefiles.com/a/4c1de192-1167-11ee-8aab-87b96e16ee82/aIB3OZXv7p.lottie',
-  gift:   'https://assets-v2.lottiefiles.com/a/6034265a-1176-11ee-bc6b-573e40a2c785/pYEaeoUuiE.lottie',
-  dozer:  'https://assets-v2.lottiefiles.com/a/4717a4ea-0269-11f0-a7b0-6f47c674c7d8/pKhno7Gswe.lottie',
-  santa:  'https://assets-v2.lottiefiles.com/a/3074fcce-1175-11ee-911c-cb732b2ddd5e/w11IZXdm4f.lottie',
-};
-const XT = { on: false, sleighNo: null, faller: null, ballRed: '', ballBlue: '', sleigh: null, santa: null, gift: null, timer: 0, flying: null, drift: null };
-const xOff = () => document.documentElement.classList.contains('christmas-paused');
-
-function loadDotLottie() {
-  return import('https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-web@0.82.1/+esm').then(m => m.DotLottie).catch(() => null);
-}
-function initXmasToys() {
-  if (XT.on || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  XT.on = true;
-  initDrift();
-  loadDotLottie().then(DotLottie => {
-    if (!DotLottie) return;
-    XT.DL = DotLottie;
-    const make = (sel, src, o = {}) => {
-      const c = $(sel);
-      return c ? new DotLottie({ canvas: c, src, autoplay: false, loop: true, renderConfig: { autoResize: true }, ...o }) : null;
-    };
-    XT.sleigh = make('.xsleigh__full', XLOTTIE.sleigh);
-    XT.santa = make('.xsanta canvas', XLOTTIE.santa);
-    XT.gift = make('.xgift canvas', XLOTTIE.gift, { loop: false });
-    XT.dozer = make('.xdozer canvas', XLOTTIE.dozer, { speed: .8 });
-    if (XT.santa) XT.santa.addEventListener('load', () => { $('.xsanta').classList.add('is-on'); xToysSync(); initBauble(); });
-    if (XT.gift) XT.gift.addEventListener('load', () => { XT.gift.setFrame(0); $('.xgift').classList.add('is-on'); });
-    initGift();
-    xVariants(DotLottie);
-    XT.timer = setTimeout(flySleigh, 2500);
-  });
-}
-/* The animations' own layers, edited in the browser: the sleigh without its Santa, Santa on his own
-   (so he can tumble out of it), and the bauble repainted red with a string of blinking lights. */
-const XJSON = {
-  sleigh: 'https://assets-v2.lottiefiles.com/a/4c1de192-1167-11ee-8aab-87b96e16ee82/hkW7wf8ywq.json',
-  santa: 'https://assets-v2.lottiefiles.com/a/3074fcce-1175-11ee-911c-cb732b2ddd5e/sTSPHXk1qL.json',
-};
-function xVariants(DotLottie) {
-  const clone = o => JSON.parse(JSON.stringify(o));
-  fetch(XJSON.sleigh).then(r => r.json()).then(sl => {
-    const without = clone(sl);
-    without.layers = without.layers.filter(l => l.nm !== 'santa');
-    const only = clone(sl), keep = new Set();
-    for (let l = only.layers.find(x => x.nm === 'santa'); l; l = only.layers.find(x => x.ind === l.parent)) keep.add(l.ind);
-    only.layers = only.layers.filter(l => keep.has(l.ind)).map(l => {
-      if (l.nm === 'santa' || l.ty === 3) return l;
-      const n = { ...l, ty: 3 }; delete n.shapes; return n;                     // his parents keep only their motion
-    });
-    const c1 = $('.xsleigh__no'), c2 = $('.xfaller canvas');
-    if (c1) XT.sleighNo = new DotLottie({ canvas: c1, data: JSON.stringify(without), autoplay: false, loop: true, renderConfig: { autoResize: true } });
-    if (c2) XT.faller = new DotLottie({ canvas: c2, data: JSON.stringify(only), autoplay: false, loop: true, renderConfig: { autoResize: true } });
-  }).catch(() => {});
-  fetch(XJSON.santa).then(r => r.json()).then(sa => {
-    XT.ballBlue = JSON.stringify(sa);
-    const red = clone(sa), ball = red.layers.find(l => l.nm === 'Layer 5 Outlines');
-    if (!ball) return;
-    ball.shapes.forEach((g, i) => {
-      const fl = (g.it || []).find(x => x.ty === 'fl');
-      if (fl) fl.c.k = i === ball.shapes.length - 1 ? [.69, .07, .13, 1] : [.8, .13, .18, 1];
-    });
-    const C = 82, R = 82, cols = [[1, .83, .35], [.55, .95, .6], [.5, .78, 1], [1, .97, .88], [1, .55, .6]];
-    const ease = { i: { x: [.5], y: [1] }, o: { x: [.5], y: [0] } };
-    const blink = (off, hi, lo) => {
-      const k = [];
-      for (let t = 0; t <= 160; t += 20) k.push({ t, s: [((t / 20 + off) % 2) ? lo : hi], ...(t < 160 ? ease : {}) });
-      k[k.length - 1].s = k[0].s;
-      return { a: 1, k };
-    };
-    const dot = (x, y, d, c, o) => ({ ty: 'gr', nm: 'light', it: [
-      { ty: 'el', d: 1, s: { a: 0, k: [d, d] }, p: { a: 0, k: [x, y] } },
-      { ty: 'fl', c: { a: 0, k: [...c, 1] }, o, r: 1 },
-      { ty: 'tr', p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 } }] });
-    const lights = [];
-    let n = 0;
-    [[-34, 9], [16, 12], [56, 8]].forEach(([dy, sag]) => {
-      const hw = Math.sqrt(R * R - dy * dy) - 12;
-      const wire = [];
-      for (let k = 0; k <= 6; k++) {
-        const u = -1 + k / 3, x = C + u * hw, y = C + dy + sag * (1 - u * u);
-        wire.push([x, y]);
-        if (k % 1 === 0) {
-          const c = cols[n % cols.length], off = n % 2;
-          lights.push(dot(x, y, 22, c, blink(off, 45, 6)));                    // the glow
-          lights.push(dot(x, y, 10, c, blink(off, 100, 45)));                  // the bulb
-          n++;
-        }
-      }
-      lights.push({ ty: 'gr', nm: 'wire', it: [
-        { ty: 'sh', ks: { a: 0, k: { c: false, v: wire, i: wire.map(() => [0, 0]), o: wire.map(() => [0, 0]) } } },
-        { ty: 'st', c: { a: 0, k: [.28, .1, .08, 1] }, o: { a: 0, k: 70 }, w: { a: 0, k: 2 }, lc: 2, lj: 2 },
-        { ty: 'tr', p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 } }] });
-    });
-    const shine = dot(C - 30, C - 36, 30, [1, 1, 1], { a: 0, k: 30 });          // a highlight on the glass
-    ball.shapes = [shine, ...lights.reverse(), ...ball.shapes];
-    XT.ballRed = JSON.stringify(red);
-  }).catch(() => {});
-}
-/* the sleigh flies across the top of the screen, rising a little, every thirteen seconds */
-function flySleigh() {
-  clearTimeout(XT.timer);
-  const el = $('.xsleigh');
-  const phone = innerWidth < 700, dur = phone ? 7500 : 11000;
-  XT.timer = setTimeout(flySleigh, dur + 13000);
-  if (!el || !XT.sleigh || xOff() || document.hidden || XT.flying) return;
-  const w = el.offsetWidth;
-  el.classList.add('is-on');
-  el.classList.remove('is-empty');
-  XT.sleigh.setFrame(0); XT.sleigh.play();
-  if (XT.sleighNo) { XT.sleighNo.setFrame(0); XT.sleighNo.play(); }
-  XT.flying = el.animate([
-    { transform: `translate3d(${-w}px, 40px, 0)` },
-    { transform: `translate3d(${innerWidth * .5 - w / 2}px, 4px, 0)`, offset: .5 },
-    { transform: `translate3d(${innerWidth + 20}px, -26px, 0)` },
-  ], { duration: dur, easing: 'linear' });
-  XT.flying.onfinish = XT.flying.oncancel = () => {
-    el.classList.remove('is-on'); XT.sleigh.pause(); if (XT.sleighNo) XT.sleighNo.pause(); XT.flying = null;
-  };
-}
-/* tap the sleigh and Santa tumbles out of it; the reindeer fly on without him */
-function initSleighTap() {
-  const el = $('.xsleigh'), f = $('.xfaller');
-  if (!el || !f) return;
-  el.addEventListener('click', () => {
-    if (!XT.flying || el.classList.contains('is-empty') || !XT.sleighNo || !XT.faller) return;
-    const r = el.getBoundingClientRect(), fr = XT.sleigh.currentFrame;
-    XT.sleighNo.setFrame(fr);
-    el.classList.add('is-empty');
-    f.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
-    f.classList.add('is-on');
-    XT.faller.setFrame(fr); XT.faller.play();
-    xFallSound('whistle');
-    const ox = .27, oy = .55;                                                  // where Santa sits in the artwork
-    f.style.transformOrigin = `${ox * 100}% ${oy * 100}%`;
-    const sx = r.left + r.width * ox, sy = r.top + r.height * oy;
-    const drop = innerHeight - 26 - sy, dx = Math.min(120, innerWidth * .1);
-    const fall = f.animate([
-      { transform: 'translate(0,0) rotate(0deg) scale(1)' },
-      { transform: `translate(${dx * .2}px,-30px) rotate(-20deg) scale(1.25)`, offset: .14, easing: 'cubic-bezier(.5,0,1,.5)' },
-      { transform: `translate(${dx}px,${drop}px) rotate(330deg) scale(1.9)`, offset: .85, easing: 'ease-out' },
-      { transform: `translate(${dx}px,${drop - 20}px) rotate(340deg) scale(1.9)`, offset: .92, easing: 'ease-in' },
-      { transform: `translate(${dx}px,${drop}px) rotate(360deg) scale(1.9)` },
-    ], { duration: 1700, fill: 'forwards' });
-    setTimeout(() => { xFallSound('thud'); xPuff(sx + dx, innerHeight - 12, 30); }, 1440);
-    fall.onfinish = () => {
-      XT.faller.pause();
-      const out = f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 1400, fill: 'forwards' });
-      out.onfinish = () => { f.classList.remove('is-on'); fall.cancel(); out.cancel(); };
-    };
-  });
-}
-/* the Santa on the bauble: he leans with the phone, and a tap turns his bauble red, strung with lights */
-function initBauble() {
-  const s = $('.xsanta'), cv = $('.xsanta canvas');
-  if (!s || s.dataset.bauble) return;
-  s.dataset.bauble = '1';
-  let red = false, busy = false;
-  s.addEventListener('click', e => {
-    e.stopPropagation();
-    xMotionPerm();
-    if (busy || !XT.santa || !XT.ballRed) return;
-    busy = true;
-    red = !red;
-    const fr = XT.santa.currentFrame;
-    const done = () => { try { XT.santa.setFrame(fr); if (!xOff()) XT.santa.play(); } catch {} busy = false; };
-    XT.santa.addEventListener('load', done, { once: true });
-    XT.santa.load({ data: red ? XT.ballRed : XT.ballBlue, loop: true, autoplay: false });
-    try { Sound.tick(); } catch {}
-    const b = s.getBoundingClientRect();
-    xPuff(b.left + b.width / 2, b.top + b.height * 1.15, 16, red ? ['#ffd58a', '#ff5a4e', '#56d68f', '#5cb8ff', '#fff'] : ['#bfe6f5', '#fff']);
-  });
-  let lean = 0;
-  const swayTick = () => {
-    lean += (-XTILT.g * 32 - lean) * .12;
-    if (cv && Math.abs(lean) > .05) cv.style.rotate = `${lean.toFixed(2)}deg`;
-    requestAnimationFrame(swayTick);
-  };
-  requestAnimationFrame(swayTick);
-}
-/* pause and play with the ribbon's button */
-function xToysSync() {
-  if (!XT.on) return;
-  const off = xOff();
-  if (XT.santa) off ? XT.santa.pause() : XT.santa.play();
-  if (off && XT.flying) XT.flying.cancel();
-  if (!off && !XT.flying) { clearTimeout(XT.timer); XT.timer = setTimeout(flySleigh, 1500); }
-}
-
-/* ---- the present: tap it, it bursts open, and out comes a record pick ---- */
-function initGift() {
-  const btn = $('.xgift'), card = $('.xpick');
-  if (!btn || !card) return;
-  let last = '';
-  const pick = () => {
-    const pool = withVinyl.filter(p => p.featured && p.slug !== last);
-    const p = (pool.length ? pool : withVinyl)[Math.floor(Math.random() * (pool.length || withVinyl.length))];
-    last = p.slug;
-    const v = p.variants.find(x => x.format === 'vinyl');
-    $('.xpick__rec', card).innerHTML = recordHTML(p, { size: 96 });
-    $('.xpick__album', card).innerHTML = albumOf(p);
-    $('.xpick__artist', card).textContent = p.artist;
-    $('.xpick__price', card).innerHTML = priceHTML('vinyl', v.price);
-    $('.xpick__see', card).href = `/product/${p.slug}?format=vinyl`;
-    const add = $('.xpick__add', card);
-    add.dataset.add = `${p.slug}|vinyl`;
-    add.setAttribute('aria-label', `Add ${albumText(p)} to cart, ${money(v.price)}`);
-  };
-  const open = () => {
-    try { Sound.tick(); } catch {}
-    pick();
-    if (XT.gift && !xOff()) {
-      XT.gift.setFrame(0); XT.gift.play();
-      setTimeout(() => card.hidden = false, 650);
-    } else card.hidden = false;
-    btn.setAttribute('aria-expanded', 'true');
-  };
-  const close = () => {
-    card.hidden = true; btn.setAttribute('aria-expanded', 'false');
-    if (XT.gift) { XT.gift.stop(); XT.gift.setFrame(0); }
-  };
-  btn.addEventListener('click', () => { xMotionPerm(); card.hidden ? open() : close(); });
-  $('.xpick__x', card).addEventListener('click', close);
-  $('.xpick__again', card).addEventListener('click', () => { pick(); if (XT.gift && !xOff()) { XT.gift.setFrame(0); XT.gift.play(); } });
-  $('.xpick__add', card).addEventListener('click', () => setTimeout(close, 300));
-  $('.xpick__see', card).addEventListener('click', close);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !card.hidden) close(); });
-}
-
-/* ---- the snowdrift: flakes fall into the corner and pile up; a cursor ploughs through it.
-   On a phone the drift spans the bottom edge: tip the phone and the snow slides downhill,
-   shake it and the snow is thrown up, the lights swing and Santa wobbles. ---- */
-const XTILT = { g: 0, asked: false, on: false };
-/* iOS only shares motion after a tap asks for it, so every Christmas tap calls this */
-function xMotionPerm() {
-  if (XTILT.asked) return;
-  XTILT.asked = true;
-  const ask = (E) => E && typeof E.requestPermission === 'function' ? E.requestPermission().catch(() => 'denied') : Promise.resolve('granted');
-  try { ask(window.DeviceOrientationEvent); ask(window.DeviceMotionEvent); } catch {}
-}
-function initDrift() {
-  const cv = $('.xdrift');
-  if (!cv) return;
-  const ctx = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2);
-  let W = 0, H = 0, MAX = 0, h = new Float32Array(0), budget = 0;
-  const FLOOR = 15;                                                            // a layer settles along the whole bottom edge
-  const cap = x => MAX * Math.pow(Math.max(0, 1 - x / Math.min(W, 280)), 1.35) + 3;  // the resting shape: deepest in the corner
-  function size() {
-    const w = Math.round(cv.clientWidth), hh = Math.round(cv.clientHeight);
-    if (!w || (w === W && hh === H)) return;
-    const old = h, oldW = W;
-    W = w; H = hh; MAX = Math.round(H * .5);
-    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    h = new Float32Array(W);
-    budget = 0; for (let x = 0; x < W; x++) budget += Math.max(cap(x), FLOOR);
-    for (let x = 0; x < W; x++) h[x] = oldW ? old[Math.min(oldW - 1, Math.round(x * oldW / W))] : cap(x) * .5;
-  }
-  size();
-  addEventListener('resize', () => requestAnimationFrame(size));
-  const flakes = [], puffs = [];
-  let raf = 0, lastT = 0;
-  const total = () => { let s = 0; for (let i = 0; i < W; i++) s += h[i]; return s; };
-  const spawn = () => {
-    const x = Math.random() * W;
-    flakes.push({ x, y: -4, v: 18 + Math.random() * 22, r: .9 + Math.random() * 1.5, ph: Math.random() * 6 });
-  };
-  function land(x) {
-    if (total() > budget) return;                                              // full: the drift stops growing
-    const c = Math.round(x);
-    for (let i = -6; i <= 6; i++) {
-      const j = c + i; if (j < 0 || j >= W) continue;
-      h[j] = Math.min(XTILT.on ? MAX : Math.max(cap(j), FLOOR, h[j]), h[j] + 1.6 * Math.exp(-(i * i) / 12));
-    }
-  }
-  function settle() {                                                          // snow slides off steep steps
-    for (let i = 0; i < W - 1; i++) {
-      const d = h[i] - h[i + 1];
-      if (Math.abs(d) > 1.6) { const m = d * .25; h[i] -= m; h[i + 1] += m; }
-    }
-  }
-  function flow(dt) {                                                          // tipped: snow runs downhill and banks against the edge
-    const g = XTILT.g;
-    if (Math.abs(g) < .06) return;
-    const k = Math.min(.45, Math.abs(g) * dt * 9);
-    if (g > 0) for (let i = W - 2; i >= 0; i--) { const room = MAX * 1.15 - h[i + 1]; if (room <= 0) continue; const m = Math.min(room, (h[i] - .5) * k); if (m > 0) { h[i] -= m; h[i + 1] += m; } }
-    else for (let i = 1; i < W; i++) { const room = MAX * 1.15 - h[i - 1]; if (room <= 0) continue; const m = Math.min(room, (h[i] - .5) * k); if (m > 0) { h[i] -= m; h[i - 1] += m; } }
-  }
-  function plough(px, py, strength = 1) {                                      // a cursor or tap blows snow away
-    for (let i = -18; i <= 18; i++) {
-      const j = Math.round(px) + i; if (j < 0 || j >= W) continue;
-      if (H - py > h[j] + 14) continue;
-      const take = Math.min(h[j] - 2, 3.2 * strength * Math.exp(-(i * i) / 90));
-      if (take <= 0) continue;
-      h[j] -= take;
-      if (Math.random() < .5) puffs.push({ x: j, y: H - h[j], vx: (i >= 0 ? 1 : -1) * (20 + Math.random() * 60), vy: -(40 + Math.random() * 70), life: 1, r: .8 + Math.random() * 1.8 });
-    }
-  }
-  function toss() {                                                            // a shake throws the top of the drift into the air
-    for (let j = 0; j < W; j += 3) {
-      if (h[j] < 6) continue;
-      const take = Math.min(h[j] * .25, 8);
-      h[j] -= take;
-      for (let q = 0; q < 2; q++) puffs.push({ x: j, y: H - h[j], vx: (Math.random() - .5) * 120, vy: -(90 + Math.random() * 160), life: 1.4, r: .8 + Math.random() * 2.2, back: take / 2 });
-    }
-  }
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    ctx.beginPath(); ctx.moveTo(0, H);
-    for (let x = 0; x < W; x += 2) ctx.lineTo(x, H - h[x]);
-    ctx.lineTo(W - 1, H - h[W - 1]); ctx.lineTo(W, H); ctx.closePath();
-    const top = H - MAX - 4;
-    const g = ctx.createLinearGradient(0, top, 0, H);
-    g.addColorStop(0, '#ffffff'); g.addColorStop(.55, '#eef2fa'); g.addColorStop(1, '#c9d3e6');
-    ctx.save(); ctx.shadowColor = 'rgba(180,200,255,.35)'; ctx.shadowBlur = 14; ctx.fillStyle = g; ctx.fill(); ctx.restore();
-    ctx.beginPath();                                                           // a lit crust along the top
-    for (let x = 0; x < W; x += 2) x ? ctx.lineTo(x, H - h[x] + .6) : ctx.moveTo(x, H - h[x] + .6);
-    ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 1.4; ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,.9)';
-    for (const f of flakes) { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill(); }
-    for (const p of puffs) { ctx.globalAlpha = Math.max(0, Math.min(1, p.life)); ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
-    ctx.globalAlpha = 1;
-  }
-  function tick(t) {
-    raf = requestAnimationFrame(tick);
-    const dt = Math.min(.05, (t - (lastT || t)) / 1000); lastT = t;
-    if (xOff() || document.hidden || !W) return;
-    const want = Math.min(90, 30 + W / 14);
-    if (flakes.length < want && Math.random() < .85) spawn();
-    for (let i = flakes.length - 1; i >= 0; i--) {
-      const f = flakes[i];
-      f.y += f.v * dt; f.x += (Math.sin(t / 700 + f.ph) * 8 + XTILT.g * 40) * dt;
-      const c = Math.max(0, Math.min(W - 1, Math.round(f.x)));
-      if (f.y >= H - h[c]) { land(f.x); flakes.splice(i, 1); }
-    }
-    for (let i = puffs.length - 1; i >= 0; i--) {
-      const p = puffs[i]; p.vy += 160 * dt; p.x += (p.vx + XTILT.g * 60) * dt; p.y += p.vy * dt; p.life -= dt * 1.2;
-      const c = Math.max(0, Math.min(W - 1, Math.round(p.x)));
-      if (p.back && p.vy > 0 && p.y >= H - h[c]) { h[c] = Math.min(MAX * 1.15, h[c] + p.back); puffs.splice(i, 1); continue; }
-      if (p.life <= 0 || p.y > H) puffs.splice(i, 1);
-    }
-    flow(dt); dozer(dt); settle(); draw();
-  }
-  /* the bulldozer: drives in from the right, its blade scraping the floor clean and shoving the snow
-     ahead of it into the corner under the present, then reverses out and comes round again */
-  const D = { x: 0, mode: 'wait', t: 1, w: 0, el: $('.xdozer'), anim: null };
-  function dozerSpot() {
-    if (!D.el) return;
-    D.w = D.el.offsetWidth;
-    D.el.style.transform = `translate3d(${(D.x - D.w * .03).toFixed(1)}px,0,0)`;
-  }
-  function dozerAnim(play, reverse) {
-    const a = XT.dozer; if (!a) return;
-    try { if (reverse !== undefined && D.rev !== reverse) { a.setMode(reverse ? 'reverse' : 'forward'); D.rev = reverse; } play ? a.play() : a.pause(); } catch {}
-  }
-  function dozer(dt) {
-    if (!D.el || !XT.dozer) return;
-    const corner = ($('.xgift') ? $('.xgift').getBoundingClientRect().right - cv.getBoundingClientRect().left : 120) + 6;
-    const phone = W < 600, push = phone ? 60 : 95, back = phone ? 120 : 190;
-    if (D.mode === 'wait') {
-      D.t -= dt;
-      if (D.t <= 0) { D.mode = 'push'; D.x = W + 10; D.el.classList.add('is-on'); dozerAnim(true, false); }
-    } else if (D.mode === 'push') {
-      D.x -= push * dt;
-      const x0 = Math.max(0, Math.round(D.x));
-      let load = 0;
-      for (let j = x0; j < Math.min(W, x0 + 10); j++) { const take = Math.max(0, h[j] - 1.2) * Math.min(1, dt * 14); h[j] -= take; load += take; }
-      if (load > 0) { const N = 22, tot = N * (N + 1) / 2; for (let k = 1; k <= N; k++) { const j = x0 - k; if (j < 0) break; h[j] = Math.min(MAX * .8, h[j] + load * (N + 1 - k) / tot); } }
-      for (let j = Math.max(0, x0 - 30); j < x0 - 1; j++) { const d = h[j] - h[j + 1]; if (Math.abs(d) > 1) { const m = d * .3; h[j] -= m; h[j + 1] += m; } }   // the mound rolls into a heap
-      if (Math.random() < load * .08) puffs.push({ x: x0 - 2, y: H - h[Math.max(0, x0 - 2)], vx: -(20 + Math.random() * 50), vy: -(30 + Math.random() * 60), life: .8, r: .8 + Math.random() * 1.6 });
-      if (D.x <= corner) { D.mode = 'stop'; D.t = 1.1; dozerAnim(false); }
-    } else if (D.mode === 'stop') {
-      D.t -= dt;
-      for (let j = 0; j < Math.min(W, corner); j++) h[j] = Math.min(h[j], cap(j) * 1.3 + 8);   // packed down into the corner
-      if (D.t <= 0) { D.mode = 'back'; dozerAnim(true, true); }
-    } else if (D.mode === 'back') {
-      D.x += back * dt;
-      if (D.x > W + 20) { D.mode = 'wait'; D.t = 2 + Math.random() * 2; D.el.classList.remove('is-on'); dozerAnim(false); }
-    }
-    dozerSpot();
-  }
-  if (D.el) D.el.addEventListener('click', () => {                           // a tap gets a toot and a hop
-    xFallSound('toot');
-    D.el.animate([{ translate: '0 0' }, { translate: '0 -14px' }, { translate: '0 0' }, { translate: '0 -5px' }, { translate: '0 0' }], { duration: 600, easing: 'ease-out' });
-  });
-  const local = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, r]; };
-  document.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    const [x, y, r] = local(e);
-    if (x >= 0 && x <= r.width && y >= 0 && y <= r.height) plough(x, y, 1);
-  }, { passive: true });
-  document.addEventListener('pointerdown', e => {
-    xMotionPerm();
-    const [x, y, r] = local(e);
-    if (x >= 0 && x <= r.width && y >= r.height - 90 && y <= r.height) plough(x, y, 3);
-  }, { passive: true });
-  /* tilt: gamma is left/right lean in portrait; in landscape the axis turns with the screen */
-  addEventListener('deviceorientation', e => {
-    if (e.gamma == null) return;
-    XTILT.on = true;
-    const ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
-    let lean = ang === 90 ? e.beta : ang === -90 || ang === 270 ? -e.beta : ang === 180 ? -e.gamma : e.gamma;
-    lean = Math.max(-40, Math.min(40, lean || 0)) / 40;
-    XTILT.g += (lean - XTILT.g) * .25;
-  });
-  let lastShake = 0;
-  addEventListener('devicemotion', e => {
-    const a = e.acceleration || {};
-    const m = Math.hypot(a.x || 0, a.y || 0, a.z || 0);
-    const now = performance.now();
-    if (m > 17 && now - lastShake > 1200 && !xOff()) { lastShake = now; xShake(); toss(); }
-  });
-  XT.drift = { stop: () => cancelAnimationFrame(raf), toss };
-  draw(); raf = requestAnimationFrame(tick);
-}
-/* a shake swings every bulb on the header string and gives Santa a wobble */
-function xShake() {
-  $$('.xlights--hdr .xbulb').forEach((b, i) => {
-    if (b.classList.contains('is-swing')) return;
-    setTimeout(() => { b.classList.add('is-swing'); b.addEventListener('animationend', () => b.classList.remove('is-swing'), { once: true }); }, i * 18);
-  });
-  const s = $('.xsanta canvas');
-  if (s) s.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(14deg)' }, { transform: 'rotate(-10deg)' }, { transform: 'rotate(5deg)' }, { transform: 'rotate(0)' }], { duration: 1100, easing: 'ease-out' });
-}
-
-/* ---------- Christmas music ----------
-   "Jingle Bells (Calm)" by Kevin MacLeod (incompetech.com), CC BY 3.0, streamed from Wikimedia Commons.
-   It starts as the site opens. Browsers hold back sound until a visitor first taps, clicks or presses
-   a key, so where autoplay is refused the song begins on that first touch. A small note says it's
-   playing with a button to turn it off, and the ribbon's music button stops or replays it anywhere.
-   Once turned off, or once the song has played through, it stays quiet for the rest of the visit. */
-const XMUSIC_SRC = 'https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4f/Jingle_Bells_(Calm)_(Kevin_MacLeod)_(ISRC_USUAN1100188).oga/Jingle_Bells_(Calm)_(Kevin_MacLeod)_(ISRC_USUAN1100188).oga.mp3';
-const XM = { a: null, ctx: null, on: false, fade: 0, noted: false };
-const XM_VOL = .5;
-
-function xAudioCtx() {
-  if (!XM.ctx) { try { XM.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { XM.ctx = null; } }
-  if (XM.ctx && XM.ctx.state === 'suspended') XM.ctx.resume().catch(() => {});
-  return XM.ctx;
-}
-function xMusicUI() {
-  const b = $('.christmas-music');
-  if (b) {
-    b.classList.toggle('is-on', XM.on);
-    b.setAttribute('aria-pressed', String(XM.on));
-    b.title = XM.on ? 'Turn the Christmas music off' : 'Play Christmas music';
-    b.setAttribute('aria-label', b.title);
-    const l = $('.christmas-music__l', b); if (l) l.textContent = XM.on ? 'Mute' : 'Music';
-  }
-  const n = $('.xmnote');
-  if (n && !XM.on) n.classList.remove('is-on');
-}
-function xMusicEl() {
-  if (XM.a) return XM.a;
-  XM.a = new Audio();
-  XM.a.preload = 'auto';
-  XM.a.src = XMUSIC_SRC;
-  XM.a.addEventListener('ended', () => { XM.on = false; xMusicUI(); try { sessionStorage.setItem('pf_xmusic', 'done'); } catch {} });
-  return XM.a;
-}
-function xFadeTo(v, ms, then) {
-  clearInterval(XM.fade);
-  const a = XM.a, from = a.volume, t0 = performance.now();
-  XM.fade = setInterval(() => {
-    const k = Math.min(1, (performance.now() - t0) / ms);
-    a.volume = from + (v - from) * k;
-    if (k >= 1) { clearInterval(XM.fade); then && then(); }
-  }, 40);
-}
-/* resolves true if the song is now playing */
-function xMusicPlay() {
-  const a = xMusicEl();
-  if (a.ended) a.currentTime = 0;
-  a.volume = 0;
-  const p = a.play();
-  return Promise.resolve(p).then(() => {
-    XM.on = true; xMusicUI(); xFadeTo(XM_VOL, 1800);
-    try { sessionStorage.setItem('pf_xmusic', 'on'); } catch {}
-    xMusicNote();
-    return true;
-  }, () => false);
-}
-function xMusicStop() {
-  XM.on = false; xMusicUI();
-  try { sessionStorage.setItem('pf_xmusic', 'off'); } catch {}
-  if (XM.a) xFadeTo(0, 500, () => XM.a.pause());
-}
-/* the first time it starts, a small note says so, with the off button right there */
-function xMusicNote() {
-  if (XM.noted) return;
-  XM.noted = true;
-  const n = document.createElement('div');
-  n.className = 'xmnote';
-  n.setAttribute('role', 'status');
-  n.innerHTML = '<span class="xmnote__bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="xmnote__t">Playing Jingle Bells</span><button class="xmnote__off" type="button">Turn off</button>';
-  document.body.appendChild(n);
-  $('.xmnote__off', n).addEventListener('click', () => { xMusicStop(); n.classList.remove('is-on'); });
-  requestAnimationFrame(() => requestAnimationFrame(() => n.classList.add('is-on')));
-  setTimeout(() => n.classList.remove('is-on'), 9000);
-}
-function initXmasMusic() {
-  const b = $('.christmas-music');
-  if (!b) return;
-  b.hidden = false;
-  b.addEventListener('click', () => { xMotionPerm(); XM.on ? xMusicStop() : xMusicPlay(); });
-  xMusicUI();
-  let state = '';
-  try { state = sessionStorage.getItem('pf_xmusic') || ''; } catch {}
-  if (state === 'off' || state === 'done') return;
-  // try straight away; if the browser refuses, start on the visitor's first tap, click or key
-  const evs = ['pointerdown', 'touchend', 'click', 'keydown'];
-  const off = () => evs.forEach(t => removeEventListener(t, first, true));
-  const first = e => {
-    if (e.target && e.target.closest && e.target.closest('.christmas-music,.xmnote')) { off(); return; }   // that button handles itself
-    if (XM.on) { off(); return; }
-    xMusicPlay().then(ok => { if (ok) off(); });
-  };
-  xMusicPlay().then(ok => { if (!ok && !XM.on) evs.forEach(t => addEventListener(t, first, true)); });
-}
-/* leaving the site, switching apps or locking the phone pauses the song; coming back picks it up */
-function initMusicAway() {
-  const away = () => { if (XM.on && XM.a && !XM.a.paused) { clearInterval(XM.fade); XM.a.pause(); XM.away = true; } };
-  const back = () => {
-    if (!XM.away || !XM.on || document.hidden) return;
-    XM.away = false;
-    XM.a.volume = 0;
-    XM.a.play().then(() => xFadeTo(XM_VOL, 900), () => {                      // some phones want a tap first
-      const t = () => { removeEventListener('pointerdown', t, true); if (XM.on) XM.a.play().then(() => xFadeTo(XM_VOL, 900), () => {}); };
-      addEventListener('pointerdown', t, true);
-    });
-  };
-  document.addEventListener('visibilitychange', () => document.hidden ? away() : back());
-  addEventListener('pagehide', away);
-  addEventListener('blur', () => { if (document.hidden) away(); });
-  addEventListener('pageshow', back);
-  addEventListener('focus', back);
-}
-
-/* ---- tap Santa and he falls off the string, lands head first in the snow, and is lowered back ---- */
-function xFallSound(kind) {
-  if (kind !== 'toot' && !XM.on && !(typeof Sound !== 'undefined' && Sound.enabled)) return;
-  const ctx = xAudioCtx(); if (!ctx) return;
-  const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
-  o.connect(g); g.connect(ctx.destination);
-  if (kind === 'toot') {
-    o.type = 'square'; o.frequency.setValueAtTime(440, t); o.frequency.setValueAtTime(0, t + .12); o.frequency.setValueAtTime(440, t + .18);
-    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.05, t + .01); g.gain.setValueAtTime(.05, t + .3); g.gain.exponentialRampToValueAtTime(.0001, t + .34);
-    o.start(t); o.stop(t + .36);
-  } else if (kind === 'whistle') {
-    o.type = 'sine'; o.frequency.setValueAtTime(1500, t); o.frequency.exponentialRampToValueAtTime(320, t + 1);
-    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.06, t + .05); g.gain.exponentialRampToValueAtTime(.0001, t + 1);
-    o.start(t); o.stop(t + 1.05);
-  } else {
-    o.type = 'sine'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(45, t + .25);
-    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.3, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .3);
-    o.start(t); o.stop(t + .32);
-  }
-}
-function xPuff(x, y, n = 18, colors = ['#fff', '#f4f1ff', '#e9eef8']) {
-  const box = document.createElement('div');
-  box.className = 'xpuff';
-  box.style.cssText = `left:${x}px;top:${y}px`;
-  document.body.appendChild(box);
-  for (let i = 0; i < n; i++) {
-    const d = document.createElement('i'), a = Math.PI + Math.random() * Math.PI, v = 30 + Math.random() * 70, s = 3 + Math.random() * 6;
-    d.style.cssText = `width:${s}px;height:${s}px;background:${colors[i % colors.length]}`;
-    box.appendChild(d);
-    d.animate([{ transform: 'translate(-50%,-50%)', opacity: 1 },
-      { transform: `translate(calc(-50% + ${Math.cos(a) * v}px), calc(-50% + ${Math.sin(a) * v * .8}px))`, opacity: 0 }],
-      { duration: 700 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
-  }
-  setTimeout(() => box.parentNode && box.parentNode.removeChild(box), 1300);
-}
-/* ---- gold sparkles when something goes in the cart ---- */
-function initXmasSparkle() {
-  document.addEventListener('click', e => {
-    const b = e.target.closest && e.target.closest('[data-add]');
-    if (!b || xOff() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const r = b.getBoundingClientRect();
-    xPuff(r.left + r.width / 2, r.top + r.height / 2, 22, ['#ffd58a', '#fff2cf', '#ff5a4e', '#56d68f', '#ffffff']);
-  }, true);
-}
-
-function initChristmasMotion() {
-  const toggle = $('.christmas-motion');
-  const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = false, ready = false;
-  try { paused = localStorage.getItem('pf_christmas_paused') === '1'; } catch {}
-  function update() {
-    const off = paused || preference.matches;
-    document.documentElement.classList.toggle('christmas-paused', off);
-    toggle.hidden = preference.matches;
-    toggle.title = paused ? 'Play Christmas animations' : 'Pause Christmas animations';
-    toggle.setAttribute('aria-label', toggle.title);
-    if (!ready) return;
-    xToysSync();
-    if (off) { if (xSnow) xSnow.then(c => c && c.pause()); }
-    else initSnow().then(c => c && c.play());
-  }
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    try { localStorage.setItem('pf_christmas_paused', paused ? '1' : '0'); } catch {}
-    update();
-  });
-  preference.addEventListener('change', update);
-  initLights();
-  initXmasMusic();
-  initMusicAway();
-  initXmasSparkle();
-  initSleighTap();
-  update();
-  const start = () => setTimeout(() => { ready = true; update(); initXmasToys(); }, 400);
-  if (document.readyState === 'complete') start(); else addEventListener('load', start);
-}
 function initChrome() {
-  initChristmasMotion();
   $('#cartbtn').addEventListener('click', () => { Sound.tick(); openDrawer(); });
   $('#menubtn').addEventListener('click', () => { Sound.tick(); backdropInert(true); lastFocus = document.activeElement; $('#menu').classList.add('is-open'); document.body.style.overflow = 'hidden'; });
   $('#searchbtn').addEventListener('click', () => { Sound.tick(); openSearch(); });

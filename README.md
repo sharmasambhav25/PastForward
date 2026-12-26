@@ -52,6 +52,7 @@ GitHub Pages publishes `docs/` a minute or two after the push. The checks need N
 | `shopify_products.csv` | The Shopify product import, written by `export_shopify_csv.js` from `catalogue.json`. |
 | `src/core.js` | Cart, checkout link, router, tracking, forms, shared page chrome. |
 | `src/routes.js` | Every page: home, catalogue, product, custom orders, story, FAQ, contact, cart, policies. |
+| `src/dial.js` | The hi-fi dial on the home page: turn it and the records under it change collection. Its picture is `brand/dial.webp`. |
 | `src/boot.js` | Start-up: what loads first and what waits. |
 | `src/style.css` | All styling. |
 | `src/vinyl3d.js`, `vinylcrate.js`, `liquid.js`, `wallpaper.js`, `ripple.js` | The WebGL pieces. |

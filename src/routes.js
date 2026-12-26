@@ -123,11 +123,9 @@ function viewHome() {
   <section class="stage stage--hero" data-section="WALL DECOR">
     <div class="stage__img"><img class="stage__bg" src="${photo('wall-full')}" alt="" aria-hidden="true" decoding="async"><img class="stage__fg" src="${photo('wall-full')}" alt="A PastForward wall" fetchpriority="high"></div>
     <div class="stage__in">
-      ${MRP.vinyl > FMT.vinyl.price
-        ? lockup('Christmas', 'Record Sale', '', 'lockup--xmas') + `<p class="xsale"><span>Every vinyl</span> <b>${money(FMT.vinyl.price)}</b> <s>${money(MRP.vinyl)}</s></p>`
-        : lockup('Classic', 'Vinyl Records', 'Wall Decor')}
+      ${lockup('Classic', 'Vinyl Records', 'Wall Decor')}
       <div style="text-align:center;margin-top:24px">
-        ${ctaShop(MRP.vinyl > FMT.vinyl.price ? 'Shop the sale' : 'Shop vinyls', '/vinyl')}
+        ${ctaShop('Shop vinyls', '/vinyl')}
       </div>
     </div>
   </section>
@@ -135,6 +133,8 @@ function viewHome() {
   ${homeCatsHTML()}
 
   ${bestHTML(8)}
+
+  ${dialHTML()}
 
   ${homeBundlesHTML()}
 
@@ -1571,6 +1571,7 @@ function mountAccordions() {
 }
 
 function mountHome() {
+  mountDial();
   // the hero photo is what people tap first; it opens the records instead of doing nothing
   const hero = $('.stage--hero');
   if (hero) { hero.style.cursor = 'pointer'; hero.addEventListener('click', e => { if (!e.target.closest('a,button')) navigate('/vinyl'); }); }
