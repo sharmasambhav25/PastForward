@@ -232,6 +232,8 @@ function addToCart(slug, format, qty = 1, originEl, opt = {}) {
   const offer = format === 'vinyl' && !(opt.stay && seen) && !!holderOfferHTML();
   if (offer) { try { sessionStorage.setItem('pf_stand', '1'); } catch (e) {} }
   const drawerOpens = offer || (phone && !opt.quiet && !(opt.stay && $('#cratebar') && $('#cratebar').classList.contains('is-on')));
+  /* a record: its scene plays, then the crate (src/sweep.js). Every time from its own page, once a visit from a grid */
+  if (format === 'vinyl' && originEl && !opt.quiet && Sweep.can(slug, originEl) && (!opt.stay || Sweep.first()) && Sweep.play({ slug, open: () => { if (drawerOpens) openDrawer(); }, land: () => sweepLanding(slug, drawerOpens) })) { Track.add(p, v, qty); Sound.tick(); return; }
   if (!phone && !offer) toast(`Added — ${albumText(p)}, ${v.label}`);
   if (originEl && opt.stay) { originEl.classList.add('is-added'); setTimeout(() => originEl.classList.remove('is-added'), 1300); }
   Track.add(p, v, qty);
@@ -1340,6 +1342,9 @@ function checkout(lines, btn) {
   });
   // coming back with the browser's Back button must not leave the button stuck
   addEventListener('pageshow', e => { if (e.persisted) { syncCart(); $$('[data-buynow]').forEach(b => { b.disabled = false; b.classList.remove('is-loading'); b.removeAttribute('aria-busy'); const t = b.querySelector('.btn__mag'); if (t) t.textContent = 'Buy now'; }); } }, { once: true });
+  // Buy now on a record: its scene covers the wait for the checkout page
+  const rec = btn && btn.hasAttribute('data-buynow') && P.find(p => p.variants.some(v => v.format === 'vinyl' && lines.some(l => l.sku === v.sku)));
+  if (rec && Sweep.can(rec.slug)) Sweep.play({ slug: rec.slug, wait: true });
   location.href = url;
 }
 

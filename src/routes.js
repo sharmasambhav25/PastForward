@@ -2124,6 +2124,7 @@ function mountProduct(p, params) {
       setTimeout(() => { t.textContent = was; btn.classList.remove('is-done'); btn.__flash = 0; }, 1400); }
   };
   $('#pdpadd').addEventListener('click', add);
+  if (variant(p, 'vinyl')) sweepLater(p.slug);
   const stage = $('#stage');
   if (stage) stage.addEventListener('click', e => {
     if (e.target.closest('.pdp__thumbs')) return;

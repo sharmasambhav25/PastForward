@@ -48,8 +48,9 @@ def money(n):
 
 # ------------------------------------------------------------------ sources
 css = read(f'{SRC}/style.css')
-JS_ORDER = ['shopifyanalytics.js', 'core.js', 'ripple.js', 'vinyllabel.js', 'albumscrub.js', 'liquid.js', 'wallpaper.js', 'keys.js', 'dial.js', 'routes.js', 'boot.js']
+JS_ORDER = ['shopifyanalytics.js', 'core.js', 'ripple.js', 'vinyllabel.js', 'albumscrub.js', 'liquid.js', 'wallpaper.js', 'keys.js', 'sweep.js', 'dial.js', 'routes.js', 'boot.js']
 js_src = {n: read(f'{SRC}/{n}') for n in JS_ORDER}
+js_src['sweep.js'] = js_src['sweep.js'].replace('__SWEEP_LABELS__', ','.join(sorted(f[:-5] for f in os.listdir(f'{ROOT}/brand/scene/labels') if f.endswith('.webp'))))
 
 CAT = json.loads(read(f'{ROOT}/catalogue.json'))
 SHOPIFY_VARIANTS = json.loads(read(f'{ROOT}/shopify_variants.json'))   # SKU -> Shopify variant id
@@ -804,6 +805,7 @@ def build_site():
         if sizes:
             photo_sets[site_photos[k]] = sizes
     shutil.copytree(KEYS_DIR, os.path.join(DOCS, 'photos', 'keys'))
+    shutil.copytree(f'{ROOT}/brand/scene', os.path.join(DOCS, 'photos', 'scene'))   # the record scene (src/sweep.js)
     shutil.copy2(f'{ROOT}/brand/wordmark.webp', os.path.join(DOCS, 'photos', 'wordmark.webp'))
     shutil.copy2(f'{ROOT}/brand/wordmark-900.webp', os.path.join(DOCS, 'photos', 'wordmark-900.webp'))   # phones: same mark, 35 KB instead of 85
     # Make Your Wall designer: a self-contained app in wall-app/, served at /wall-app/ and framed by /make-your-wall.
