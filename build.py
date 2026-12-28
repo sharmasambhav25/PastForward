@@ -136,6 +136,11 @@ def plain(h):
     t = re.sub(r'\s*\.\s*\.', '.', t)
     return re.sub(r'\s+', ' ', t).strip()
 
+def copy_block(t):
+    """A paragraph, unless the text brings its own blocks (a table, a list). Same rule as copyBlock() in routes.js."""
+    t = site_links(t)
+    return f'<div>{t}</div>' if re.search(r'<(table|ol|ul|p)\b', t) else f'<p>{t}</p>'
+
 def site_links(h):
     """In-app #/ links -> real paths, for the plain-HTML version of a page."""
     return h.replace('href="#/', 'href="/')
@@ -164,19 +169,28 @@ def join_words(xs):
     xs = list(xs)
     return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' & ' + xs[-1]
 
+TITLE_MAX, DESC_MIN, DESC_MAX = 60, 100, 160   # what Google shows before it cuts a title or description short
+def fit(options, limit):
+    """The first wording that fits; the shortest one if none does."""
+    return next((o for o in options if len(o) <= limit), min(options, key=len))
+
 def product_seo(p):
     """Titles lead with the words people search: artist, album, then what it is."""
     kinds = list(dict.fromkeys(KIND[v['format']] for v in p['variants']))
     lead = f"{p['artist']} {album_of(p)}" if album_of(p) else p['artist']
-    title = f"{lead} {join_words(kinds)} | PastForward"
-    def option(v):
-        noun = 'upcycled 12-inch vinyl record' if v['format'] == 'vinyl' else v['label']
+    short = 'Vinyl & Posters' if len(kinds) > 1 and 'Vinyl Wall Art' in kinds else 'Vinyl Decor' if kinds == ['Vinyl Wall Art'] else join_words(kinds)
+    title = fit([f"{lead} {k} | PastForward" for k in (join_words(kinds), short)] + [f"{lead} {k}" for k in (join_words(kinds), short)] + [lead], TITLE_MAX)
+    def option(v, noun):
         return f"{'an' if noun[0].lower() in 'aeiou' else 'a'} {noun} ({money(v['price'])})"
-    opts = [option(v) for v in p['variants']]
-    lst = opts[0] if len(opts) == 1 else ', '.join(opts[:-1]) + ' or ' + opts[-1]
-    desc = f"{name_of(p)} wall art: {lst}. Free delivery across India in {SITE['delivery']}." if SITE['shipping'].get('free') and not SITE['shipping'].get('freeFrom') \
-        else f"{name_of(p)} wall art: {lst}. Delivered across India in {SITE['delivery']}."
+    def listing(vinyl):
+        opts = [option(v, vinyl if v['format'] == 'vinyl' else v['label']) for v in p['variants']]
+        return opts[0] if len(opts) == 1 else ', '.join(opts[:-1]) + ' or ' + opts[-1]
+    base = [f"{name_of(p)} wall art: {listing(v)}. Delivered across India in {SITE['delivery']}." for v in ('upcycled 12-inch vinyl record', '12-inch record')]
+    formats = join_words([FMT_SHORT[v['format']] for v in p['variants']])
+    more = {'vinyl': ' Wall hook included.'}.get(p['variants'][0]['format'], ' Printed to order on 300 GSM matte card.')
+    desc = fit([base[0] + more, base[0], base[1], f"{name_of(p)} as {formats}, from {money(p['from'])}. Delivered across India in {SITE['delivery']}."], DESC_MAX)
     return {'title': title, 'desc': desc}
+FMT_SHORT = {'vinyl': '12-inch record', 'poster-a3': 'A3 poster', 'poster-a5': 'A5 poster', 'print-10': '10×10 print'}
 
 for p in P:
     p['seo'] = product_seo(p)
@@ -234,11 +248,14 @@ for name in _artists:
     if kin:
         sections.append([f"If you like {name}",
                          ', '.join(f"<a href=\"/artist/{slugify(k)}\">{esc(k)}</a>" for k in kin) + '.'])
+    kind = 'posters and vinyl wall art' if has_poster and has_vinyl else 'posters' if has_poster else 'vinyl wall art'
+    tail = f" From {money(lo)}, delivered across India in {SITE['delivery']}."
+    extra = ' Real 12-inch upcycled records, wall hook in the box.' if has_vinyl else ' Printed to order on 300 GSM matte card.'
+    artist_desc = fit([f"{name} {kind}: {album_list}.{tail}{extra}", f"{name} {kind}: {album_list}.{tail}", f"{name} {kind}: {len(ps)} designs.{tail}"], DESC_MAX)
     ARTIST_PAGES[slugify(name)] = {
         'name': name,
-        'title': f"{title_core} | PastForward",
-        'desc': f"{name} {'posters and vinyl wall art' if has_poster and has_vinyl else 'posters' if has_poster else 'vinyl wall art' if has_vinyl else 'wall art'}: "
-                f"{album_list}. From {money(lo)}, {'free delivery' if SITE['shipping'].get('free') and not SITE['shipping'].get('freeFrom') else 'delivered'} across India in {SITE['delivery']}.",
+        'title': fit([f"{title_core} | PastForward", f"{title_core.replace(' in India', '')} | PastForward", title_core], TITLE_MAX),
+        'desc': artist_desc,
         'h1': h1,
         'sub': f"{album_list}. From {money(lo)}, delivered across India.",
         'items': [p['slug'] for p in ps],
@@ -492,7 +509,9 @@ def product_ld(p):
         var_prod['size'] = size_of(v) or size_of(FMT.get(v['format'], {})) or f"One size ({v['label']})"
         variants_ld.append(var_prod)
 
-    group_name = f"{name_of(p)} — Upcycled 12-Inch Vinyl Record Wall Art & Poster"
+    if len(variants_ld) == 1:   # sold in one format: a plain product, not a group of one
+        return {**variants_ld[0], '@id': URL + product_url(p) + '#product', 'url': URL + product_url(p)}
+    group_name = f"{name_of(p)} — {join_words(list(dict.fromkeys(KIND[v['format']] for v in p['variants'])))}"
     return {'@type': 'ProductGroup', '@id': URL + product_url(p) + '#productgroup', 'name': group_name,
             'productGroupID': f"pf-{p['slug']}",
             'description': p['blurbs'][p['variants'][0]['format']],
@@ -517,7 +536,7 @@ def graph(*nodes):
                       ensure_ascii=False, separators=(',', ':'))
 
 # ---------- the plain-HTML version of each page (what a reader without scripts gets)
-NAV = [('Vinyls', '/vinyl'), ('A3 posters', '/posters/a3'), ('A5 posters', '/posters/a5'), ('10×10 prints', '/posters/10x10'),
+NAV = [('Vinyls', '/vinyl'), ('Vinyls by artist', '/vinyl-by-artist'), ('Make your wall', '/make-your-wall'), ('A3 posters', '/posters/a3'), ('A5 posters', '/posters/a5'), ('10×10 prints', '/posters/10x10'),
        ('Bundles', '/bundles'), ('Custom vinyls', '/custom'), ('Our story', '/story'), ('Questions', '/faq'), ('Contact', '/contact')]
 
 def popular_links():
@@ -606,7 +625,7 @@ def fb_product(p):
 
 def fb_landing(L, products):
     fmts = L.get('formats') or L.get('cardFormats') or None
-    copy = ''.join(f'<h2>{esc(h)}</h2><p>{site_links(t)}</p>' for h, t in L.get('sections', []))
+    copy = ''.join(f'<h2>{esc(h)}</h2>{copy_block(t)}' for h, t in L.get('sections', []))
     faq = ''.join(f'<h3>{esc(q)}</h3><p>{site_links(a)}</p>' for q, a in L.get('faq', []))
     words = copy + (f'<h2>Questions</h2>{faq}' if faq else '')
     if L.get('copyFirst'):   # guides: the answer first, then the pieces
@@ -680,7 +699,7 @@ def page(*, title, desc, canonical, og_image, body, ld, noindex=False, head=''):
 <link rel="preload" href="/photos/wordmark.webp" as="image" media="(min-width:768px)" fetchpriority="high">
 {head}<link rel="stylesheet" href="{ASSET_CSS}">
 <script type="application/ld+json" id="route-schema">{ld}</script>
-<script src="{ASSET_JS}" defer></script>
+<script src="{ASSET_JS}" defer fetchpriority="high"></script>
 </head><body>
 <div id="boot" aria-hidden="true"><picture><source media="(max-width:767px)" srcset="/photos/wordmark-900.webp"><img src="/photos/wordmark.webp" alt="" width="1400" height="167"></picture></div>
 {body}
@@ -833,11 +852,13 @@ def build_site():
         return f'/assets/{name}.{h}.{ext}'
 
     gl_url = asset('vinyl3d', 'js', vinyl3d_source('/vendor/three.module.min.js'))
-    ASSET_CSS = asset('app', 'css', font_css(False) + css)
+    # comments are for us, not for the visitor's phone: the stylesheet holds up the first paint, so it travels without them
+    ASSET_CSS = asset('app', 'css', font_css(False) + re.sub(r'\n\s*\n+', '\n', re.sub(r'/\*.*?\*/', '', css, flags=re.S)))
     payload = js_payload(base='/img/', photos=site_photos, wordmark='/photos/wordmark.webp',
                          extra={'__CLEAN_URLS__': True, '__VINYL3D_URL__': gl_url, '__WORDMARK_SM__': '/photos/wordmark-900.webp',
                                 '__PHOTO_SETS__': photo_sets})
-    ASSET_JS = asset('app', 'js', payload + '\n' + APP_JS)
+    # only comments that fill whole lines are dropped, so nothing inside a string or a template is touched
+    ASSET_JS = asset('app', 'js', payload + '\n' + re.sub(r'^[ \t]*/\*(?:(?!\*/).)*\*/[ \t]*\n', '', APP_JS, flags=re.S | re.M))
 
     pages = []   # (path, file, html, indexable)
     content_hash = {}   # path -> hash of what the page says, for sitemap lastmod
@@ -856,11 +877,23 @@ def build_site():
         from urllib.parse import quote
         return quote(file, safe="!~*'()")
 
+    def pre_photo(k):
+        """The big photo a page opens on, in the size and format the app's <picture> will pick (withPhotoSets in core.js).
+        No high priority on purpose: the script goes first, since nothing shows until it has run."""
+        src = site_photos.get(k)
+        if not src:
+            return ''
+        s = photo_sets.get(src)
+        if not s:
+            return f'<link rel="preload" as="image" href="{src}">\n'
+        kind = 'avif' if s.get('avif') else 'webp'
+        return f'<link rel="preload" as="image" type="image/{kind}" imagesrcset="{s[kind]}" imagesizes="150vw">\n'
+
     M = SITE['meta']
 
     # home
     add('/', 'index.html', title=M['/']['title'], desc=M['/']['desc'], body=fb_home(),
-        ld=graph(list_ld('The PastForward catalogue', P)))   # no image preload here: it would only delay the script on a slow line
+        ld=graph(list_ld('The PastForward catalogue', P)), head=pre_photo('wall-full'))   # the opening photo: without this it queued behind every picture further down the page
 
     # format listings
     LIST = [('/vinyl', 'vinyl.html', 'Vinyl Records India', ['vinyl']),
@@ -872,11 +905,11 @@ def build_site():
         prods = [p for p in P if any(v['format'] in fmts for v in p['variants'])]
         extra = ('<h2>Every artist</h2><p>' + ' · '.join(f'<a href="/artist/{k}">{esc(a["name"])}</a>' for k, a in sorted(SITE['artistPages'].items(), key=lambda x: x[1]['name'].lower())) + '</p>') if path == '/vinyl-by-artist' else ''
         add(path, file, title=M[path]['title'], desc=M[path]['desc'], body=fb_listing(h1, M[path]['desc'], prods, fmts, extra),
-            ld=graph(crumbs(('Home', '/'), (h1, path)), list_ld(h1, prods, fmts)))
+            ld=graph(crumbs(('Home', '/'), (h1, path)), list_ld(h1, prods, fmts)), head=pre_photo('vinyl-wall' if fmts == ['vinyl'] else 'prints-spread'))
     # /posters opens on A3, so it points at /posters/a3 rather than being a second copy of it
     a3 = [p for p in P if variant(p, 'poster-a3')]
     add('/posters', 'posters/index.html', title=M['/posters']['title'], desc=M['/posters']['desc'], canonical='/posters/a3',
-        body=fb_listing('A3 posters', M['/posters']['desc'], a3, ['poster-a3']), ld=graph(crumbs(('Home', '/'), ('A3 posters', '/posters/a3'))))
+        body=fb_listing('A3 posters', M['/posters']['desc'], a3, ['poster-a3']), ld=graph(crumbs(('Home', '/'), ('A3 posters', '/posters/a3'))), head=pre_photo('prints-spread'))
 
     # collections
     for c in COLS:
@@ -884,7 +917,7 @@ def build_site():
         path = f"/collections/{c['slug']}"
         add(path, f"collections/{c['slug']}.html", title=c['seo']['title'], desc=c['seo']['desc'],
             body=fb_wrap(f"<h1>{esc(c['name'])}</h1><p>{esc(c['desc'])}</p>{fb_facts()}{fb_products(prods)}" + ''.join(
-                f'<h2>{esc(h)}</h2><p>{site_links(t)}</p>' for h, t in SITE.get('collectionCopy', {}).get(c['slug'], {}).get('sections', []))),
+                f'<h2>{esc(h)}</h2>{copy_block(t)}' for h, t in SITE.get('collectionCopy', {}).get(c['slug'], {}).get('sections', []))),
             ld=graph(crumbs(('Home', '/'), (c['name'], path)), list_ld(c['name'], prods)))
     c_three = next(c for c in COLS if c['slug'] == 'three-am')
     add('/collections/3-am', 'collections/3-am.html', title=c_three['seo']['title'], desc=c_three['seo']['desc'],
@@ -914,16 +947,18 @@ def build_site():
             og_image=abs_img(p['variants'][0]['image']), body=fb_product(p), ld=graph(product_ld(p), crumbs(*trail)),
             head=pre_img('/img/' + js_uri(p['variants'][0]['image'])) + (pre_img('/photos/disc.webp') if p['variants'][0]['format'] == 'vinyl' else ''))
     # old Shopify-theme addresses Google still crawls (/products/x, /collections/all, /pages/contact): forward them
-    def forward(rel, to, label):
+    ALIAS_FORMAT = {'travis-utopia': 'poster-a5'}   # that page only sold the A5, so its old links open on the A5
+    def forward(rel, to, label, fmt=None):
+        go = to + (f'?format={fmt}' if fmt else '')
         page = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{esc(label)} | PastForward</title>'
-                f'<link rel="canonical" href="{URL}{to}"><meta http-equiv="refresh" content="0; url={to}">'
+                f'<link rel="canonical" href="{URL}{to}"><meta http-equiv="refresh" content="0; url={go}">'
                 f'<meta name="robots" content="noindex,follow"></head><body><p><a href="{to}">{esc(label)}</a></p></body></html>')
         write(os.path.join(DOCS, rel + '.html'), page)
         write(os.path.join(DOCS, rel, 'index.html'), page)
     for p in P:
         forward(f"products/{p['slug']}", product_url(p), name_of(p))
     for old, new in (CAT.get('aliases') or {}).items():
-        if new in BY_SLUG: forward(f'products/{old}', product_url(BY_SLUG[new]), name_of(BY_SLUG[new]))
+        if new in BY_SLUG: forward(f'products/{old}', product_url(BY_SLUG[new]), name_of(BY_SLUG[new]), ALIAS_FORMAT.get(old))
     for rel, to, label in [('collections/all', '/vinyl', 'All records'), ('collections/frontpage', '/vinyl', 'All records'),
                            ('pages/contact', '/contact', 'Contact'),
                            # Polaroids were dropped in Dec 2026: their old addresses go to the smallest posters
@@ -938,9 +973,10 @@ def build_site():
     for old, new in (CAT.get('aliases') or {}).items():
         if new in BY_SLUG and old not in BY_SLUG:
             p = BY_SLUG[new]
+            go = product_url(p, ALIAS_FORMAT.get(old))
             write(os.path.join(DOCS, 'product', f'{old}.html'),
                   f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{esc(p["seo"]["title"])}</title>'
-                  f'<link rel="canonical" href="{URL}{product_url(p)}"><meta http-equiv="refresh" content="0; url={product_url(p)}">'
+                  f'<link rel="canonical" href="{URL}{product_url(p)}"><meta http-equiv="refresh" content="0; url={go}">'
                   f'<meta name="robots" content="noindex,follow"></head><body><p><a href="{product_url(p)}">{esc(name_of(p))}</a></p></body></html>')
 
     # the Shopify-only custom product: its old Shopify address forwards (via the theme redirect) to /product/custom-album-artwork
@@ -957,7 +993,7 @@ def build_site():
         ld=graph({'@type': 'FAQPage', '@id': URL + '/faq#faq', 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': plain(a)}} for q, a in SITE['faq']]}))
     CC = SITE.get('customCopy', {})
-    cc_html = ''.join(f'<h2>{esc(h)}</h2><p>{site_links(t)}</p>' for h, t in CC.get('sections', [])) + \
+    cc_html = ''.join(f'<h2>{esc(h)}</h2>{copy_block(t)}' for h, t in CC.get('sections', [])) + \
         (('<h2>Questions</h2>' + ''.join(f'<h3>{esc(q)}</h3><p>{site_links(a)}</p>' for q, a in CC['faq'])) if CC.get('faq') else '')
     custom_ld = [crumbs(('Home', '/'), ('Custom vinyls', '/custom'))]
     if CC.get('faq'):
@@ -984,8 +1020,8 @@ def build_site():
         'offers': {
             '@type': 'AggregateOffer',
             'priceCurrency': 'INR',
-            'lowPrice': 99,
-            'highPrice': 999,
+            'lowPrice': min(int(o['price']) for o in custom_prod_offers),
+            'highPrice': max(int(o['price']) for o in custom_prod_offers),
             'offerCount': len(custom_prod_offers),
             'availability': 'https://schema.org/InStock',
             'offers': custom_prod_offers
@@ -1012,7 +1048,7 @@ def build_site():
         path = f'/policies/{k}'
         add(path, f'policies/{k}.html', title=M[path]['title'], desc=M[path]['desc'],
             body=fb_wrap(f"<h1>{esc(name)}</h1><p>Last updated {esc(SITE['policiesUpdated'])}.</p>" +
-                         ''.join(f'<h2>{esc(h)}</h2><p>{site_links(t)}</p>' for h, t in sections)), ld=graph())
+                         ''.join(f'<h2>{esc(h)}</h2>{copy_block(t)}' for h, t in sections)), ld=graph())
     BL = [b for b in SITE.get('bundles', {}).get('list', []) if b.get('live')]
     add('/bundles', 'bundles.html', title=M['/bundles']['title'], desc=M['/bundles']['desc'],
         body=fb_simple('Bundles.', [esc(M['/bundles']['desc'])],

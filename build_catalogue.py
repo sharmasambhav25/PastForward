@@ -50,6 +50,8 @@ OVERRIDE = {
     'A3-POSTER-THE BEATLES-MEMBERS':            ('The Beatles', 'Members'),
     'A5-POSTER-The Beatles-Members':            ('The Beatles', 'Members'),
     '10X10INCH-THE BEATLES-MEMBERS':            ('The Beatles', 'Members'),
+    # Dec 2026: this A5 was filed as artist "Travis", which made a second Utopia page
+    'A5-POSTER-TRAVIS-UTOPIA':                  ('Travis Scott', 'Utopia'),
     # Nov 2026: vinyl labels made from the official cover art
     'VINYL-KENDRICK LAMAR-GNX': ('Kendrick Lamar', 'GNX'),
     'VINYL-KENDRICK LAMAR-DAMN': ('Kendrick Lamar', 'DAMN.'),
@@ -78,10 +80,12 @@ OVERRIDE = {
 # site still maps to the same Shopify variant, so checkout keeps working after a rename.
 SKU_KEEP = {
     'VINYLS-ARCTIC MONKEYS':   'PF-ARCTIC-MONKEYS-NA-VINYL',
+    'A5-POSTER-TRAVIS-UTOPIA': 'PF-TRAVIS-UTOPIA-POSTER-A5',   # still its own product in Shopify: don't archive it there
 }
 # old product slugs that should keep working (the site forwards them to the new page)
 SLUG_ALIASES = {
     'arctic-monkeys':    'arctic-monkeys-am',
+    'travis-utopia':     'travis-scott-utopia',
     'sabrina-carpenter': 'sabrina-carpenter-espresso',
     # Nov 2026: the Dil Nu record was the same art as the EP it comes from
     'ap-dhillon-dil-nu': 'ap-dhillon-two-hearts-never-break-the-same',

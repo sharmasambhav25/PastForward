@@ -215,7 +215,7 @@ function railHTML(title, href, cards, sub) {
 function homeCatsHTML() {
   const im = (slug, f) => { const p = bySlug[slug], v = p && variant(p, f); return v ? imgSrc(v.image) : ''; };
   const tile = (href, label, sub, inner, cls = '') => `<a class="cat ${cls}" href="${href}">${inner}<span class="cat__t"><b>${label}</b><small>${sub}</small></span></a>`;
-  const ph = (k, pos = '50% 50%') => `<img class="cat__img" src="${photo(k)}" alt="" loading="lazy" decoding="async" style="object-position:${pos}">`;
+  const ph = (k, pos = '50% 50%') => `<img class="cat__img" src="${photo(k)}" alt="" loading="lazy" fetchpriority="low" decoding="async" style="object-position:${pos}">`;
   return `
   <section class="cats" data-section="SHOP" aria-label="Shop by category">
     <div class="cats__row">
@@ -841,7 +841,7 @@ function viewCatalog(category, subType, params) {
     topContentHTML = `
       <div class="posters-hero">
         <div class="posters-hero__frame">
-          <img class="posters-hero__img" src="${heroPic}" alt="${heroAlt}" loading="eager">
+          <img class="posters-hero__img" src="${heroPic}" alt="${heroAlt}" loading="eager" fetchpriority="high">
           <!-- Soft bottom gradient, thinned on phone -->
           <div class="posters-hero__grad"></div>
           <div class="posters-hero__content">
@@ -861,7 +861,7 @@ function viewCatalog(category, subType, params) {
     topContentHTML = `
       <div class="posters-hero">
         <div class="posters-hero__frame">
-          <img class="posters-hero__img" src="${photo('vinyl-wall')}" alt="Real vinyl records hung on a gallery wall" style="object-position:center 40%" loading="eager">
+          <img class="posters-hero__img" src="${photo('vinyl-wall')}" alt="Real vinyl records hung on a gallery wall" style="object-position:center 40%" loading="eager" fetchpriority="high">
           <!-- Soft bottom gradient, thinned on phone -->
           <div class="posters-hero__grad"></div>
           <div class="posters-hero__content">
@@ -927,9 +927,11 @@ function allArtistsHTML() {
   return a.length ? `<nav class="lcopy allart" aria-label="Every artist"><h2 class="d-s">Every artist</h2>
     <p class="dim">${a.map(([k, v]) => `<a href="/artist/${k}">${esc(v.name)}</a>`).join(' · ')}</p></nav>` : '';
 }
+/* a paragraph, unless the text brings its own blocks (a table, a list). Same rule as copy_block() in build.py */
+const copyBlock = t => /<(table|ol|ul|p)\b/.test(t) ? `<div class="dim lcopy__block">${t}</div>` : `<p class="dim">${t}</p>`;
 function landingCopyHTML(L) {
   // guides (copyFirst) read top to bottom above the pieces; shop pages keep their words under the grid
-  const secs = (L.sections || []).map(([h, t]) => `<div><h2 class="d-s">${esc(h)}</h2><p class="dim">${t}</p></div>`).join('');
+  const secs = (L.sections || []).map(([h, t]) => `<div><h2 class="d-s">${esc(h)}</h2>${copyBlock(t)}</div>`).join('');
   const faq = (L.faq || []).map(([q, a]) => `<div><h3 class="body-l">${esc(q)}</h3><p class="dim">${a}</p></div>`).join('');
   return `<section class="lcopy${L.copyFirst ? ' lcopy--guide' : ''}">
     ${L.updatedLabel ? `<p class="mono-xs dim lcopy__date">${esc(L.updatedLabel)}</p>` : ''}

@@ -3685,3 +3685,15 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
 .sweep.is-title .sweep__t{opacity:1; transform:none; transition:opacity .3s linear,transform .5s cubic-bezier(.2,.8,.2,1)}
 .sweep__t b{display:block; font:400 clamp(1.75rem,8.4vw,2.75rem)/1.08 var(--shout); letter-spacing:.02em; text-transform:uppercase; text-wrap:balance} .sweep__t i{display:block; margin-top:8px; font:500 .9375rem/1.3 var(--ui); color:rgba(243,239,232,.78)}
 .sweep--l .sweep__t{top:auto; bottom:7vh; text-align:left; padding:0 var(--gutter); text-shadow:0 1px 14px rgba(0,0,0,.8)} .sweep--l .sweep__t b{font-size:clamp(2rem,3.4vw,3.25rem); max-width:12ch}
+
+/* tables and lists inside a guide's words; a wide table scrolls in its own box, never the page */
+.lcopy__block{line-height:1.65; max-width:68ch}
+.lcopy__block>*+*{margin-top:14px}
+.lcopy__block ol,.lcopy__block ul{margin:0; padding-left:1.3em; display:grid; gap:8px}
+.lcopy__block a{color:var(--cream); text-decoration:underline; text-underline-offset:3px}
+.lcopy--guide .lcopy__grid{grid-template-columns:minmax(0,1fr)}   /* or a wide table stretches every paragraph past the screen */
+.tblwrap{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.lcopy__block table{width:100%; min-width:460px; border-collapse:collapse; font-size:.92em}
+.lcopy__block th,.lcopy__block td{text-align:left; vertical-align:top; padding:10px 16px 10px 0; border-bottom:1px solid var(--border)}
+.lcopy__block th{color:var(--cream); font-weight:500}
+@media(max-width:767px){.lcopy__block table{min-width:0; font-size:.8em} .lcopy__block th,.lcopy__block td{padding-right:10px} .lcopy__block tr>*:last-child{padding-right:0}}

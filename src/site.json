@@ -104,36 +104,36 @@
   },
   "meta": {
     "/": {
-      "title": "PastForward — Upcycled Vinyl Record Wall Decor & Music Posters India",
-      "desc": "Shop real 12-inch upcycled vinyl record wall decor ({{PRICE_VINYL}}), 300 GSM album cover posters (from {{PRICE_A5}}) and 10×10 prints ({{PRICE_10}}). Free delivery across India from ₹499."
+      "title": "PastForward | Vinyl Record Wall Decor & Music Posters India",
+      "desc": "Real 12-inch upcycled vinyl records made to hang ({{PRICE_VINYL}}), plus album posters and prints from {{PRICE_A5}}. Free delivery across India from ₹499."
     },
     "/vinyl": {
-      "title": "Buy Decorative Vinyl Records Online India | 65+ Albums {{PRICE_VINYL}} | PastForward",
-      "desc": "Browse 65+ upcycled 12-inch decorative vinyl records ({{PRICE_VINYL}}) or 3 for ₹2,499. Real vintage vinyl restored with iconic album art, ready to hang. Free delivery across India from ₹499."
+      "title": "Decorative Vinyl Records Online India, {{PRICE_VINYL}} | PastForward",
+      "desc": "{{N_VINYLS}} real upcycled 12-inch records with album art on the label, ready to hang. {{PRICE_VINYL}} each or 3 for ₹2,499. Free delivery across India from ₹499."
     },
     "/vinyl-by-artist": {
-      "title": "Vinyl Records by Artist | {{PRICE_VINYL}} Wall Decor India | PastForward",
-      "desc": "Shop upcycled 12-inch vinyl record wall decor by artist: The Weeknd, Travis Scott, Taylor Swift, Billie Eilish and more. {{PRICE_VINYL}} each or 3 for ₹2,499. Free delivery across India from ₹499."
+      "title": "Vinyl Record Wall Decor by Artist | PastForward",
+      "desc": "Find a record by artist: The Weeknd, Travis Scott, Taylor Swift, Karan Aujla and more. Real 12-inch records to hang, {{PRICE_VINYL}} each or 3 for ₹2,499."
     },
     "/posters": {
-      "title": "A3 Music Posters & Album Wall Art India (297×420mm) — {{PRICE_A3}} | PastForward",
-      "desc": "Statement A3 music posters (297×420mm) printed on heavyweight 300 GSM archival matte paper. {{PRICE_A3}} each or any 3 for ₹749. Free delivery across India from ₹499."
+      "title": "A3 Music Posters & Album Posters India, {{PRICE_A3}} | PastForward",
+      "desc": "A3 music posters (297 × 420mm) printed to order on 300 GSM matte card. {{PRICE_A3}} each or any 3 for ₹749. Free delivery across India from ₹499."
     },
     "/posters/a3": {
-      "title": "A3 Music Posters & Album Wall Art India (297×420mm) — {{PRICE_A3}} | PastForward",
-      "desc": "Statement A3 music posters (297×420mm) printed on heavyweight 300 GSM archival matte paper. {{PRICE_A3}} each or any 3 for ₹749. Free delivery across India from ₹499."
+      "title": "A3 Music Posters & Album Posters India, {{PRICE_A3}} | PastForward",
+      "desc": "A3 music posters (297 × 420mm) printed to order on 300 GSM matte card. {{PRICE_A3}} each or any 3 for ₹749. Free delivery across India from ₹499."
     },
     "/posters/a5": {
-      "title": "A5 Aesthetic Music Posters & Desk Prints India — {{PRICE_A5}} (5 for ₹799) | PastForward",
-      "desc": "Compact A5 album cover posters (148×210mm) on 300 GSM matte stock for study desks, hostel rooms & gallery walls. {{PRICE_A5}} each or 5 for ₹799."
+      "title": "A5 Music Posters & Desk Prints India, {{PRICE_A5}} | PastForward",
+      "desc": "A5 album posters (148 × 210mm) on 300 GSM matte card, for desks, hostel rooms and gallery walls. {{PRICE_A5}} each or any 5 for ₹799. Delivered across India."
     },
     "/posters/10x10": {
-      "title": "10×10 Square Album Cover Prints India (300 GSM Matte) — {{PRICE_10}} | PastForward",
-      "desc": "True 1:1 vinyl sleeve proportion 10×10 inch square album art prints (254×254mm) on 300 GSM matte card. {{PRICE_10}} each. Perfect for music gallery walls."
+      "title": "10×10 Album Cover Prints India, {{PRICE_10}} | PastForward",
+      "desc": "Square 10×10 inch album cover prints (254 × 254mm) on 300 GSM matte card, the same shape as the sleeve. {{PRICE_10}} each. Delivered across India."
     },
     "/custom": {
-      "title": "Custom Vinyl Records India: Any Album on a Real 12-inch Record, {{PRICE_VINYL}} | PastForward",
-      "desc": "Custom vinyl records made in India: any album, song, Spotify playlist or your own photo on the centre label of a real upcycled 12-inch record ({{PRICE_VINYL}}). Also as A3 posters ({{PRICE_A3}}) and A5 posters ({{PRICE_A5}}). Free delivery from ₹499."
+      "title": "Custom Vinyl Records India, Any Album {{PRICE_VINYL}} | PastForward",
+      "desc": "Any album, song, playlist or photo on the label of a real 12-inch record, made to hang ({{PRICE_VINYL}}). Also as posters and prints from {{PRICE_A5}}. Made in India."
     },
     "/story": {
       "title": "Our Story | PastForward",
@@ -145,7 +145,7 @@
     },
     "/contact": {
       "title": "Contact | PastForward",
-      "desc": "Reach PastForward about an order or a custom piece by WhatsApp, Instagram or email."
+      "desc": "Reach PastForward about an order, a damaged delivery or a custom piece by WhatsApp, Instagram or email. We deliver across India."
     },
     "/search": {
       "title": "Search | PastForward",
@@ -159,7 +159,7 @@
     },
     "/bundles": {
       "title": "Bundles: 3 Vinyl Records for ₹2,499 & More | PastForward",
-      "desc": "Wall decor bundles: any 3 vinyl records for ₹2,499, 3 A3 posters for ₹749 and more. The bundle price is applied at checkout. Free delivery across India from ₹499."
+      "desc": "Any 3 vinyl records for ₹2,499, 3 A3 posters for ₹749, 5 A5 posters for ₹799. The best bundle comes off at checkout. Free delivery from ₹499."
     },
     "/make-your-wall": {
       "title": "Make Your Wall: Plan a Record and Poster Wall | PastForward",
@@ -176,19 +176,19 @@
     },
     "/policies/shipping": {
       "title": "Shipping Policy | PastForward",
-      "desc": "Where PastForward delivers, how long it takes and what it costs."
+      "desc": "Where PastForward delivers, how long it takes and what it costs: anywhere in India in {{DELIVERY}}, with free delivery on orders from ₹499."
     },
     "/policies/returns": {
       "title": "Returns Policy | PastForward",
-      "desc": "Made-to-order pieces, and what we do if an order arrives damaged."
+      "desc": "Every piece is made to order. If yours arrives damaged or wrong, send a photo within 7 days of delivery and we'll replace it or refund you."
     },
     "/policies/privacy": {
       "title": "Privacy Policy | PastForward",
-      "desc": "What PastForward collects, what it is used for and your rights."
+      "desc": "What PastForward collects when you visit or order, what it is used for, who it is shared with, and how to ask about your own data."
     },
     "/policies/terms": {
       "title": "Terms | PastForward",
-      "desc": "The terms that apply when you order from PastForward."
+      "desc": "The terms that apply when you order from PastForward: made-to-order records, posters and prints, prices, payment and delivery in India."
     }
   },
   "faq": [
@@ -377,43 +377,43 @@
   "collectionSeo": {
     "_note": "Search titles for collection pages. The collection's own name and line stay as they are on the page.",
     "desi-lineage": {
-      "title": "Punjabi & Desi Hip-Hop Posters and Vinyl Wall Art | PastForward",
+      "title": "Punjabi & Desi Music Posters and Vinyl | PastForward",
       "desc": "AP Dhillon, Diljit Dosanjh, Karan Aujla and Anuv Jain as upcycled vinyl records, posters and prints. Delivered across India in {{DELIVERY}}."
     },
     "the-classics": {
-      "title": "Classic Rock Posters & Vinyl Wall Art: Queen, Pink Floyd, Beatles | PastForward",
+      "title": "Classic Rock Posters & Vinyl Wall Art India | PastForward",
       "desc": "Queen, Pink Floyd, The Beatles, Nirvana, Arctic Monkeys, Guns N' Roses and more as upcycled vinyl records, posters and prints. Delivered across India."
     },
     "pop-canon": {
-      "title": "Pop Music Posters & Vinyl Wall Art: Taylor Swift, Billie Eilish, Harry Styles | PastForward",
-      "desc": "Taylor Swift, Billie Eilish, Harry Styles, Dua Lipa, Olivia Rodrigo, Sabrina Carpenter and more as upcycled vinyl records, posters and prints. Delivered across India."
+      "title": "Pop Music Posters & Vinyl Wall Art India | PastForward",
+      "desc": "Taylor Swift, Billie Eilish, Harry Styles, Olivia Rodrigo, Sabrina Carpenter and more as upcycled vinyl records, posters and prints. Delivered across India."
     },
     "k-wave": {
-      "title": "K-Pop Posters & Vinyl Wall Art: BLACKPINK, NewJeans, Jennie, Lisa, Rosé | PastForward",
+      "title": "K-Pop Posters & Vinyl Wall Art India | PastForward",
       "desc": "BLACKPINK, NewJeans, Jennie, Lisa, Rosé and RM album art as upcycled vinyl records, posters and prints. Delivered across India in {{DELIVERY}}."
     },
     "drop-zone": {
-      "title": "Hip-Hop & Rap Posters: Travis Scott, Kanye, Drake, Eminem | PastForward",
-      "desc": "Travis Scott, Kanye West, Drake, Eminem, Juice WRLD and MGK album covers as posters, prints and upcycled vinyl records. Delivered across India."
+      "title": "Hip-Hop & Rap Album Posters and Vinyl | PastForward",
+      "desc": "Travis Scott, Kanye West, Kendrick Lamar, Drake, Eminem and more: rap album covers as upcycled vinyl records, posters and prints. Delivered across India."
     },
     "three-am": {
-      "title": "The Weeknd, Frank Ocean & Lana Del Rey Posters and Vinyl Wall Art | PastForward",
-      "desc": "Late-night records from The Weeknd, Frank Ocean, Lana Del Rey, Billie Eilish and Juice WRLD as upcycled vinyl records, posters and prints. Delivered across India."
+      "title": "The Weeknd, Frank Ocean, Lana Del Rey Wall Art | PastForward",
+      "desc": "Late-night records from The Weeknd, Frank Ocean, Lana Del Rey, SZA and Billie Eilish as upcycled vinyl, posters and prints. Delivered across India."
     },
     "main-stage": {
-      "title": "EDM Posters & Vinyl Wall Art: Avicii, Martin Garrix, Marshmello | PastForward",
-      "desc": "Avicii, Martin Garrix, Marshmello and Swedish House Mafia as upcycled vinyl records, posters and prints. Delivered across India."
+      "title": "EDM Vinyl Wall Art: Avicii, Marshmello | PastForward",
+      "desc": "Avicii, Martin Garrix, Marshmello and Swedish House Mafia on real upcycled 12-inch vinyl records, made to hang. Delivered across India in {{DELIVERY}}."
     },
     "off-genre": {
-      "title": "Stranger Things, Spider-Verse & WWE Posters and Wall Art | PastForward",
+      "title": "Stranger Things, Spider-Verse & WWE Wall Art | PastForward",
       "desc": "Stranger Things, Spider-Verse and WWE as posters and upcycled vinyl wall art. Delivered across India in {{DELIVERY}}."
     }
   },
   "landing": {
     "_note": "Pages written for what people type into Google. Each one is a filtered view of the catalogue plus a few honest paragraphs. Only state what the rest of this file backs up. `formats` limits the products; `maxPrice` keeps only formats at or under that price.",
     "/vinyl-record-wall-decor": {
-      "title": "Vinyl Record Wall Decor India: Real 12\" Upcycled Records {{PRICE_VINYL}} | PastForward",
-      "desc": "Authentic 12-inch vintage vinyl records restored with custom album art labels ({{PRICE_VINYL}} or 3 for ₹2,499). Includes a no-drill wall hook & free India delivery from ₹499.",
+      "title": "Vinyl Record Wall Decor India, Real Records | PastForward",
+      "desc": "Real 12-inch records, cleaned up, with album art on the centre label. {{PRICE_VINYL}} each or 3 for ₹2,499, wall hook in the box. Free delivery from ₹499.",
       "h1": "Vinyl record wall decor.",
       "sub": "Real 12-inch records, made to hang. The album you love sits in the centre label. Wall hook in the box.",
       "formats": [
@@ -457,8 +457,8 @@
       ]
     },
     "/music-wall-decor": {
-      "title": "Music Wall Decor & Modern Home Decor for Music Lovers | PastForward",
-      "desc": "Music wall decor and aesthetic home decor for music lovers in India: upcycled vinyl records, A3 and A5 wall posters and 10×10 prints from {{PRICE_A5}}. Free delivery across India from ₹499.",
+      "title": "Music Wall Decor for Music Lovers in India | PastForward",
+      "desc": "Music wall decor for people who love albums: upcycled vinyl records, A3 and A5 posters and 10×10 prints from {{PRICE_A5}}. Free delivery across India from ₹499.",
       "h1": "Music wall decor & home decor.",
       "sub": "Records, posters and prints of the albums that mattered. Mix them on one wall for modern music home decor.",
       "formats": [],
@@ -488,8 +488,8 @@
       ]
     },
     "/album-cover-posters": {
-      "title": "Album Cover Posters & Music Posters Online India (A3, A5, 10×10) | PastForward",
-      "desc": "Museum-grade 300 GSM matte album cover posters in A3 ({{PRICE_A3}}), A5 ({{PRICE_A5}}) & 10×10 square vinyl sleeve prints ({{PRICE_10}}). Any 3 A3 posters for ₹749. Free India delivery from ₹499.",
+      "title": "Album Cover Posters India: A3, A5 & 10×10 | PastForward",
+      "desc": "Album cover posters on 300 GSM matte card: A3 ({{PRICE_A3}}), A5 ({{PRICE_A5}}) and 10×10 prints ({{PRICE_10}}). Any 3 A3 for ₹749. Free delivery from ₹499.",
       "h1": "Album Cover Posters & 300 GSM Music Prints.",
       "sub": "The covers you already know by heart, printed to order in A3, A5 and a 10×10 square.",
       "formats": [
@@ -519,7 +519,7 @@
       ]
     },
     "/gifts-for-music-lovers": {
-      "title": "Gifts for Music Lovers in India: Custom Vinyls & Posters | PastForward",
+      "title": "Gifts for Music Lovers in India, from {{PRICE_A5}} | PastForward",
       "desc": "Unique gifts for music lovers in India from {{PRICE_A5}} to ₹2,499. Gift their favourite album or Spotify playlist on a real 12-inch upcycled vinyl record or A3 poster.",
       "h1": "Thoughtful Gifts for Music Lovers in India (₹199 – ₹2,499).",
       "sub": "Their favourite album, on their wall. From {{PRICE_A5}}.",
@@ -572,7 +572,7 @@
       "faq": []
     },
     "/wall-decor-under-500": {
-      "title": "Aesthetic Room & Wall Decor Under ₹500 in India | PastForward",
+      "title": "Wall Decor Under ₹500 in India | PastForward",
       "desc": "Upgrade your bedroom or hostel wall on a budget: A5 posters ({{PRICE_A5}}), 10×10 square album prints ({{PRICE_10}}) & A3 posters ({{PRICE_A3}}). Free delivery from ₹499.",
       "h1": "Wall decor under ₹500.",
       "sub": "Every poster and print here costs less than ₹500, with free delivery on orders from ₹499.",
@@ -595,8 +595,8 @@
       "faq": []
     },
     "/rap-posters": {
-      "title": "Rap Posters & Rapper Posters India: Travis Scott, Eminem, Kendrick, Karan Aujla | PastForward",
-      "desc": "Rap posters and rapper posters for your wall: Travis Scott, Eminem, Kendrick Lamar, Kanye West, Drake, Post Malone, Tyler, The Creator, Karan Aujla and more. A3 {{PRICE_A3}}, A5 {{PRICE_A5}}, records {{PRICE_VINYL}}. Delivered across India.",
+      "title": "Rap Posters & Rapper Posters India | PastForward",
+      "desc": "Rap posters and records: Travis Scott, Eminem, Kendrick Lamar, Kanye West, Drake, Karan Aujla and more. A5 {{PRICE_A5}}, A3 {{PRICE_A3}}, records {{PRICE_VINYL}}.",
       "h1": "Rap posters.",
       "sub": "Travis Scott, Eminem, Post Malone, Kanye, Drake and desi hip-hop, as posters, prints and records.",
       "formats": [],
@@ -643,8 +643,8 @@
       ]
     },
     "/posters-for-bedroom": {
-      "title": "Music Posters for Bedroom Walls in India: A3, A5 & 10×10 | PastForward",
-      "desc": "Album cover posters for your bedroom wall: A3 {{PRICE_A3}}, A5 {{PRICE_A5}}, 10×10 prints {{PRICE_10}}. Taylor Swift, Travis Scott, The Weeknd, AP Dhillon and more. Delivered across India.",
+      "title": "Music Posters for Bedroom Walls in India | PastForward",
+      "desc": "Album posters for your bedroom wall: A3 {{PRICE_A3}}, A5 {{PRICE_A5}}, 10×10 prints {{PRICE_10}}. Taylor Swift, Travis Scott, The Weeknd and more. Delivered across India.",
       "h1": "Posters for your bedroom.",
       "sub": "Album covers in A3, A5 and a 10×10 square, for the wall you look at most.",
       "formats": [
@@ -673,10 +673,61 @@
         ]
       ]
     },
+    "/best-music-posters-india": {
+      "copyFirst": true,
+      "shopHeading": "Posters and prints",
+      "published": "2026-12-28",
+      "updated": "2026-12-28",
+      "title": "Best Music Posters in India: How to Choose | PastForward",
+      "desc": "How to choose a music poster in India: paper weight, matte or glossy, metal posters and real vinyl records compared, with sizes, prices and what to check.",
+      "h1": "Best music posters in India: how to choose.",
+      "sub": "What separates a poster you keep from one that curls in a month. We make two of the four kinds below, so read it knowing that.",
+      "formats": [
+        "poster-a3",
+        "poster-a5",
+        "print-10"
+      ],
+      "sections": [
+        [
+          "The four kinds compared",
+          "<div class=\"tblwrap\"><table><thead><tr><th scope=\"col\">Kind</th><th scope=\"col\">What it is</th><th scope=\"col\">Good for</th><th scope=\"col\">Watch out for</th></tr></thead><tbody><tr><th scope=\"row\">Thin paper poster</th><td>Light paper, often sold rolled</td><td>Covering a lot of wall cheaply</td><td>Creases easily and can curl at the corners</td></tr><tr><th scope=\"row\">Heavy matte card</th><td>Thicker stock, such as 300 GSM, sent flat</td><td>A wall you look at every day, with or without a frame</td><td>Costs more than thin paper</td></tr><tr><th scope=\"row\">Metal poster</th><td>The image printed on a metal sheet</td><td>A rigid piece that needs no frame</td><td>Heavier than paper; check how it mounts</td></tr><tr><th scope=\"row\">Upcycled vinyl record</th><td>A real 12-inch record with the art on its label</td><td>One piece that stands out from flat prints</td><td>The art is label-sized, not poster-sized</td></tr></tbody></table></div>"
+        ],
+        [
+          "What GSM means",
+          "GSM is grams per square metre, the weight of the paper. Office printer paper is about 80 GSM. A higher number usually means a stiffer sheet that creases less. Our posters and prints are 300 GSM. If a listing doesn't give a number, ask."
+        ],
+        [
+          "Matte or glossy",
+          "Matte doesn't throw back glare from a window or tube light, so you can see it from any side of the room. Glossy looks punchier straight on, and shows reflections and fingerprints. Ours are matte."
+        ],
+        [
+          "What to check before you buy",
+          "<ul><li>The size in centimetres, not just \"large\". See the <a href=\"/poster-size-guide\">poster size guide</a>.</li><li>The paper weight in GSM.</li><li>Whether it ships flat or rolled.</li><li>Whether the frame in the photo is included. Ours don't come with one.</li><li>The delivery charge, and what happens if it arrives damaged.</li></ul>"
+        ],
+        [
+          "What ours cost",
+          "A5 posters are {{PRICE_A5}}, 10×10 prints {{PRICE_10}} and A3 posters {{PRICE_A3}}, or any 3 A3 posters for ₹749. <a href=\"/vinyl-record-wall-decor\">Upcycled records</a> are {{PRICE_VINYL}}. {{SHIPPING_LINE}}"
+        ]
+      ],
+      "faq": [
+        [
+          "What GSM is good for a poster?",
+          "Heavier card holds its shape better without a frame. Ours is 300 GSM. Lighter paper is fine if it's going behind glass."
+        ],
+        [
+          "Which poster size should I start with?",
+          "A3 for a main wall, A5 for a desk or shelf, 10×10 if you want the album cover uncropped."
+        ],
+        [
+          "Can you print an album you don't list?",
+          "Yes, through <a href=\"/custom\">custom orders</a>, at the same price as the catalogue."
+        ]
+      ]
+    },
     "/poster-size-guide": {
       "copyFirst": true,
       "shopHeading": "Posters in these sizes",
-      "title": "Poster Sizes in India: A3 vs A5 vs 10×10 in cm and Inches | PastForward",
+      "title": "Poster Sizes in India: A3, A5, 10×10 in cm | PastForward",
       "desc": "A3 is 29.7 × 42 cm (11.7 × 16.5 in), A5 is 14.8 × 21 cm (5.8 × 8.3 in), a 10×10 print is 25.4 cm square. What each size suits on a wall, with prices.",
       "h1": "Poster sizes, explained.",
       "sub": "A3, A5 and 10×10 in centimetres and inches, and what each one is good for on a wall.",
@@ -686,6 +737,10 @@
         "print-10"
       ],
       "sections": [
+        [
+          "The sizes side by side",
+          "<div class=\"tblwrap\"><table><thead><tr><th scope=\"col\">Size</th><th scope=\"col\">cm</th><th scope=\"col\">inches</th><th scope=\"col\">Good for</th><th scope=\"col\">Our price</th></tr></thead><tbody><tr><th scope=\"row\">A3</th><td>29.7 × 42</td><td>11.7 × 16.5</td><td>A main wall, above a bed or desk</td><td>{{PRICE_A3}}</td></tr><tr><th scope=\"row\">A5</th><td>14.8 × 21</td><td>5.8 × 8.3</td><td>Desks, shelves, clusters</td><td>{{PRICE_A5}}</td></tr><tr><th scope=\"row\">10×10</th><td>25.4 × 25.4</td><td>10 × 10</td><td>Album covers, grids of four</td><td>{{PRICE_10}}</td></tr><tr><th scope=\"row\">A4</th><td>21 × 29.7</td><td>8.3 × 11.7</td><td>Between A3 and A5</td><td>Not made</td></tr></tbody></table></div>"
+        ],
         [
           "A3: 29.7 × 42 cm (11.7 × 16.5 inches)",
           "The size most people mean by a wall poster. Big enough to read from across a room, small enough for a hostel or rented room. Ours are {{PRICE_A3}}."
@@ -716,12 +771,13 @@
           "What size is a 12-inch vinyl record?",
           "About 30.5 cm across. Our upcycled records are that size, with the album art on the centre label."
         ]
-      ]
+      ],
+      "updated": "2026-12-28"
     },
     "/how-to-hang-vinyl-records-on-a-wall": {
       "copyFirst": true,
       "shopHeading": "Records made to hang",
-      "title": "How to Hang Vinyl Records on a Wall (Layouts, Height, Hooks) | PastForward",
+      "title": "How to Hang Vinyl Records on a Wall | PastForward",
       "desc": "How to hang vinyl records on a wall: what to hang them with, how high, how far apart, three layouts that work, and how to keep them from warping.",
       "h1": "How to hang vinyl records on a wall.",
       "sub": "Hooks, height, spacing and layouts, from the people who make records to hang.",
@@ -729,6 +785,10 @@
         "vinyl"
       ],
       "sections": [
+        [
+          "The short version",
+          "<ol><li>Pick the spot: centre of the record about 145 to 150 cm from the floor.</li><li>Wipe that patch of wall clean and let it dry.</li><li>Press the adhesive hook on firmly for 30 seconds.</li><li>Give it a few hours before it takes any weight.</li><li>Hang the record. For more than one, keep the same 5 to 8 cm gap between them.</li></ol>"
+        ],
         [
           "What to hang it with",
           "A 12-inch record weighs roughly 120 to 180 grams, so it needs very little. A small nail or a screw with a wall plug, or a removable adhesive hook rated well above that weight, will hold one. Every PastForward record comes with a wall hook in the box."
@@ -759,12 +819,13 @@
           "Will a hung record still play?",
           "Ours are made to hang, not to play. The album art is set into the centre label."
         ]
-      ]
+      ],
+      "updated": "2026-12-28"
     },
     "/poster-wall-ideas-for-bedroom": {
       "copyFirst": true,
       "shopHeading": "Pieces for a wall like this",
-      "title": "Poster Wall Ideas for Your Bedroom: 6 Layouts That Work | PastForward",
+      "title": "6 Poster Wall Ideas for Your Bedroom | PastForward",
       "desc": "Six poster wall layouts for a bedroom, with sizes and spacing: the single statement, the row, the grid, the gallery mix, the A5 wall, and records with posters.",
       "h1": "Poster wall ideas for your bedroom.",
       "sub": "Six layouts, with the sizes and spacing that make each one work.",
@@ -813,7 +874,7 @@
       ]
     },
     "/gifts-under-500": {
-      "title": "Gifts Under ₹500 for Music Lovers: Secret Santa & Christmas Gift Ideas India | PastForward",
+      "title": "Gifts Under ₹500 for Music Lovers in India | PastForward",
       "desc": "Secret Santa and Christmas gifts under ₹500 for music lovers in India: A5 posters ({{PRICE_A5}}), 10×10 prints ({{PRICE_10}}) and A3 posters ({{PRICE_A3}}). Delivered in {{DELIVERY}}.",
       "h1": "Gifts under ₹500.",
       "sub": "Their favourite album as a poster or a print. Good for Secret Santa, a birthday or a just-because.",
@@ -854,8 +915,8 @@
       ]
     },
     "/hostel-room-decor": {
-      "title": "Hostel Room Decor Ideas: Music Posters & Vinyl for Your Wall | PastForward",
-      "desc": "Hostel and dorm room decor for music people in India: album posters from {{PRICE_A5}} and real 12-inch records with a no-drill hook. Easy to put up, easy to take down. Delivered across India.",
+      "title": "Hostel Room Decor Ideas for Music Lovers | PastForward",
+      "desc": "Hostel room decor for music people in India: album posters from {{PRICE_A5}} and real 12-inch records with a no-drill hook. Easy to put up, easy to take down.",
       "h1": "Hostel room decor.",
       "sub": "Posters, prints and records that go up without drilling and come down at the end of the semester.",
       "formats": [],
@@ -952,7 +1013,7 @@
       "sections": [
         [
           "Punjabi, Hindi and desi hip-hop on your wall",
-          "Diljit Dosanjh's Don, AP Dhillon's Dil Nu, Karan Aujla's At Peace and Anuv Jain's Alag Aasman, as upcycled records, posters and prints."
+          "Diljit Dosanjh's Don and G.O.A.T., AP Dhillon's Two Hearts Never Break the Same, Karan Aujla's At Peace and Making Memories, Anuv Jain's Alag Aasman and Prateek Kuhad's cold/mess."
         ],
         [
           "Delivery",
@@ -976,7 +1037,7 @@
       "sections": [
         [
           "Pop album posters and records",
-          "Taylor Swift's 1989, Lover, Reputation and august, Billie Eilish, Harry Styles' Fine Line, Dua Lipa's Future Nostalgia, Sabrina Carpenter's Espresso, Olivia Rodrigo's GUTS, Post Malone, Ariana Grande, Coldplay and more."
+          "Taylor Swift's 1989, Lover, Reputation and The Tortured Poets Department, Billie Eilish, Harry Styles' Fine Line, Dua Lipa's Future Nostalgia, Sabrina Carpenter's Espresso, Olivia Rodrigo's GUTS, Post Malone, Ariana Grande, Coldplay and more."
         ],
         [
           "Delivery",
@@ -1013,6 +1074,38 @@
         [
           "EDM and festival records",
           "Avicii, Martin Garrix's Sentio, Marshmello's Happier and Swedish House Mafia's Don't You Worry Child."
+        ],
+        [
+          "Delivery",
+          "{{SHIPPING_LINE}} Orders reach anywhere in India in {{DELIVERY}}."
+        ]
+      ]
+    },
+    "drop-zone": {
+      "sections": [
+        [
+          "Rap albums as records and posters",
+          "Travis Scott's Utopia, Astroworld and Rodeo, Kanye West's Graduation, Kendrick Lamar's DAMN. and GNX, Drake's Take Care and Views, Tyler, The Creator's CHROMAKOPIA, Eminem's The Death of Slim Shady, Juice WRLD's Goodbye & Good Riddance and MGK."
+        ],
+        [
+          "Which format to pick",
+          "Most of these are real 12-inch records with the cover on the centre label, {{PRICE_VINYL}} each. Utopia and The Death of Slim Shady also come as posters and prints, from {{PRICE_A5}}. For more, see <a href=\"/rap-posters\">rap posters</a>."
+        ],
+        [
+          "Delivery",
+          "{{SHIPPING_LINE}} Orders reach anywhere in India in {{DELIVERY}}. Want a rap album we don't list? Use <a href=\"/custom\">custom orders</a>."
+        ]
+      ]
+    },
+    "off-genre": {
+      "sections": [
+        [
+          "Shows, films and wrestling",
+          "The Rock and Stranger Things Season 4 are real 12-inch records with the artwork on the centre label, {{PRICE_VINYL}} each. Triple H and Spider-Verse's Am I Dreaming are A3 posters, {{PRICE_A3}} each."
+        ],
+        [
+          "Something else you grew up on",
+          "A film, a show or a team we don't list can be made as a record, a poster or a print through <a href=\"/custom\">custom orders</a>, at the same price as the catalogue."
         ],
         [
           "Delivery",

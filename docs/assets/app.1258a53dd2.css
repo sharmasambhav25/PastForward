@@ -1,11 +1,6 @@
-@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/bodoni-moda-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/bodoni-moda-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/bodoni-moda-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:500;font-display:swap;src:url(/fonts/bodoni-moda-latin-500-italic.woff2) format('woff2')}@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/bodoni-moda-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Pinyon Script';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/pinyon-script-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/anton-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Public Sans';font-style:normal;font-weight:300;font-display:swap;src:url(/fonts/public-sans-latin-300-normal.woff2) format('woff2')}@font-face{font-family:'Public Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/public-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Public Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/public-sans-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Public Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/public-sans-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Public Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/public-sans-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}/* ============================================================
-   PastForward — design system
-   One light source: key at 315°, upper-left, 45° elevation.
-   ============================================================ */
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/bodoni-moda-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/bodoni-moda-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/bodoni-moda-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:500;font-display:swap;src:url(/fonts/bodoni-moda-latin-500-italic.woff2) format('woff2')}@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/bodoni-moda-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Pinyon Script';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/pinyon-script-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/anton-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Public Sans';font-style:normal;font-weight:300;font-display:swap;src:url(/fonts/public-sans-latin-300-normal.woff2) format('woff2')}@font-face{font-family:'Public Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/public-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Public Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/public-sans-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Public Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/public-sans-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Public Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/public-sans-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
 :root{
-  /* type ladder (px ÷ 16): every literal font-size in this sheet is one of these */
   --fs-11:0.6875rem; --fs-12:0.75rem; --fs-13:0.8125rem; --fs-14:0.875rem; --fs-15:0.9375rem; --fs-16:1rem; --fs-17:1.0625rem; --fs-18:1.125rem; --fs-20:1.25rem; --fs-22:1.375rem; --fs-24:1.5rem; --fs-27:1.6875rem;
-
   --ink:#060506; --elevated:#121011; --elevated-2:#1B1718;
   --oxblood:#8E1F2B; --ember:#C0353F; --ember-ink:#D0535C; --rose:#E0A6A0;
   --crimson:#962934; --collage-grey:#939391;
@@ -13,35 +8,26 @@
   --cream:#F3EFE8; --muted:#8E8781;
   --border:rgba(243,233,222,.10); --border-2:rgba(243,233,222,.18);
   --success:#6E8B62; --overlay:rgba(10,7,8,.72);
-
   --sh-card:0 1px 2px rgba(0,0,0,.6),0 8px 24px rgba(0,0,0,.45),0 24px 64px rgba(0,0,0,.35);
   --sh-lift:0 2px 4px rgba(0,0,0,.6),0 20px 48px rgba(0,0,0,.6),0 48px 96px rgba(0,0,0,.4);
   --sh-record:0 24px 60px rgba(0,0,0,.7),0 6px 16px rgba(0,0,0,.5);
-
   --e-out-expo:cubic-bezier(.16,1,.3,1);
   --e-in-out-quart:cubic-bezier(.76,0,.24,1);
   --e-weight:cubic-bezier(.34,1.32,.64,1);
   --e-spin-down:cubic-bezier(.12,.82,.16,1);
   --e-ui:cubic-bezier(.4,0,.2,1);
-  /* a visible spring overshoot — settles past the target then eases back,
-     the way a flicked/released object does. Reserved for entrances people
-     will actually notice: menus and drawers opening, a card lifting under
-     the pointer. Not for anything that fades rather than moves. */
   --e-spring:cubic-bezier(.3,1.6,.5,1);
   --d-micro:120ms; --d-std:300ms; --d-entrance:600ms; --d-cine:900ms;
-
   --display:"Bodoni Moda","Fraunces",Georgia,serif;
   --script:"Pinyon Script","Snell Roundhand",cursive;
   --shout:"Anton","Public Sans",system-ui,sans-serif;
   --body:"Public Sans",system-ui,-apple-system,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,monospace;
-
   --gutter:16px; --maxw:1440px;
 }
 @media(min-width:480px){:root{--gutter:20px;}}
 @media(min-width:768px){:root{--gutter:48px;}}
 @media(min-width:1280px){:root{--gutter:80px}}
-
 *,*::before,*::after{box-sizing:border-box}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 html{
@@ -54,11 +40,7 @@ body{
   overflow-x:clip; position:relative; width:100%;
   -webkit-tap-highlight-color:transparent;
 }
-/* clip (not hidden) so body doesn't become a scroll container: hidden here silently
-   breaks every position:sticky on the site (the crate's pinned stage, the wall page) */
 @supports not (overflow:clip){body{overflow-x:hidden}}
-/* overlays live in one fixed, clipped layer so an off-canvas drawer can never
-   widen the page — and so nothing above the document breaks position:sticky */
 #overlays{position:fixed; inset:0; z-index:290; overflow:hidden; pointer-events:none}
 #overlays .drawer,#overlays .menu{pointer-events:auto}
 img{max-width:100%; height:auto; display:block}
@@ -66,11 +48,7 @@ a{color:inherit; text-decoration:none}
 button,input,select,textarea{font:inherit; color:inherit}
 :focus-visible{outline:2px solid var(--ember); outline-offset:2px}
 ::selection{background:var(--oxblood); color:var(--cream)}
-
-/* ---------- type ---------- */
-
 .d-l{font-family:var(--display); font-size:clamp(2rem,5.5vw,6rem); font-weight:500; line-height:.98; letter-spacing:-.02em; text-wrap:balance; hyphens:none; margin:0}
-
 .d-s{font-family:var(--display); font-size:clamp(1.2rem,2.5vw,2.25rem); font-weight:500; line-height:1.12; letter-spacing:-.015em; margin:0}
 .body-l{font-size:clamp(1.05rem,1.4vw,1.3rem); line-height:1.6; text-wrap:pretty}
 .body-s{font-size:var(--fs-14); line-height:1.6}
@@ -81,14 +59,9 @@ button,input,select,textarea{font:inherit; color:inherit}
 p{text-wrap:pretty}
 .measure{max-width:66ch}
 .col-720{max-width:720px}
-
-/* ---------- layout ---------- */
 .wrap{width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--gutter)}
 .sec{padding-block:clamp(52px,7.5vw,104px)}
 .stack>*+*{margin-top:var(--s,16px)}
-
-
-/* ---------- room light + vignette + grain ---------- */
 .roomlight{position:absolute; inset:0; pointer-events:none;
   background:radial-gradient(120% 80% at 28% 0%,rgba(243,233,222,.045),transparent 60%)}
 #vignette{position:fixed; inset:0; pointer-events:none; z-index:800;
@@ -100,11 +73,6 @@ html[data-light] #field{opacity:.22; filter:invert(1)}
 #grain{position:fixed; inset:0; pointer-events:none; z-index:900; opacity:.05;
   mix-blend-mode:overlay; background-repeat:repeat; background-size:256px 256px}
 @media(prefers-reduced-motion:reduce){#grain{mix-blend-mode:soft-light; opacity:.05}}
-
-/* ---------- the record ----------
-   Black vinyl. The artwork is pressed onto the CENTRE LABEL only,
-   exactly like the real product. Light source: 315deg, upper-left.
-   ------------------------------------------------------------- */
 .record{position:relative; width:min(var(--size,320px), 100%); max-width:100%; aspect-ratio:1; flex:none; margin-inline:auto}
 .record__disc{position:absolute; inset:0; border-radius:50%; transform-origin:50% 50%; will-change:transform; overflow:hidden;
   filter:brightness(var(--bright,1)) blur(var(--dblur,0px))}
@@ -118,11 +86,9 @@ html[data-light] #field{opacity:.22; filter:invert(1)}
     rgba(255,255,255,.022) 0 5px, rgba(0,0,0,.10) 5px 15px);
   -webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 0 22%,#000 24% 88%,transparent 92%);
   mask-image:radial-gradient(circle at 50% 50%,transparent 0 22%,#000 24% 88%,transparent 92%)}
-/* dead wax: the smooth run-out ring between label and grooves */
 .record__deadwax{position:absolute; inset:0; border-radius:50%; pointer-events:none;
   background:radial-gradient(circle at 50% 50%,
     transparent 0 16.4%, rgba(255,255,255,.07) 16.6% 17.1%, rgba(0,0,0,.55) 17.3% 18.6%, transparent 18.8%)}
-/* fixed specular sweep — light stays put in world space while the disc turns */
 .record__sheen{position:absolute; inset:0; border-radius:50%; pointer-events:none;
   background:conic-gradient(from var(--sheen-a,188deg) at 50% 50%,
     rgba(255,255,255,0) 0deg, rgba(255,255,255,.05) 12deg, rgba(255,255,255,.15) 30deg,
@@ -131,7 +97,6 @@ html[data-light] #field{opacity:.22; filter:invert(1)}
     rgba(255,255,255,.03) 230deg, rgba(255,255,255,0) 258deg, rgba(255,255,255,0) 360deg);
   -webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 0 18%,#000 20% 99%);
   mask-image:radial-gradient(circle at 50% 50%,transparent 0 18%,#000 20% 99%)}
-/* the label: the only place artwork appears */
 .record__label{position:absolute; left:33.5%; top:33.5%; width:33%; height:33%; border-radius:50%;
   overflow:hidden; background:#efe9e2;}
 .record__art{width:100%; height:100%; object-fit:cover; display:block}
@@ -144,8 +109,6 @@ html[data-light] #field{opacity:.22; filter:invert(1)}
 .record__spindle{position:absolute; border-radius:50%;
   background:var(--ink); box-shadow:inset 0 1px 2px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.12)}
 .record__rim{position:absolute; inset:0; border-radius:50%; pointer-events:none;}
-
-/* ---------- print frame ---------- */
 .frame{position:relative; box-shadow:var(--sh-card); background:#0d0b0c;
   outline:1px solid var(--border); outline-offset:0}
 .frame img{width:100%; height:100%; object-fit:contain; background:#0d0b0c}
@@ -154,16 +117,12 @@ html[data-light] #field{opacity:.22; filter:invert(1)}
 .badge{font-family:var(--mono); letter-spacing:.16em; text-transform:uppercase;
   padding:3px 7px; border:1px solid var(--border-2); color:var(--muted); border-radius:2px;
   background:rgba(10,7,8,.6); backdrop-filter:blur(4px)}
-
-/* ---------- soundwave ---------- */
 .wave{display:block; overflow:visible}
 .wave path{fill:none; stroke-width:2; stroke-linecap:round; vector-effect:non-scaling-stroke}
 .wave path:nth-child(1),.wave path:nth-child(3){stroke:var(--oxblood)}
 .wave path:nth-child(2){stroke:rgba(243,233,222,.7)}
 .wave--divider{width:100%; height:22px; opacity:.5}
 .wave--under path{stroke:var(--oxblood)}
-
-/* ---------- buttons / fields ---------- */
 .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; cursor:pointer;
   text-transform:uppercase; position:relative;
   transition:background var(--d-micro) var(--e-ui),transform 320ms var(--e-spring),box-shadow var(--d-std) var(--e-ui)}
@@ -171,13 +130,8 @@ html[data-light] #field{opacity:.22; filter:invert(1)}
 .btn--secondary{background:transparent; color:var(--cream);}
 .btn--add{background:var(--elevated); color:var(--cream); box-shadow:inset 0 0 0 1.5px var(--border-2), var(--sh-card)}
 .btn--buy{background:var(--oxblood); color:var(--cream); box-shadow:var(--sh-card)}
-
-
-
-
 .btn[disabled]{opacity:.45; cursor:not-allowed; transform:none!important}
 .btn__mag{display:inline-block; transition:transform 260ms var(--e-weight)}
-
 .field{display:block}
 .field label{display:block; font-family:var(--mono); font-size:var(--fs-11); letter-spacing:.16em;
   text-transform:uppercase; color:var(--muted); margin-bottom:8px}
@@ -189,11 +143,8 @@ html[data-light] #field{opacity:.22; filter:invert(1)}
   background-repeat:no-repeat; background-position:right 14px center; padding-right:36px}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ember); outline:none}
 .field .err{color:var(--ember-ink); font-family:var(--mono); font-size:var(--fs-11); letter-spacing:.1em; margin-top:6px; display:block}
-
 [data-confirm]{border-bottom:1px dashed var(--border-2); cursor:help}
 html[data-confirm-mode] [data-confirm]{outline:1px dashed var(--ember); outline-offset:2px}
-
-/* ---------- header ---------- */
 .hdr{position:fixed; inset:0 0 auto; z-index:200; height:calc(var(--nav-h) + env(safe-area-inset-top, 0px));
   padding-top:env(safe-area-inset-top, 0px);
   display:flex; transition:transform var(--d-std) var(--e-ui);
@@ -215,13 +166,9 @@ html[data-confirm-mode] [data-confirm]{outline:1px dashed var(--ember); outline-
 .navlink{position:relative; font-family:var(--shout); font-size:var(--fs-18); letter-spacing:.07em; font-weight:400; line-height:1;
   text-transform:uppercase; color:var(--cream); padding:7px 0; transition:color var(--d-micro) var(--e-ui), transform 280ms var(--e-spring)}
 .navlink:hover,.navlink.is-active{color:#fff}
-/* header option H2: Bundles is a strip of the sale tape, Build Your Wall is underlined in red */
 .navlink--hot{background:#DB423B; color:#0b0809!important; padding:6px 12px 5px; transform:rotate(-2deg); box-shadow:0 6px 16px rgba(216,49,42,.28)}
 .navlink--hot:hover,.navlink--hot.is-active{transform:rotate(1deg) scale(1.06)}
 .navlink--hot svg{display:none}
-
-
-
 .navlink{white-space:nowrap}
 @media(min-width:900px) and (max-width:1180px){.hdr__nav{gap:16px} .navlink{font-size:var(--fs-16); letter-spacing:.05em}}
 @media(min-width:900px) and (max-width:1060px){.hdr__nav{gap:12px} .navlink{font-size:var(--fs-14); letter-spacing:.03em} .navlink--hot{padding:5px 8px 4px}}
@@ -237,13 +184,6 @@ html[data-confirm-mode] [data-confirm]{outline:1px dashed var(--ember); outline-
   font-size:.66rem; display:grid; place-items:center; line-height:1}
 .hdr__prog{position:absolute; left:0; bottom:0; height:1px; background:var(--oxblood);
   transform-origin:0 50%; transform:scaleX(0); width:100%}
-/* Solid, high-contrast takeover instead of a blurred glass panel — over
-   this site's dark, low-contrast collage backdrop, backdrop-filter never
-   read as "glass" (nothing light/colourful behind it to refract), it just
-   looked like a flatter black box. A confident opaque panel with real
-   type scale and a real shadow reads the way the reference site's
-   full-screen nav does, without borrowing its (sans-serif, colourless) look. */
-/* Compact floating dropdown menus anchored under the navigation */
 .mega{position:fixed; top:calc(var(--nav-h) + env(safe-area-inset-top, 0px)); z-index:250;
   background:rgba(12, 9, 10, 0.85);
   backdrop-filter:blur(28px) saturate(180%);
@@ -257,32 +197,21 @@ html[data-confirm-mode] [data-confirm]{outline:1px dashed var(--ember); outline-
 .lbl{font-weight:700}
 .mega .lbl{font-family:var(--mono); font-size:var(--fs-11); letter-spacing:.2em; color:var(--ember-ink);
   text-transform:uppercase; margin:0 0 16px}
-
-/* Posters dropdown */
 .mega--posters{width:300px; padding:24px 24px 24px}
 .mega--posters .mega__format-link{display:block; padding:8px 0; text-decoration:none; transition:transform 180ms var(--e-ui)}
 .mega--posters .mega__format-link:hover{transform:translateX(5px)}
 .mega--posters .mega__format-title{display:block; font-family:var(--display); font-size:var(--fs-22); letter-spacing:-.01em; color:var(--cream); line-height:1.2}
 .mega--posters .mega__format-size{display:block; font-family:var(--mono); font-size:var(--fs-13); letter-spacing:.04em; color:var(--muted); margin-top:3px; transition:color 180ms var(--e-ui)}
 .mega--posters .mega__format-link:hover .mega__format-size{color:var(--ember)}
-
-/* Collections dropdown */
 .mega--collections{width:432px; padding:24px 24px 24px}
 .mega--collections .mega__cols-list{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 28px}
 .mega--collections a{display:block; padding:6px 0; font-family:var(--display); font-size:var(--fs-20); letter-spacing:-.01em;
   color:var(--muted); white-space:nowrap; transition:color 180ms var(--e-ui), opacity 180ms var(--e-ui), transform 180ms var(--e-ui)}
 .mega--collections a:hover{color:var(--cream); transform:translateX(4px)}
 .mega--collections:has(a:hover) a:not(:hover){opacity:.4}
-
-/* ---------- mobile menu / drawers ---------- */
 .scrim{position:fixed; inset:0; background:var(--overlay); z-index:290; opacity:0; pointer-events:none;
   transition:opacity var(--d-std) var(--e-ui)}
 .scrim.is-open{opacity:1; pointer-events:auto}
-/* --elevated is #121011 against an #060506 page — a 6-point difference in
-   luminance that's essentially invisible, so the drawer used to read as a
-   flat black rectangle with a hard seam rather than a floating sheet. A
-   real cast shadow and a lit top-left edge do the "this is a separate,
-   physical layer" job that the missing contrast couldn't. */
 .drawer{position:fixed; top:0; right:0; bottom:0; width:min(460px,100%); background:var(--ink);
   z-index:300; transform:translateX(100%);
   display:flex; flex-direction:column; border-left:1px solid rgba(243,233,222,.14);
@@ -304,14 +233,11 @@ html[data-confirm-mode] [data-confirm]{outline:1px dashed var(--ember); outline-
 .menu a{font-family:var(--display); font-size:clamp(1.22rem, 3.4vh, 1.55rem); padding:clamp(2px, 0.6vh, 4px) 0; display:block; opacity:0; transform:translateY(14px); line-height:1.18}
 .menu.is-open a{animation:menuin 460ms var(--e-out-expo) forwards}
 @keyframes menuin{to{opacity:1; transform:none}}
-/* header option H2 on phones: poster font in white, Bundles on the sale tape, Build Your Wall underlined */
 .menu > a{font-family:var(--shout); font-weight:400; text-transform:uppercase; letter-spacing:.04em; color:var(--cream); font-size:clamp(1.55rem, 4.3vh, 2rem); line-height:1.12}
 .menu > a{padding:clamp(7px, 1.5vh, 13px) 0}
 .menu > a:first-of-type{margin-top:clamp(36px, 6vh, 56px)}
 .menu__tape{display:inline-block; background:#DB423B; color:#0b0809; padding:3px 12px 1px; transform:rotate(-2deg); box-shadow:0 6px 16px rgba(216,49,42,.3); margin:4px 0}
-
 .menu .menu__hot .menu__tag{font-size:var(--fs-11); color:#F2B8B1}
-
 .menu a.menu__pill{
   display:inline-flex; align-items:center; justify-content:center;
   font-family:var(--mono); font-size:var(--fs-11); font-weight:500;
@@ -330,8 +256,6 @@ html[data-confirm-mode] [data-confirm]{outline:1px dashed var(--ember); outline-
   color:var(--cream);
   transform:scale(1.04);
 }
-
-/* ---------- needle ---------- */
 .needle{position:fixed; right:26px; top:50%; transform:translateY(-50%); z-index:150;
   display:none; flex-direction:column; align-items:flex-end; gap:8px; pointer-events:none}
 @media(min-width:1280px){.needle{display:flex}}
@@ -339,8 +263,6 @@ html[data-confirm-mode] [data-confirm]{outline:1px dashed var(--ember); outline-
 .needle__fill{position:absolute; inset:0 0 auto; height:0; background:var(--oxblood)}
 .needle__label{font-family:var(--mono); font-size:.6rem; letter-spacing:.18em; color:var(--muted);
   writing-mode:vertical-rl; text-transform:uppercase}
-
-/* ---------- cursor ---------- */
 .cursor{position:fixed; left:0; top:0; z-index:950; pointer-events:none; display:none}
 @media(hover:hover) and (pointer:fine){.cursor{display:block}}
 .cursor__dot{position:absolute; width:6px; height:6px; margin:-3px 0 0 -3px; border-radius:50%; background:var(--cream); opacity:.9}
@@ -350,8 +272,6 @@ html[data-confirm-mode] [data-confirm]{outline:1px dashed var(--ember); outline-
 .cursor.is-lg .cursor__ring{width:58px; height:58px; margin:-28px 0 0 -28px; border-color:var(--cream)}
 .cursor__lbl{font-family:var(--mono); font-size:.5rem; letter-spacing:.14em; color:var(--cream); opacity:0}
 .cursor.is-lg .cursor__lbl{opacity:1}
-
-/* ---------- toast ---------- */
 .toasts{position:fixed; left:var(--gutter); right:var(--gutter); bottom:calc(20px + env(safe-area-inset-bottom, 0px)); z-index:500; display:flex; flex-direction:column; gap:8px; pointer-events:none}
 .toast{background:var(--elevated); border:1px solid var(--border); width:min(340px, 100%); pointer-events:auto;
   padding:16px 16px; font-family:var(--mono); letter-spacing:.1em; text-transform:uppercase;
@@ -359,18 +279,13 @@ html[data-confirm-mode] [data-confirm]{outline:1px dashed var(--ember); outline-
 @keyframes toastin{from{opacity:0; transform:translateY(14px) scale(.96)}}
 .toast__bar{position:absolute; left:0; bottom:0; height:1px; background:var(--oxblood); animation:drain 4s linear forwards}
 @keyframes drain{from{width:100%}to{width:0}}
-/* the add-to-cart "flight" ghost — see flyToCart() in core.js */
 .fly-ghost{position:fixed; width:16px; height:16px; border-radius:50%; background:var(--oxblood);
   box-shadow:0 2px 10px rgba(0,0,0,.35); z-index:650; pointer-events:none; will-change:transform,opacity}
-
-/* ---------- product card ---------- */
 .grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:768px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
 @media(min-width:1200px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .card{position:relative; cursor:pointer;}
-
 .card__media{position:relative; aspect-ratio:1; transition:box-shadow var(--d-std) var(--e-ui)}
-
 .card:hover .card__media>*{transform:scale(1.03)}
 .card__badge{position:absolute; top:8px; left:8px; opacity:1; transform:none;
   transition:opacity var(--d-std) var(--e-ui),transform var(--d-std) var(--e-out-expo); z-index:2}
@@ -384,12 +299,8 @@ html[data-confirm-mode] [data-confirm]{outline:1px dashed var(--ember); outline-
   border:0; cursor:pointer; z-index:3}
 .card:hover .card__add,.card__add:focus-visible{transform:none}
 .card__meta{display:flex; flex-direction:column;}
-
 .card__price{ font-variant-numeric:tabular-nums; display:flex;}
-
 .card__size{font-family:var(--mono); text-transform:uppercase}
-
-/* ---------- shop ---------- */
 .shop{display:grid; gap:24px; grid-template-columns:minmax(0,1fr)}
 @media(min-width:1024px){.shop{grid-template-columns:240px minmax(0,1fr); gap:56px}}
 .rail{align-self:start}
@@ -426,7 +337,6 @@ html[data-confirm-mode] [data-confirm]{outline:1px dashed var(--ember); outline-
   border-radius:2px}
 .pill:hover{border-color:var(--cream)}
 .shop__bar{display:flex; align-items:center; justify-content:space-between;}
-/* Safari draws an unstyled select as a white system control, which left this one blank on iPhones */
 select.sort{appearance:none; -webkit-appearance:none; color:var(--cream); min-height:40px}
 .sortw{position:relative; display:inline-flex; flex:none}
 .sortw::after{content:""; position:absolute; right:16px; top:50%; width:12px; height:12px; margin-top:-9px; pointer-events:none;
@@ -437,9 +347,7 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream); min-he
 .filterbtn:hover{border-color:var(--cream)}
 .filterbtn svg{width:14px; height:14px}
 @media(min-width:1024px){.filterbtn{display:none}}
-
-/* ---------- pdp ---------- */
-.pdp{display:grid; gap:clamp(28px, 5vw, 48px); grid-template-columns:minmax(0,1fr)}   /* minmax: the thumbnail strip mustn't widen the column past the screen */
+.pdp{display:grid; gap:clamp(28px, 5vw, 48px); grid-template-columns:minmax(0,1fr)}   
 @media(min-width:1024px){.pdp{grid-template-columns:minmax(0,55fr) minmax(0,45fr); gap:72px}}
 .pdp__stage{position:relative;
   display:grid; place-items:center; padding:clamp(16px,4vw,48px); min-height:clamp(260px,46vh,560px); overflow:hidden}
@@ -458,26 +366,20 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream); min-he
 .fmt button:hover{border-color:var(--border-2)}
 .fmt button:active{border-color:var(--oxblood); background:var(--elevated-2)}
 .fmt button[disabled]{opacity:.4; cursor:not-allowed; text-decoration:line-through}
-
 .fmt .f-price{ font-variant-numeric:tabular-nums;}
 .spec{display:flex; flex-direction:column; border-top:1px solid var(--border)}
 .spec div{padding:12px 0; border-bottom:1px solid var(--border);}
-/* retro bullet list */
 .spec-retro{display:flex; flex-direction:column; margin-top:32px; max-width:480px; border-top:1px solid var(--border)}
 .spec-retro__item{display:flex; align-items:center; gap:16px; padding:12px 0; border-bottom:1px solid var(--border); font-family:var(--mono); font-size:clamp(.62rem, 1.1vw, .72rem); letter-spacing:.14em; text-transform:uppercase; color:var(--cream); transition:transform var(--d-micro) var(--e-ui), color var(--d-micro) var(--e-ui)}
 .spec-retro__item:hover{transform:translateX(5px); color:#fff}
 .spec-retro__bullet{position:relative; width:7px; height:7px; border-radius:50%; background:var(--ember); box-shadow:0 0 0 2px var(--ink), 0 0 0 4px rgba(192,53,63,.30), 0 0 8px rgba(192,53,63,.65); flex-shrink:0; transition:box-shadow var(--d-micro) var(--e-ui), transform var(--d-micro) var(--e-ui)}
 .spec-retro__item:hover .spec-retro__bullet{transform:scale(1.18); box-shadow:0 0 0 2px var(--ink), 0 0 0 5px rgba(192,53,63,.45), 0 0 12px rgba(192,53,63,.9)}
-
 .spec-retro__text{flex:1; min-width:0; line-height:1.4}
 .spec-retro__dot{color:var(--ember); margin:0 .55em; opacity:.85}
-
-
 @media(max-width:767px){
   .spec-retro{margin:24px auto 0; max-width:340px; width:100%}
   .spec-retro__item{padding:12px 4px; gap:12px; font-size:var(--fs-11); letter-spacing:.12em}
   .spec-retro__bullet{width:6px; height:6px}
-  
 }
 .acc{border-bottom:1px solid var(--border)}
 .acc button{width:100%; background:none; border:0; padding:16px 0; display:flex; justify-content:space-between;
@@ -497,48 +399,17 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream); min-he
 .scaleview{ position:relative; overflow:hidden}
 .scaleview svg{ display:block; margin-inline:auto}
 .scaleview .dim-line{ fill:none}
-
 .scaleview text{font-family:var(--mono); text-transform:uppercase}
-
-
-/* ---------- home beats ---------- */
-
 .hero{min-height:100svh; position:relative; overflow:hidden}
-
-
-
 .wordmark{display:block; width:100%; height:auto}
-
-
 #scrollhint{position:absolute; bottom:26px; left:var(--gutter)}
 @media(max-width:767px){
-  
-  
   }
 .wall{position:relative}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 .picker{display:grid; gap:36px; align-items:center; grid-template-columns:minmax(0,1fr); width:100%; min-width:0}
 .picker > *{min-width:0; width:100%}
 @media(min-width:900px){
   .picker{grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:64px}
-  
-  
 }
 @media(max-width:899px){
   section#picker{
@@ -546,16 +417,6 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream); min-he
     padding-top:clamp(20px, 3.5vw, 32px);
   }
   .picker{display:flex; flex-direction:column; align-items:center; text-align:center; gap:20px; width:100%; min-width:0}
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   .picker .thumbs{
     order:4;
     width:100vw;
@@ -572,11 +433,7 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream); min-he
     width:56px;
     height:56px;
   }
-  
 }
-/* drag-to-scroll (mountDragScroll, core.js): the strip itself carries the rubber-band
-   overshoot as a transform, so it must never transition that property on its own —
-   the JS drives every frame of it directly. */
 .thumbs{transition:none}
 .thumbs.is-dragging{cursor:grabbing!important; user-select:none}
 .thumbs{display:flex; gap:12px; overflow-x:auto; padding:6px 2px 12px; cursor:grab;
@@ -593,22 +450,9 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream); min-he
 .scatter>*{position:absolute}
 @media(max-width:767px){.scatter{min-height:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
   .scatter>*{position:static; width:100%; transform:none}}
-
 @media(min-width:768px){}
-
-
-
-
-
-
 @media(min-width:768px){}
-
-
-
-/* ---------- beat 6: the wall being assembled ---------- */
 .wallbuild{position:relative; margin-top:56px; padding-inline:var(--gutter)}
-
-
 .wb{position:absolute; display:block; z-index:1; opacity:0;
   transform:rotate(var(--rot,0deg)) translateY(36px)}
 .wb--pola{z-index:3}
@@ -627,25 +471,14 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream); min-he
              width 760ms cubic-bezier(.25,1,.5,1);
 }
 .wb:hover{transform:rotate(0deg) translateY(calc(var(--py,0px) - 12px)) scale(1.02); z-index:50!important}
-
-
 @media(max-width:767px){
   .wallbuild{margin-top:24px; padding-inline:var(--gutter)}
-  
   .wb{position:absolute; display:block; opacity:1}
-  
-  
 }
-
 .shot{margin:0; position:relative}
 .shot img{width:100%; height:auto; display:block; border:1px solid var(--border); box-shadow:var(--sh-card)}
-
-
 .shot figcaption{margin-top:8px}
-
 @media(min-width:900px){}
-
-
 .stagephoto{max-width:min(430px,78%); height:auto; border:1px solid var(--border); box-shadow:var(--sh-card)}
 .pdp__thumb--photo{border-color:var(--border-2)}
 .pdp__thumb--photo span{background:rgba(176,39,43,.9); color:var(--cream)}
@@ -653,20 +486,13 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream); min-he
 .pull p{font-family:var(--display); font-size:clamp(1.35rem,2.4vw,1.9rem); line-height:1.3;
   letter-spacing:-.015em; margin:0 0 16px; text-wrap:balance; max-width:22ch}
 .pull cite{font-style:normal; display:block}
-
 @media(min-width:900px){}
-
-/* ---------- photographic composition ---------- */
-/* one image, the whole stage */
 .bleed{position:relative; width:100vw; margin-inline:calc(50% - 50vw); overflow:hidden}
 .bleed img{width:100%; height:clamp(320px,64vh,640px); object-fit:cover; display:block; filter:saturate(.92)}
 .bleed::after{content:""; position:absolute; inset:0; pointer-events:none;
   background:linear-gradient(to top,rgba(10,7,8,.9),rgba(10,7,8,.15) 46%,transparent 72%)}
 .bleed__cap{position:absolute; left:var(--gutter); right:var(--gutter); bottom:26px; z-index:2}
 .bleed__cap .d-s{max-width:18ch}
-
-
-/* parallel photo pair — two photographs aligned side by side */
 .pair{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(12px, 3vw, 32px); margin-top:clamp(14px, 2vw, 24px); align-items:stretch}
 .pair figure{margin:0; width:100%}
 .pair img{width:100%; height:100%; aspect-ratio:3/4; object-fit:cover; display:block; border:1px solid var(--border); box-shadow:var(--sh-card); border-radius:2px}
@@ -675,18 +501,11 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream); min-he
   .pair{gap:8px}
   .pair img{aspect-ratio:3/4}
 }
-
-/* photograph that runs off the edge of the page */
 .offright{margin-right:calc(-1 * var(--gutter))}
 .offright img{width:100%; height:auto; display:block; border:1px solid var(--border); border-right:0; box-shadow:var(--sh-card)}
-
-/* the brand collage, as texture only */
 .tex{position:absolute; inset:0; pointer-events:none; background-repeat:repeat;
   background-size:auto 620px; background-position:center; opacity:.05; mix-blend-mode:screen}
-
 @media(max-width:767px){.tex{background-size:auto 420px}}
-
-/* ---------- misc blocks ---------- */
 .reveal{opacity:0; transform:translateY(18px)}
 .reveal.is-in{opacity:1; transform:none; transition:opacity var(--d-entrance) var(--e-out-expo),transform var(--d-entrance) var(--e-out-expo)}
 .lines span{display:block; overflow:hidden}
@@ -706,7 +525,6 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream); min-he
 .line{display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--border)}
 .line__img{width:72px; flex:none; background:var(--elevated); display:grid; place-items:center; padding:6px; align-self:start}
 .line__img img{max-height:64px; object-fit:contain}
-/* ---------- search overlay (optimized for desktop, laptop & mobile) ---------- */
 #search.menu{
   background:rgba(8, 6, 7, 0.95);
   backdrop-filter:blur(24px);
@@ -823,37 +641,23 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream); min-he
 .ftr a{display:block; padding:5px 0; color:var(--muted); font-size:var(--fs-14)}
 .ftr a:hover{color:var(--cream)}
 .ftr .lbl{font-family:var(--mono); letter-spacing:.18em; color:var(--muted); text-transform:uppercase; margin:0 0 8px}
-
 .skip{position:fixed; left:12px; top:12px; z-index:999; background:var(--oxblood); padding:12px 16px; transform:translateY(-200%); transition:transform var(--d-micro) var(--e-ui)}
 .skip:focus{transform:none}
-
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important; animation-iteration-count:1!important;
     transition-duration:.01ms!important; scroll-behavior:auto!important}
   .reveal{opacity:1; transform:none}
   .lines i{transform:none}
 }
-
-/* ================================================================
-   V2 — brand-native composition layer
-   Derived from the PastForward flex, postcard and ad cards:
-   hard black/red collage split, oversized cropped record, crimson
-   label, script + didone-caps + grotesque lockup, serif-italic tag.
-   ================================================================ */
-
-/* ---------- chapter grounds: the page changes surface ---------- */
 .ground{position:relative; isolation:isolate}
 .ground>*{position:relative; z-index:2}
 .g-paper{background:var(--paper); color:var(--paper-ink)}
-/* a real band between two grounds, so a chapter dissolves into the next
-   instead of being pasted onto it */
 .seam{position:relative; height:clamp(56px,7vw,104px); width:100%;
   background:linear-gradient(to bottom,var(--from),var(--to))}
 .seam--in-ink{--from:var(--ink); --to:var(--paper)}
 .seam--to-ink{--from:var(--paper); --to:var(--ink)}
 .seam--to-crimson{--from:var(--paper); --to:#160809}
 .seam--from-crimson{--from:#160809; --to:var(--paper)}
-/* the collage drifts across the seam so the two chapters share something */
 .seam__col{position:absolute; inset:0; background-repeat:repeat; background-size:auto 620px;
   background-position:center; opacity:.16; mix-blend-mode:multiply;
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 50%,transparent);
@@ -862,16 +666,10 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream); min-he
 .g-paper .dim{color:#6C6560}
 .g-paper .mono,.g-paper .mono-xs{color:#5E5854}
 .g-paper .pull{border-color:rgba(22,19,20,.14)}
-
-
-/* the substrate: groove arcs, always there, never loud.
-   this is the brand's own line-work rather than a borrowed texture. */
 #field{position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
   background-repeat:no-repeat; background-position:14% -34vh, 118% 62vh;
   background-size:150vmax 150vmax, 118vmax 118vmax}
 @media(max-width:767px){#field{background-position:-30% -18vh, 128% 68vh; opacity:.4}}
-
-/* the collage, at a strength you can actually see */
 .col{position:absolute; inset:0; z-index:0; pointer-events:none;
   background-repeat:repeat; background-size:auto 700px; background-position:center}
 .col{-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);
@@ -882,21 +680,16 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream); min-he
 .col--mask{-webkit-mask-image:radial-gradient(120% 78% at 50% 42%,#000 8%,transparent 72%);
   mask-image:radial-gradient(120% 78% at 50% 42%,#000 8%,transparent 72%)}
 @media(max-width:767px){.col{background-size:auto 460px}}
-
-/* the postcard's hard 50/50 split — grey left, red right, no gradient */
 .split{position:absolute; inset:0; z-index:0; pointer-events:none; display:flex;
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 26%,#000 74%,transparent);
   mask-image:linear-gradient(180deg,transparent,#000 26%,#000 74%,transparent)}
 .split>i{flex:1; background-repeat:repeat; background-size:auto 700px; background-position:center; opacity:.30}
 .split>i:last-child{opacity:.34}
-/* the seam between the two halves is softened so the join reads as one field */
 .split>i:first-child{-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);
   mask-image:linear-gradient(90deg,#000 78%,transparent)}
 .split>i:last-child{-webkit-mask-image:linear-gradient(270deg,#000 78%,transparent);
   mask-image:linear-gradient(270deg,#000 78%,transparent); margin-left:-6vw}
 @media(max-width:767px){.split>i{background-size:auto 460px}}
-
-/* ---------- the brand lockup: script / didone caps / grotesque ---------- */
 .lockup{position:relative; text-align:center; line-height:1}
 .lockup__script{font-family:var(--script); font-weight:400; display:block;
   font-size:clamp(2.4rem,8.2vw,8.2rem); line-height:1.05; letter-spacing:.01em;
@@ -909,26 +702,10 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream); min-he
 .lockup__tag{font-family:var(--body); font-weight:700; display:block;
   font-size:clamp(.72rem,1.3vw,1.15rem); letter-spacing:.04em; text-transform:uppercase;
   margin-top:.6em}
-
-
-
-
-/* the tagline, set the way the brand sets it */
 .tagline{font-family:var(--display); font-weight:400; letter-spacing:.005em;
   font-size:clamp(1.24rem,1.95vw,1.69rem)}
 .tagline em{font-style:italic; font-weight:500}
-
-/* ---------- type range: one shout, one whisper ---------- */
-
-
-
 .cap{font-family:var(--mono); text-transform:uppercase; letter-spacing:.2em; color:var(--muted)}
-
-/* the manifesto: heavy grotesque with a few words swapped to display serif */
-
-
-
-/* a horizontal marquee, cropped by the viewport on both sides */
 .marq{position:relative; width:100vw; margin-inline:calc(50% - 50vw); overflow:hidden; padding-block:.1em;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
@@ -939,11 +716,6 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream); min-he
 .marq--shout .marq__t{font-family:var(--shout); text-transform:uppercase;
   font-size:clamp(1.7rem,7vw,6rem); letter-spacing:-.005em}
 .marq--out .marq__t{color:transparent; -webkit-text-stroke:1px rgba(243,239,232,.5)}
-
-/* ---------- photography grammar (Norris rule) ----------
-   no border, no card, no shadow. tiny mono caption OUTSIDE the frame,
-   above-left. sizes vary hard. half of them run off a page edge.
-   ------------------------------------------------------------- */
 .plate{margin:0; position:relative; display:block}
 .plate figcaption{font-family:var(--mono); text-transform:uppercase; letter-spacing:.2em;
   font-size:var(--fs-11); color:var(--muted); margin:0 0 8px}
@@ -954,119 +726,42 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream); min-he
 .plate.is-in img{filter:none; transform:none}
 .g-paper .plate img{filter:grayscale(1) contrast(1.02)}
 .g-paper .plate.is-in img{filter:none}
-
-/* a loose scatter field: photographs at wildly different sizes with real air */
 .field{position:relative; margin-top:clamp(32px,5vw,68px)}
-/* no single photograph is allowed to run away with a whole screen */
 .field .plate img{max-height:min(72vh,640px); object-fit:cover}
-  
-
-
- 
 .f-m{width:min(38%,400px)}  
-
 .push{margin-left:auto}
 .isle{align-self:center}
 .isle p{margin:0; max-width:24ch}
 .isle .cap{display:block; margin-bottom:12px}
-
-
-
-
- 
-/* off the left / right edge of the page entirely */
-
-
-
 @media(max-width:767px){
-  
   .f-m{width:100%}
-  
-  
 }
-
-/* full-viewport photograph with the lockup laid over it, ad-card style */
 .stage{position:relative; width:100vw; margin-inline:calc(50% - 50vw); overflow:hidden; overflow:clip;
   min-height:min(78vh,760px); display:grid; place-items:center}
 .stage__img{position:absolute; inset:0; z-index:0}
 .stage__img img{width:100%; height:100%; object-fit:cover;}
 .stage__in{ padding-inline:var(--gutter); width:100%}
 .stage::after{content:""; position:absolute; inset:0; z-index:1; pointer-events:none;}
-
-/* ---------- annotation markers, drawn over the object ---------- */
 .annot{position:absolute; inset:0; pointer-events:none; z-index:5}
-
-
-
-
-
-
-
-
-/* Desktop leader line lengths: push labels near vinyl perimeter */
-
-
-
-
-
-
-
-
-
-
-
 @media(max-width:1100px) and (min-width:768px){
-
-  
-  
-  
-  
-  
-  
-  
 }
 @media(max-width:767px){
   .annot{ position:absolute; inset:0; pointer-events:none; z-index:5}
-  
-  
-  
-  
-  
-  
-  
-
-  /* Extended leader lines to place labels near vinyl perimeter */
-  
-  
-
-  
-  
-
-  
-  
-
-  
 }
-
-/* ---------- corner chrome, always present ---------- */
 #corners{position:fixed; inset:0; z-index:280; pointer-events:none;
   font-family:var(--mono); font-size:.6rem; letter-spacing:.2em; text-transform:uppercase;
   color:rgba(243,239,232,.62); text-shadow:0 1px 10px rgba(0,0,0,.75);
   transition:color 400ms var(--e-ui)}
 html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(237,231,221,.8)}
 #corners>*{position:absolute; pointer-events:auto}
-
 @media(max-width:767px){
   #corners{font-size:.55rem}
-  
 }
 @media(max-width:1023px){
   body:has(.buybar.is-on) #corners{
     opacity:0; pointer-events:none;
   }
 }
-
-/* ---------- preloader ---------- */
 #pre{position:fixed; inset:0; z-index:990; background:#050405; display:grid;
   place-items:center; transition:opacity 360ms var(--e-out-expo),visibility 360ms}
 #pre.is-out{opacity:0; visibility:hidden}
@@ -1078,59 +773,20 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
 #pre .pre__cap{position:absolute; right:var(--gutter); bottom:calc(4vh + 10px)}
 @keyframes preIn{to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#pre{display:none}}
-
-/* ---------- misc v2 ---------- */
-
 .hang{margin-left:calc(-1 * clamp(0px,3vw,60px))}
 @media(max-width:767px){.hang{margin-left:0!important}}
-
-
-/* ================================================================
-   THE FLEX HERO
-   The brand's own standee, made kinetic: one enormous record that
-   overflows every edge, a crimson label, the wordmark set ON the
-   vinyl above the label and the tagline set ON it below.
-   ================================================================ */
-
 @media(max-width:767px){}
-
-
-
 @media(max-width:767px){}
-
-/* the disc itself — sized to overflow the viewport on desktop, centered on mobile */
 .fdisc{position:relative; z-index:2; width:min(104svh,124vw); aspect-ratio:1;
   display:flex; align-items:center; justify-content:center; margin-inline:auto}
-/* the WebGL disc: same footprint as the CSS one, sits underneath it.
-   When it mounts successfully, .is-gl hides the CSS layers it replaces —
-   but .fdisc__type (wordmark/tagline) and .annot (callouts) stay on top either way. */
 .fdiscgl{position:absolute; inset:0; border-radius:50%; overflow:hidden; z-index:1}
-
-
-
-
-/* the crimson label, exactly as the flex has it */
 .fdisc__lab{position:absolute; left:50%; top:50%; width:41%; aspect-ratio:1;
   transform:translate(-50%,-50%); border-radius:50%;
-  background:radial-gradient(circle at 38% 32%,#1d1b1c,#151314 56%,#0d0c0c);   /* dark until the 3D record and its album art take over */
+  background:radial-gradient(circle at 38% 32%,#1d1b1c,#151314 56%,#0d0c0c);   
   box-shadow:inset 0 0 60px rgba(0,0,0,.42), inset 0 0 0 1px rgba(0,0,0,.3)}
 .fdisc__lab::after{content:""; position:absolute; inset:0; border-radius:50%; opacity:.62;
   background:repeating-conic-gradient(from 0deg,rgba(0,0,0,.055) 0 .7deg,transparent .7deg 2.1deg),
     radial-gradient(circle at 50% 50%,transparent 52%,rgba(0,0,0,.22))}
-
-/* the two hairlines that cross a 45 label */
-
- 
-/* the specular streak across the grooves — fixed in world space */
-
-
-
-/* type set ON the disc, like the flex */
-
-
-
-
-
 @media(max-width:767px){
   .fdisc{
     width: min(84vw, 52svh, 340px);
@@ -1141,31 +797,11 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
     align-items: center;
     justify-content: center;
   }
-  
-  
-  
 }
-/* the hero's own corner text */
-
-
-
 @media(max-width:900px) and (min-width:768px){
-  
-  
 }
 @media(max-width:767px){
-  
-  
 }
-
-/* ================================================================
-   THE ARTWORK WALL
-   The paper chapter used to be phone photographs in a lot of empty
-   space. It is now the thing we actually sell: real album artwork,
-   posters and records, hung the way a wall is hung.
-   Pieces hang from a shared baseline and keep their true proportions —
-   a poster is never cropped.
-   ================================================================ */
 .hang-wall{position:relative; margin-top:clamp(24px,3vw,40px)}
 .shelf{display:flex; align-items:flex-end; justify-content:center;
   gap:clamp(8px,1.2vw,18px); margin-top:clamp(10px,1.4vw,20px)}
@@ -1180,7 +816,6 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
   color:currentColor; opacity:0; transition:opacity 200ms var(--e-ui); white-space:nowrap}
 .hw:hover .hw__t{opacity:.6}
 .hw--rec{display:grid; place-items:center}
-/* the wall reveals piece by piece, like it is being hung */
 .hang-wall .hw{opacity:0; transform:translateY(24px) rotate(var(--rot,0deg))}
 .hang-wall.is-in .hw{opacity:1; transform:translateY(var(--dy,0px)) rotate(var(--rot,0deg));
   transition:opacity 540ms var(--e-out-expo) var(--d,0ms), transform 680ms var(--e-out-expo) var(--d,0ms)}
@@ -1198,21 +833,6 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
   .shelf{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
   .shelf > .hw:nth-child(n+3){display:none}
 }
-
-/* ---------- glass surfaces: accessibility fallbacks ----------
-   The header and mobile buy bar float as translucent, blurred "material"
-   over content (see the WWDC materials-&-depth guidance this site's chrome
-   follows). The mega menu and cart drawer used to as well, but backdrop-
-   filter never read as glass against this site's dark, low-contrast
-   backdrop — it just looked like a flatter black box — so they're solid,
-   confident panels now (see .mega / .drawer above) and don't need a
-   fallback here. Two OS-level settings still ask for something else from
-   the surfaces that ARE glass:
-   someone who has turned off transparency effects should get a plain
-   solid surface instead of a blur; someone who has asked for more
-   contrast should get a defined, high-contrast edge. Both are handled
-   here rather than by touching the blur rules themselves, since they
-   only apply under their respective media query. */
 @media(prefers-reduced-transparency:reduce){
   .hdr,.buybar{backdrop-filter:none; background:#0a0708}
   .badge{backdrop-filter:none; background:#0a0708}
@@ -1221,9 +841,6 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
   .hdr,.buybar{backdrop-filter:none; background:#050405; border-color:var(--cream)}
   .badge{backdrop-filter:none; background:#050405; border-color:var(--cream)}
 }
-
-/* ---------- footer reveal ---------- */
-/* PastForward — footer reveal (pairs with footer-reveal.js) */
 [data-footer-reveal] {
   position: relative;
   overflow: hidden;
@@ -1231,8 +848,6 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
   --rv-cw: 176px;
   --rv-ch: 48px;
 }
-
-/* the resting state: a barely-there grid, same hairline register as the annotation leaders */
 [data-footer-reveal]::before {
   content: "";
   position: absolute;
@@ -1244,7 +859,6 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
     linear-gradient(to bottom, rgba(243, 239, 232, .05) 1px, transparent 1px);
   background-size: var(--rv-cw) var(--rv-ch);
 }
-
 .rv-canvas {
   position: absolute;
   inset: 0;
@@ -1253,23 +867,12 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
   z-index: 1;
   pointer-events: none;
 }
-
-/* content sits above the canvas; pointer events bubble up to the footer, so there are no dead zones */
 .rv-content { position: relative; z-index: 2; }
-
-/* PastForward footer: the reveal gets its own clear band at the top of the footer, so it never sits behind text */
-
 @media(max-width:640px){}
-
-/* input & dropform base */
 .input{width:100%; background:var(--elevated); border:1px solid var(--border); border-radius:2px;
   padding:16px 16px; font-size:var(--fs-16); color:var(--cream); box-sizing:border-box; font-family:var(--sans);
   transition:border-color var(--d-micro) var(--e-ui)}
 .input:focus{outline:none; border-color:var(--ember)}
-
-
-
-
 @media(min-width:900px){
   #beat3{
     display:grid;
@@ -1343,11 +946,7 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
     margin-top:32px;
   }
 }
-
-/* ---------- mobile optimizations & responsive polish ---------- */
 @media(max-width:767px){
-  
-  
   #beat3rec,.pdp-record{
     max-width:min(var(--size, 320px), calc(100vw - 2 * var(--gutter)));
     margin-inline:auto;
@@ -1357,7 +956,6 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
     grid-template-columns:minmax(0,1fr);
     gap:16px;
   }
-  
   .offright{
     margin-right:0;
   }
@@ -1368,9 +966,6 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
     overflow-x:auto;
     -webkit-overflow-scrolling:touch;
   }
-  
-  
-  /* beat 3: THE OBJECT - mobile single-scroll layout */
   section[data-section="THE OBJECT"]{
     min-height:auto;
     padding-bottom:clamp(10px, 1.8vh, 18px)!important;
@@ -1511,24 +1106,12 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
   [data-section="WALL DECOR"] .stage__in .lockup{align-items:center; text-align:center; margin-inline:auto}
   [data-section="WHY"] .wrap{text-align:center}
   [data-section="WHY"] .cap{margin-inline:auto; text-align:center}
-  
   [data-section="WHY"] .tagline{text-align:center; margin-inline:auto; display:block}
   [data-section="THE DROP"] .wrap{text-align:center}
   [data-section="THE DROP"] .cap{margin-inline:auto; text-align:center}
-  
   [data-section="THE DROP"] p.measure{text-align:center; margin-inline:auto; max-width:34ch}
-  
-  
-  
 }
-
-/* the mega menu is only opened from the desktop nav (hidden under 900px); its 4-column grid
-   was wider than a phone and let iOS widen the page, cropping the preloader and shop on the right */
 @media(max-width:899px){.mega{display:none}}
-
-/* ---------- the crate (MAKE IT YOURS): a diagonal row of records on the brand collage ----------
-   One screen tall; arrows / swipe / keys move the row. */
-/* tall enough for the page scroll to move through --steps records while the stage stays pinned */
 .crate{position:relative; height:calc(100svh + var(--steps, 3) * 34svh); background:var(--ink)}
 .crate__bg{position:absolute; inset:0; z-index:0; display:flex}
 .crate__bg>i{flex:1; background-repeat:repeat; background-size:auto 680px; background-position:center; opacity:.30}
@@ -1541,7 +1124,6 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
 .crate__scribble path{fill:none; stroke:var(--ember); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round;
   stroke-dasharray:1 1; stroke-dashoffset:1; vector-effect:non-scaling-stroke; filter:drop-shadow(0 0 6px rgba(192,53,63,.45))}
 .crate__meta{position:absolute; z-index:4; left:var(--gutter); top:calc(var(--nav-h) + 22px); width:min(350px, 27vw); pointer-events:none}
-
 .crate__head{font-family:var(--shout); font-weight:400; text-transform:uppercase; letter-spacing:-.005em; font-size:clamp(2.6rem,4.6vw,4.8rem); line-height:.92; margin:0 0 24px}
 .crate__rows dd span,.crate__fv span,.crate__fl span{display:inline-block}
 .crate__rows{margin:0; border-top:1px solid rgba(243,239,232,.24)}
@@ -1564,15 +1146,12 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
 .crate__arrow svg{width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
 .crate__arrow:disabled{opacity:.45; cursor:default}
 .crate__arrow:focus-visible{outline:2px solid var(--ember); outline-offset:3px}
-/* a real link to the record in front, for keyboards and screen readers */
 .sr-focus{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
 .sr-focus:focus{z-index:6; width:auto; height:auto; clip-path:none; left:var(--gutter); bottom:clamp(22px,5svh,50px);
   padding:8px 16px; background:var(--ink); border:1px solid var(--ember); font-family:var(--mono); font-size:var(--fs-11); letter-spacing:.14em; text-transform:uppercase}
 @media(max-width:1023px){ .crate__meta{width:min(380px, 42vw)} }
 @media(max-width:767px){
-
   .crate__meta{width:calc(100% - 2*var(--gutter)); top:calc(var(--nav-h) + 6px)}
-  
   .crate__head{font-size:clamp(1.55rem,7vw,2rem); margin-bottom:8px}
   .crate__rows>div{padding:5px 0 4px}
   .crate__rows dd{font-size:var(--fs-14)}
@@ -1584,30 +1163,22 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
   .crate__nav{left:50%; right:auto; transform:translateX(-50%); bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 }
 @media(prefers-reduced-motion:reduce){ .crate__arrow{transition:none} }
-/* no WebGL: show the records as a simple list of links */
 .crate--flat .crate__gl,.crate--flat .crate__scribble,.crate--flat .crate__facts,.crate--flat .crate__nav{display:none}
 .crate--flat .sr-focus{position:absolute; width:auto; height:auto; clip-path:none; left:var(--gutter); bottom:clamp(22px,5svh,50px)}
-
 #buy{scroll-margin-top:calc(var(--nav-h) + 8px)}
-/* the product stage: give the media box the stage's width so the record (sized as a % of it) shows */
 #stagemedia{width:100%; display:grid; place-items:center}
-/* product page: the liquid album-art backdrop, fixed behind the content */
 .pliq{position:fixed; inset:0; z-index:0; pointer-events:none}
 .pliq canvas{display:block}
 .pdp-wrap{position:relative; z-index:1}
-/* the live wallpaper sits over the collage fallback and replaces it once running */
 .crate__wall{position:absolute; inset:0; z-index:1}
 .crate--live .crate__bg>i{display:none}
 .crate--live .crate__bg::after{display:none}
 .crate--flat{height:auto}
-
-/* ---------- artist groups on the vinyl / posters pages ---------- */
 .ag-grid{align-items:start}
 .ag{position:relative;}
 .ag__head{all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-direction:column; position:relative;}
 .ag__head:focus-visible{outline:2px solid var(--ember); outline-offset:4px}
 .ag__media{width:100%}
-
 .ag__media--stack::before{ position:absolute; inset:0; z-index:-1; border:1px solid var(--border); background:var(--elevated-2);
   transform:translate(7px,-7px); transition:transform var(--d-std) var(--e-out-expo)}
 .ag__head:hover .ag__media--stack::before{transform:translate(11px,-11px)}
@@ -1618,37 +1189,14 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
 .ag__chev::before{content:""; width:7px; height:7px; border-right:1.5px solid var(--cream); border-bottom:1.5px solid var(--cream); transform:translateY(-2px) rotate(45deg)}
 .ag__head:hover .ag__chev{border-color:var(--ember)}
 .ag.is-open .ag__chev{transform:rotate(180deg); background:var(--oxblood); border-color:var(--oxblood)}
-/* the dropdown: grid-rows trick animates to the list's natural height */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @media(prefers-reduced-motion:reduce){  .ag__head,.ag__chev{transition:none} }
 @media(max-width:767px){    }
-/* policy pages */
 .policy{margin-top:40px; display:flex; flex-direction:column; gap:32px}
 .policy section{border-top:1px solid var(--border); padding-top:20px}
 .policy h2{margin:0 0 8px}
 .policy p{margin:0}
 .policy__nav{display:flex; flex-wrap:wrap; gap:24px; margin-top:56px; padding-top:20px; border-top:1px solid var(--border)}
 .policy__nav a{color:var(--muted)} .policy__nav a.is-on,.policy__nav a:hover{color:var(--cream)}
-
-/* ---------- every CSS record wears the realistic pressing ----------
-   brand/disc.webp is the 3D record rendered top-down without a label. It doesn't turn:
-   grooves look the same at any angle and the light should stay put, so only the label
-   (and the etched ring) rotate on top of it. */
 .record::before{content:""; position:absolute; inset:0; border-radius:50%; z-index:0;
   background:var(--disc-img, radial-gradient(circle,#151414 0 17%,#090909 17% 96%,#1a1919 96%)) center/100% 100% no-repeat;
   box-shadow:var(--sh-record)}
@@ -1656,31 +1204,13 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
 .record__grooves,.record__grooves2,.record__deadwax,.record__sheen{display:none}
 .record__rim{box-shadow:inset 0 0 0 1px rgba(0,0,0,.55); background:none; z-index:2}
 .record__label{box-shadow:0 0 0 1px rgba(0,0,0,.6), 0 0 0 3px rgba(255,255,255,.035), 0 2px 8px rgba(0,0,0,.6)}
- 
-
-
-/* dropdown rows: album + size on the left, the price in its own column */
-
-
-
-/* ---------- transitions between home sections ---------- */
-/* hero → bestsellers: the collage melts into the dark the contours rise out of */
-
-/* and over the record itself, only in the last strip, so the disc sinks into the dark instead of being cut */
-
 .crate{--enter:0; margin-top:-1px}
 .crate__wall{-webkit-mask-image:linear-gradient(to bottom, transparent calc(var(--enter) * 8%), #000 calc(var(--enter) * 62%));
   mask-image:linear-gradient(to bottom, transparent calc(var(--enter) * 8%), #000 calc(var(--enter) * 62%))}
 .crate__stage{background:#0d0b0c}
-/* the wall photo → the red manifesto band → the drop: no hard edges */
-/* the stage already shades its photo with ::after; its <img> wrapper carries the fade into the red band */
 .stage__img::after{content:""; position:absolute; left:0; right:0; bottom:0; pointer-events:none;}
 .stage__in{position:relative; z-index:2}
 [data-section="THE DROP"]::before{content:""; position:absolute; left:0; right:0; top:0; height:180px; z-index:1; pointer-events:none;}
-
-/* ---------- the call-to-action button ----------
-   A brushed aluminium key with a small record turning in it and a red push button at its end (see THE KEYS). The label
-   rolls between two lines and the arrow nudges, so it stays alive without a mouse. */
 .cta-shop{display:inline-flex; align-items:center; gap:16px; height:var(--kh); padding:0 10px; --kh:68px;
   font-family:var(--shout); font-size:var(--fs-20); font-weight:400; letter-spacing:.07em; text-transform:uppercase; line-height:1;
   text-decoration:none; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none}
@@ -1688,7 +1218,6 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
   box-shadow:0 0 0 1px rgba(0,0,0,.55), 0 2px 5px rgba(0,0,0,.5), 0 1px 0 2px rgba(255,255,255,.35)}
 .cta-shop__disc i{position:absolute; inset:32%; border-radius:50%; background:var(--ember) url(/photos/keys/label.webp) center/100% 100%; animation:ctaSpin 3.2s linear infinite}
 @keyframes ctaSpin{to{transform:rotate(360deg)}}
-/* the label: two lines on a loop (the first is repeated at the end so the loop has no seam) */
 .cta-shop__txt{display:block; height:1.3em; overflow:hidden; padding:0 4px}
 .cta-shop__roll{display:flex; flex-direction:column; align-items:center}
 .cta-shop__roll b{flex:none; height:1.3em; line-height:1.3; font-weight:400; white-space:nowrap}
@@ -1699,7 +1228,6 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
 .cta-shop__arrow svg{width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 1px rgba(0,0,0,.5)); animation:ctaNudge 2.8s ease-in-out 1s infinite}
 @keyframes ctaNudge{0%,62%,100%{transform:none} 74%{transform:translateX(4px)} 86%{transform:translateX(-1px)}}
 .cta-shop:focus-visible{outline:2px solid var(--cream); outline-offset:5px}
-/* the small one, in the picture slider */
 .cta-shop--sm{--kh:54px; gap:12px; padding:0 8px 0 24px; font-size:var(--fs-16)}
 .cta-shop--sm .cta-shop__arrow{width:38px; height:38px; padding-bottom:4px} .cta-shop--sm .cta-shop__arrow svg{width:16px; height:16px}
 @media(max-width:767px){
@@ -1708,99 +1236,46 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
 }
 @media(max-width:380px){ .cta-shop:not(.cta-shop--sm){--kh:58px; font-size:var(--fs-16); gap:8px} .cta-shop__disc{width:40px; height:40px} .cta-shop:not(.cta-shop--sm) .cta-shop__arrow{width:40px; height:40px} }
 @media(prefers-reduced-motion:reduce){ .cta-shop__disc i,.cta-shop__roll--2,.cta-shop__arrow svg{animation:none} }
-/* the red band's collage fades in under the wall photo instead of starting on a line */
-
-/* phones: an opened artist becomes a full-width panel, cover beside the name, albums below */
 @media(max-width:767px){
   .ag.is-open{grid-column:1/-1}
   .ag.is-open .ag__head{flex-direction:row; align-items:center; gap:16px}
   .ag.is-open .ag__media{width:40%; flex:none}
   .ag.is-open .ag__meta{flex:1}
 }
-
-
-/* ---- album → size step (posters) ---- */
-
 .ag__choose{all:unset; box-sizing:border-box; cursor:pointer; padding:8px 0;}
 .ag__choose:hover{color:var(--ember-ink)}
 .ag__choose:focus-visible{outline:2px solid var(--ember); outline-offset:2px}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @media(max-width:767px){    }
 @media(prefers-reduced-motion:reduce){  }
-
-/* narrow artist cards (desktop grid): badge already names the size, so drop the label and indent */
-
 @container (max-width:340px){
-  
-  
-  
-  
-  
-  
-  
-  
 }
-
-/* ---- size headings on the posters pages ---- */
 .stabs{display:flex; flex-wrap:wrap;}
 .stab{display:flex; flex-direction:column; min-width:118px; border:1px solid var(--border-2); text-decoration:none; color:var(--cream); transition:border-color .2s, background .2s, transform .2s var(--e-ui)}
 .stab__name{ line-height:1.1;}
 .stab__meta{color:var(--muted);}
-
 @media(max-width:767px){
   .stabs{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none;}
   .stabs::-webkit-scrollbar{display:none}
   .stab{flex:none;}
 }
 @media(prefers-reduced-motion:reduce){ .stab{transition:none} }
-
-/* ---- the wall photo, shown whole: the full portrait photo sits centred, a blurred copy fills the sides ---- */
 .stage__img img{filter:brightness(.74) saturate(.95)}
 .stage__img .stage__bg{display:none}
 .stage__img::after{height:14%; background:linear-gradient(to bottom, rgba(13,11,12,0), #0d0b0c)}
 .stage::after{background:radial-gradient(60% 46% at 50% 50%, rgba(6,5,6,.42), transparent 75%)}
 @media(min-width:768px){
-  /* full-width and landscape; taller than before so more of the wall shows */
   .stage{min-height:0; height:min(112vh, 1100px)}
   .stage__img .stage__fg{width:100%; height:100%; object-fit:cover; object-position:50% 42%}
 }
-
-/* ---- the manifesto, now a slim strip between the wall photo and the drop ---- */
-
-
-
 [data-section="THE DROP"]::before{background:linear-gradient(to bottom, #0d0b0c, rgba(13,11,12,0))}
-
-/* ---- vinyl sale: struck MRP beside the sale price ---- */
 .mrp{color:var(--muted); text-decoration:line-through; margin-right:.2em}
 .sale{color:var(--cream)}
-
-/* ---- slim sale bar above the header: the header grows by its height, so every --nav-h offset still clears it ---- */
 :root{--bar-h:28px}
 :root{--nav-h:calc(56px + var(--bar-h))}
 @media(min-width:480px){:root{--nav-h:calc(60px + var(--bar-h))}}
 @media(min-width:768px){:root{--nav-h:calc(64px + var(--bar-h))}}
 .hdr{flex-direction:column; align-items:stretch}
 .hdr__in{flex:1}
-/* the sale ribbon: red caution tape, text running */
 .tape{--tape:#DB423B; display:block; overflow:hidden; background:var(--tape); color:#0b0809; text-decoration:none;
   font-family:var(--shout); text-transform:uppercase; white-space:nowrap}
 .tape__t{display:inline-flex; will-change:transform; animation:tapeRun 38s linear infinite}
@@ -1814,96 +1289,39 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
 .salebar.tape{flex:none; height:var(--bar-h); line-height:var(--bar-h); font-size:var(--fs-16); letter-spacing:.06em}
 .salebar.tape:hover .tape__t{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){ .tape__t{animation:none} }
-
-/* ---- hero: the collage behind the record, brighter ---- */
-
-
-
-
-
 .ag__sub .mrp{margin-right:.35em}
-
-/* ---- the sale section: two strips of tape crossing over a spray-painted price ---- */
-
-
-
-
-
-
-
-
-
-
-
-/* the price: sprayed on — soft edges, overspray halo, grain */
-
-
 @media(max-width:767px){  }
-
-
-
-/* ================= phones: speed and layout pass ================= */
-/* the footer always paints above the product page's fixed album-art backdrop */
 .ftr{position:relative; z-index:2; background:var(--ink)}
 .pliq--static{ background-position:center;}
 .emptyframe{min-width:0; text-align:center; padding:8px; overflow-wrap:anywhere}
 @media(max-width:767px){
-  /* heavy full-screen effects off: animated grain blended over everything, blurred glass bars */
   #grain,#vignette{display:none}
   .hdr,.hdr.is-solid{backdrop-filter:none; -webkit-backdrop-filter:none; background:rgba(12,9,10,.96)}
   .mega,.menu{backdrop-filter:none; -webkit-backdrop-filter:none}
-  /* hero: the tiny corner captions crowded the record */
-  
-  /* bestsellers: one screen, not pinned — swipe or tap the arrows */
   .crate{height:auto}
   .crate__stage{position:relative; height:max(640px, 92svh); min-height:0}
-  /* bigger tap targets */
-  
   .crate__arrow{width:58px; height:58px}
   .ftr__grid>div:last-child{display:none}
 }
 @media(max-width:767px){
   .stage::after{background:radial-gradient(85% 42% at 50% 50%, rgba(6,5,6,.72), rgba(6,5,6,.2) 75%, transparent)}
 }
-
-/* ---- phones, pass 2: nothing that repaints while you scroll ---- */
 @media(max-width:767px){
-
-  
-  /* the fixed groove-ring layer and its light/dark flip */
   #field{display:none}
 }
-
-/* ================= phones, pass 3 ================= */
-/* taps never trigger double-tap zoom */
 html{touch-action:manipulation; -webkit-text-size-adjust:100%}
-/* fixed card shapes: the image fits inside, rows line up */
 .ag__media>img,.ag__media .frame img{max-width:100%; max-height:100%; object-fit:contain}
 @media(max-width:767px){
-
-
-  
-  
-  
-  /* records: lighter shadows when there are dozens on one page */
   :root{--sh-record:0 10px 22px rgba(0,0,0,.55)}
-  /* the four size tabs fit the screen */
   .stabs{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); overflow:visible; margin-inline:0; padding-inline:0}
   .stab{min-width:0;}
-
 }
-/* touch screens: hover lifts would stick after a tap */
 @media(hover:none){
   .ag__head:hover,.card:hover .card__media>*,.ag__head:hover .ag__media--stack::before{transform:none}
   .ag__head:hover .ag__media,.card:hover .card__media{box-shadow:var(--sh-card)}
 }
-
-/* phone hero: the photographed record + album-art label, no WebGL */
-
-
 .fdisc.is-css .fdisc__lab{width:37%; background-size:cover; background-position:center; transition:background-image .5s}
 .fdisc.is-css .fdisc__lab::after{opacity:.35}
-/* phone bestsellers: the crate layout with CSS records */
 .crate--css{height:auto}
 .crate--css .crate__stage{position:relative; height:max(660px, 94svh); min-height:0}
 .crate--css .crate__bg>i{opacity:.34}
@@ -1917,18 +1335,11 @@ html{touch-action:manipulation; -webkit-text-size-adjust:100%}
 .crate__count{white-space:nowrap}
 .crate--css .crate__fv{white-space:nowrap}
 .crate--css .crate__facts{gap:24px}
-/* hero: no callout labels on the record; on phones the tagline sits under the record */
 .annot{display:none}
-
 @media(max-width:767px){
-  
-  
-  
 }
 .ag__media .ag__photo{position:absolute; inset:0; width:100%; height:100%; max-width:none; max-height:none; object-fit:cover}
 .ag__media:has(.ag__photo){padding:0}
-
-/* ================= the rest of the wall: format slider ================= */
 .fmts{position:relative; isolation:isolate; background:#0d0b0c; min-height:min(100svh, 880px);
   display:flex; align-items:center; justify-content:center; padding:clamp(70px,9vw,110px) 0; text-align:center; color:var(--cream)}
 .fmts__bgs{position:absolute; inset:0; z-index:-1}
@@ -1955,7 +1366,6 @@ html{touch-action:manipulation; -webkit-text-size-adjust:100%}
 .fmts__th.is-on{opacity:1; filter:none; transform:none; box-shadow:0 0 0 1.5px var(--cream), 0 18px 40px rgba(0,0,0,.5)}
 .fmts__th:hover{opacity:.75}
 .fmts__th:focus-visible{outline:2px solid var(--ember); outline-offset:4px}
-/* the viewfinder brackets around the centre thumbnail */
 .fmts__frame{position:absolute; left:50%; top:50%; height:calc(100% + 26px); transform:translate(-50%,-50%); pointer-events:none;
   --c:var(--ember); background:
     linear-gradient(var(--c),var(--c)) 0 0/18px 2px, linear-gradient(var(--c),var(--c)) 0 0/2px 18px,
@@ -1969,14 +1379,9 @@ html{touch-action:manipulation; -webkit-text-size-adjust:100%}
 .fmts__go{margin-top:20px}
 @media(max-width:767px){
   .fmts{min-height:0; padding:64px 0 72px}
-
-
-
   .fmts__plus--tl,.fmts__plus--tr{top:18px} .fmts__plus--bl,.fmts__plus--br{bottom:18px}
 }
 @media(prefers-reduced-motion:reduce){ .fmts__bg,.fmts__t,.fmts__c,.fmts__track,.fmts__th{transition:none} }
-
-/* designs as thumbnails: portrait cards, poster fills the slide background */
 .fmts__th{aspect-ratio:3/4}
 .fmts__th img{object-fit:cover}
 .fmts__frame{aspect-ratio:3/4; width:calc(clamp(170px,16vw,240px) * .75 + 26px)}
@@ -1990,11 +1395,7 @@ html{touch-action:manipulation; -webkit-text-size-adjust:100%}
 .fmts{overflow:clip}
 .fmts__strip{overflow:clip; overflow-clip-margin:30px}
 .fmts__bg{filter:blur(18px) brightness(.58) saturate(1.15)}
-
-/* real-size spindle holes (a 7mm hole in a 30cm record) */
 .record__spindle{left:48.9%; top:48.9%; width:2.2%; height:2.2%}
-
-/* slider arrows */
 .fmts__arr{position:absolute; top:50%; z-index:3; width:52px; height:52px; margin-top:-24px; border-radius:50%; border:0; cursor:pointer;
   display:grid; place-items:center; background:var(--cream); color:#0d0b0c; box-shadow:0 10px 30px rgba(0,0,0,.45); transition:background .2s, color .2s, transform .2s}
 .fmts__arr svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
@@ -2007,22 +1408,12 @@ html{touch-action:manipulation; -webkit-text-size-adjust:100%}
 }
 .stage .cta-shop{margin-top:6px}
 @media(hover:none){ .card:hover{} }
-
-/* ============================================================
-   Nov 2026 — the sell-through pass
-   Reassurance, a faster way to buy, phones first. Everything here
-   states only what src/site.json says is true.
-   ============================================================ */
-
-/* ---- before the app boots: the mark on black, painted by the HTML itself ---- */
 #boot{display:none}
 .js #boot{position:fixed; inset:0; z-index:989; background:#050405; display:grid; place-items:center;
   transition:opacity 380ms var(--e-out-expo)}
 .js #boot img{width:min(340px,54vw); height:auto}
 #boot.is-out{opacity:0; pointer-events:none}
-#pre.pre--warm .pre__mark{opacity:1; animation:none}   /* the mark is already on screen; don't fade it in twice */
-
-/* ---- the page as plain HTML, for anything that reads it without running scripts ---- */
+#pre.pre--warm .pre__mark{opacity:1; animation:none}   
 #pf-seo{max-width:880px; margin:0 auto; padding:48px 24px 64px; line-height:1.7}
 #pf-seo a{color:var(--rose); text-decoration:underline; text-underline-offset:3px}
 #pf-seo h1{font-family:var(--display); font-weight:500; font-size:clamp(1.8rem,5vw,3rem); line-height:1.1; margin:.5em 0}
@@ -2031,49 +1422,33 @@ html{touch-action:manipulation; -webkit-text-size-adjust:100%}
 #pf-seo ul{padding-left:1.2em}
 #pf-seo nav{margin-top:40px; padding-top:20px; border-top:1px solid var(--border)}
 .js #pf-seo{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0}
-
-/* ---- small line icons ---- */
 .ico{width:14px; height:14px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
-
-/* ---- reassurance: what's true about buying here, said once, near the button ---- */
 .assure{list-style:none; margin:16px 0 0; padding:0; display:grid;}
 .assure li{display:flex; align-items:flex-start; gap:8px; line-height:1.45}
 .assure .ico{ margin-top:1px}
-
 @media(max-width:767px){}
 .payline{display:flex; align-items:center; gap:8px; margin:16px 0 0; line-height:1.5}
 .payline .ico{color:var(--muted)}
 .receipt .ok{color:var(--success)}
-
-/* ---- phones: the home page's bestsellers, and a visible add button on every card ---- */
 .best{padding-block:48px 56px}
-
-
 @media(min-width:768px){.best{padding-block:96px 104px}}
 .best .cap{color:var(--ember-ink)}
-
 @media(hover:none){
   .card__add{transform:none; left:auto; border-radius:50%;
     font-size:0; letter-spacing:0; box-shadow:var(--sh-card)}
   .card__add::before{ line-height:1; font-family:var(--body)}
 }
-
-/* ---- catalogue: an artist with a single piece is the product itself ---- */
 .ag--solo .ag__head{text-decoration:none; color:inherit}
 .ag__quick{position:absolute; border-radius:50%; cursor:pointer; line-height:1;}
 .ag__quick:hover{ border-color:var(--oxblood)}
 .ag__quick:active{transform:scale(.9)}
 .ag__quick:focus-visible{outline:2px solid var(--ember); outline-offset:2px}
 @media(max-width:767px){.ag__quick{}}
-
-/* ---- product page ---- */
 .pdp__top{display:flex; justify-content:space-between; align-items:center; gap:12px;}
 .pdp__share{all:unset; cursor:pointer; color:var(--muted); padding:6px 0; white-space:nowrap; transition:color .2s}
 .pdp__share:hover{color:var(--cream)}
 .pdp__share:focus-visible{outline:2px solid var(--ember); outline-offset:3px}
 .pdp__blurb{margin:16px 0 0; line-height:1.6; max-width:54ch}
-
-/* ---- the crate drawer: one add-on that belongs with what's in it ---- */
 .addon{display:flex; align-items:center; gap:12px; padding:8px 12px; margin-bottom:16px; border:1px dashed var(--border-2);
   background:rgba(243,239,232,.025)}
 .addon img{width:40px; height:40px; object-fit:contain; flex:none; background:var(--elevated)}
@@ -2082,8 +1457,6 @@ html{touch-action:manipulation; -webkit-text-size-adjust:100%}
 .addon__b{flex:none; padding:0 16px; border-radius:999px; border:1px solid var(--border-2); background:none; cursor:pointer;
   white-space:nowrap; transition:background .2s, border-color .2s}
 .addon__b:hover,.addon__b:active{background:var(--oxblood); border-color:var(--oxblood)}
-
-/* ---- forms that say what they do ---- */
 .formnote{margin:16px 0 0; padding:16px 16px; border:1px solid var(--border-2); background:var(--elevated); font-size:var(--fs-15); line-height:1.5; max-width:560px}
 .formnote a,.acc .panel__in a,.policy a{color:var(--ember-ink)}
 .btnrow{display:flex; flex-wrap:wrap; gap:8px}
@@ -2097,8 +1470,6 @@ html{touch-action:manipulation; -webkit-text-size-adjust:100%}
   font-family:var(--display); font-size:var(--fs-17); line-height:1.2; overflow-wrap:anywhere;
   transition:border-color .2s, transform .28s var(--e-spring)}
 @media(max-width:640px){.reach{grid-template-columns:minmax(0,1fr)}}
-
-/* ---- footer / the list ---- */
 .listform{display:flex; gap:8px; flex-wrap:wrap}
 .listform input{flex:1; min-width:150px; background:var(--elevated); border:1px solid var(--border); padding:12px;
   border-radius:2px; color:var(--cream); font-size:var(--fs-16)}
@@ -2110,8 +1481,6 @@ html{touch-action:manipulation; -webkit-text-size-adjust:100%}
   margin-top:44px; padding-top:20px; border-top:1px solid var(--border)}
 .ftr__base a{display:inline; padding:0; font-size:inherit}
 .ftr__legal{display:flex; gap:16px}
-
-/* ---------- pages written for search (/vinyl-record-wall-decor, /artist/…): the words under the grid */
 .lcopy{margin-top:88px; padding-top:40px; border-top:1px solid var(--border)}
 .lcopy__grid{display:grid; gap:36px; grid-template-columns:minmax(0,1fr)}
 @media(min-width:768px){.lcopy__grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:48px}}
@@ -2121,27 +1490,19 @@ html{touch-action:manipulation; -webkit-text-size-adjust:100%}
 .lcopy__faq{margin-top:56px; display:grid; gap:24px; max-width:72ch}
 .lcopy__faq h2{letter-spacing:.18em; text-transform:uppercase; margin:0}
 .lcopy__faq h3{margin:0 0 6px; font-weight:500}
-
 .ftr__more a{color:var(--muted)}
 .ftr__more a:hover{color:var(--cream)}
 .ftr__more{display:flex; flex-wrap:wrap; gap:6px 20px; margin-top:40px}
-/* iPhone: no double-tap zoom anywhere (touch-action isn't inherited in every Safari, so set it on everything) */
 html,body,*{touch-action:manipulation}
-
 .fmts,.crate__stage{touch-action:pan-x pan-y}
-/* product backdrop: stay exactly screen-sized (iOS Safari let the oversized blurred layer widen the page, so swipes panned/zoomed it) */
 .pliq--static{transform:none; filter:none; overflow:hidden; background-size:0 0; background-repeat:no-repeat}
 .pliq--static::before{content:""; position:absolute; inset:0; background-image:inherit; background-size:cover; background-position:center;
   filter:blur(30px) brightness(.32) saturate(.9); transform:scale(1.2)}
 .pliq{max-width:100vw; overflow:hidden}
 html{overflow-x:hidden}
-
-/* ---------- artist cards that open the album's page ---------- */
 .ag--go .ag__head{text-decoration:none; color:inherit}
 .ag__chev--go::before{width:7px; height:7px; transform:translateX(-2px) rotate(-45deg)}
 .ag--go .ag__head:hover .ag__chev{background:var(--oxblood); border-color:var(--oxblood); transform:translateX(3px)}
-
-/* ---------- product page: choose the album ---------- */
 .apick{min-width:0}
 .apick__k{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; margin:0 0 8px; color:var(--muted)}
 .apick__row{display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none; -webkit-overflow-scrolling:touch;
@@ -2170,16 +1531,12 @@ html{overflow-x:hidden}
 }
 @media(max-width:1023px){ .pdp--pick{gap:20px} .pdp--pick .pdp__info{margin-top:8px} }
 @media(prefers-reduced-motion:reduce){ .apick__a{transition:none} .apick__a.is-on .apick__th--rec{animation:none} }
-
-/* ============ bundles + build your wall ============ */
 .menu__tag{font-family:var(--mono); font-size:var(--fs-11); letter-spacing:.12em; color:var(--rose); vertical-align:middle; margin-left:.5em; text-transform:uppercase}
 .shout-h{font-family:var(--shout); font-weight:400; text-transform:uppercase; line-height:.9; letter-spacing:.01em; font-size:clamp(3.2rem,11vw,8.4rem); margin:8px 0 0}
 .shout-h--sm{font-size:clamp(2.2rem,6.4vw,4.6rem); margin:0 0 24px}
 .receipt .bundle-row{color:var(--success)}
 .bnudge{display:flex; gap:8px; align-items:center; justify-content:space-between; margin:6px 0 2px; padding:8px 12px; border:1px dashed rgba(224,166,160,.45); color:var(--rose); text-decoration:none; line-height:1.3; transition:background var(--d-std) var(--e-ui)}
 .bnudge b{font-weight:600; color:var(--cream)}
-
-/* mini walls: pieces as they'd hang */
 .mwall{display:flex; align-items:center; justify-content:center; gap:6%; width:100%; height:100%; padding:10% 8%}
 .mwall__i{display:block; flex:0 1 auto; transition:transform var(--d-entrance) var(--e-spring)}
 .mwall__i .record{--size:100%!important; width:100%; height:auto; aspect-ratio:1}
@@ -2190,8 +1547,6 @@ html{overflow-x:hidden}
 .mwall--pair .mwall__i--vinyl{width:40%} .mwall--pair .mwall__i--poster-a3{width:30%}
 .mwall--a5x5{flex-wrap:wrap; gap:4%} .mwall--pol10{flex-wrap:wrap; gap:3%}
 .bcard:hover .mwall__i,.wset:hover .mwall__i{transform:translateY(-4px)}
-
-/* bundles page */
 .bgrid{display:grid; gap:16px; margin-top:40px; grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
 .bcard{position:relative; display:flex; flex-direction:column; gap:8px; padding:16px 16px 20px; background:var(--elevated); border:1px solid var(--border); border-radius:18px}
 .bcard__pic{display:block; aspect-ratio:4/3; border-radius:12px; background:#E7DFD2; overflow:hidden; margin-bottom:8px}
@@ -2203,8 +1558,6 @@ html{overflow-x:hidden}
 .bcard__blurb{font-size:var(--fs-14); line-height:1.45; margin:0 0 8px; flex:1}
 .bcard .cta-shop{align-self:flex-start}
 .bcta{margin:64px 0 24px; text-align:center; display:grid; justify-items:center; gap:20px}
-
-/* the strip on the home page */
 .bstrip{padding:44px 0 40px; background:var(--ink); border-block:1px solid var(--border)}
 .bstrip__hd{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:16px}
 .bstrip__hd a{color:var(--muted)}
@@ -2217,15 +1570,10 @@ html{overflow-x:hidden}
 .bchip:active{transform:scale(.97)}
 .bchip__n{font-family:var(--shout); text-transform:uppercase; font-size:var(--fs-20); letter-spacing:.02em}
 .bchip__p{font-size:var(--fs-14); color:var(--rose)} .bchip__p s{color:var(--muted); margin-left:4px}
- 
-
-/* product page */
 button.pdpb{width:100%; font:inherit; text-align:left; cursor:pointer}
 .pdpb{display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin:16px 0 0; padding:8px 16px; text-decoration:none; color:var(--cream); transition:background var(--d-std)}
 .pdpb__k{ color:#fff; padding:3px 8px; border-radius:999px; letter-spacing:.14em}
 .pdpb__s{margin-left:auto; color:var(--rose)}
-
-/* ready-made sets (bundles page) */
 .bsets{margin-top:72px}
 .bw__sets{display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .wset{display:flex; flex-direction:column; background:var(--elevated); border:1px solid var(--border); border-radius:18px; overflow:hidden}
@@ -2235,8 +1583,6 @@ button.pdpb{width:100%; font:inherit; text-align:left; cursor:pointer}
 .wset__h{font-family:var(--shout); font-weight:400; text-transform:uppercase; font-size:var(--fs-27); margin:0; line-height:1}
 .wset__p{font-size:var(--fs-20); margin:4px 0 8px} .wset__p s{font-size:var(--fs-14); margin-left:6px}
 .wset__add{width:100%}
-
-/* build your wall */
 .bw__build{margin-top:32px; padding-bottom:40px}
 .bw__ctrls{display:flex; flex-wrap:wrap; gap:16px 24px; align-items:center; justify-content:space-between; margin-bottom:16px}
 .bw__adds{display:flex; gap:8px; flex-wrap:wrap}
@@ -2248,8 +1594,6 @@ button.pdpb{width:100%; font:inherit; text-align:left; cursor:pointer}
 .bw__cols{display:flex; gap:8px}
 .bw__cols button{width:30px; height:30px; border-radius:50%; background:var(--c); border:2px solid var(--border-2); cursor:pointer; transition:transform var(--d-std) var(--e-spring)}
 .bw__cols button.is-on{border-color:var(--cream); transform:scale(1.15)}
-
-/* the room: a lit wall, skirting, floor and a sideboard for scale */
 .room{--wall:#E9E2D6; position:relative; aspect-ratio:16/9; max-height:78vh; width:100%; border-radius:18px; overflow:hidden; background:var(--wall);
   transition:background .5s var(--e-ui); isolation:isolate; user-select:none; -webkit-user-select:none}
 .room__wall{position:absolute; inset:0; z-index:0; pointer-events:none;
@@ -2260,7 +1604,6 @@ button.pdpb{width:100%; font:inherit; text-align:left; cursor:pointer}
 .room__wall::after{content:""; position:absolute; inset:0; opacity:.5; mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
 .room__hang{position:absolute; left:3%; right:3%; top:4%; bottom:30%; z-index:2}
-/* sunlight from a window off to the left; it falls across the pieces too */
 .room__light{position:absolute; z-index:3; pointer-events:none; left:-6%; top:-12%; width:46%; height:92%; transform:skewX(-20deg); opacity:.55; mix-blend-mode:soft-light; filter:blur(7px);
   background:
     linear-gradient(180deg, transparent 0 47%, rgba(60,40,20,.5) 47% 50%, transparent 50%),
@@ -2286,8 +1629,6 @@ button.pdpb{width:100%; font:inherit; text-align:left; cursor:pointer}
 .room__empty b{font:400 clamp(1.5rem,3.6vw,2.6rem)/1 var(--shout); text-transform:uppercase; color:rgba(20,16,14,.78)}
 .room__surprise{border:0; background:none; padding:4px 2px; font:inherit; font-weight:600; color:var(--oxblood); text-decoration:underline; text-underline-offset:4px; cursor:pointer}
 .room--dark .room__empty{color:rgba(255,255,255,.66)} .room--dark .room__empty b{color:#fff} .room--dark .room__surprise{color:var(--rose)}
-
-/* a piece on the wall */
 .wp{position:absolute; transform:translate(-50%,-50%) rotate(var(--r,0deg)); cursor:grab; touch-action:none; -webkit-tap-highlight-color:transparent; outline:0;
   transition:filter .2s}
 .wp img{-webkit-user-drag:none; -webkit-touch-callout:none; pointer-events:none}
@@ -2299,7 +1640,6 @@ button.pdpb{width:100%; font:inherit; text-align:left; cursor:pointer}
 .wp.is-sel::after{content:""; position:absolute; inset:-7px; border:2px dashed rgba(142,31,43,.85); border-radius:6px; pointer-events:none}
 .wp--vinyl.is-sel::after{border-radius:50%}
 .room--dark .wp.is-sel::after{border-color:var(--rose)}
-/* record: a thick disc standing a few millimetres off the wall */
 .wp--vinyl .wp__in::before{content:""; position:absolute; inset:1%; border-radius:50%; background:#000;
   box-shadow:2px 3px 2px rgba(0,0,0,.5), 7px 12px 12px rgba(0,0,0,.38), 18px 30px 34px rgba(0,0,0,.26); transition:box-shadow .28s}
 .wp--vinyl.is-drag .wp__in::before{box-shadow:6px 10px 10px rgba(0,0,0,.3), 30px 52px 50px rgba(0,0,0,.3)}
@@ -2307,7 +1647,6 @@ button.pdpb{width:100%; font:inherit; text-align:left; cursor:pointer}
 .wp--vinyl .wp__in::after{content:""; position:absolute; inset:0; border-radius:50%; pointer-events:none; z-index:3;
   background:linear-gradient(135deg, rgba(255,255,255,.20), transparent 32%, transparent 68%, rgba(0,0,0,.28));
   box-shadow:inset 1px 1px 0 rgba(255,255,255,.22), inset -1px -2px 1px rgba(0,0,0,.6)}
-/* paper: lit from the top left, corners lifting a little off the wall */
 .wp__paper{position:absolute; inset:0; display:block; background:#f4efe6; z-index:1;
   box-shadow:1px 1px 0 rgba(0,0,0,.18), 4px 6px 8px rgba(0,0,0,.26), 12px 20px 26px rgba(0,0,0,.16); transition:box-shadow .28s}
 .wp__paper img{display:block; width:100%; height:100%; object-fit:cover; pointer-events:none}
@@ -2353,7 +1692,6 @@ button.pdpb{width:100%; font:inherit; text-align:left; cursor:pointer}
   .bw__fill,.bw__go{min-height:48px; font-size:var(--fs-12); white-space:nowrap; padding-inline:16px; letter-spacing:.1em}
   .wp__name{display:none}
 }
-/* picker */
 .bwpick{position:fixed; inset:0; z-index:200; background:var(--overlay); display:flex; align-items:flex-end; justify-content:center; opacity:0; transition:opacity .26s var(--e-ui)}
 .bwpick[hidden]{display:none}
 .bwpick.is-open{opacity:1}
@@ -2372,21 +1710,12 @@ button.pdpb{width:100%; font:inherit; text-align:left; cursor:pointer}
 .bwopt__img img{width:100%; height:100%; object-fit:cover}
 .bwopt__a{font-family:var(--mono); font-size:var(--fs-11); text-transform:uppercase; letter-spacing:.12em; color:var(--muted)}
 .bwopt__b{font-family:var(--display); font-size:var(--fs-15); line-height:1.2}
-/* Safari sizes grid columns from their content; never let a card push its column wider than its share */
 .grid>*,.shelf>*,.scatter>*,.card,.card__media{min-width:0}
 .card__media img,.card__media .frame,.card__media .record{max-width:100%}
-
-/* ---------- phone hero: two tiles above Shop now (option O3) ---------- */
 .htiles{display:none}
 @media(max-width:767px){
-  
-  
-  /* the record sits in the middle of the space between the header and the tagline */
-  
   .htiles{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; position:absolute; z-index:7; left:16px; right:16px;
     bottom:calc(18px + env(safe-area-inset-bottom, 0px) + 72px)}
-  
-  
   .htile{position:relative; height:84px; border-radius:12px; overflow:hidden; padding:8px 12px; display:flex; flex-direction:column; justify-content:flex-end;
     color:var(--cream); text-decoration:none; border:1px solid rgba(255,255,255,.14); background:rgba(18,16,17,.8);
     backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); transition:transform .3s var(--e-spring)}
@@ -2401,18 +1730,11 @@ button.pdpb{width:100%; font:inherit; text-align:left; cursor:pointer}
   .htile__recs{position:absolute; right:-12px; top:-12px; width:104px; height:64px}
   .htile__recs img{position:absolute; width:50px; height:50px; border-radius:50%; box-shadow:3px 5px 9px rgba(0,0,0,.4); animation:htileSpin 14s linear infinite}
   .htile__recs img:nth-child(1){left:0; top:14px} .htile__recs img:nth-child(2){left:22px; top:4px; animation-duration:11s} .htile__recs img:nth-child(3){left:44px; top:16px; animation-duration:17s}
-  
-  
-   
   @keyframes htileSpin{to{transform:rotate(360deg)}}
 }
 @media(max-width:767px) and (max-height:700px){
-  
-  
 }
 @media(prefers-reduced-motion:reduce){.htile__recs img{animation:none}}
-
-/* custom order form */
 .customform .req{font-style:normal; color:var(--ember)}
 .telin{display:flex; align-items:stretch}
 .telin b{display:grid; place-items:center; padding:0 12px; background:var(--elevated-2); border:1px solid var(--border); border-right:0; font:500 .95rem var(--mono); color:var(--cream)}
@@ -2426,26 +1748,15 @@ button.pdpb{width:100%; font:inherit; text-align:left; cursor:pointer}
 @media(max-width:767px){.customform .frow{grid-template-columns:minmax(0,1fr)}}
 .customform .field{margin-top:0}
 .customform .field > span:first-child{display:block; margin-bottom:8px}
-
-/* =====================================================================================
-   EXPERIENCE PASS (Nov 2026)
-   One system for actions, sizes a thumb can hit, small type a phone can read,
-   and a crate that stays one tap from checkout.
-   ===================================================================================== */
-
-/* ---------- 1. actions are pills, set in the poster face ---------- */
 .btn{height:52px; padding:0 24px; border-radius:999px; font-family:var(--shout); font-weight:400; font-size:var(--fs-17);
   letter-spacing:.07em; line-height:1; white-space:nowrap; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none}
-
 .btn--secondary{box-shadow:inset 0 0 0 1.5px var(--border-2)}
 .btn:focus-visible{outline:2px solid var(--cream); outline-offset:3px}
 .btn[disabled]{box-shadow:none}
 .btn--primary[disabled]:not(.is-loading){background:var(--elevated-2); color:var(--muted); opacity:1}
 .btn.is-loading[disabled]{opacity:1}
 .ftr a.btn{font-size:var(--fs-16); padding-inline:24px}
-/* the amount rides inside the button: "Add to cart | ₹999" */
 .btn__amt{display:inline-block; margin-left:16px; padding-left:16px; border-left:1px solid rgba(255,255,255,.3); font-variant-numeric:tabular-nums; letter-spacing:.04em}
-/* loading: a tiny record spins where the label starts */
 .btn.is-loading{pointer-events:none}
 .btn.is-loading::after{content:""; position:static; z-index:1; order:-1; flex:none; width:18px; height:18px; opacity:1; mix-blend-mode:normal; border-radius:50%;
   background:conic-gradient(from 0deg, rgba(255,255,255,.9) 0 9%, transparent 9% 50%, rgba(255,255,255,.55) 50% 57%, transparent 57%),
@@ -2459,8 +1770,6 @@ button.pdpb{width:100%; font:inherit; text-align:left; cursor:pointer}
 .pdp__atc{width:100%; margin-top:8px}
 .filterbtn{height:44px; border-radius:999px;}
 .iconbtn{border-radius:50%}
-
-/* ---------- 2. touch: nothing you tap is smaller than a fingertip ---------- */
 @media(hover:none){
   .card__add{width:44px; height:44px; right:6px; bottom:6px}
   .card__add::before{font-size:var(--fs-22)}
@@ -2475,33 +1784,21 @@ button.pdpb{width:100%; font:inherit; text-align:left; cursor:pointer}
   .apick__a{min-height:44px}
   [data-share]{min-height:44px; padding-inline:6px}
 }
-
-
 .badge{font-size:var(--fs-11)}
 .mono-xs{font-size:var(--fs-11)}
 .cap{font-size:var(--fs-11)}
-
-
-
 .as{font-size:var(--fs-11)}
 .toast{font-size:var(--fs-12)}
 .field label,.field > span:first-child{font-size:var(--fs-11)}
 .receipt{font-size:var(--fs-12)}
 .ftr .lbl{font-size:var(--fs-11)}
-/* accordions hold sentences ("Is it a real record?"), so they read as sentences */
 .acc button{font-family:var(--body); font-size:var(--fs-16); letter-spacing:0; text-transform:none; text-align:left; gap:16px; line-height:1.3; color:var(--cream)}
 .acc button span{font-family:var(--mono); font-size:var(--fs-18); color:var(--ember); flex:none}
 .acc .panel__in{font-size:var(--fs-15); line-height:1.6}
 @media(max-width:767px){
-  
   .htile small{font-size:var(--fs-11)}
-
-  
-  /* iOS zooms the page when a field's text is under 16px; with real sizes the page can stay zoomable */
   input,select,textarea{font-size:var(--fs-16)!important}
 }
-
-/* ---------- 4. the crate bar (phones, tablets) ---------- */
 .cratebar{position:fixed; z-index:170; left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom, 0px)); display:flex; align-items:stretch; gap:6px;
   padding:6px; border-radius:18px; background:rgba(20,17,18,.86); border:1px solid rgba(255,255,255,.14); box-shadow:0 18px 44px rgba(0,0,0,.6);
   backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4);
@@ -2523,19 +1820,13 @@ button.pdpb{width:100%; font:inherit; text-align:left; cursor:pointer}
 body.has-cratebar .ftr{padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
 body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 @media(min-width:1024px){.cratebar{display:none}}
-
-/* ---------- 5. product page ---------- */
 .buybar{gap:12px; padding-left:16px; padding-right:12px; align-items:center}
 .buybar__t{flex:1; min-width:0; display:grid; gap:2px}
 .buybar__t b{ line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .buybar__t i{font-style:normal; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .buybar .btn{flex:none; --kh:48px; padding-inline:20px}
-
-/* ---------- 6. the menu is a solid sheet, not a veil over the page ---------- */
 .menu{background:rgba(8,6,7,.985)}
 @media(max-width:767px){.ag__quick{}}
-
-/* ---------- 7. size diagram: readable at phone width ---------- */
 .scaleview{border-radius:18px; padding:clamp(18px,4vw,44px)}
 .scaleview svg{height:auto; width:100%; max-width:560px; max-height:min(58vh,460px)}
 .scaleview .obj{fill:rgba(243,233,222,.07); stroke:rgba(243,233,222,.55); stroke-width:2}
@@ -2544,8 +1835,6 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 .scaleview text{font-size:var(--fs-22); letter-spacing:.06em; fill:rgba(243,233,222,.7)}
 .scaleview text.sub{font-size:var(--fs-18); opacity:.8}
 .scaleview text.on{fill:var(--cream)}
-
-/* ---------- 8. story: the record sits above the words on a phone, not behind them ---------- */
 @media(max-width:767px){
   section[data-section="THE OBJECT"]{padding-top:calc(var(--nav-h) + 22px)!important}
   #beat3 .beat3__visual,#beat3 .beat3__visual.reveal,#beat3 .beat3__visual.reveal.is-in{position:relative!important; top:auto!important; left:auto!important; transform:none!important;
@@ -2561,10 +1850,7 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
   .ftr .ftr__more{gap:2px 16px}
   .pdp__top a,.pdp__top .pdp__share{display:inline-block; padding-block:16px; margin-block:-16px}
 }
-/* long lists of sentences read better in a column, not across a whole laptop screen */
 .wrap.col-720 > .acc, .wrap.col-720 > form, .wrap.col-720 > p{max-width:760px}
-
-/* home tile: custom vinyl (stands in for Build your wall while it's off) */
 @media(max-width:767px){
   .htile__cdisc{position:absolute; right:-10px; top:-14px; width:62px; height:62px; border-radius:50%;
     background:var(--disc-img,#0b0b0b) center/100% 100%; box-shadow:3px 5px 9px rgba(0,0,0,.45); animation:htileSpin 14s linear infinite}
@@ -2572,48 +1858,25 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
     font:600 4.2px/1.15 var(--mono); letter-spacing:.06em; color:#F3EFE8; font-style:normal}
 }
 @media(prefers-reduced-motion:reduce){.htile__cdisc{animation:none}}
-
-
-/* ============================================================
-   POLISH PASS (Nov 2026): ten things that made the site look cheap
-   ============================================================ */
-/* 1+2. The sale is said once, flat: no crossed tape, no glow, a price you can read at a glance */
-
 @media(max-width:767px){  }
-
-
-
-
 .card__price .sale{order:1}
 .card__price .mrp{ margin:0;}
 .mrp{text-decoration-color:currentColor; text-decoration-thickness:1px}
-
-/* 4. Quick add on touch: a quiet glass button, so it doesn't sit on the artwork like a sticker */
 @media(hover:none){
   .card__add{background:rgba(12,9,10,.78); border:1px solid rgba(243,239,232,.3); color:var(--cream)}
 }
-
-/* 5. Catalogue cards: the album title never runs under the + button */
 @media(max-width:767px){ .ag__meta{padding-right:56px} }
 .card__size{font-size:var(--fs-11); letter-spacing:.1em; color:rgba(243,239,232,.56)}
-
-/* 7. Footer: popular pages as a proper column of links, not a block of keywords */
 .ftr .ftr__more{display:block; margin-top:40px; padding-top:28px; border-top:1px solid var(--border)}
 .ftr .ftr__morel{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px}
 @media(min-width:768px){ .ftr .ftr__morel{grid-template-columns:repeat(4,minmax(0,1fr))} }
 .ftr .ftr__more a{display:block; padding:5px 0; font-family:var(--body); font-size:var(--fs-14); letter-spacing:0; text-transform:none; color:var(--muted)}
 @media(max-width:767px){ .ftr .ftr__more a{padding:12px 0} }
-
-/* 8. Wall photo: the words sit on a darker patch so they read over the posters */
 [data-section="WALL DECOR"] .stage__img img{filter:brightness(.5) saturate(.9)}
 [data-section="WALL DECOR"] .stage__in::before{content:""; position:absolute; z-index:-1; left:50%; top:50%; width:min(820px,120%); height:150%;
   transform:translate(-50%,-50%); pointer-events:none; background:radial-gradient(closest-side, rgba(8,6,7,.62), rgba(8,6,7,0))}
-
-/* 10. The drop: its line reads on the pattern */
 .dropsub{color:rgba(243,239,232,.86)}
 @media(min-width:768px){  }
-
-/* 11. Posters catalog hero banner */
 .posters-hero{position:relative; border-radius:18px; overflow:hidden; border:1px solid var(--border); margin-bottom:28px; background:var(--elevated)}
 .posters-hero__frame{ overflow:hidden; position:relative}
 .posters-hero__img{width:100%; height:100%; object-fit:cover; object-position:center 30%; display:block}
@@ -2625,7 +1888,6 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 .posters-hero__title{color:var(--cream); margin:0; line-height:1.02; text-shadow:0 2px 14px rgba(0,0,0,.9)}
 .posters-hero__sub{color:rgba(243,239,232,.92); margin:8px 0 0; max-width:44ch; line-height:1.45; text-shadow:0 1px 6px rgba(0,0,0,.9)}
 .posters-hero__badge{background:rgba(10,8,9,.75); padding:7px 16px; border-radius:999px; border:1px solid var(--border-2); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); color:var(--cream); display:inline-block; white-space:nowrap}
-
 @media(max-width:767px){
   .posters-hero{margin-bottom:20px; border-radius:12px}
   .posters-hero__img{object-position:center 25%}
@@ -2636,8 +1898,6 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
   .posters-hero__title{font-size:var(--fs-22)!important; line-height:1!important; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-shadow:0 1px 8px rgba(0,0,0,.95)}
   .posters-hero__badge{font-size:var(--fs-11)!important; padding:5px 12px; border-color:rgba(243,239,232,.2)}
 }
-
-/* 12. Homepage Bundles spotlight */
 .home-bundles{position:relative; padding-block:clamp(36px, 6vw, 72px); overflow:hidden; overflow:clip}
 .home-bundles::before{
   content:"";
@@ -2745,7 +2005,6 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
   display:flex;
   justify-content:flex-start;
 }
-
 @media(min-width:900px){
   .home-bundles__layout{
     grid-template-columns:minmax(0, 430px) minmax(0, 1fr);
@@ -2756,7 +2015,6 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
     margin:0;
   }
 }
-
 @media(max-width:899px){
   .home-bundles{padding-block:24px 40px}
   .home-bundles__content{align-items:center; text-align:center; max-width:440px; margin:0 auto}
@@ -2765,9 +2023,6 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
   .home-bundles__btnwrap{width:100%; justify-content:center}
   .home-bundles__btnwrap .cta-shop{width:100%; justify-content:center}
 }
-
-
-/* 13. Bundles page header */
 .bundles-top{
   display:grid;
   grid-template-columns:1fr;
@@ -2801,19 +2056,7 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
   }
   .bundles-top__visual{margin:0 0 0 auto}
 }
-
-
-
-
-/* =====================================================================================
-   CLEAN PASS (16 Nov 2026)
-   Borrowed from the stores Sambhav pointed at (Pink Matter, Reawaken Theory, Posterized,
-   Daily Objects): the picture does the talking, type is plain, every section is a heading
-   with "View all", and categories are one tap from the first screen. The brand stays dark.
-   ===================================================================================== */
 :root{--tile:#131112; --r-tile:14px; --ui:"Public Sans",system-ui,-apple-system,sans-serif}
-
-/* ---- 1. Section heading row ---- */
 .secrow{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin:0 0 clamp(16px,2.4vw,28px)}
 .secrow__h{margin:0; font-family:var(--ui); font-weight:650; font-size:clamp(1.38rem,2.3vw,2.1rem); line-height:1.1; letter-spacing:-.022em; color:var(--cream)}
 .secrow__sub{margin:5px 0 0; font-size:var(--fs-14); line-height:1.3; color:var(--muted)}
@@ -2822,8 +2065,6 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 .secrow__all:hover{text-decoration-color:var(--cream)}
 .hm{padding-block:clamp(34px,5.2vw,76px)}
 .hm__more{text-align:center; margin-top:clamp(22px,3vw,36px)}
-
-/* ---- 2. Product card: picture, album, artist, price ---- */
 .card{gap:8px; transition:none}
 .card:hover{transform:none}
 .card:active{transform:none}
@@ -2833,7 +2074,6 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 .card--art .card__media .frame{max-height:100%; max-width:100%; box-shadow:0 10px 26px rgba(0,0,0,.55)}
 .card--art .card__media .frame img{width:100%; height:100%; object-fit:cover}
 .card:hover .card__media>.frame{transform:scale(1.035)}
-/* a record, close up: the disc runs past the tile so the label is big enough to read */
 .card--rec .card__media,.ag__media:has(.record){padding:0; position:relative}
 .card--rec .card__media .record,.ag__media .record{position:absolute; left:50%; top:50%; width:150%; max-width:none; margin:0; transform:translate(-50%,-50%)}
 .card--rec:hover .card__media>.record,.ag__head:hover .ag__media .record{transform:translate(-50%,-50%) scale(1.035) rotate(8deg)}
@@ -2844,7 +2084,6 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 .card__artist{font-family:var(--ui); font-size:var(--fs-13); letter-spacing:0; text-transform:none; color:var(--muted); line-height:1.3}
 .card__price{font-family:var(--ui); font-size:var(--fs-14); font-weight:500; margin-top:4px; flex-direction:row; align-items:baseline; gap:7px; color:var(--cream)}
 .card__price .mrp{order:2; font-size:.82em; font-weight:400; color:var(--muted)}
-/* add button: a round chip on the picture's corner, on every screen size */
 .card__add,.card:hover .card__add{position:absolute; left:auto; right:8px; bottom:8px; top:auto; width:40px; height:40px; padding:0; border:0; border-radius:50%;
   background:var(--cream); color:#141112; display:grid; place-items:center; transform:none; opacity:1; font-size:0; cursor:pointer;
   box-shadow:0 2px 10px rgba(0,0,0,.5); transition:transform .18s var(--e-ui), background .18s}
@@ -2853,15 +2092,12 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 .card__add:hover{background:#fff; transform:scale(1.07)}
 .card__add:active{transform:scale(.92)}
 @media(max-width:1023px){
-  /* 44px to tap, 36px to look at */
   .card__add,.card:hover .card__add{width:44px; height:44px; right:3px; bottom:3px; box-shadow:none;
     background:radial-gradient(circle at 50% 50%, var(--cream) 0 17.5px, transparent 18.2px); filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
   .card__add svg{width:16px; height:16px}
 }
 .card__price .mrp,.ag__sub .mrp{font-family:inherit}
 .grid{gap:clamp(22px,3vw,34px) clamp(12px,2vw,22px)}
-
-/* ---- 3. Sideways rail of cards ---- */
 .hrail{display:flex; gap:clamp(12px,1.6vw,20px); overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x proximity; scrollbar-width:none;
   padding:2px var(--gutter) 6px; scroll-padding-inline:var(--gutter); -webkit-overflow-scrolling:touch}
 .hrail::-webkit-scrollbar{display:none}
@@ -2871,8 +2107,6 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 .hrail__end i{font-style:normal; width:38px; height:38px; border-radius:50%; background:var(--cream); color:#141112; display:grid; place-items:center; font-size:var(--fs-17); transition:transform .2s}
 .hrail__end:hover i{transform:translateX(4px)}
 @media(min-width:1024px){.hrail{max-width:var(--maxw); margin-inline:auto}}
-
-/* ---- 4. Category tiles ---- */
 .cats{padding:clamp(12px,1.6vw,22px) 0 0; background:var(--ink)}
 .cats__row{display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none; padding:0 var(--gutter); scroll-padding-inline:var(--gutter)}
 .cats__row::-webkit-scrollbar{display:none}
@@ -2890,8 +2124,6 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
   .cat{flex:none; max-width:none; aspect-ratio:4/5}
   .cat__t{left:16px; bottom:15px} .cat__t b{font-size:var(--fs-22)} .cat__t small{font-size:var(--fs-14)}
 }
-
-/* ---- 5. Full-width photo that introduces a category ---- */
 .hbanner{position:relative; overflow:hidden; overflow:clip; background:var(--tile); aspect-ratio:4/5; max-height:86svh; width:100%; isolation:isolate}
 .hbanner__img{position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover}
 .hbanner::after{content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(to top, rgba(6,5,6,.9) 0%, rgba(6,5,6,.35) 48%, rgba(6,5,6,.05) 75%)}
@@ -2901,8 +2133,6 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 .hbanner__p{margin:0 0 8px; font-size:var(--fs-16); line-height:1.45; color:rgba(255,255,255,.86)}
 @media(min-width:900px){.hbanner{aspect-ratio:auto; height:min(78vh,720px)} .hbanner__img{object-position:50% 42%}}
 .btn--light{background:var(--cream); color:#141112}
-
-/* ---- 6. Home hero: balanced wall photo with centered lockup ---- */
 .stage--hero{display:grid; place-items:center; isolation:isolate}
 .stage--hero .stage__img img{object-position:50% 38%}
 .stage--hero .stage__in{display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; margin:auto}
@@ -2912,9 +2142,6 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 @media(min-width:900px){
   .stage--hero{min-height:100vh; height:100vh; height:100svh; padding-top:var(--nav-h)}
 }
-
-
-/* ---- 7. Catalogue cards match the home cards ---- */
 .ag{container-type:inline-size}
 .ag__head{gap:8px; transition:none}
 .ag__head:hover{transform:none}
@@ -2934,13 +2161,6 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 .ag__quick{top:calc(100cqw * var(--arh,1) - 47px); bottom:auto; right:3px; width:44px; height:44px; border:0; color:#141112; font-size:0; display:grid; place-items:center;
   background:radial-gradient(circle at 50% 50%, var(--cream) 0 17.5px, transparent 18.2px); filter:drop-shadow(0 2px 6px rgba(0,0,0,.5)); transition:transform .18s var(--e-ui)}
 .ag__quick:hover{background:radial-gradient(circle at 50% 50%, #fff 0 17.5px, transparent 18.2px); border:0; transform:scale(1.07)}
-
-/* ---- 8. The one-line manifesto, in plain type ---- */
-
-
-
-
-/* ---- 9. Product page, plain and roomy ---- */
 .pdp__top{font-size:var(--fs-13); letter-spacing:0; text-transform:none; margin-bottom:16px}
 .pdp__top a{text-decoration:none}
 .pdp__top a:hover{color:var(--cream)}
@@ -2970,7 +2190,6 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 .pdpb__k{background:var(--ember); font-weight:600}
 .assure{font-family:var(--ui); font-size:var(--fs-14); letter-spacing:0; text-transform:none; grid-template-columns:1fr; gap:8px; color:rgba(243,239,232,.86); margin-top:20px}
 .assure .ico{color:var(--cream)}
-
 .payline{font-family:var(--ui); font-size:var(--fs-13); letter-spacing:0; text-transform:none}
 .spec{border-top-color:var(--border)}
 .spec div{font-family:var(--ui); font-size:var(--fs-14); letter-spacing:0; text-transform:none; color:rgba(243,239,232,.86)}
@@ -2982,8 +2201,6 @@ body.has-cratebar .toasts{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 .scaleview{background:var(--tile); border:0}
 .qty span{font-family:var(--ui)}
 .acc button{font-weight:500}
-
-/* ---- 10. Catalogue toolbar and prices on catalogue cards ---- */
 .ag__sub>span{display:inline-flex; gap:6px; align-items:baseline}
 .shop__bar{flex-wrap:nowrap; gap:8px; margin-bottom:16px}
 .shop__bar>div{min-width:0; flex:1}
@@ -2995,8 +2212,6 @@ select.sort{font-family:var(--ui); font-size:var(--fs-14); letter-spacing:0; tex
 .posters-hero__title{font-family:var(--ui); font-weight:650; letter-spacing:-.03em; font-size:clamp(1.9rem,4.4vw,3.4rem)}
 .posters-hero__sub{font-size:var(--fs-15)}
 .posters-hero__badge{font-family:var(--ui); letter-spacing:0; text-transform:none; font-size:var(--fs-13)}
-
-/* ---- 11. Loose ends of the clean pass ---- */
 .fmt button.is-on .f-price,.fmt button.is-on .f-name{color:#141112}
 .stabs{border-bottom:0; padding-bottom:0; margin:16px 0 24px; gap:8px}
 .stab{border-radius:12px; border-color:var(--border-2); padding:8px 16px 8px; gap:1px}
@@ -3015,23 +2230,10 @@ select.sort{font-family:var(--ui); font-size:var(--fs-14); letter-spacing:0; tex
 }
 .fmt button.is-on .sale,.fmt button.is-on .f-price *{color:#141112}
 .fmt button.is-on .f-price .mrp{color:rgba(20,17,18,.55)}
-
-/* Home bestsellers: two rows at every width (2, 3 or 4 across) */
 @media(max-width:767px){.best__grid>*:nth-child(n+5){display:none}}
 @media(min-width:768px) and (max-width:1199px){.best__grid>*:nth-child(n+7){display:none}}
-
-/* Bundles intro text: laptop only. Below 900px the photo stacks on top and leads straight into the deals. */
 .home-bundles__intro{display:contents}
 @media(max-width:899px){.home-bundles__intro{display:none}}
-
-/* =====================================================================================
-   SELLING PASS (20 Nov 2026)
-   From Posterized / Reawaken Theory / Pink Matter / Daily Objects, aimed at what Clarity showed:
-   people browse the grids but rarely open a product. So every card can be bought where it sits,
-   poster cards pick their size in place, and the product page answers "when will it arrive"
-   and "what goes with it" next to the button.
-   ===================================================================================== */
-/* ---- 1. The add button under every card ---- */
 .card{display:flex; flex-direction:column}
 .card__add,.card:hover .card__add,.ag__quick,.ag__quick:hover{position:relative; inset:auto; top:auto; right:auto; bottom:auto; left:auto;
   width:100%; height:40px; margin-top:auto; padding:0 12px; border-radius:999px; border:1px solid var(--border-2); background:transparent;
@@ -3045,7 +2247,6 @@ select.sort{font-family:var(--ui); font-size:var(--fs-14); letter-spacing:0; tex
 .card__add.is-added .card__addt,.ag__quick.is-added .card__addt{display:none}
 .card__add.is-added::after,.ag__quick.is-added::after{content:"Added ✓"; font-size:var(--fs-13); font-family:var(--ui)}
 @media(max-width:1023px){.card__add,.ag__quick{height:42px}}
-/* the catalogue card is a column so every button in a row lines up */
 .ag{display:flex; flex-direction:column; align-self:stretch}
 .ag__head{flex:1}
 .ag__choose{display:inline-flex; align-items:center; justify-content:center; gap:6px; width:100%; height:40px; margin-top:2px; border-radius:999px;
@@ -3054,16 +2255,12 @@ select.sort{font-family:var(--ui); font-size:var(--fs-14); letter-spacing:0; tex
 .ag__head:hover .ag__choose i{transform:translateX(3px)}
 .ag--go .ag__head{display:flex; flex-direction:column}
 .ag--go .ag__meta{flex:1}
-
-/* ---- 2. Size chips on poster cards ---- */
 .chips{display:flex; gap:6px; margin:0 0 8px}
 .chip{flex:1; min-width:0; height:34px; padding:0 4px; border-radius:999px; border:1px solid var(--border-2); background:transparent; color:var(--muted);
   font-family:var(--ui); font-size:var(--fs-12); font-weight:600; cursor:pointer; transition:background .15s, color .15s, border-color .15s; position:relative}
-.chip::after{content:""; position:absolute; inset:-5px -2px}   /* 44px tap area */
+.chip::after{content:""; position:absolute; inset:-5px -2px}   
 .chip.is-on{background:var(--cream); border-color:var(--cream); color:#141112}
 .chip:focus-visible{outline:2px solid var(--ember); outline-offset:2px}
-
-/* ---- 3. Product page: arrival dates, add-ons, zoom ---- */
 .eta{display:flex; align-items:center; gap:8px; margin:16px 0 0; font-size:var(--fs-14); color:rgba(243,239,232,.86)}
 .eta .ico{flex:none; color:var(--cream)}
 .eta b{font-weight:600; color:var(--cream)}
@@ -3101,7 +2298,6 @@ html.is-zoom,html.is-zoom body{overflow:hidden}
 .buybar__th.is-rec{border-radius:50%; box-shadow:0 0 0 5px #0b0a0b}
 .receipt .eta-row span:last-child{color:var(--cream)}
 @media(prefers-reduced-motion:reduce){.zoom{transition:none}}
-/* ---- 4. Crate lines in the same plain type as the cards ---- */
 .line__alb{font-family:var(--ui); font-weight:600; font-size:var(--fs-16); line-height:1.25; letter-spacing:-.01em}
 .line .card__artist{font-size:var(--fs-13)}
 .line .card__size{font-family:var(--ui); font-size:var(--fs-12); letter-spacing:0; text-transform:none; color:var(--muted)}
@@ -3121,7 +2317,6 @@ html.is-zoom,html.is-zoom body{overflow:hidden}
 .addon__free,.ask__free{display:flex; gap:8px; align-items:flex-start; margin:0; font-size:var(--fs-12); line-height:1.4; color:var(--muted)}
 .addon__free{flex-basis:100%; padding-top:8px; border-top:1px solid var(--border)}
 .addon__free .ico,.ask__free .ico{flex:none; width:16px; height:16px; fill:none; stroke:var(--success); stroke-width:2}
-/* Buy now on a record: the one question before checkout */
 .ask{position:fixed; inset:0; margin:auto; width:min(420px,calc(100vw - 32px)); height:fit-content; max-height:calc(100dvh - 32px); overflow-y:auto; box-sizing:border-box;
   padding:24px; border:1px solid var(--border-2); border-radius:16px; background:#131112; color:var(--cream); font-family:var(--ui); text-align:center}
 .ask::backdrop{background:rgba(6,5,6,.78)}
@@ -3135,8 +2330,6 @@ html.is-zoom,html.is-zoom body{overflow:hidden}
 .ask__x{position:absolute; top:8px; right:8px; width:44px; height:44px; border:0; background:none; color:var(--cream); font-size:24px; cursor:pointer}
 .bnudge{font-family:var(--ui); font-size:var(--fs-13); letter-spacing:0; text-transform:none; border-style:solid; border-radius:12px}
 .drawer .payline,.payline{font-family:var(--ui); letter-spacing:0; text-transform:none; font-size:var(--fs-12)}
-
-/* WhatsApp: questions, one tap. Sits above the phone buy bar and crate bar when they're up. */
 .wafab{position:fixed; z-index:175; right:calc(16px + env(safe-area-inset-right, 0px)); bottom:calc(18px + env(safe-area-inset-bottom, 0px));
   width:52px; height:52px; border-radius:50%; display:grid; place-items:center; background:#25D366; color:#fff;
   box-shadow:0 6px 22px rgba(0,0,0,.35); transition:transform .25s var(--e-out-expo), bottom .3s var(--e-out-expo)}
@@ -3147,7 +2340,6 @@ html.is-zoom,html.is-zoom body{overflow:hidden}
   body:has(.buybar.is-on) .wafab{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 }
 @media print{.wafab{display:none}}
-/* Build your wall: the record-crate sticker stacked above the WhatsApp button */
 .wallfab{position:fixed; z-index:175; right:calc(10px + env(safe-area-inset-right, 0px)); bottom:calc(78px + env(safe-area-inset-bottom, 0px));
   width:78px; display:block; filter:drop-shadow(0 6px 14px rgba(0,0,0,.55));
   transition:transform .3s cubic-bezier(.2,.9,.3,1.3), bottom .3s var(--e-out-expo)}
@@ -3161,10 +2353,8 @@ html.is-zoom,html.is-zoom body{overflow:hidden}
 @media(max-width:600px){.wallfab{width:70px}}
 @media (prefers-reduced-motion:reduce){.wallfab{transition:none}.wallfab:hover{transform:none}}
 @media print{.wallfab{display:none}}
-/* per-record photo gallery on the product page */
 .pdp__thumb--gal img{object-fit:cover}
 .stagephoto--gal{max-width:min(460px,86%); border:0; border-radius:12px}
-/* product page: the album picker is a dropdown */
 .adrop{position:relative; max-width:420px}
 .adrop__btn{all:unset; box-sizing:border-box; display:flex; align-items:center; gap:12px; width:100%; min-height:60px; padding:6px 16px 6px 6px; cursor:pointer;
   border:1px solid var(--border-2); border-radius:12px; background:rgba(11,10,11,.55); color:var(--cream); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px)}
@@ -3180,8 +2370,6 @@ html.is-zoom,html.is-zoom body{overflow:hidden}
 .apick .adrop__list .apick__a{max-width:none; width:100%; border-radius:12px; border-color:transparent; background:transparent; backdrop-filter:none; -webkit-backdrop-filter:none}
 .apick .adrop__list .apick__a:hover{transform:none; border-color:var(--border-2); background:rgba(243,239,232,.05)}
 .apick .adrop__list .apick__a.is-on{border-color:var(--cream); background:rgba(243,239,232,.08)}
-
-/* free-delivery meter in the crate */
 .fship{margin:0 0 12px; padding:8px 12px; border:1px solid var(--border-2); border-radius:12px}
 .fship__t{font-size:var(--fs-14); line-height:1.35}
 .fship__t b{color:var(--cream); font-weight:600}
@@ -3189,8 +2377,6 @@ html.is-zoom,html.is-zoom body{overflow:hidden}
 .fship__bar i{display:block; height:100%; border-radius:inherit; background:var(--oxblood); transition:width .5s cubic-bezier(.2,.8,.2,1)}
 .fship.is-done .fship__bar i{background:#5fae7b}
 @media (prefers-reduced-motion:reduce){.fship__bar i{transition:none}}
-
-/* ---- vinyl: every record / by artist, and a quick row of artists ---- */
 .stabs--vinyl{margin-bottom:16px; padding-bottom:0; border-bottom:0}
 .vchips{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 40px; padding-bottom:24px; border-bottom:1px solid var(--border)}
 .vchip{padding:7px 16px; border:1px solid var(--border-2); border-radius:999px; color:var(--cream); text-decoration:none; font-size:var(--fs-14); white-space:nowrap; transition:border-color .2s, background .2s}
@@ -3204,31 +2390,19 @@ html.is-zoom,html.is-zoom body{overflow:hidden}
   .stabs--vinyl.stabs--solo{margin-bottom:28px; padding-bottom:16px}
 }
 @media(prefers-reduced-motion:reduce){ .vchip{transition:none} }
-
-/* ---- custom order: what happens after Pay ---- */
 .customnext{list-style:none; margin:2px 0 0; padding:12px 16px; display:grid; gap:6px; border-left:2px solid var(--oxblood); background:var(--elevated); color:var(--muted)}
 .customnext b{color:var(--cream); font-weight:600}
 @media(min-width:768px){ .steps:has(> :nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media(min-width:1200px){ .steps:has(> :nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))} }
-
-/* photo sets: the <picture> wrapper takes no part in layout */
 picture.pic{display:contents}
-
-/* ================= craft v2 ================= */
-
-/* type that sets itself well: balanced headings, no lonely last words */
 h1,h2,h3,.d-l,.d-s{text-wrap:balance}
 p,.body-l,.body-s,.measure{text-wrap:pretty}
-
-/* page changes dissolve; the header doesn't blink */
 #hdr{view-transition-name:pf-hdr}
 ::view-transition-group(pf-hdr){animation:none}
 ::view-transition-old(root){animation:170ms cubic-bezier(.4,0,1,1) both pfVtOut}
 ::view-transition-new(root){animation:380ms cubic-bezier(.16,1,.3,1) both pfVtIn}
 @keyframes pfVtOut{to{opacity:0}}
 @keyframes pfVtIn{from{opacity:0; transform:translateY(14px)}}
-
-/* the crate: a panel that glides in (no bounce on a full-height surface); on phones, a bottom sheet */
 .drawer{transition:transform 320ms cubic-bezier(.16,1,.3,1)}
 .drawer:not(.is-open){transition-duration:220ms; transition-timing-function:cubic-bezier(.4,0,1,1)}
 .drawer__grab{display:none}
@@ -3242,20 +2416,15 @@ p,.body-l,.body-s,.measure{text-wrap:pretty}
   .drawer__grab i{width:36px; height:4px; border-radius:2px; background:rgba(243,239,232,.28)}
   .drawer__hd{padding-top:6px; touch-action:none}
   .drawer__body{min-height:120px}
-  /* short screens (Instagram's browser): the totals scroll, the Checkout button never leaves the screen */
   .drawer__ft{flex:0 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
   .drawer__ft > [data-checkout]{position:sticky; bottom:-14px; z-index:1; box-shadow:0 8px 0 2px var(--ink)}
 }
-
-/* ---------- the design in the frame opens it ---------- */
 .fmts__titles{cursor:pointer}
 .fmts__th{position:relative}
 .fmts__th::after{content:"VIEW"; position:absolute; left:50%; bottom:10px; transform:translate(-50%,6px); padding:5px 10px 4px; border-radius:999px;
   background:rgba(6,5,6,.78); color:var(--cream); font:500 var(--fs-11)/1 var(--mono); letter-spacing:.16em; opacity:0; transition:opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1); pointer-events:none}
 .fmts__th.is-on::after{opacity:1; transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){ .fmts__th::after{transition:none} }
-
-/* ---------- "don't see your album?" ---------- */
 .anyalbum{display:grid; grid-template-columns:1fr auto; align-items:center; gap:6px 16px; margin:48px 0 0; padding:20px 22px;
   border:1px solid var(--border-2); border-radius:12px; background:var(--elevated); color:var(--cream); text-decoration:none;
   transition:border-color .25s ease, background .25s ease, transform .2s ease}
@@ -3266,22 +2435,15 @@ p,.body-l,.body-s,.measure{text-wrap:pretty}
 .anyalbum__go svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
 .anyalbum:focus-visible{outline:2px solid var(--ember); outline-offset:4px}
 #searchres .anyalbum,#pagesearchres .anyalbum{margin-top:28px}
-#search a.anyalbum{display:grid; padding:20px 22px}   /* the search panel shares the menu's link styles */
-
-/* the carousel's blurred backdrops: once one has faded out it stops being painted at all
-   (it was still re-blurring under the visible one); the fade itself is unchanged */
+#search a.anyalbum{display:grid; padding:20px 22px}   
 .fmts__bg{visibility:hidden; transition:opacity .9s ease, transform 5s ease, visibility 0s linear .9s}
 .fmts__bg.is-on{visibility:visible; transition:opacity .9s ease, transform 5s ease, visibility 0s}
 @media(prefers-reduced-motion:reduce){ .fmts__bg,.fmts__bg.is-on{transition:none} }
-
-/* guides: the words come first, in one readable column, then the pieces */
 .lcopy--guide{margin:0 0 48px;padding-top:0;border-top:0}
 .lcopy--guide .lcopy__grid{grid-template-columns:1fr;gap:32px;max-width:68ch}
 @media(min-width:768px){.lcopy--guide .lcopy__grid{grid-template-columns:1fr;gap:36px}}
 .lcopy--guide .lcopy__faq{margin-top:40px}
 .lcopy__shophead{letter-spacing:.18em;text-transform:uppercase;margin:0 0 20px;padding-top:32px;border-top:1px solid var(--border)}
-
-/* ---- search with no match: "We'll make it for you" (live covers from Apple Music) ---- */
 .makeit{position:relative; margin:4px 0 8px; padding:30px 22px 24px; border-radius:18px; text-align:center; overflow:hidden;
   background:radial-gradient(120% 90% at 50% 0%, rgba(192,53,63,.22), transparent 60%), var(--elevated); border:1px solid rgba(243,233,222,.12)}
 .makeit__k{color:var(--ember-ink); letter-spacing:.14em; margin:0 0 10px}
@@ -3306,18 +2468,15 @@ p,.body-l,.body-s,.measure{text-wrap:pretty}
 .makeit__item:hover .record__disc{transform:rotate(200deg)}
 .makeit__item:active{transform:scale(.97)}
 .makeit__item:focus-visible{outline:2px solid var(--ember); outline-offset:3px}
-/* while Apple answers: grey records breathing in place */
 .makeit__item--skel{pointer-events:none}
 .makeit__disc{position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle, rgba(243,233,222,.14) 0 16%, #0b0909 17% 100%);
   animation:mkpulse 1.2s ease-in-out infinite alternate}
 .makeit__item--skel .makeit__t, .makeit__item--skel .makeit__a{border-radius:4px; background:rgba(243,233,222,.07); color:transparent; animation:mkpulse 1.2s ease-in-out infinite alternate}
 .makeit__item--skel .makeit__a{width:60%}
 @keyframes mkpulse{from{opacity:.45} to{opacity:1}}
-/* nothing on Apple either: a blank record with what they typed on the label */
 .makeit__blank{position:absolute; inset:0; border-radius:50%; display:grid; place-items:center;
   background:radial-gradient(circle, var(--cream) 0 30%, #1a1414 30.5% 31.5%, #0b0909 32% 100%); box-shadow:0 18px 40px rgba(0,0,0,.5)}
 .makeit__blankt{max-width:26%; font-family:var(--display); font-size:var(--fs-13); line-height:1.1; color:#1a1414; text-align:center; overflow:hidden; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical}
-/* covers arrive one after another */
 .makeit.is-ready .makeit__item{animation:mkin .5s cubic-bezier(.2,.8,.2,1) both}
 .makeit.is-ready .makeit__item:nth-child(2){animation-delay:.06s}
 .makeit.is-ready .makeit__item:nth-child(3){animation-delay:.12s}
@@ -3343,9 +2502,6 @@ p,.body-l,.body-s,.measure{text-wrap:pretty}
 }
 .makeit__item--own .makeit__cta{background:var(--cream); color:#120d0d; box-shadow:0 6px 18px rgba(243,233,222,.18)}
 .makeit--more{margin-top:36px}
-
-/* ================= Bundles page, Nov 2026 ================= */
-/* hero: the offer in words on the left, real photos of real pieces on the right */
 .bhero{display:grid; gap:28px; align-items:center; padding-bottom:24px}
 .bhero__lede{margin:16px 0 22px}
 .bsteps{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px}
@@ -3359,13 +2515,10 @@ p,.body-l,.body-s,.measure{text-wrap:pretty}
 .bhero__shots--2 .bhero__shot--1{grid-row:1/3}
 .bhero__real{position:absolute; left:12px; bottom:12px; padding:6px 10px; border-radius:999px; background:rgba(10,8,8,.72); color:var(--cream); letter-spacing:.12em; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
 @media(min-width:900px){ .bhero{grid-template-columns:1fr 1.05fr; gap:56px; min-height:min(640px,78vh)} }
-
 .bsec__hd{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:8px 24px; margin:0 0 20px}
 .bsec__h{font-family:var(--shout); font-weight:400; text-transform:uppercase; font-size:clamp(2.1rem,5vw,3.6rem); line-height:.95; margin:0}
 .bsec__s{max-width:460px; margin:0; font-size:var(--fs-15); line-height:1.45}
 .boffers-wrap{margin-top:40px}
-
-/* the wall itself: painted wall, soft window light, skirting board, wooden floor */
 .sc{--wall:#E6DED1; position:relative; aspect-ratio:4/3; overflow:hidden; isolation:isolate; background:var(--wall)}
 .sc::before{content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
   background:radial-gradient(90% 70% at 18% 0%, rgba(255,246,228,.38), transparent 60%), radial-gradient(120% 90% at 100% 100%, rgba(0,0,0,.22), transparent 55%),
@@ -3375,7 +2528,7 @@ p,.body-l,.body-s,.measure{text-wrap:pretty}
 .sc__row{display:flex; align-items:center; justify-content:center; gap:3.2%; width:100%}
 .sc__p{display:block; flex:none; width:var(--w); position:relative; transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .sc__p--vinyl .record{width:100% !important; max-width:none}
-.sc .record::before{box-shadow:0 12px 18px -6px rgba(0,0,0,.5), 0 3px 5px rgba(0,0,0,.28) !important}   /* a record hung on a light wall: a tight shadow, not the halo it gets on the dark site */
+.sc .record::before{box-shadow:0 12px 18px -6px rgba(0,0,0,.5), 0 3px 5px rgba(0,0,0,.28) !important}   
 .sc__p--paper{background:#f4efe6; padding:0; box-shadow:0 14px 22px -8px rgba(0,0,0,.45), 0 2px 4px rgba(0,0,0,.2)}
 .sc__p--paper img{width:100%; height:100%; object-fit:cover; display:block}
 .sc__p--pol:nth-child(odd){transform:rotate(-3deg)} .sc__p--pol:nth-child(even){transform:rotate(2.5deg) translateY(4%)}
@@ -3386,8 +2539,6 @@ p,.body-l,.body-s,.measure{text-wrap:pretty}
   background:linear-gradient(180deg,#8a6446,#5e412b); box-shadow:0 10px 18px rgba(0,0,0,.35)}
 .sc__vase{position:absolute; left:10%; bottom:100%; width:7%; aspect-ratio:.6; border-radius:44% 44% 30% 30%/60% 60% 26% 26%; background:linear-gradient(100deg,#f4efe6,#c9c0b0)}
 .sc__books{position:absolute; right:10%; bottom:100%; width:9%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 35% 35%,#6f8a5a,#3f5733); box-shadow:0 0 0 2px rgba(0,0,0,.04)}
-
-/* offer cards: a big lead card and four around it */
 .boffers{display:grid; gap:14px; grid-template-columns:1fr}
 .boffer{display:flex; flex-direction:column; border-radius:20px; overflow:hidden; background:var(--elevated); border:1px solid rgba(243,233,222,.1); transition:border-color .3s ease, transform .4s cubic-bezier(.2,.8,.2,1)}
 .boffer__pic{position:relative; display:block}
@@ -3418,7 +2569,6 @@ p,.body-l,.body-s,.measure{text-wrap:pretty}
   .boffer:not(.boffer--lead) .boffer__blurb{display:none}
   .boffer:not(.boffer--lead) .boffer__h{font-size:1.75rem}
 }
-/* ready-made walls: swipe on a phone, a grid on a laptop */
 .bsets{margin-top:80px}
 .bsets__row{display:grid; gap:14px; grid-template-columns:repeat(4,minmax(0,1fr))}
 .bsets .wset{display:flex; flex-direction:column; border-radius:18px; overflow:hidden; background:var(--elevated); border:1px solid rgba(243,233,222,.1); transition:border-color .3s ease}
@@ -3446,8 +2596,6 @@ p,.body-l,.body-s,.measure{text-wrap:pretty}
 }
 .bpage .bcta{margin-top:72px}
 @media(prefers-reduced-motion:reduce){ .sc__p, .boffer, .boffer__cta, .boffer__cta svg{transition:none} .boffer:hover .sc__p, .bsets .wset:hover .sc__p{transform:none} }
-
-/* bundles hero, v2: a full-bleed band of real photos with the headline over it */
 .bhero2{position:relative; padding-top:var(--nav-h); isolation:isolate}
 .bhero2__band{display:grid; grid-template-columns:repeat(3,1fr); gap:3px; height:clamp(480px,84vh,860px); background:#000}
 .bhero2__band--2{grid-template-columns:repeat(2,1fr)} .bhero2__band--1{grid-template-columns:1fr}
@@ -3472,32 +2620,21 @@ p,.body-l,.body-s,.measure{text-wrap:pretty}
   .bhero2__h{font-size:clamp(3.2rem,17vw,5rem)}
 }
 @media(prefers-reduced-motion:reduce){ .bhero2__shot img{transition:none; transform:none} }
-/* Make Your Wall page: the designer fills the screen under the header */
 .makewall{padding-top:var(--nav-h); background:#060506}
 .makewall__frame{display:block; width:100%; height:calc(100vh - var(--nav-h)); height:calc(100dvh - var(--nav-h)); border:0; background:#060506}
 body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
-
-/* audit: no keyboard hint on touch screens */
 @media (hover:none),(max-width:699px){ .searchbar__hint{display:none} }
-
 .pdp__fact{margin:10px 0 0;font-size:.92rem;line-height:1.45;color:var(--muted);max-width:46ch}
 .pdp__ret{margin:6px 0 0;font-size:.82rem;line-height:1.45;color:var(--muted)}
 .pdp__ret a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-
-/* phones: when a sticky cart or buy bar is up, the planner sticker steps aside */
 @media(max-width:600px){ body.has-cratebar .wallfab, body:has(.buybar.is-on) .wallfab{display:none} }
-
-/* phones: the poster page title never clips, the piece count never truncates */
 @media(max-width:600px){
   .posters-hero__content{flex-wrap:wrap; row-gap:6px}
   .posters-hero__title{white-space:normal; overflow:visible}
   .shop__bar .mono{overflow:visible}
   .shop__bar .sort{max-width:140px}
 }
-
 .stagephoto__note{position:absolute;left:10px;bottom:10px;padding:4px 8px;border-radius:2px;background:rgba(6,5,6,.78);color:var(--cream);font-size:.75rem;line-height:1.3}
-
-/* trust line + order on WhatsApp (PDP, crate, cart, home) */
 .trustline{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 8px; margin:12px 0 0; font-family:var(--ui); font-size:var(--fs-13); letter-spacing:0; text-transform:none; color:rgba(243,239,232,.82); line-height:1.4; text-align:center}
 .trustline i{font-style:normal; color:var(--muted)}
 .trustline--home{margin:14px auto 0; padding:0 var(--gutter); max-width:var(--maxw)}
@@ -3508,8 +2645,6 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
 .pdp__more a{color:var(--cream)}
 .lcopy__date{margin:0 0 18px}
 .allart p{line-height:1.9} .allart a{color:var(--cream)}
-
-/* ---- The dial (home): turn it and the row of records changes collection. src/dial.js ---- */
 .tune{overflow:hidden}
 .tune__in{max-width:var(--maxw); margin-inline:auto}
 .tune__side{padding-inline:var(--gutter)}
@@ -3520,7 +2655,6 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
 .tune__pic.is-on{opacity:1}
 .tune__knob{position:absolute; left:22%; top:19%; width:56%; height:56%; border-radius:50%; cursor:grab; display:flex; overflow:hidden; touch-action:pan-y; -webkit-user-select:none; user-select:none}
 .tune__knob.is-held{cursor:grabbing}
-/* the sides turn on any drag; the middle leaves an up-and-down swipe to the page */
 .tune__knob i{flex:1}
 .tune__knob i:nth-child(1),.tune__knob i:nth-child(3){flex:0 0 26%; touch-action:none}
 .tune__stop{position:absolute; transform:translate(var(--tx),var(--ty)); padding:12px 8px; min-height:44px; max-width:84px; border:0; background:none; cursor:pointer;
@@ -3545,20 +2679,6 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
   .tune .hrail>.card{flex-basis:clamp(180px,17vw,240px)}
 }
 @media(prefers-reduced-motion:reduce){.tune__rail,.tune__pic{transition:none}.tune__rail.is-in>*{animation:none}}
-
-/* =====================================================================================
-   THE KEYS (Dec 2026)
-   Every button is a part of the same hi-fi as the dial: a machined key in its own slot, modelled and lit in Blender
-   (~/claude-sessions-export/pastforward-3d/buttons). Each key has a raised and a pressed picture:
-     red    oxblood anodised: buttons that take the money (Add to cart, Buy now, Checkout)
-     alu    brushed aluminium, like the dial: the main invitations
-     black  black metal: every other action
-     lit    a cream key lit from behind: what is chosen now, or what has just been added
-   A long key is its two round ends plus an even middle that stretches, so one picture fits any width. The colour behind
-   the picture is the plain button, for the moment before the picture arrives.
-   --kh is the button's height; --s is how far the key travels, so its label rides up and down with it.
-   src/keys.js adds .is-down for as long as a key is held (and at least long enough to be seen).
-   ===================================================================================== */
 .btn,.cta-shop,.card__add,.card:hover .card__add,.ag__quick,.ag__quick:hover,.ag__choose,.chip,.vchip:not(.vchip--all),.pill,#search .pill,.pao__add,.addon__b,.wset__add,.boffer__cta,.bw__addb,select.sort{
   --up:url(/photos/keys/pill-black-up.webp); --dn:url(/photos/keys/pill-black-down.webp); --s:calc(var(--kh) * .063);
   height:var(--kh); min-height:0; border:0 solid transparent; border-radius:999px; box-shadow:none; background-color:var(--elevated-2); color:var(--cream);
@@ -3569,26 +2689,20 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
 .btn::before,.cta-shop::before,.card__add::before,.ag__quick::before,.ag__choose::before,.chip::before,.vchip:not(.vchip--all)::before,.pill::before,.pao__add::before,.addon__b::before,.wset__add::before,.boffer__cta::before,.bw__addb::before{
   content:""; position:absolute; inset:-2px; z-index:-1; pointer-events:none; border:0 solid transparent; opacity:0; transition:opacity .16s var(--e-ui);
   border-image:var(--dn) 0 108 fill / 0 calc(var(--kh) / 2 + 2px) stretch}
-/* heights */
 .btn{--kh:52px} .filterbtn,select.sort,.bw__addb,.boffer__cta{--kh:44px} .card__add,.ag__quick,.ag__choose,.vchip,.wset__add{--kh:42px}
 .addon__b,.pao__add{--kh:40px} .chip,.pill{--kh:38px}
-/* finishes */
 .btn--primary,.btn--buy,.wset__add{--up:url(/photos/keys/pill-red-up.webp); --dn:url(/photos/keys/pill-red-down.webp); background-color:var(--oxblood)}
 .cta-shop,.btn--light,.boffer__cta{--up:url(/photos/keys/pill-alu-up.webp); --dn:url(/photos/keys/pill-alu-down.webp); background-color:#cfc7be; color:#120e0f; text-shadow:0 1px 0 rgba(255,255,255,.42)}
-/* pressed */
 .btn.is-down,.cta-shop.is-down,.card__add.is-down,.ag__quick.is-down,.chip.is-down,.vchip.is-down,.pill.is-down,.pao__add.is-down,.addon__b.is-down,.wset__add.is-down,.boffer__cta.is-down,.bw__addb.is-down,.ag__head.is-down .ag__choose,
 .btn.is-loading,.btn.is-done,.card__add.is-added,.ag__quick.is-added,.pao__add.is-added,.addon__b.is-added,.wset__add.is-added,.chip.is-on{padding-bottom:0; transition-duration:.05s,.2s,.2s}
 .btn.is-down::before,.cta-shop.is-down::before,.card__add.is-down::before,.ag__quick.is-down::before,.vchip.is-down::before,.pill.is-down::before,.pao__add.is-down::before,.addon__b.is-down::before,.wset__add.is-down::before,.boffer__cta.is-down::before,.bw__addb.is-down::before,
 .ag__head.is-down .ag__choose::before,.btn.is-loading::before{opacity:1; transition-duration:.05s}
-/* lit: chosen, or just added */
 .chip{--dn:url(/photos/keys/pill-lit-down.webp)} .chip.is-down,.chip.is-on{--up:url(/photos/keys/pill-black-down.webp)}
 .btn.is-done,.card__add.is-added,.ag__quick.is-added,.pao__add.is-added,.addon__b.is-added,.wset__add.is-added{--dn:url(/photos/keys/pill-lit-down.webp)}
 .chip.is-on,.btn.is-done,.card__add.is-added,.ag__quick.is-added,.pao__add.is-added,.addon__b.is-added,.wset__add.is-added{background-color:var(--cream); color:#1b1210; text-shadow:none}
 .chip.is-on::before,.btn.is-done::before,.card__add.is-added::before,.ag__quick.is-added::before,.pao__add.is-added::before,.addon__b.is-added::before,.wset__add.is-added::before{opacity:1; transition-duration:.22s;
-  background:linear-gradient(#f0e7dd,#f0e7dd) center/calc(100% - var(--kh) * .7) 83% no-repeat}   /* a cream sheet under the picture: in-between screen densities never show a hairline where it is cut */
-/* off */
+  background:linear-gradient(#f0e7dd,#f0e7dd) center/calc(100% - var(--kh) * .7) 83% no-repeat}   
 .btn[disabled]:not(.is-loading){--up:url(/photos/keys/pill-black-down.webp); background-color:var(--elevated); color:var(--muted); padding-bottom:0; opacity:1; text-shadow:none}
-/* what each one holds */
 .chip,.vchip:not(.vchip--all),.pill,.pao__add,.addon__b{display:inline-flex; align-items:center; justify-content:center; line-height:1}
 .chip{color:rgba(243,239,232,.78); padding-inline:4px} .chip::after{inset:-3px -2px}
 .vchip:not(.vchip--all){padding-inline:18px; font-family:var(--ui); font-weight:500}
@@ -3603,8 +2717,6 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
   .btn:hover,.cta-shop:hover,.card__add:hover,.ag__quick:hover,.ag__head:hover .ag__choose,.chip:not(.is-on):hover,.vchip:not(.vchip--all):hover,.pill:hover,.pao__add:hover,.addon__b:hover,.wset__add:hover,.boffer__cta:hover,.bw__addb:hover,.bnudge:hover,select.sort:hover{filter:brightness(1.16)}
   .cta-shop:hover,.btn--light:hover,.boffer__cta:hover{filter:brightness(1.06)}
 }
-
-/* the light on the metal. On a laptop it follows the pointer; on a phone it slides along the key as the page scrolls */
 .btn,.cta-shop{overflow:hidden; overflow:clip}
 .btn::after,.cta-shop::after{content:""; position:absolute; z-index:-1; top:0; bottom:0; left:0; width:40%; pointer-events:none; opacity:0;
   mix-blend-mode:color-dodge; background:linear-gradient(90deg,transparent,rgb(112,100,95) 50%,transparent); transition:opacity .3s var(--e-ui); transform:translateX(calc(var(--mx,0px) - 50%))}
@@ -3614,8 +2726,6 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
   .btn:not(.is-loading)::after,.cta-shop::after{opacity:1; animation:keyLight linear both; animation-timeline:view()}
 } } }
 @keyframes keyLight{from{transform:translateX(-100%)} to{transform:translateX(250%)}}
-
-/* ---- wide keys with square corners: tabs, sizes, rows that lead somewhere ---- */
 .stab,.pdpb,.home-bundles__deal,.adrop__btn,.cratebar__go,.bnudge,.fmt button,.anyalbum,#search a.anyalbum,.reach__a{
   --up:url(/photos/keys/tile-black-up.webp); --dn:url(/photos/keys/tile-black-down.webp); --cut:62; --cw:20px; --s:3px; position:relative; isolation:isolate;
   border:0 solid transparent; border-radius:14px; box-shadow:none; background:var(--elevated-2); color:var(--cream); -webkit-backdrop-filter:none; backdrop-filter:none;
@@ -3624,7 +2734,7 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
   content:""; position:absolute; inset:-2px; z-index:-1; pointer-events:none; border:0 solid transparent; opacity:0; transition:opacity .16s var(--e-ui); border-image:var(--dn) var(--cut) fill / var(--cw) stretch}
 .fmt button,.anyalbum,#search a.anyalbum{--up:url(/photos/keys/plate-black-up.webp); --dn:url(/photos/keys/plate-black-down.webp); --cut:75; --cw:24px; --s:3.5px}
 .stab{--pt:10px; --pi:18px} .fmt button{--pt:14px; --pi:16px} .pdpb{--pt:13px; --pi:18px} .home-bundles__deal{--pt:16px; --pi:20px; gap:12px} .adrop__btn{--pt:9px; --pi:12px} .anyalbum,#search a.anyalbum{--pt:22px; --pi:24px} .reach__a{--pt:18px; --pi:20px}
-.bnudge{--pt:10px; --pi:13px; --s:2.5px; min-height:41px; margin:4px 0 0; color:var(--rose)}   /* grows when its sentence needs two lines */
+.bnudge{--pt:10px; --pi:13px; --s:2.5px; min-height:41px; margin:4px 0 0; color:var(--rose)}   
 .adrop__btn{padding-inline-end:22px}
 .cratebar__go{--up:url(/photos/keys/tile-red-up.webp); --dn:url(/photos/keys/tile-red-down.webp); --pt:0px; --pi:18px; background:var(--oxblood); padding-block:0 6px; text-shadow:0 1px 1px rgba(0,0,0,.5)}
 .stab.is-down,.pdpb.is-down,.home-bundles__deal.is-down,.adrop__btn.is-down,.adrop.is-open .adrop__btn,.bnudge.is-down,.fmt button.is-down,.fmt button.is-on,.stab.is-on,.anyalbum.is-down,#search a.anyalbum.is-down,.reach__a.is-down{padding-block:var(--pt); transition-duration:.05s,.2s,.2s}
@@ -3635,13 +2745,10 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
 .stab.is-on,.fmt button.is-on{background:var(--cream); color:#1b1210}
 .stab.is-on::before,.fmt button.is-on::before{opacity:1; transition-duration:.22s; background:linear-gradient(#ede1d5,#ede1d5) 6px 7px/calc(100% - 12px) calc(100% - 11.5px) no-repeat}
 .stab.is-on .stab__meta,.fmt button.is-on .f-size,.fmt button.is-on .f-price .mrp{color:rgba(27,18,16,.72)}
-/* small print on black metal: lighter than on the page, so it stays readable */
 .stab:not(.is-on) .stab__meta,.fmt button:not(.is-on) .f-size,.fmt button:not(.is-on) .f-price .mrp,.home-bundles__deal s,.home-bundles__deal .mrp,.reach__a .mono,.reach__a .mono-xs,.anyalbum__t .num{color:rgba(243,239,232,.68)} .anyalbum__k{color:var(--rose)}
 .adrop__btn:hover,.adrop.is-open .adrop__btn{border-color:transparent}
 @media(max-width:480px){ .home-bundles__deal{--pi:16px} .home-bundles__deal-name{font-size:var(--fs-14)} .home-bundles__deal-price{gap:6px} }
 @media(hover:hover){ .stab:not(.is-on):hover,.fmt button:not(.is-on):hover,.pdpb:hover,.home-bundles__deal:hover,.adrop__btn:hover,.anyalbum:hover,.reach__a:hover,.cratebar__go:hover{filter:brightness(1.18)} }
-
-/* ---- round keys: icons, arrows, close, the plus on a question ---- */
 .iconbtn,.pdp__zoom,.zoom__x,.ask__x,.hrail__nav button,.crate__arrow,.fmts__arr,.wafab,.qty button,.acc button span,.anyalbum__go,.hrail__end i{
   --up:url(/photos/keys/round-black-up.webp); --dn:url(/photos/keys/round-black-down.webp); --rd:44px; isolation:isolate; border:0; border-radius:50%; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none;
   display:grid; place-items:center; line-height:1; background:var(--up) center/var(--rd) var(--rd) no-repeat, radial-gradient(circle closest-side,var(--plain,var(--elevated-2)) 74%,transparent 76%); padding:0 0 calc(var(--rd) * .125); color:var(--cream); transition:padding .16s var(--e-ui), color .2s var(--e-ui), filter .2s var(--e-ui), opacity .25s, bottom .3s var(--e-out-expo)}
@@ -3666,17 +2773,12 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
   .crate__arrow:hover:not(:disabled),.fmts__arr:hover,.hrail__end:hover i{filter:brightness(1.07)}
   .wafab:hover{transform:none; filter:brightness(1.1) drop-shadow(0 6px 12px rgba(0,0,0,.45))}
 }
-
-/* how many: a smoked glass window with a key at each end */
 .qty{--kh:52px; height:var(--kh); border:0 solid transparent; overflow:visible; background:#0a0809; border-image:url(/photos/keys/pill-glass-down.webp) 0 108 fill / 0 calc(var(--kh) / 2 + 2px) / 2px stretch}
 .qty button{width:48px; height:var(--kh); --rd:43px; font-size:var(--fs-18)}
 .qty span{width:34px; color:#ffe6c9; text-shadow:0 0 9px rgba(255,170,96,.6)}
 .line .qty{--kh:44px; height:44px} .line .qty button{width:44px; height:44px; --rd:37px}
 @media(prefers-reduced-motion:reduce){ .btn,.btn::before,.cta-shop,.cta-shop::before,.card__add,.card__add::before,.stab,.stab::before,.fmt button,.fmt button::before,.iconbtn,.iconbtn::before{transition:none} }
-/* Windows high contrast: pictures are dropped, so the buttons get a plain outline back */
 @media(forced-colors:active){ .btn,.cta-shop,.card__add,.ag__quick,.chip,.vchip,.pill,.pao__add,.addon__b,.wset__add,.boffer__cta,.stab,.fmt button,.qty,.iconbtn,.fmts__arr,.crate__arrow{border-width:1px; border-image:none} .btn::after,.cta-shop::after{display:none} }
-
-/* the record scene (src/sweep.js) */
 .sweep{position:fixed; inset:0; z-index:3000; overflow:hidden; cursor:pointer; touch-action:none; -webkit-tap-highlight-color:transparent} .sweep[hidden]{display:none}
 .sweep__bg{position:absolute; inset:0; background:#000; opacity:0; transition:opacity .13s linear} .sweep canvas{position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .2s linear; will-change:transform}
 .sweep.is-on .sweep__bg,.sweep.is-on canvas{opacity:1} .sweep.is-out .sweep__bg{opacity:0; transition:opacity .34s .04s ease-out} .sweep.is-out{pointer-events:none}
@@ -3685,3 +2787,13 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
 .sweep.is-title .sweep__t{opacity:1; transform:none; transition:opacity .3s linear,transform .5s cubic-bezier(.2,.8,.2,1)}
 .sweep__t b{display:block; font:400 clamp(1.75rem,8.4vw,2.75rem)/1.08 var(--shout); letter-spacing:.02em; text-transform:uppercase; text-wrap:balance} .sweep__t i{display:block; margin-top:8px; font:500 .9375rem/1.3 var(--ui); color:rgba(243,239,232,.78)}
 .sweep--l .sweep__t{top:auto; bottom:7vh; text-align:left; padding:0 var(--gutter); text-shadow:0 1px 14px rgba(0,0,0,.8)} .sweep--l .sweep__t b{font-size:clamp(2rem,3.4vw,3.25rem); max-width:12ch}
+.lcopy__block{line-height:1.65; max-width:68ch}
+.lcopy__block>*+*{margin-top:14px}
+.lcopy__block ol,.lcopy__block ul{margin:0; padding-left:1.3em; display:grid; gap:8px}
+.lcopy__block a{color:var(--cream); text-decoration:underline; text-underline-offset:3px}
+.lcopy--guide .lcopy__grid{grid-template-columns:minmax(0,1fr)}   
+.tblwrap{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.lcopy__block table{width:100%; min-width:460px; border-collapse:collapse; font-size:.92em}
+.lcopy__block th,.lcopy__block td{text-align:left; vertical-align:top; padding:10px 16px 10px 0; border-bottom:1px solid var(--border)}
+.lcopy__block th{color:var(--cream); font-weight:500}
+@media(max-width:767px){.lcopy__block table{min-width:0; font-size:.8em} .lcopy__block th,.lcopy__block td{padding-right:10px} .lcopy__block tr>*:last-child{padding-right:0}}
