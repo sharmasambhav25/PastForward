@@ -1527,9 +1527,10 @@ function wantHTML(q) {
 function anyAlbumHTML(q = '', fmt = 'vinyl', close = false) {
   const f = (typeof FMT !== 'undefined' && FMT[fmt]) || FMT.vinyl;
   const qs = new URLSearchParams(); if (q) qs.set('q', q); qs.set('format', fmt in FMT ? fmt : 'vinyl');
+  const size = SIZE_TABS.find(t => t.f === fmt);
   return `<a class="anyalbum" href="/custom?${qs}"${close ? ' data-close' : ''}>
     <span class="anyalbum__k mono-xs">${q ? `Not the one?` : `Don't see your album?`}</span>
-    <span class="anyalbum__t">We'll make any album as a ${esc(f.label.toLowerCase())} <span class="num">· ${money(f.price)}</span></span>
+    <span class="anyalbum__t">${size ? `Make your own poster · ${size.short}` : `We'll make any album as a ${esc(f.label.toLowerCase())}`} <span class="num">· ${money(f.price)}</span></span>
     <span class="anyalbum__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>`;
 }
 const MK_CACHE = new Map();
@@ -1626,12 +1627,15 @@ function searchResults(q) {
     <div style="display:flex;gap:8px;flex-wrap:wrap">${COLS.slice(0, 5).map(c => `<a class="pill" href="/collections/${c.slug}" data-close>${esc(c.name)}</a>`).join('')}</div>
     <div class="mono-xs dim" style="margin-top:28px;margin-bottom:14px">Featured in the crate</div>
     <div class="grid">${P.filter(p => p.featured).slice(0, 4).map(cardHTML).join('')}</div>`;
-  if (!list.length) { hydrateMakeIt(); return makeItHTML(q); }
-  hydrateMakeIt();
   const sf = searchFormat(q), cf = sf.f === 'poster' ? 'poster-a3' : sf.f;
+  const poster = SIZE_TABS.some(t => t.f === cf);
+  const banner = poster && !isBlocked(q) ? anyAlbumHTML(sf.title, cf, true) : '';
+  if (!poster) hydrateMakeIt();
+  if (!list.length) return poster && !isBlocked(q) ? banner + wantHTML(q) : makeItHTML(q);
   return `<div class="mono-xs dim" style="margin-bottom:14px">${list.length} result${list.length > 1 ? 's' : ''}${cf ? ' · ' + esc(FMT[cf].label) + 's' : ''}</div>
+    ${banner}
     <div class="grid">${list.slice(0, 12).map(p => cf && variant(p, cf) ? cardHTML(p, cf) : cardHTML(p)).join('')}</div>
-    ${makeItHTML(q, true)}`;
+    ${poster ? '' : makeItHTML(q, true)}`;
 }
 function norm(s) { return s.toLowerCase().replace(/[^a-z0-9 ]/g, ''); }
 function lev(a, b) {
@@ -1644,9 +1648,12 @@ function lev(a, b) {
 }
 const FMT_WORDS = [[/\b(vinyls?|records?|lps?)\b/, 'vinyl'], [/\ba3\b/, 'poster-a3'], [/\ba5\b/, 'poster-a5'], [/\b(10x10|square|prints?)\b/, 'print-10'], [/\bposters?\b/, 'poster']];
 function searchFormat(q) {   // the format a search names, and the words left once it's taken out
-  let s = norm(q), f = null;
-  for (const [re, k] of FMT_WORDS) if (re.test(s)) { if (!f) f = k; s = s.replace(re, ' '); }
-  return { f, rest: s.replace(/\s+/g, ' ').trim() };
+  let title = q.replace(/\b10\s*[x×]\s*10\b/gi, '10x10'), f = null;
+  for (const [re, k] of FMT_WORDS) if (re.test(title.toLowerCase())) {
+    if (!f) f = k;
+    title = title.replace(new RegExp(re.source, 'ig'), ' ');
+  }
+  return { f, title: title.trim(), rest: norm(title).replace(/\s+/g, ' ').trim() };
 }
 function searchProducts(q) {
   const sf = searchFormat(q), nq = sf.rest;
@@ -3638,11 +3645,12 @@ function viewCatalog(category, subType, params) {
           </select></span>
         </div>
         ${activePills(params)}
+        ${category === 'posters' ? anyAlbumHTML('', routeFormats[0]) : ''}
         ${list.length ? `${byArtist
             ? `<div class="grid ag-grid" id="agrid">${groups.slice(0, shown).map((g, i) => artistCardHTML(g, routeFormats, i)).join('')}</div>`
             : `<div class="grid" id="grid">${list.slice(0, shown).map(p => cardHTML(p, targetFormat)).join('')}</div>`}
           ${total > shown ? `<div style="text-align:center;margin-top:48px"><button class="btn btn--secondary" id="loadmore"><span class="btn__mag">Load more</span></button></div>` : ''}
-          ${anyAlbumHTML('', FMT[targetFormat] ? targetFormat : 'vinyl')}`
+          ${category === 'posters' ? '' : anyAlbumHTML('', FMT[targetFormat] ? targetFormat : 'vinyl')}`
         : `<div style="padding:80px 0;text-align:center">
             <p class="d-s">Nothing matches that combination.</p>
             <p class="body-s dim" style="margin:8px 0 20px">Loosen a filter.</p>

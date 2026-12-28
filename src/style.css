@@ -3266,6 +3266,7 @@ p,.body-l,.body-s,.measure{text-wrap:pretty}
 .anyalbum__go svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
 .anyalbum:focus-visible{outline:2px solid var(--ember); outline-offset:4px}
 #searchres .anyalbum,#pagesearchres .anyalbum{margin-top:28px}
+.anyalbum + .grid{margin-top:20px}
 #search a.anyalbum{display:grid; padding:20px 22px}   /* the search panel shares the menu's link styles */
 
 /* the carousel's blurred backdrops: once one has faded out it stops being painted at all

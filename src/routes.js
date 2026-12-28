@@ -910,11 +910,12 @@ function viewCatalog(category, subType, params) {
           </select></span>
         </div>
         ${activePills(params)}
+        ${category === 'posters' ? anyAlbumHTML('', routeFormats[0]) : ''}
         ${list.length ? `${byArtist
             ? `<div class="grid ag-grid" id="agrid">${groups.slice(0, shown).map((g, i) => artistCardHTML(g, routeFormats, i)).join('')}</div>`
             : `<div class="grid" id="grid">${list.slice(0, shown).map(p => cardHTML(p, targetFormat)).join('')}</div>`}
           ${total > shown ? `<div style="text-align:center;margin-top:48px"><button class="btn btn--secondary" id="loadmore"><span class="btn__mag">Load more</span></button></div>` : ''}
-          ${anyAlbumHTML('', FMT[targetFormat] ? targetFormat : 'vinyl')}`
+          ${category === 'posters' ? '' : anyAlbumHTML('', FMT[targetFormat] ? targetFormat : 'vinyl')}`
         : `<div style="padding:80px 0;text-align:center">
             <p class="d-s">Nothing matches that combination.</p>
             <p class="body-s dim" style="margin:8px 0 20px">Loosen a filter.</p>
