@@ -2858,6 +2858,36 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
 @media(max-width:899px){   
   .stage--hero:has(.ny){height:auto; min-height:min(66svh,560px); padding-block:calc(var(--nav-h) + 14px) 30px}
 }
+.nysky{position:relative; height:clamp(480px,46vw,680px); overflow:hidden; isolation:isolate; cursor:pointer; -webkit-tap-highlight-color:transparent; background:linear-gradient(#050405 0%,#0b0609 34%,#1a0b0f 62%,#241013 70%,#050304 71%)}
+.nysky::before{content:""; position:absolute; inset:0 0 34%; opacity:.75; background-image:radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 27% 58%,#ffe9c9,transparent),radial-gradient(1.4px 1.4px at 41% 14%,#fff,transparent),radial-gradient(1px 1px at 56% 40%,#ffe9c9,transparent),radial-gradient(1px 1px at 68% 18%,#fff,transparent),radial-gradient(1.4px 1.4px at 81% 47%,#fff,transparent),radial-gradient(1px 1px at 92% 26%,#ffe9c9,transparent); background-size:310px 230px}
+.nysky__city{position:absolute; left:50%; bottom:0; width:max(100%,960px); aspect-ratio:3/1; transform:translateX(-50%)}
+.nysky__city img{display:block; width:100%; height:100%; max-width:none}
+.nysky::after{content:""; position:absolute; inset:auto 0 0; height:64px; pointer-events:none; background:linear-gradient(rgba(6,5,6,0),#060506)}
+.nysky__gl{position:absolute; inset:0; width:100%; height:100%}
+.nysky__say{position:absolute; left:0; right:0; top:clamp(34px,4.4vw,60px); padding:0 var(--gutter); text-align:center; pointer-events:none; text-shadow:0 2px 20px rgba(0,0,0,.9)}
+.nysky__hint{margin:8px 0 0; color:rgba(243,239,232,.82); font-size:var(--fs-16)}
+.nysky.is-plain .nysky__hint,.nysky.is-calm .nysky__hint{display:none} .nysky.is-plain,.nysky.is-calm{cursor:default}
+.nysky__cap{position:absolute; z-index:2; left:50%; bottom:16px; margin:0; width:max-content; max-width:calc(100% - 32px); transform:translateX(-50%); font-size:var(--fs-14)}
+.nysky__cap a{display:block; padding:10px 6px; text-align:center; color:rgba(243,239,232,.86); text-shadow:0 1px 12px #000; line-height:1.35}
+.nysky__cap b{font-weight:600; color:var(--cream); text-decoration:underline; text-underline-offset:4px} .nysky__cap .num{margin-left:10px; color:#EECB8C}
+.ny__over{position:fixed; inset:0; z-index:9990; width:100%; height:100%; pointer-events:none}
+.ny__wish{position:fixed; z-index:9991; left:0; right:0; top:34%; margin:0; text-align:center; pointer-events:none; font-family:var(--script); font-size:clamp(3.4rem,9vw,7.5rem); line-height:1; color:var(--cream); text-shadow:0 4px 40px #000,0 0 60px rgba(0,0,0,.8); animation:nyWish 6s ease both}
+@keyframes nyWish{0%{opacity:0; transform:translateY(16px)} 12%,78%{opacity:1; transform:none} 100%{opacity:0}}
+.bundle-row.is-new{animation:nyGold 1.6s ease-out}
+@keyframes nyGold{0%,55%{color:#EECB8C} 100%{}}
+.nyhang{position:absolute; z-index:3; right:0; top:var(--nav-h); width:min(100%,640px); height:0; pointer-events:none}
+.nyhang i{position:absolute; top:-10px; width:var(--w); transform-origin:50% 0; animation:nySwing var(--t) ease-in-out var(--d) infinite alternate}
+.nyhang i::before{content:""; display:block; width:1px; height:var(--l); margin:0 auto -2px; background:linear-gradient(rgba(238,203,140,.15),rgba(238,203,140,.7))}
+.nyhang img{display:block; width:100%; height:auto; filter:drop-shadow(0 8px 12px rgba(0,0,0,.55))}
+@keyframes nySwing{from{transform:rotate(-3.2deg)} to{transform:rotate(3.2deg)}}
+@media(max-width:767px){.nyhang--wide{display:none} .nyhang i{width:calc(var(--w)*.74)} .nyhang i::before{height:calc(var(--l)*.62)}}
+@media(prefers-reduced-motion:reduce){.nyhang i,.bundle-row.is-new{animation:none}}
+.i3{display:inline-block; flex:none; object-fit:contain}
+.assure li:has(.i3){align-items:center; gap:12px}
+.ftr__facts li:has(.i3){display:flex; align-items:center; gap:10px}
+.trustline em{font-style:normal}
+.trustline--home span{display:inline-flex; align-items:center; gap:10px}
+.secrow--pic{justify-content:flex-start; gap:14px} .secrow--pic>.i3{width:clamp(50px,13vw,64px); height:auto; margin:-6px 0 -2px -6px; align-self:center} .secrow--pic>div{margin-right:auto}
 .cgrid{display:grid; gap:34px; grid-template-columns:minmax(0,1fr)}
 .cprice{margin:16px 0 0; font-size:var(--fs-18); color:var(--cream)}
 .cprice b{font-weight:600}
@@ -2871,9 +2901,12 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
   .cgrid__head{grid-column:1; grid-row:1; padding-bottom:20px} .cgrid__form{grid-column:1; grid-row:2 / span 2}
   .cprev{grid-column:2; grid-row:1 / span 2; margin:0 0 34px; max-width:320px} .cgrid__side{grid-column:2; grid-row:3}
 }
+@media(min-width:768px){.trustline--home{gap:6px 26px; margin-top:20px} .trustline--home i{display:none}}
 @media(max-width:767px){
-  .trustline--home{display:grid; grid-template-columns:max-content max-content; justify-content:start; gap:7px 14px; padding-right:0; text-align:left; font-size:12.5px; letter-spacing:-.005em}
+  .trustline--home{display:grid; grid-template-columns:140px max-content; justify-content:start; gap:10px 14px; padding-right:0; text-align:left; line-height:1.3}
+  .trustline--home em{max-width:7.1em} .trustline--home span{gap:8px} .trustline--home .i3{width:34px; height:34px}
   .trustline--home i{display:none}
 }
+@media(max-width:379px){.trustline.trustline--home{grid-template-columns:124px max-content; gap:10px 8px; font-size:12px} .trustline.trustline--home em{max-width:6.7em} .trustline.trustline--home span{gap:6px} .trustline.trustline--home .i3{width:28px; height:28px}}
 .ftr__legal{flex-wrap:wrap; row-gap:8px}
 .ftr__legal a{white-space:nowrap}

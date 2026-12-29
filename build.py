@@ -48,7 +48,7 @@ def money(n):
 
 # ------------------------------------------------------------------ sources
 css = read(f'{SRC}/style.css')
-JS_ORDER = ['shopifyanalytics.js', 'core.js', 'ripple.js', 'vinyllabel.js', 'albumscrub.js', 'liquid.js', 'wallpaper.js', 'keys.js', 'sweep.js', 'dial.js', 'nyglass.js', 'newyear.js', 'routes.js', 'boot.js']
+JS_ORDER = ['shopifyanalytics.js', 'core.js', 'ripple.js', 'vinyllabel.js', 'albumscrub.js', 'liquid.js', 'wallpaper.js', 'keys.js', 'sweep.js', 'dial.js', 'nyglass.js', 'nysky.js', 'newyear.js', 'nyparty.js', 'routes.js', 'boot.js']
 js_src = {n: read(f'{SRC}/{n}') for n in JS_ORDER}
 js_src['sweep.js'] = js_src['sweep.js'].replace('__SWEEP_LABELS__', ','.join(sorted(f[:-5] for f in os.listdir(f'{ROOT}/brand/scene/labels') if f.endswith('.webp'))))
 
@@ -347,7 +347,10 @@ for _dir, _keep in ((f'{ROOT}/photos', None), (f'{ROOT}/brand', {'col-g', 'col-r
 # the New Year pictures (brand/newyear, modelled in Blender): shipped as they are, only the page that shows them asks for them
 NEWYEAR_DIR = f'{ROOT}/brand/newyear'
 NEWYEAR = {f'newyear/{f[:-5]}': f'{NEWYEAR_DIR}/{f}' for f in sorted(os.listdir(NEWYEAR_DIR)) if f.endswith('.webp')} if os.path.isdir(NEWYEAR_DIR) else {}
-for _k, _p in NEWYEAR.items():
+# the shop's own small pictures (brand/icons, same maker): the promises, the section heads. These stay all year.
+ICONS_DIR = f'{ROOT}/brand/icons'
+ICONS = {f'icons/{f[:-5]}': f'{ICONS_DIR}/{f}' for f in sorted(os.listdir(ICONS_DIR)) if f.endswith('.webp')} if os.path.isdir(ICONS_DIR) else {}
+for _k, _p in {**NEWYEAR, **ICONS}.items():
     PHOTOS_DATA[_k] = 'data:image/webp;base64,' + base64.b64encode(read(_p, 'rb')).decode()
 
 # the keys: every button's picture (brand/keys, rendered in Blender). The live site loads them as files; dist/ carries them inside.
@@ -888,6 +891,9 @@ def build_site():
     if NEWYEAR:
         shutil.copytree(NEWYEAR_DIR, os.path.join(DOCS, 'photos', 'newyear'), ignore=shutil.ignore_patterns('.*'))
         site_photos.update({k: f'/photos/{k}.webp' for k in NEWYEAR})
+    if ICONS:
+        shutil.copytree(ICONS_DIR, os.path.join(DOCS, 'photos', 'icons'), ignore=shutil.ignore_patterns('.*'))
+        site_photos.update({k: f'/photos/{k}.webp' for k in ICONS})
     shutil.copytree(KEYS_DIR, os.path.join(DOCS, 'photos', 'keys'))
     shutil.copytree(f'{ROOT}/brand/scene', os.path.join(DOCS, 'photos', 'scene'))   # the record scene (src/sweep.js)
     shutil.copy2(f'{ROOT}/brand/wordmark.webp', os.path.join(DOCS, 'photos', 'wordmark.webp'))

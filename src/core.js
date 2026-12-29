@@ -67,15 +67,18 @@ const fastGL = (() => {
 const ICON_LOCK = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const ICON_CHECK = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const ICON_TRUCK = '<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 6h11v9H2zM13 9h4l3 3v3h-7"/><circle cx="6" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>';
+/* a small picture from brand/icons */
+const icon3d = (k, size = 28) => { const src = (window.__PHOTOS__ || {})['icons/' + k]; return src ? `<img class="i3" src="${src}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">` : ''; };
 /* the reassurance line: only things that are true today, read from site.json */
 function assureHTML(format, cls = '') {
-  const items = [SHIP.label, 'Delivered in ' + DELIVERY, format === 'vinyl' ? 'Free no-drill wall hook included' : '', 'Arrives damaged? We replace it'].filter(Boolean);
-  return `<ul class="assure ${cls}">${items.map(t => `<li>${ICON_CHECK}<span>${esc(t)}</span></li>`).join('')}</ul>`;
+  const items = [['p-delivery', SHIP.label], ['p-days', 'Delivered in ' + DELIVERY], ['p-hook', format === 'vinyl' ? 'Free no-drill wall hook included' : ''], ['p-fixed', 'Arrives damaged? We replace it']].filter(([, t]) => t);
+  return `<ul class="assure ${cls}">${items.map(([k, t]) => `<li>${icon3d(k, 30) || ICON_CHECK}<span>${esc(t)}</span></li>`).join('')}</ul>`;
 }
 /* one short line of the three things a first-time Instagram buyer worries about, read from site.json */
 function trustLineHTML(cls = '', lead = '') {
-  const bits = [lead, SITE.cod ? 'Cash on delivery' : '', SHIP.free && SHIP.freeFrom ? 'Free delivery from ' + money(SHIP.freeFrom) : SHIP.free ? 'Free delivery' : '', 'Replaced if damaged'].filter(Boolean);
-  return `<p class="trustline ${cls}">${bits.map(b => `<span>${esc(b)}</span>`).join('<i aria-hidden="true">·</i>')}</p>`;
+  const bits = [['p-record', lead], ['p-cod', SITE.cod ? 'Cash on delivery' : ''], ['p-delivery', SHIP.free && SHIP.freeFrom ? 'Free delivery from ' + money(SHIP.freeFrom) : SHIP.free ? 'Free delivery' : ''], ['p-fixed', 'Replaced if damaged']].filter(([, t]) => t);
+  const pic = /--home/.test(cls);   // the home page has room to show them
+  return `<p class="trustline ${cls}">${bits.map(([k, b]) => `<span>${pic ? icon3d(k, 40) : ''}<em>${esc(b)}</em></span>`).join('<i aria-hidden="true">·</i>')}</p>`;
 }
 /* order on WhatsApp: the same pieces, written out as a message to us. The href is filled in on tap, so it always matches the current choice. */
 function waOrderText(lines, total) {
@@ -391,7 +394,7 @@ addEventListener('scroll', () => { if (crateTick) return; crateTick = requestAni
 addEventListener('resize', () => syncCrateBar(), { passive: true });
 
 function syncCart(bump) {
-  syncCrateBar(bump);
+  syncCrateBar(bump); nyBundleWatch();
   const n = cartCount(), badge = $('#cartcount');
   if (badge) { badge.textContent = n; badge.style.display = n ? 'grid' : 'none'; }
   const body = $('#drawerbody'); if (body) body.innerHTML = cartLinesHTML();
@@ -399,7 +402,8 @@ function syncCart(bump) {
   if (routeHash().startsWith('#/cart') && $('#main')) { const y = scrollY; render({ quiet: true }); scrollTo({ top: y, left: 0, behavior: 'instant' }); }
 }
 function cartLinesHTML() {
-  if (!cart.length) return `<div style="padding:56px 0;text-align:center">
+  if (!cart.length) return `<div style="padding:44px 0;text-align:center">
+      ${nyOn() && nyPic('s-coupes') ? `<img class="i3 i3--big" src="${nyPic('s-coupes')}" alt="" width="132" height="132">` : ''}
       <p class="d-s" style="margin-bottom:8px">Nothing in the crate yet.</p>
       <a class="btn btn--secondary" href="/vinyl" data-close>Browse the catalogue</a></div>`;
   return cart.map((l, i) => {
@@ -908,7 +912,7 @@ function footerHTML() {
       <div><p class="lbl">New drops</p>
         <p class="body-s dim" style="margin:0 0 12px">New records and limited runs.</p>
         ${listHTML()}
-        <ul class="ftr__facts mono-xs dim">${[SHIP.label, 'Delivered in ' + DELIVERY, 'Secure checkout'].filter(Boolean).map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+        <ul class="ftr__facts mono-xs dim">${[['p-delivery', SHIP.label], ['p-days', 'Delivered in ' + DELIVERY], ['p-lock', 'Secure checkout']].filter(([, t]) => t).map(([k, t]) => `<li>${icon3d(k, 26)}${esc(t)}</li>`).join('')}</ul></div>
     </div>
     ${popularLinksHTML()}
     <div class="ftr__base mono-xs dim">
@@ -1535,7 +1539,7 @@ function render(opt = {}) {
   // tear down the page we're leaving: WebGL contexts, frame loops, observers
   (window.__unmounts || []).splice(0).forEach(f => { try { f(); } catch (e) {} });
   document.body.classList.toggle('on-makewall', seg[0] === 'make-your-wall');
-  main.innerHTML = withPhotoSets(out);
+  main.innerHTML = withPhotoSets(nyHangHTML(seg) + out + (nyPages(seg) ? nySkyHTML() : ''));
   bindEffects(main);
   $$('.hdr__nav [data-nav]').forEach(a => {
     const isAct = a.dataset.nav === seg[0] || (seg[0] === 'vinyl-by-artist' && a.dataset.nav === 'vinyl') || (seg[0] === 'collections' && a.dataset.nav === 'collection');
@@ -1544,6 +1548,7 @@ function render(opt = {}) {
   if (typeof window.__afterRender === 'function') window.__afterRender(seg, params);
   window.__onScroll = null;
   if (typeof window.__mount === 'function') window.__mount(seg, params);
+  mountSky(); mountRing(seg);
   if (params.get('scroll')) {
     const target = document.getElementById(params.get('scroll'));
     if (target) target.scrollIntoView({ behavior: 'instant', block: 'center' });

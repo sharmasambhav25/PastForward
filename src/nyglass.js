@@ -67,12 +67,12 @@ function nyGlass({ canvas, hero, box, disc, year }) {
           gl_Position=vec4(p/view*2.-1.,0.,1.)*vec4(1.,-1.,1.,1.);}`,
         `precision highp float;varying vec2 v;varying vec3 uvk;varying float lum;uniform sampler2D wall;uniform float power,hasWall;
         void main(){vec2 e=smoothstep(vec2(1.),vec2(.22),abs(v));float a=e.x*e.y*lum*power;if(a<.003)discard;vec3 w=mix(vec3(.35),texture2D(wall,uvk.xy).rgb,hasWall);
-          vec3 t=fract(uvk.z*7.)>.86?vec3(1.,.45,.38):fract(uvk.z*7.)>.66?vec3(1.,.82,.55):vec3(1.,.95,.86);gl_FragColor=vec4((w*1.25+.055)*t*a,0.);}`),
+          vec3 t=fract(uvk.z*7.)>.86?vec3(1.,.45,.38):fract(uvk.z*7.)>.66?vec3(1.,.82,.55):vec3(1.,.95,.86);vec3 c=(w*1.25+.055)*t*a;gl_FragColor=vec4(c,min(1.,max(c.r,max(c.g,c.b))));}`   /* opacity too: Safari drops colour that has none */),
       /* star glints off the brightest mirrors, the halo round the ball and the wire it hangs from */
       star: build(QUAD, `${HEAD}uniform float o,kind;uniform vec3 col;void main(){vec2 q=abs(v-.5)*2.;float a;
         if(kind<.5){float r=length(q);a=exp(-r*r*30.)*1.1+(1.-smoothstep(0.,1.,max(q.x,q.y)))*(.010/(q.x+.012)*step(q.x,.3)+.010/(q.y+.012)*step(q.y,.3))*(1.-smoothstep(.2,1.,r));}
         else if(kind<1.5){float r=length(q);a=pow(max(0.,1.-r),2.4);}else a=1.;
-        gl_FragColor=vec4(col*a*o,kind>1.5?o*a:0.);}`)
+        vec3 c=col*a*o;gl_FragColor=vec4(c,kind>1.5?o*a:min(1.,max(c.r,max(c.g,c.b))));}`)
     };
   } catch (e) { return null; }
 
