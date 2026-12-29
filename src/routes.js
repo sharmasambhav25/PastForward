@@ -130,9 +130,11 @@ function viewHome() {
 
   ${homeCatsHTML()}
 
-  ${nyOn() ? nyMonthsHTML() : ''}
+  ${nyOn() ? nyFirstHTML() : ''}
 
   ${bestHTML(8)}
+
+  ${nyOn() ? nyMonthsHTML() : ''}
 
   ${dialHTML()}
 
@@ -218,14 +220,14 @@ function railHTML(title, href, cards, sub) {
 function homeCatsHTML() {
   const im = (slug, f) => { const p = bySlug[slug], v = p && variant(p, f); return v ? imgSrc(v.image) : ''; };
   const tile = (href, label, sub, inner, cls = '') => `<a class="cat ${cls}" href="${href}">${inner}<span class="cat__t"><b>${label}</b><small>${sub}</small></span></a>`;
-  const ph = (k, pos = '50% 50%') => `<img class="cat__img" src="${photo(k)}" alt="" loading="lazy" fetchpriority="low" decoding="async" style="object-position:${pos}">`;
+  const ph = (k, pos = '50% 50%', w = 1) => `<img class="cat__img" data-w="${w}" src="${photo(k)}" alt="" loading="lazy" fetchpriority="low" decoding="async" style="object-position:${pos}">`;
   return `
   <section class="cats" data-section="SHOP" aria-label="Shop by category">
     <div class="cats__row">
-      ${tile('/vinyl', 'Vinyls', money(FMT.vinyl.price), ph('vinyl-wall', '30% 50%'))}
-      ${tile('/posters', 'Posters', 'from ' + money(FMT['poster-a5'].price), ph('wall-white', '50% 30%'))}
+      ${tile('/vinyl', 'Vinyls', money(FMT.vinyl.price), ph('vinyl-wall-tile', '30% 50%'))}
       ${tile('/custom', 'Custom vinyl', 'any album', ph('record-in-hand', '50% 40%'))}
-      ${tile('/bundles', 'Bundles', 'save up to ' + money(BUNDLE_MAX), ph('bundles-wall', '50% 0'), 'cat--bun')}
+      ${tile('/posters', 'Posters', 'from ' + money(FMT['poster-a5'].price), ph('wall-white', '50% 30%'))}
+      ${tile('/bundles', 'Bundles', 'save up to ' + money(BUNDLE_MAX), ph('bundles-wall', '50% 0', 1.5), 'cat--bun')}
     </div>
     ${trustLineHTML('trustline--home', 'Real 12-inch records, ' + money(FMT.vinyl.price))}
   </section>`;
@@ -1157,11 +1159,17 @@ function viewCustom() {
     ? [['01', 'Tell us the album, send a photo'], ['02', 'Pay to place the order'], ['03', 'We make it and ship it']]
     : [['01', 'Choose format & album'], ['02', 'We confirm the artwork and send a payment link'], ['03', 'We craft it and ship it']];
   return `<div class="wrap sec" style="padding-top:calc(var(--nav-h) + 56px)">
-    <div style="display:grid;gap:56px" id="customgrid">
-      <style>#customgrid{grid-template-columns:1fr} @media(min-width:1000px){#customgrid{grid-template-columns:1fr 320px;gap:80px}}</style>
-      <div>
+    <div class="cgrid" id="customgrid">
+      <div class="cgrid__head">
         <h1 class="d-l" style="max-width:22ch">Custom Vinyl Records &amp; Custom Posters</h1>
-        <p class="body-l dim measure" style="margin-top:18px">Not in the catalogue? Say the word. Turn any artist, album, playlist or personal artwork into custom vinyl records, or custom posters (A3, A5, 10×10). Hand-crafted and delivered across India in ${DELIVERY}.</p>
+        <p class="cprice"><b class="num">${money(defaultFormat.price)}</b> for a 12-inch record${SHIP.free && (!SHIP.freeFrom || defaultFormat.price >= SHIP.freeFrom) ? ', delivered free' : ''}. Posters from <span class="num">${money(FMT['poster-a5'].price)}</span>.</p>
+        <p class="body-l dim measure" style="margin-top:14px">Not in the catalogue? Say the word. Turn any artist, album, playlist or personal artwork into custom vinyl records, or custom posters (A3, A5, 10×10). Hand-crafted and delivered across India in ${DELIVERY}.</p>
+      </div>
+      <div class="cprev">
+        <div class="cprev__rec"><img src="${photo('disc')}" alt="" aria-hidden="true"><div id="customlabel"></div></div>
+        <p class="cprev__t">Your label, as you type it</p>
+      </div>
+      <div class="cgrid__form">
         <form data-form="custom" data-success="Got it. We'll be in touch." class="customform">
           <div class="frow">
             <label class="field"><span>Artist <i class="req">*</i></span><input name="artist" required placeholder="e.g. Travis Scott" autocomplete="off"></label>
@@ -1215,12 +1223,8 @@ function viewCustom() {
               <div class="d-s" style="margin-top:8px">${t}</div>${wave('wave--divider', 'margin-top:14px')}</div>`).join('')}
         </div>
       </div>
-      <aside>
-        <div style="max-width:280px;margin:0 auto 8px">
-          <div id="customlabel"></div>
-          <p class="mono-xs dim" style="text-align:center;margin-top:12px">A PREVIEW OF YOUR LABEL — UPDATES AS YOU TYPE</p>
-        </div>
-        <figure class="shot offright" style="margin:32px 0 8px">
+      <aside class="cgrid__side">
+        <figure class="shot offright" style="margin:0 0 8px">
           <img src="${photo('printer')}" alt="Artwork printing to order" loading="lazy">
           <figcaption class="mono-xs dim">EVERY ORDER IS PRINTED TO ORDER</figcaption></figure>
         <p class="lbl mono dim" style="margin:26px 0 14px">Formats we can make</p>

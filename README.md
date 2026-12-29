@@ -20,7 +20,7 @@ visitor ──> pastforward.shop (this repo, GitHub Pages)
 | Change or stop the paid vinyl stand add-on (not the free wall hook) | `holder` in `src/site.json`, **and the same price in Shopify** | build |
 | Add a design | drop the image in `img/` named `FORMAT-ARTIST-ALBUM.webp`, add the product in Shopify | `python3 build_catalogue.py`, refresh `shopify_variants.json`, build |
 | Change the look or the behaviour | `src/style.css`, `src/*.js` | build |
-| Take the New Year home page down early, or change its dates, year or monthly records | `newYear` in `src/site.json` (it ends by itself on `until`) | build |
+| Take the New Year home page down early, or change its dates, year, monthly records or the first-record lines | `newYear` in `src/site.json` (it ends by itself on `until`) | build |
 | Turn on the Meta Pixel | `tracking.metaPixelId` in `src/site.json` (read the note beside it first) | build |
 | Turn on the email sign-up and contact form | `forms.endpoint` in `src/site.json` | build |
 
@@ -54,7 +54,9 @@ GitHub Pages publishes `docs/` a minute or two after the push. The checks need N
 | `src/core.js` | Cart, checkout link, router, tracking, forms, shared page chrome. |
 | `src/routes.js` | Every page: home, catalogue, product, custom orders, story, FAQ, contact, cart, policies. |
 | `src/dial.js` | The hi-fi dial on the home page: turn it and the records under it change collection. Its picture is `brand/dial.webp`. |
-| `src/newyear.js` | The New Year home hero (mirror-tile year, mirror ball, countdown) and the twelve-months row. |
+| `src/newyear.js` | The New Year home: the hero with its countdown, "Your first record" (the turntable and the share card) and the twelve-months row. The line each record gives is `newYear.first` in `src/site.json`. |
+| `src/nyglass.js` | Lights the mirror year and the mirror ball live (WebGL) from the surfaces in `brand/newyear/year-*.webp`. Without a graphics chip the page shows `year-still.webp` instead. |
+| `brand/newyear/` | Its pictures, modelled in Blender. Sources: `pastforward-3d/newyear/` on Sambhav's Mac (`scenes/run.sh`, then `scenes/ship.py`). |
 | `src/boot.js` | Start-up: what loads first and what waits. |
 | `src/style.css` | All styling. |
 | `src/vinyl3d.js`, `vinylcrate.js`, `liquid.js`, `wallpaper.js`, `ripple.js` | The WebGL pieces. |

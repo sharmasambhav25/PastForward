@@ -48,7 +48,7 @@ def money(n):
 
 # ------------------------------------------------------------------ sources
 css = read(f'{SRC}/style.css')
-JS_ORDER = ['shopifyanalytics.js', 'core.js', 'ripple.js', 'vinyllabel.js', 'albumscrub.js', 'liquid.js', 'wallpaper.js', 'keys.js', 'sweep.js', 'dial.js', 'newyear.js', 'routes.js', 'boot.js']
+JS_ORDER = ['shopifyanalytics.js', 'core.js', 'ripple.js', 'vinyllabel.js', 'albumscrub.js', 'liquid.js', 'wallpaper.js', 'keys.js', 'sweep.js', 'dial.js', 'nyglass.js', 'newyear.js', 'routes.js', 'boot.js']
 js_src = {n: read(f'{SRC}/{n}') for n in JS_ORDER}
 js_src['sweep.js'] = js_src['sweep.js'].replace('__SWEEP_LABELS__', ','.join(sorted(f[:-5] for f in os.listdir(f'{ROOT}/brand/scene/labels') if f.endswith('.webp'))))
 
@@ -344,9 +344,16 @@ for _dir, _keep in ((f'{ROOT}/photos', None), (f'{ROOT}/brand', {'col-g', 'col-r
         PHOTOS_DATA[_k] = 'data:image/webp;base64,' + base64.b64encode(read(os.path.join(_dir, _f), 'rb')).decode()
         PHOTO_FILES[_k] = os.path.join(_dir, _f)
 
+# the New Year pictures (brand/newyear, modelled in Blender): shipped as they are, only the page that shows them asks for them
+NEWYEAR_DIR = f'{ROOT}/brand/newyear'
+NEWYEAR = {f'newyear/{f[:-5]}': f'{NEWYEAR_DIR}/{f}' for f in sorted(os.listdir(NEWYEAR_DIR)) if f.endswith('.webp')} if os.path.isdir(NEWYEAR_DIR) else {}
+for _k, _p in NEWYEAR.items():
+    PHOTOS_DATA[_k] = 'data:image/webp;base64,' + base64.b64encode(read(_p, 'rb')).decode()
+
 # the keys: every button's picture (brand/keys, rendered in Blender). The live site loads them as files; dist/ carries them inside.
 KEYS_DIR = f'{ROOT}/brand/keys'
 def css_inline(sheet):
+    sheet = re.sub(r'url\(/photos/(newyear/[a-z-]+)\.webp\)', lambda m: f'url({PHOTOS_DATA.get(m[1], "")})', sheet)
     return re.sub(r'url\(/photos/keys/([a-z-]+\.webp)\)', lambda m: 'url(data:image/webp;base64,' + base64.b64encode(read(f'{KEYS_DIR}/{m[1]}', 'rb')).decode() + ')', sheet)
 
 # ------------------------------------------------------------------ the WebGL module (desktop hero + crate)
@@ -878,6 +885,9 @@ def build_site():
         sizes = photo_sizes(k, path)
         if sizes:
             photo_sets[site_photos[k]] = sizes
+    if NEWYEAR:
+        shutil.copytree(NEWYEAR_DIR, os.path.join(DOCS, 'photos', 'newyear'), ignore=shutil.ignore_patterns('.*'))
+        site_photos.update({k: f'/photos/{k}.webp' for k in NEWYEAR})
     shutil.copytree(KEYS_DIR, os.path.join(DOCS, 'photos', 'keys'))
     shutil.copytree(f'{ROOT}/brand/scene', os.path.join(DOCS, 'photos', 'scene'))   # the record scene (src/sweep.js)
     shutil.copy2(f'{ROOT}/brand/wordmark.webp', os.path.join(DOCS, 'photos', 'wordmark.webp'))
