@@ -1,25 +1,35 @@
 /* ============================== NEW YEAR ==============================
    Home, for a few days either side of 1 January. The switch and the dates are `newYear` in src/site.json;
-   after `until` the usual hero comes back by itself.
-   The year is set in mirror tiles with a real record for its nought. A mirror ball hangs beside it and its
-   light goes round the wall photo: every fleck is a ray off the ball meeting a flat wall.
-   At midnight in India the countdown gives way to Happy New Year and foil comes down, once a visit. */
+   after `until` the usual home comes back by itself.
+   1. The hero: the year in mirror mosaic with a real record for its nought, a mirror ball let down from the
+      ceiling and its light going over the posters (drawn by src/nyglass.js). In the last ten seconds of the
+      year the ball comes down again, and at midnight in India the light flares and foil falls, once a visit.
+   2. Your first record: drop the needle and one of the records on sale is yours for the year, with a card made
+      for a story. The link on the card opens the same turntable with that record on it.
+   3. A record for every month.
+   Pictures: brand/newyear/, modelled and lit in Blender. */
 const NY = SITE.newYear || {};
 const NY_AT = Date.parse(NY.midnight), NY_END = Date.parse(NY.until);
 const nyOn = () => !!NY.on && Date.now() < NY_END;
 const nyIn = () => Date.now() >= NY_AT;
+document.documentElement.classList.toggle('is-newyear', nyOn());   // the ribbon, on every page
+const nyPic = k => photo('newyear/' + k);
+const nyHad = () => { try { return bySlug[localStorage.getItem('pf_first')]; } catch (e) { return null; } };   // the record they landed on last time
 
 const nyText = () => nyIn() ? 'Happy New Year' : 'Here comes';
 function nyHeroHTML() {
-  const p = bySlug[NY.record] || withVinyl[0];
-  const cell = (k, label) => `<span><b data-ny="${k}">00</b><small>${label}</small></span>`;
+  const had = nyHad(), p = had && variant(had, 'vinyl') ? had : bySlug[NY.record] || withVinyl[0];
+  const cell = (k, label) => `<span><b data-ny="${k}"><i>0</i><i>0</i></b><small>${label}</small></span>`;
   return `<div class="ny${nyIn() ? ' is-in' : ''}">
     <span class="lockup__script ny__say">${nyText()}</span>
-    <div class="ny__year" role="img" aria-label="${esc(NY.year)}"><canvas aria-hidden="true"></canvas><div class="ny__rec" aria-hidden="true">${recordHTML(p, { size: 300, eager: true, alt: '' })}</div></div>
+    <div class="ny__year" role="img" aria-label="${esc(NY.year)}">${String(NY.year) === '2027' ? nyLineHTML() : ''}<div class="ny__rec" aria-hidden="true">${recordHTML(p, { size: 300, eager: true, alt: '' })}</div></div>
     <div class="ny__count" role="timer" aria-label="Countdown to midnight, 31 December">${cell('d', 'days')}${cell('h', 'hours')}${cell('m', 'min')}${cell('s', 'sec')}</div>
     <span class="lockup__tag">Vinyl records for your wall</span>
   </div>`;
 }
+/* the brass outline of the numerals, there at once; the mirrors light up inside it when their picture has arrived */
+const NY_LINE = { 2: 'M2 1000L2 952C2 903 9 859 24 819C38 780 57 743 80 709C103 676 127 643 153 610C178 578 201 546 224 512C246 479 264 443 279 404C293 365 300 321 300 272C300 249 296 229 290 212C283 195 269 187 249 187C217 187 201 216 201 276L201 397L2 397C2 389 1 379 1 368C0 357 0 346 0 336C0 264 7 204 22 154C36 104 61 66 98 39C134 13 185 0 251 0C330 0 391 23 435 70C478 116 500 182 500 268C500 327 493 378 478 422C464 466 445 506 421 542C398 578 372 614 343 650C323 675 304 701 285 727C266 754 250 782 235 812L494 812L494 1000L2 1000Z', 7: 'M42 1000C48 907 61 820 81 739C101 658 124 582 150 512C176 442 201 378 225 320L280 185L0 185L0 0L500 0L500 109C500 149 493 190 480 231C467 272 450 317 428 366C382 473 345 579 317 685C290 791 273 896 266 1000L42 1000Z' };
+const nyLineHTML = () => `<svg class="ny__line" viewBox="0 0 2650 1000" aria-hidden="true">${[[2, 0], [2, 1600], [7, 2150]].map(([d, x]) => `<path transform="translate(${x} 0)" d="${NY_LINE[d]}"/>`).join('')}</svg>`;
 const nyRoomHTML = () => '<canvas class="ny__room" aria-hidden="true"></canvas>';
 
 /* a record for every month of the year */
@@ -31,170 +41,196 @@ function nyMonthsHTML() {
     <div class="wrap">${secRow('Twelve months, twelve records', '/vinyl', 'One for every page of the ' + esc(NY.year) + ' calendar')}</div>
     <div class="hrail__nav" aria-hidden="true"><button type="button" data-rail="-1" tabindex="-1">←</button><button type="button" data-rail="1" tabindex="-1">→</button></div>
     <div class="hrail" tabindex="0" aria-label="A record for every month">${rows.map(([m, p, why]) =>
-      `<div class="nymonth"><p class="nymonth__t"><b>${esc(m)}</b><span>${esc(why)}</span></p>${cardHTML(p, 'vinyl')}</div>`).join('')}</div>
+      `<div class="nymonth"><p class="nymonth__t"><img src="${nyPic('m-' + m.toLowerCase())}" alt="" width="72" height="72" loading="lazy" decoding="async"><span><b>${esc(m)}</b><span>${esc(why)}</span></span></p>${cardHTML(p, 'vinyl')}</div>`).join('')}</div>
   </section>`;
 }
 
-function mountNewYear() {
-  const root = $('.ny'), hero = $('.stage--hero'), room = $('.ny__room'); if (!root || !room) return;
-  const year = $('.ny__year', root), cv = $('canvas', year), disc = $('[data-disc]', year);
-  const g = cv.getContext('2d'), r = room.getContext('2d'), calm = RM(), TAU = Math.PI * 2;
-  const rnd = (seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647)(2027);   // the same ball every time
-  const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
-  const DARK = [38, 30, 30], W3 = [250, 243, 230], TINTS = [W3, W3, W3, W3, W3, W3, [238, 203, 140], [238, 203, 140], [226, 120, 112]];
-  const tone = (k, tint) => `rgb(${mix(DARK, TINTS[tint], Math.min(1, k))})`;
-  let alive = true, seen = true, digits = [], W = 0, H = 0, ball = null, last = 0, clock = 0;
-
-  /* ---- the year ---- */
-  function cutDigits() {
-    const dpr = Math.min(2, devicePixelRatio || 1), h = year.clientHeight, w = year.clientWidth;
-    if (!h || !w) return;
-    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-    const s = String(NY.year), step = Math.max(5, h / 27) * dpr;
-    digits = [0, 2, 3].map(i => {
-      const box = $('.ny__rec', year), gap = box.offsetLeft, dw = gap - h * .05, x = i === 0 ? 0 : box.offsetLeft + box.offsetWidth + h * .05 + (i - 2) * (dw + h * .05);
-      const cut = ch => {
-        const m = document.createElement('canvas'); m.width = Math.ceil(dw * dpr); m.height = cv.height;
-        const c = m.getContext('2d', { willReadFrequently: true });
-        c.font = '400 100px Anton, "Public Sans", sans-serif';
-        const b = c.measureText(ch), bw = b.actualBoundingBoxLeft + b.actualBoundingBoxRight, bh = b.actualBoundingBoxAscent + b.actualBoundingBoxDescent;
-        c.setTransform(m.width / bw, 0, 0, m.height / bh, 0, 0);
-        c.fillText(ch, b.actualBoundingBoxLeft, b.actualBoundingBoxAscent);
-        const px = c.getImageData(0, 0, m.width, m.height).data, tiles = [];
-        for (let y = 0; y < m.height; y += step) for (let tx = 0; tx < m.width; tx += step) {
-          let on = 0;
-          for (let a = .1; a < 1; a += .2) for (let e = .1; e < 1; e += .2) { const X = Math.floor(tx + a * step), Y = Math.floor(y + e * step); if (X < m.width && Y < m.height && px[(Y * m.width + X) * 4 + 3] > 90) on++; }
-          if (on) tiles.push({ x: tx, y, ph: rnd() * TAU, sp: .5 + rnd() * .9, base: .2 + rnd() * .42, tint: Math.floor(rnd() * TINTS.length) });
-        }
-        const pic = document.createElement('canvas'); pic.width = m.width; pic.height = m.height;
-        return { m, tiles, pic, c: pic.getContext('2d') };
-      };
-      const to = cut(s[i]);
-      return { x: x * dpr, to, from: i === 3 && !nyIn() ? cut(String(NY.year - 1)[3]) : null };
-    });
-    digits.step = step;
-  }
-  function paintDigit(d, t) {
-    const { c, m, tiles, pic } = d, st = digits.step, sweep = ((t * .16) % 1.6 - .3) * (m.width + m.height);
-    c.globalCompositeOperation = 'source-over';
-    c.fillStyle = '#0c0909'; c.fillRect(0, 0, pic.width, pic.height);
-    for (const q of tiles) {
-      const glint = Math.pow(Math.max(0, Math.sin(q.ph + t * q.sp)), 12), band = Math.max(0, 1 - Math.abs(q.x + q.y - sweep) / (st * 5));
-      c.fillStyle = tone(q.base + .28 * (1 - q.y / m.height) + glint * .6 + band * .4, q.tint);
-      c.fillRect(q.x + .5, q.y + .5, st - 1.4, st - 1.4);
+/* ---- your first record of the year ---- */
+const nyPool = () => withVinyl.filter(p => (NY.first || {})[p.slug] && !p.accessory);
+const nyLine = p => (NY.first || {})[p.slug] || '';
+function nyFirstHTML() {
+  if (nyPool().length < 12 || !nyPic('deck')) return '';
+  const from = bySlug[parseHash().params.get('first')], p = from && variant(from, 'vinyl') ? from : nyHad() || bySlug[NY.record] || withVinyl[0];
+  return `
+  <section class="sec ground nyfirst" id="first" data-section="FIRST RECORD">
+    <div class="wrap nyfirst__in">
+      <div class="nyfirst__deck" data-nydrop><img class="nyfirst__base" src="${nyPic('deck')}" alt="" width="1200" height="960" loading="lazy" decoding="async">
+        <div class="nyfirst__rec">${recordHTML(p, { size: 300, alt: '' })}</div>
+        <img class="nyfirst__arm" src="${nyPic('arm')}" alt="" width="1200" height="960" loading="lazy" decoding="async"></div>
+      <div class="nyfirst__say">
+        <div class="nyfirst__ask">
+          <h2 class="secrow__h">${from ? `Someone’s first record of ${esc(NY.year)} is ${esc(albumText(from))}. What’s yours?` : `What’s your first record of ${esc(NY.year)}?`}</h2>
+          <p>They say the first thing you play sets the tone for the whole year. Drop the needle and find out what yours is.</p>
+          <button class="btn btn--light" type="button" data-nydrop><span class="btn__mag">Drop the needle</span></button>
+        </div>
+        <div class="nyfirst__got" hidden></div>
+      </div>
+    </div>
+  </section>`;
+}
+function nyGotHTML(p) {
+  const v = variant(p, 'vinyl');
+  return `<p class="nyfirst__k">Your first record of ${esc(NY.year)}</p>
+    <h2 class="nyfirst__name" tabindex="-1">${esc(albumText(p))}</h2><p class="nyfirst__by">${esc(p.artist)}</p>
+    <p class="nyfirst__line">${esc(nyLine(p))}</p>
+    <div class="nyfirst__do"><button class="btn btn--light" type="button" data-nyshare><span class="btn__mag">Share my record</span></button>
+      <button class="btn btn--secondary" type="button" data-add="${p.slug}|vinyl"><span class="btn__mag">Add to cart · ${money(v.price)}</span></button></div>
+    <p class="nyfirst__more"><a href="/product/${p.slug}?format=vinyl">See the record</a><button type="button" data-nydrop>Drop it again</button></p>`;
+}
+function mountFirst() {
+  const root = $('.nyfirst'); if (!root) return;
+  const deck = $('.nyfirst__deck', root), arm = $('.nyfirst__arm', root), disc = $('[data-disc]', deck), art = $('.record__art', deck), got = $('.nyfirst__got', root), ask = $('.nyfirst__ask', root), calm = RM();
+  let alive = true, seen = false, busy = false, a = 0, v = 0, want = 0, last = 0, on = false, decoys = [], card = null, mine = null;
+  const pics = new Map(), src = p => imgSrc(variant(p, 'vinyl').image);
+  const fetchPic = p => { if (!pics.has(p.slug)) { const i = new Image(); i.decoding = 'async'; i.src = src(p); pics.set(p.slug, (i.decode ? i.decode() : new Promise(r => { i.onload = r; })).catch(() => {})); } return pics.get(p.slug); };
+  const pick = () => { const had = (() => { try { return JSON.parse(sessionStorage.getItem('pf_drops') || '[]'); } catch (e) { return []; } })(), all = nyPool(), left = all.filter(p => !had.includes(p.slug)), from = left.length ? left : all, p = from[Math.floor(Math.random() * from.length)]; try { sessionStorage.setItem('pf_drops', JSON.stringify([...had, p.slug].slice(-40))); } catch (e) {} return p; };
+  const near = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; near.disconnect(); const all = nyPool().slice(); for (let i = 0; i < (isPhone() ? 5 : 8); i++) { const p = all.splice(Math.floor(Math.random() * all.length), 1)[0]; fetchPic(p).then(() => decoys.push(p)); } }, { threshold: .25 }); near.observe(root);
+  const loop = now => { if (!alive || !on) return; const dt = Math.min(.05, (now - last) / 1000); last = now; v += (want - v) * Math.min(1, dt * (want > v ? 3.4 : 2.6)); a = (a + v * dt) % 360; disc.style.transform = `rotate(${a}deg)`; if (Math.abs(v) < .4 && !want) { on = false; return; } requestAnimationFrame(loop); };
+  const run = () => { if (on || calm || !seen) return; on = true; last = performance.now(); requestAnimationFrame(loop); };
+  const io = new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen && want) run(); else on = false; }); io.observe(deck);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function drop() {
+    if (busy) return; busy = true; card = null;
+    const p = mine = pick(), ready = fetchPic(p);
+    Sound.tick(); root.classList.add('is-busy'); deck.classList.remove('is-down');
+    if (!calm) {
+      await wait(380); want = 1500; run(); await wait(420); deck.classList.add('is-fast');
+      const t0 = performance.now(); let i = 0;
+      while (alive && performance.now() - t0 < 1150) { if (decoys.length) art.src = src(decoys[i++ % decoys.length]); await wait(105); }
     }
-    c.globalCompositeOperation = 'destination-in'; c.drawImage(m, 0, 0);
-    return pic;
+    await Promise.race([ready, wait(2500)]); if (!alive) return;
+    art.src = src(p); deck.classList.remove('is-fast'); want = calm ? 0 : 200;            // 33⅓ turns a minute
+    if (!calm) await wait(520);
+    if (!alive) return; deck.classList.add('is-down'); if (!calm) await wait(760);
+    if (!alive) return; Sound.needleDrop();
+    ask.hidden = true; got.hidden = false; got.innerHTML = nyGotHTML(p); root.classList.remove('is-busy'); root.classList.add('is-got'); busy = false;
+    const n = $('.nyfirst__name', got); if (n && n.focus) n.focus({ preventScroll: true });
+    if (!calm) [...got.children].forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: i * 70, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
+    try { localStorage.setItem('pf_first', p.slug); } catch (e) {}
+    const nought = $('.ny__rec .record__art'); if (nought) nought.src = src(p);            // and it becomes the nought in the year
+    Track.mark('FirstRecordDrop');
+    card = nyCard(p).catch(() => null);
   }
-  function paintYear(t) {
-    g.clearRect(0, 0, cv.width, cv.height);
-    const k = calm ? 1 : Math.max(0, Math.min(1, (t - 1.3) / .9)), roll = k < .5 ? 8 * k ** 4 : 1 - Math.pow(-2 * k + 2, 4) / 2;   // last year's digit rolls up and away
-    for (const d of digits) {
-      if (!d.from || roll === 1) { g.drawImage(paintDigit(d.to, t), d.x, 0); continue; }
-      const h = cv.height;
-      g.drawImage(paintDigit(d.from, t), d.x, -roll * h * 1.06);
-      g.drawImage(paintDigit(d.to, t), d.x, (1 - roll) * h * 1.06);
-    }
+  const link = p => ORIGIN + '/?first=' + p.slug + '&utm_source=first_record';
+  async function share() {
+    const p = mine; if (!p) return; const text = `My first record of ${NY.year} is ${albumText(p)} by ${p.artist}. Drop the needle on yours:`;
+    const blob = await (card || (card = nyCard(p).catch(() => null))), file = blob && new File([blob], `my-first-record-of-${NY.year}.png`, { type: 'image/png' });
+    Track.mark('FirstRecordShare');
+    try {
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: text + ' ' + link(p) }); return; }
+      if (navigator.share && isPhone()) { await navigator.share({ text, url: link(p) }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }                               // they closed the share sheet
+    let copied = false; try { await navigator.clipboard.writeText(text + ' ' + link(p)); copied = true; } catch (e) {}
+    if (blob) { const u = URL.createObjectURL(blob), l = document.createElement('a'); l.href = u; l.download = file.name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
+    toast(blob ? 'Card saved' + (copied ? ', and the link is copied' : '') : copied ? 'Link copied' : 'Couldn’t make the card. Try again.');
   }
-
-  /* ---- the ball and its light ---- */
-  const spot = document.createElement('canvas'); spot.width = spot.height = 48;
-  { const c = spot.getContext('2d'); c.filter = 'blur(5px)'; c.fillStyle = '#fff4df'; c.fillRect(11, 11, 26, 26); }
-  const facets = [], ROWS = 17;
-  for (let i = 0; i < ROWS; i++) {
-    const a = -Math.PI / 2 + Math.PI * i / ROWS, b = a + Math.PI / ROWS, n = Math.max(5, Math.round(ROWS * 2 * Math.cos((a + b) / 2)));
-    for (let j = 0; j < n; j++) facets.push({ a, b, l: TAU * j / n, w: TAU / n, j1: (rnd() - .5) * .5, j2: (rnd() - .5) * .5, tint: Math.floor(rnd() * TINTS.length) });
-  }
-  let flecks = [];
-  function hang() {
-    const dpr = Math.min(2, devicePixelRatio || 1);
-    W = hero.clientWidth; H = hero.clientHeight;
-    room.width = Math.round(W * dpr); room.height = Math.round(H * dpr); r.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const phone = W < 700, hdr = $('#hdr'), top = hdr ? Math.max(0, hdr.offsetHeight - (hero.getBoundingClientRect().top + scrollY)) : 0;
-    const R = phone ? 23 : Math.min(92, W * .062);
-    ball = { x: W * (phone ? .9 : .855), y: top + (phone ? 12 : H * .13) + R, R };
-    const n = phone ? 90 : 190; flecks = [];
-    for (let i = 0; i < n; i++) flecks.push({ l: rnd() * TAU, a: (rnd() - .42) * 2, s: .6 + rnd() * .8, o: .3 + rnd() * .55, r: rnd() });
-  }
-  function paintRoom(t) {
-    const { x, y, R } = ball, rot = t * .22, D = Math.max(W, H) * .3;
-    r.clearRect(0, 0, W, H);
-    r.globalCompositeOperation = 'lighter';
-    for (const f of flecks) {
-      let l = (f.l + rot) % TAU; if (l > Math.PI) l -= TAU;
-      if (Math.abs(l) > 1.4) continue;                         // this ray goes into the room, not to the wall
-      const far = 1 / Math.cos(l), fx = x + D * Math.tan(l), fy = y + D * Math.tan(f.a * .75) * far;
-      if (fx < -40 || fx > W + 40 || fy < -40 || fy > H + 40) continue;
-      const s = (W < 700 ? 15 : 24) * f.s * Math.min(2.2, far);
-      r.globalAlpha = f.o * .62 / Math.sqrt(far);
-      r.setTransform(room.width / W, 0, 0, room.height / H, 0, 0);
-      r.translate(fx, fy); r.rotate(l * .5 + f.r * .5); r.drawImage(spot, -s * far * .5, -s * .5, s * Math.min(2.4, far), s);
-    }
-    r.setTransform(room.width / W, 0, 0, room.height / H, 0, 0);
-    r.globalAlpha = 1; r.globalCompositeOperation = 'source-over';
-    const halo = r.createRadialGradient(x, y, R * .8, x, y, R * 2.6); halo.addColorStop(0, 'rgba(255,236,205,.2)'); halo.addColorStop(1, 'rgba(255,236,205,0)');
-    r.fillStyle = halo; r.fillRect(x - R * 3, y - R * 3, R * 6, R * 6);
-    r.strokeStyle = 'rgba(214,204,192,.55)'; r.lineWidth = 1; r.beginPath(); r.moveTo(x, 0); r.lineTo(x, y - R); r.stroke();
-    r.fillStyle = '#9b9187'; r.fillRect(x - R * .13, y - R * 1.09, R * .26, R * .13);
-    r.fillStyle = '#0b0808'; r.beginPath(); r.arc(x, y, R, 0, TAU); r.fill();
-    const lit = (nx, ny, nz) => {                              // two lamps in front, a red one low on the left
-      const k = (lx, ly, lz, p) => Math.pow(Math.max(0, nx * lx + ny * ly + nz * lz), p);
-      return .14 + .42 * k(-.5, -.62, .6, 2) + 1.1 * k(-.42, -.5, .76, 26) + .8 * k(.55, -.2, .81, 40) + .25 * k(-.7, .6, .4, 3);
-    };
-    for (const f of facets) {
-      const l = f.l + rot * 1.6, c = l + f.w / 2, m = (f.a + f.b) / 2;
-      if (Math.cos(c) < .02) continue;
-      const P = (la, lo) => [x + R * Math.cos(la) * Math.sin(lo), y + R * Math.sin(la)], e = f.w * .05, v = (f.b - f.a) * .05;
-      const q = [P(f.a + v, l + e), P(f.a + v, l + f.w - e), P(f.b - v, l + f.w - e), P(f.b - v, l + e)];
-      r.fillStyle = tone(lit(Math.cos(m) * Math.sin(c + f.j1), Math.sin(m + f.j2), Math.cos(m) * Math.cos(c + f.j1)), f.tint);
-      r.beginPath(); q.forEach(([a, b], i) => i ? r.lineTo(a, b) : r.moveTo(a, b)); r.fill();
-    }
-  }
-
-  /* ---- the clock ---- */
-  const cells = ['d', 'h', 'm', 's'].map(k => $(`[data-ny="${k}"]`, root));
-  function tick() {
-    const left = Math.max(0, Math.ceil((NY_AT - Date.now()) / 1000));
-    [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60].forEach((v, i) => { const s = String(v).padStart(2, '0'); if (cells[i].textContent !== s) cells[i].textContent = s; });
-    if (left) return;
-    clearInterval(clock);
-    if (!root.classList.contains('is-in')) { root.classList.add('is-in'); $('.ny__say', root).textContent = nyText(); for (const d of digits) d.from = null; }
-    nyFoil();
-  }
-
-  const t0 = performance.now();
-  const paint = now => { const t = (now - t0) / 1000; if (digits.length) paintYear(t); if (ball) paintRoom(t); if (disc && !calm) disc.style.transform = `rotate(${(t * 20) % 360}deg)`; };
-  const loop = now => { if (!alive) return; requestAnimationFrame(loop); if (!seen || document.hidden || now - last < 30) return; last = now; paint(now); };
-  const fit = () => { if (!alive) return; hang(); cutDigits(); if (calm) paint(t0 + 4000); };
-  const io = new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; }); io.observe(hero);
-  let fitT = 0; const onSize = () => { clearTimeout(fitT); fitT = setTimeout(() => { if (hero.clientWidth !== W || hero.clientHeight !== H) fit(); }, 120); };
-  const ro = new ResizeObserver(onSize); ro.observe(hero);
-  fit();
-  if (document.fonts && document.fonts.load) document.fonts.load('400 100px Anton', '0267').then(fit, () => {});
-  if (!calm) requestAnimationFrame(loop);
-  clock = setInterval(tick, 1000); tick();
-  onUnmount(() => { alive = false; clearInterval(clock); clearTimeout(fitT); io.disconnect(); ro.disconnect(); });
+  root.addEventListener('click', e => { if (e.target.closest('[data-nyshare]')) { share(); return; } if (e.target.closest('[data-nydrop]')) { e.preventDefault(); drop(); } });
+  // a shared link opens here
+  if (parseHash().params.get('first')) { const go = () => { if (alive) root.scrollIntoView({ block: 'center', behavior: 'instant' }); }; requestAnimationFrame(go); setTimeout(go, 700); }
+  onUnmount(() => { alive = false; on = false; io.disconnect(); near.disconnect(); });
 }
 
-/* foil from the ceiling, and a few small records in it */
+/* The card: 1080 × 1920, the size of a story, with everything clear of the parts Instagram covers. */
+async function nyCard(p) {
+  const load = s => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = s; });
+  const v = variant(p, 'vinyl'), [bg, yr, disc, art] = await Promise.all([load(nyPic('story')), load(nyPic('year-still')), load(photo('disc')), load(SWEEP_LABEL(p.slug) || imgSrc(v.image, true)).catch(() => load(imgSrc(v.image)))]);
+  await Promise.all(['92px "Pinyon Script"', '120px Anton', '400 40px "Public Sans"', 'italic 400 50px "Bodoni Moda"'].map(f => document.fonts.load(f, 'My'))).catch(() => {});
+  const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 1080; c.height = 1920; x.drawImage(bg, 0, 0, 1080, 1920);
+  const round = (cx, cy, r) => { x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.clip(); x.drawImage(art, cx - r, cy - r, r * 2, r * 2); x.restore(); };
+  // the label, larger than life so the album reads on a phone, with the light of the room left on it
+  const L = NY.card || { x: 540, y: 985, r: 190 }; round(L.x, L.y, L.r);
+  { const g = x.createLinearGradient(L.x - L.r, L.y - L.r, L.x + L.r, L.y + L.r); g.addColorStop(0, 'rgba(255,240,220,.16)'); g.addColorStop(.5, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.30)'); x.fillStyle = g; x.beginPath(); x.arc(L.x, L.y, L.r, 0, 7); x.fill(); x.strokeStyle = 'rgba(0,0,0,.55)'; x.lineWidth = 3; x.stroke(); x.fillStyle = '#080607'; x.beginPath(); x.arc(L.x, L.y, 11, 0, 7); x.fill(); }
+  x.textBaseline = 'alphabetic'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 22;
+  x.fillStyle = '#F3EFE8'; x.textAlign = 'left'; x.font = '96px "Pinyon Script"'; x.fillText('My first record of', 78, 300);
+  const yh = 196, yx = 78, yy = 336; x.drawImage(yr, yx - yh * .04, yy - yh * .04, yh * 2.73, yh * 1.08); const nx = yx + yh * .55 + yh / 2, ny = yy + yh / 2; x.drawImage(disc, nx - yh / 2, ny - yh / 2, yh, yh); x.shadowBlur = 0; round(nx, ny, yh * .17); x.shadowBlur = 22;
+  x.textAlign = 'center'; const name = albumText(p).toUpperCase(); let s = 150; do { x.font = `${s}px Anton`; s -= 4; } while (x.measureText(name).width > 920 && s > 54); x.fillText(name, 540, 1548);
+  x.font = '500 42px "Public Sans"'; x.fillStyle = 'rgba(243,239,232,.86)'; x.fillText(p.artist, 540, 1612);
+  x.font = 'italic 400 46px "Bodoni Moda"'; x.fillStyle = '#EECB8C'; const words = nyLine(p).split(' '), lines = ['']; for (const w of words) { const t = (lines[lines.length - 1] + ' ' + w).trim(); if (x.measureText(t).width > 880) lines.push(w); else lines[lines.length - 1] = t; } lines.slice(0, 2).forEach((t, i) => x.fillText(t, 540, 1688 + i * 54));
+  x.font = '500 34px "Public Sans"'; x.fillStyle = 'rgba(243,239,232,.8)'; x.fillText('Drop the needle on yours at pastforward.shop', 540, 1688 + lines.slice(0, 2).length * 54 + 26);
+  return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(), 'image/png'));
+}
+
+function mountNewYear() {
+  mountFirst();
+  const root = $('.ny'), hero = $('.stage--hero'), room = $('.ny__room'); if (!root || !room) return;
+  const box = $('.ny__year', root), rec = $('.ny__rec', root), calm = RM(), wall = $('.stage__fg', hero);
+  let alive = true, seen = true, clock = 0, flash = 0;
+  const plain = () => { if (!alive || $('.ny__still', box)) return; hero.classList.add('ny-plain'); root.classList.add('is-lit'); const i = new Image(); i.className = 'ny__still'; i.alt = ''; i.src = nyPic('year-still'); box.prepend(i); };
+
+  /* ---- the light ---- */
+  const G = nyGlass({ canvas: room, hero, box, disc: rec, year: NY.year, calm }), still = calm || !fastGL();
+  if (!G) plain();
+  const s = { t: 0, spin: 0, lean: [0, 0], roll: calm || nyIn() ? 1 : 0, drop: 0, sway: 0, flash: 0, on: still ? 1 : 0 }, aim = [0, 0];
+  let vy = 0, vs = 0, w = .20, rollAt = 0, prev = 0, slow = 0, frames = 0, left = 9e9;
+  function step(now) {
+    const dt = Math.min(.04, (now - prev) / 1000 || .016); prev = now; s.t += dt;
+    w += (.20 - w) * Math.min(1, dt * .9); s.spin += w * dt; s.on = Math.min(1, s.on + dt * .8);
+    // the ball hangs on a wire: a spring for the let-down, a pendulum for the swing
+    const up = -(G.ball.y + G.ball.r * 2.4), to = left > 60 || left <= 0 ? 0 : left > 10 ? up : up * left / 10;
+    vy += ((to - s.drop) * 26 - vy * 6.2) * dt; s.drop += vy * dt; vs += (-s.sway * 9 - vs * .55) * dt; s.sway += vs * dt;
+    const m = Math.min(1, dt * 4.5), sc = Math.max(0, scrollY / Math.max(1, hero.clientHeight));
+    s.lean[0] += (aim[0] + Math.sin(s.t * .23) * .05 - s.lean[0]) * m; s.lean[1] += (aim[1] + sc * .5 - s.lean[1]) * m;
+    flash = Math.max(0, flash - dt * .5); s.flash = flash * flash;
+    if (s.roll < 1 && rollAt && s.t > rollAt) { const k = Math.min(1, (s.t - rollAt) / 1.15); s.roll = k < .5 ? 8 * k ** 4 : 1 - Math.pow(-2 * k + 2, 4) / 2; }
+    G.paint(s);
+  }
+  const loop = now => { if (!alive) return; requestAnimationFrame(loop); if (!seen || document.hidden) { prev = now; return; }
+    if (prev && ++frames > 30 && frames < 240) { slow += now - prev > 27 ? 1 : 0; if (slow > 60) { slow = 0; frames = 30; G.softer(); G.fit(); } }    // a phone that can't keep up gets fewer pixels, not fewer frames
+    step(now); };
+  const fit = () => { if (!alive || !G) return; G.fit(); if (still) G.paint(s); };
+  if (G) {
+    fit(); const useWall = () => { if (alive) { G.wallFrom(wall); G.fit(); if (still) G.paint(s); } };
+    if (wall) { if (wall.complete && wall.naturalWidth) useWall(); else wall.addEventListener('load', useWall, { once: true }); }
+    if (!still) { s.drop = -(G.ball.y + G.ball.r * 3); s.sway = .05; requestAnimationFrame(loop); } else { s.t = 4; s.roll = 1; }
+    G.loaded.then(() => { if (!alive) return; room.classList.add('is-lit'); root.classList.add('is-lit'); rollAt = s.t + .9; if (s.t > 1.6) s.roll = 1; if (still) G.paint(s); }, plain);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    const move = e => { if (e.pointerType !== 'mouse') return; const r = hero.getBoundingClientRect(); aim[0] = ((e.clientX - r.left) / r.width - .5) * .62; aim[1] = -((e.clientY - r.top) / r.height - .5) * .5; };
+    hero.addEventListener('pointermove', move, { passive: true }); hero.addEventListener('pointerleave', () => { aim[0] = aim[1] = 0; });
+    // give the ball a push
+    hero.addEventListener('click', e => { const r = hero.getBoundingClientRect(); if (still || !G.near(e.clientX - r.left, e.clientY - r.top)) return; e.stopImmediatePropagation(); w = 3.4; vs += (e.clientX - r.left < G.ball.x ? 1 : -1) * .55; flash = Math.max(flash, .55); Sound.tick(); });
+  }
+  const io = new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; root.classList.toggle('is-off', !seen); }); io.observe(hero);
+  let fitT = 0; const ro = new ResizeObserver(() => { clearTimeout(fitT); fitT = setTimeout(fit, 80); }); ro.observe(hero);
+
+  /* ---- the clock: only the figures that change move ---- */
+  const cells = ['d', 'h', 'm', 's'].map(k => $$('i', $(`[data-ny="${k}"]`, root)));
+  function set(el, n) {
+    if (el.textContent === n) return; const old = el.textContent; el.textContent = n;
+    if (calm || !clock || !seen || !el.animate) return;
+    el.dataset.was = old; el.classList.remove('is-turn'); void el.offsetWidth; el.classList.add('is-turn');
+  }
+  function tick() {
+    left = Math.max(0, Math.ceil((NY_AT - Date.now()) / 1000));
+    [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60].forEach((n, i) => { const t = String(n).padStart(2, '0'); set(cells[i][0], t[0]); set(cells[i][1], t[1]); });
+    if (left) return;
+    clearInterval(clock);
+    if (!root.classList.contains('is-in')) { root.classList.add('is-in'); $('.ny__say', root).textContent = nyText(); flash = 1.25; w = 2.6; if (s.roll < 1 && !rollAt) s.roll = 1; setTimeout(fit, 50); }
+    nyFoil();
+  }
+  tick(); clock = setInterval(tick, 1000); if (!left) clearInterval(clock);
+  onUnmount(() => { alive = false; clearInterval(clock); clearTimeout(fitT); io.disconnect(); ro.disconnect(); if (G) G.end(); });
+}
+
+/* foil from the ceiling, turning over in the light, and a few small records in it */
 function nyFoil() {
   if (RM() || document.hidden) return;
   try { if (sessionStorage.getItem('pf_ny')) return; sessionStorage.setItem('pf_ny', '1'); } catch (e) {}
   const c = document.createElement('canvas'), x = c.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), w = innerWidth, h = innerHeight;
   c.className = 'ny__foil'; c.setAttribute('aria-hidden', 'true'); c.width = w * dpr; c.height = h * dpr; x.scale(dpr, dpr);
   document.body.appendChild(c);
-  const R = Math.random, cols = ['#eecb8c', '#f7efe2', '#c0353f', '#d8d2ca', '#8e1f2b'];
-  const bits = Array.from({ length: w < 700 ? 90 : 180 }, (_, i) => ({ x: R() * w, y: -R() * h * .9 - 20, v: 130 + R() * 150, s: 5 + R() * 7, a: R() * 6, f: 2 + R() * 5, d: R() * 6, c: cols[i % cols.length], rec: i % 12 === 0 }));
+  const R = Math.random, cols = [[238, 203, 140], [247, 239, 226], [192, 53, 63], [216, 210, 202], [142, 31, 43]];
+  const bits = Array.from({ length: w < 700 ? 100 : 200 }, (_, i) => { const z = .55 + R() * .75; return { x: R() * w, y: -R() * h * .9 - 20, z, v: (120 + R() * 110) * z, s: (4 + R() * 6) * z, a: R() * 6, f: 2 + R() * 5, d: R() * 6, c: cols[i % cols.length], rec: i % 12 === 0 }; }).sort((a, b) => a.z - b.z);
   let was = performance.now(); const t0 = was;
   (function fall(now) {
     const dt = Math.min(.05, (now - was) / 1000), t = (now - t0) / 1000; was = now;
     x.clearRect(0, 0, w, h);
     let left = 0;
     for (const b of bits) {
-      b.y += b.v * dt; if (b.y > h + 20) continue; left++;
-      x.save(); x.translate(b.x + Math.sin(t * 1.4 + b.d) * 26, b.y); x.rotate(b.a + t * b.f * .35); x.scale(1, Math.cos(t * b.f + b.d));
-      if (b.rec) { x.fillStyle = '#0d0b0c'; x.beginPath(); x.arc(0, 0, 13, 0, 7); x.fill(); x.strokeStyle = 'rgba(243,239,232,.35)'; x.lineWidth = .7; x.beginPath(); x.arc(0, 0, 10, 0, 7); x.stroke(); x.fillStyle = b.c === '#8e1f2b' ? '#c0353f' : b.c; x.beginPath(); x.arc(0, 0, 4.5, 0, 7); x.fill(); }
-      else { x.fillStyle = b.c; x.fillRect(-b.s / 2, -b.s, b.s, b.s * 2); }
+      b.y += b.v * dt * (1 - .28 * Math.abs(Math.cos(t * b.f + b.d))); if (b.y > h + 20) continue; left++;       // flat to the air it hangs, edge on it drops
+      const turn = Math.cos(t * b.f + b.d), lit = Math.pow(Math.abs(Math.sin(t * b.f * .5 + b.d)), 14), k = .38 + .5 * Math.abs(turn) + lit * .9;
+      x.save(); x.translate(b.x + Math.sin(t * 1.4 + b.d) * 28 * b.z, b.y); x.rotate(b.a + t * b.f * .35); x.scale(1, turn);
+      if (b.rec) { const r = 13 * b.z; x.fillStyle = '#0d0b0c'; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill(); x.strokeStyle = 'rgba(243,239,232,.35)'; x.lineWidth = .7; x.beginPath(); x.arc(0, 0, r * .76, 0, 7); x.stroke(); x.fillStyle = `rgb(${(b.c[0] < 150 ? cols[2] : b.c).join()})`; x.beginPath(); x.arc(0, 0, r * .35, 0, 7); x.fill(); }
+      else { x.fillStyle = `rgb(${b.c.map(q => Math.min(255, Math.round(q * k))).join()})`; x.fillRect(-b.s / 2, -b.s, b.s, b.s * 2); }
       x.restore();
     }
     if (left && t < 12) requestAnimationFrame(fall); else c.remove();

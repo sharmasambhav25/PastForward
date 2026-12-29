@@ -75,7 +75,7 @@ function assureHTML(format, cls = '') {
 /* one short line of the three things a first-time Instagram buyer worries about, read from site.json */
 function trustLineHTML(cls = '', lead = '') {
   const bits = [lead, SITE.cod ? 'Cash on delivery' : '', SHIP.free && SHIP.freeFrom ? 'Free delivery from ' + money(SHIP.freeFrom) : SHIP.free ? 'Free delivery' : '', 'Replaced if damaged'].filter(Boolean);
-  return `<p class="trustline ${cls}">${bits.map(esc).join('<i aria-hidden="true">·</i>')}</p>`;
+  return `<p class="trustline ${cls}">${bits.map(b => `<span>${esc(b)}</span>`).join('<i aria-hidden="true">·</i>')}</p>`;
 }
 /* order on WhatsApp: the same pieces, written out as a message to us. The href is filled in on tap, so it always matches the current choice. */
 function waOrderText(lines, total) {
@@ -1253,6 +1253,8 @@ const Track = (() => {
     : seg[0] === 'policies' ? 'policy' : seg[0] === '404' ? '404' : ['vinyl', 'posters', 'collections', 'artist', 'bundles'].includes(seg[0]) ? 'collection' : 'page';
   return {
     on: !!id,
+    // something worth counting that is not a shop event (Clarity only, so it never teaches the ads anything)
+    mark: name => { if (PROD && typeof window.clarity === 'function') { try { window.clarity('event', name); } catch (e) {} } },
     page: (seg, p, v) => {
       fire('PageView');
       const t = pageType(seg);
@@ -1447,7 +1449,10 @@ function withPhotoSets(html) {
     const m = tag.match(/\ssrc="([^"]+)"/), set = m && sets[m[1]];
     if (!set || /\ssrcset=/.test(tag)) return tag;
     // a wide photo cropped to a tall phone frame is drawn wider than the screen, so it asks for a little more
-    const sz = /\bclass="[^"]*\b(?:hbanner__img|posters-hero__img)\b/.test(tag) ? '(max-width:767px) 170vw, 150vw' : '150vw';
+    // a category tile is a small window onto a photo: it asks for 1.5x the width the photo is drawn at there, not 1.5x the screen
+    const cat = /\bclass="cat__img"/.test(tag) && tag.match(/\sdata-w="([\d.]+)"/);
+    const sz = cat ? `(max-width:767px) ${Math.round(cat[1] * 60)}vw, ${Math.round(cat[1] * 36)}vw`
+      : /\bclass="[^"]*\b(?:hbanner__img|posters-hero__img)\b/.test(tag) ? '(max-width:767px) 170vw, 150vw' : '150vw';
     const img = tag.replace(/^<img\b/, `<img srcset="${set.webp}" sizes="${sz}"`);
     return set.avif ? `<picture class="pic"><source type="image/avif" srcset="${set.avif}" sizes="${sz}">${img}</picture>` : img;
   });

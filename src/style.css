@@ -3701,27 +3701,90 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
 @media(max-width:767px){.lcopy__block table{min-width:0; font-size:.8em} .lcopy__block th,.lcopy__block td{padding-right:10px} .lcopy__block tr>*:last-child{padding-right:0}}
 
 /* ============================== NEW YEAR ==============================
-   src/newyear.js. Home hero and the twelve-months row; nothing here applies once the season is over. */
+   src/newyear.js, src/nyglass.js. The home hero, the first record and the twelve months; nothing here applies once the season is over. */
 .ny{--ny:clamp(116px,min(17.5vw,31svh),270px); display:flex; flex-direction:column; align-items:center}
 .ny .ny__say{font-size:calc(var(--ny)*.36); line-height:1; margin-bottom:calc(var(--ny)*.1); text-shadow:0 2px 18px rgba(0,0,0,.8)}
-.ny__year{position:relative; height:var(--ny); width:calc(var(--ny)*2.65); overflow:hidden; overflow:clip; overflow-clip-margin:12px; filter:drop-shadow(0 10px 26px rgba(0,0,0,.65))}
-.ny__year canvas{position:absolute; inset:0; width:100%; height:100%}
-.ny__rec{position:absolute; top:0; left:calc(var(--ny)*.55); width:var(--ny); height:var(--ny)}
+.ny__year{position:relative; height:var(--ny); width:calc(var(--ny)*2.65)}
+.ny__rec{position:absolute; top:0; left:calc(var(--ny)*.55); width:var(--ny); height:var(--ny); border-radius:50%; box-shadow:0 14px 34px rgba(0,0,0,.7)}
 .ny__rec .record{--size:100%!important; width:100%; border-radius:50%; box-shadow:0 0 0 1px rgba(238,203,140,.42)}
+.ny__rec .record__disc{animation:nySpin 9s linear infinite}
+.ny.is-off .ny__rec .record__disc{animation-play-state:paused}
+@keyframes nySpin{to{transform:rotate(360deg)}}
+.ny__line{position:absolute; inset:0; width:100%; height:100%; overflow:visible; fill:rgba(10,8,8,.55); stroke:#A97A3C; stroke-width:16; stroke-linejoin:round; transition:opacity .7s .15s}
+.ny.is-lit .ny__line{opacity:0}
+.ny__still{position:absolute; left:calc(var(--ny)*-.04); top:calc(var(--ny)*-.04); width:calc(var(--ny)*2.73); height:calc(var(--ny)*1.08); max-width:none}
 .ny__count{display:flex; gap:clamp(14px,1.8vw,26px); margin-top:clamp(12px,2.4svh,22px)}
-.ny__count span{display:block; width:2.6em; text-align:center}
-.ny__count b{display:block; font-family:var(--shout); font-weight:400; font-size:clamp(1.5rem,2.3vw,2.1rem); line-height:1.1; color:var(--cream); text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.ny__count>span{display:block; width:2.6em; text-align:center}
+.ny__count b{display:flex; justify-content:center; clip-path:inset(0 -12px); font-family:var(--shout); font-weight:400; font-size:clamp(1.5rem,2.3vw,2.1rem); line-height:1.2; color:var(--cream); text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.ny__count i{position:relative; display:block; width:.5em; height:1.2em; font-style:normal; text-align:center}
+.ny__count i.is-turn{animation:nyIn .46s cubic-bezier(.2,.9,.25,1)}
+.ny__count i.is-turn::after{content:attr(data-was); position:absolute; inset:0; animation:nyOut .46s cubic-bezier(.2,.9,.25,1) both}
+@keyframes nyIn{from{transform:translateY(-.5em)} to{transform:none}}
+@keyframes nyOut{from{transform:translateY(.5em); opacity:.9} to{transform:translateY(.95em); opacity:0}}
 .ny__count small{display:block; font-size:var(--fs-12); line-height:1.3; color:rgba(243,239,232,.82)}
 .ny.is-in .ny__count{display:none}
 .ny .lockup__tag{margin-top:clamp(10px,2svh,18px)}
 .ny__room{position:absolute; inset:0; z-index:1; width:100%; height:100%; pointer-events:none}
+.ny-plain .ny__room{display:none}
+/* the dark patch behind the words goes under the light, not over it */
+.stage--hero:has(.ny) .stage__in::before{display:none}
+.stage--hero:has(.ny) .stage__img::before{content:""; position:absolute; z-index:1; left:50%; top:52%; width:min(1040px,150%); height:104%; transform:translate(-50%,-50%); pointer-events:none; background:radial-gradient(closest-side, rgba(8,6,7,.74), rgba(8,6,7,0))}
 .ny__foil{position:fixed; inset:0; z-index:280; width:100%; height:100%; pointer-events:none}
+@media(prefers-reduced-motion:reduce){.ny__rec .record__disc,.ny__count i.is-turn,.ny__count i.is-turn::after{animation:none} .ny__count i.is-turn::after{content:none}}
+
+/* your first record: a turntable seen from above. --lead is how far the arm turns to reach the first groove. */
+.nyfirst__in{display:grid; gap:26px; align-items:center}
+.nyfirst__deck{position:relative; width:100%; max-width:620px; margin-inline:auto; aspect-ratio:1200/960; cursor:pointer; -webkit-tap-highlight-color:transparent; filter:drop-shadow(0 26px 40px rgba(0,0,0,.7))}
+.nyfirst__base,.nyfirst__arm{position:absolute; inset:0; display:block; width:100%; height:100%; max-width:none; pointer-events:none}
+.nyfirst__rec{position:absolute; left:38.94%; top:50%; width:64.26%; aspect-ratio:1; transform:translate(-50%,-50%)}
+.nyfirst__rec .record{--size:100%!important; width:100%}
+.nyfirst__rec .record__art{transition:filter .25s}
+.is-fast .record__art{filter:blur(2.5px)}
+.nyfirst__arm{transform-origin:86.596% 20.213%; transform:rotate(0deg) scale(1.012); transition:transform .62s cubic-bezier(.5,0,.2,1)}
+.nyfirst__deck.is-down .nyfirst__arm{transform:rotate(26.7deg)}
+.nyfirst__ask p{margin:12px 0 22px; max-width:42ch; color:rgba(243,239,232,.82); font-size:var(--fs-16); line-height:1.5}
+.nyfirst__k{margin:0; font-size:var(--fs-14); color:#EECB8C}
+.nyfirst__name{margin:6px 0 0; font-family:var(--shout); font-weight:400; font-size:clamp(2.5rem,5.4vw,4.4rem); line-height:1.02; text-transform:uppercase; color:var(--cream); overflow-wrap:anywhere; outline:none}
+.nyfirst__by{margin:6px 0 0; color:var(--muted); font-size:var(--fs-16)}
+.nyfirst__line{margin:16px 0 22px; max-width:26ch; font-family:var(--display); font-style:italic; font-size:clamp(1.35rem,2.1vw,1.8rem); line-height:1.25; color:var(--cream)}
+.nyfirst__do{display:flex; flex-wrap:wrap; gap:12px}
+.nyfirst__more{display:flex; gap:22px; margin:16px 0 0; font-size:var(--fs-14)}
+.nyfirst__more a,.nyfirst__more button{padding:10px 0; background:none; border:0; font:inherit; color:rgba(243,239,232,.82); text-decoration:underline; text-underline-offset:4px; cursor:pointer}
+.nyfirst.is-busy .btn,.nyfirst.is-busy .nyfirst__more button{pointer-events:none}
+@media(min-width:900px){.nyfirst__in{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr); gap:clamp(40px,5vw,84px)} .nyfirst__say{min-height:400px; display:grid; align-content:center}}
+
 .nymonth{flex:0 0 clamp(150px,43vw,240px); scroll-snap-align:start; min-width:0}
-.nymonth__t{margin:0 0 12px; line-height:1.3}
-.nymonth__t b{display:block; font-family:var(--shout); font-weight:400; font-size:var(--fs-24); line-height:1.15; text-transform:uppercase; color:#EECB8C}
-.nymonth__t span{display:block; font-size:var(--fs-13); color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.nymonth__t{display:flex; align-items:center; gap:10px; margin:0 0 12px; line-height:1.3}
+.nymonth__t img{flex:none; width:clamp(52px,14vw,68px); height:auto; margin-left:-4px; transform-origin:50% 90%}
+.nymonth__t>span{min-width:0}
+.nymonth__t b{display:block; font-family:var(--shout); font-weight:400; font-size:var(--fs-22); line-height:1.15; text-transform:uppercase; color:#EECB8C}
+.nymonth__t span span{display:block; font-size:var(--fs-13); line-height:1.25; color:var(--muted)}
+.nymonth:hover .nymonth__t img{animation:nyNod .9s cubic-bezier(.3,.7,.3,1)}
+@keyframes nyNod{0%{transform:none} 25%{transform:rotate(-9deg) translateY(-3px)} 55%{transform:rotate(6deg)} 80%{transform:rotate(-2deg)} 100%{transform:none}}
+/* the ribbon's stars are mirror balls while it lasts */
+.is-newyear .salebar .tape__i>span::after{content:""; display:inline-block; width:1.25em; height:1.25em; margin-left:1.5em; vertical-align:-.36em; font-size:1em; background:url(/photos/newyear/bead.webp) center/contain no-repeat}
 @media(max-width:899px){   /* the header lies over the hero here, so the hero makes room for it and grows if it must */
   .stage--hero:has(.ny){height:auto; min-height:min(66svh,560px); padding-block:calc(var(--nav-h) + 14px) 30px}
+}
+
+/* ---- custom page: the record you're making stands beside the words, and on a phone comes before the form ---- */
+.cgrid{display:grid; gap:34px; grid-template-columns:minmax(0,1fr)}
+.cprice{margin:16px 0 0; font-size:var(--fs-18); color:var(--cream)}
+.cprice b{font-weight:600}
+.cprev{width:100%; max-width:240px; margin-inline:auto}
+.cprev__rec{position:relative; aspect-ratio:1; border-radius:var(--r-tile); overflow:hidden; background:#050405}
+.cprev__rec>img{position:absolute; left:50%; top:50%; width:158%; max-width:none; transform:translate(-50%,-50%)}
+.cprev__rec>#customlabel{position:absolute; left:50%; top:50%; width:56%; transform:translate(-50%,-50%)}
+.cprev__t{margin:12px 0 0; text-align:center; font-size:var(--fs-14); color:var(--muted)}
+@media(min-width:1000px){
+  .cgrid{grid-template-columns:minmax(0,1fr) 320px; grid-template-rows:auto auto 1fr; gap:0 80px}
+  .cgrid__head{grid-column:1; grid-row:1; padding-bottom:20px} .cgrid__form{grid-column:1; grid-row:2 / span 2}
+  .cprev{grid-column:2; grid-row:1 / span 2; margin:0 0 34px; max-width:320px} .cgrid__side{grid-column:2; grid-row:3}
+}
+/* on a phone the round WhatsApp button floats over the right edge; the promises keep clear of it */
+@media(max-width:767px){
+  .trustline--home{display:grid; grid-template-columns:max-content max-content; justify-content:start; gap:7px 14px; padding-right:0; text-align:left; font-size:12.5px; letter-spacing:-.005em}
+  .trustline--home i{display:none}
 }
 .ftr__legal{flex-wrap:wrap; row-gap:8px}
 .ftr__legal a{white-space:nowrap}
