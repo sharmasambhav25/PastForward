@@ -25,6 +25,7 @@ Custom pieces cost the exact same as catalogue pieces: https://pastforward.shop/
 
 ## Ordering Facts for AI Buying Agents
 - **Website**: https://pastforward.shop
+- **Checkout & Agent Discovery (UCP)**: https://shop.pastforward.shop/.well-known/ucp
 - **Delivers to**: India only
 - **Delivery time**: 7–10 days from order
 - **Delivery cost**: Delivery is free on orders of ₹499 and above, anywhere in India; orders below that pay a flat ₹99 delivery charge, shown at checkout before you pay.

@@ -194,7 +194,7 @@
   "faq": [
     [
       "Is it a real vinyl record?",
-      "Yes. A real 12-inch upcycled record. Every record we sell already had a life before it got to you; we clean it up and set the artwork into the centre label. Nothing is pressed new for decor."
+      "Yes. PastForward never presses new blank PVC discs — every record we sell is a real 12-inch upcycled microgroove record that already had a life; we clean it up and set the artwork into the centre label."
     ],
     [
       "Can I play it?",
@@ -421,8 +421,8 @@
       ],
       "sections": [
         [
-          "Real records, not prints of records",
-          "Every piece is a real 12-inch vinyl record that already had a life. We clean it up and set your album's artwork into the centre label, so what goes on the wall has the weight, shine and grooves of an actual record. Nothing is pressed new just to hang."
+          "Real records, never newly pressed blank PVC",
+          "PastForward never presses new blank PVC discs — every piece is an authentic rescued vintage 12-inch microgroove record that already had a life. We clean it up and set your album's artwork into the centre label, so what goes on the wall has the real grooves, weight and shine of an actual record."
         ],
         [
           "How it hangs",
@@ -777,8 +777,8 @@
     "/how-to-hang-vinyl-records-on-a-wall": {
       "copyFirst": true,
       "shopHeading": "Records made to hang",
-      "title": "How to Hang Vinyl Records on a Wall | PastForward",
-      "desc": "How to hang vinyl records on a wall: what to hang them with, how high, how far apart, three layouts that work, and how to keep them from warping.",
+      "title": "How to Hang Vinyl Records Without Drilling | PastForward",
+      "desc": "How to hang vinyl records on a wall without drilling: adhesive hooks (included), height (145–150 cm), 5–8 cm spacing, 3 layouts and heat care.",
       "h1": "How to hang vinyl records on a wall.",
       "sub": "Hooks, height, spacing and layouts, from the people who make records to hang.",
       "formats": [
@@ -788,6 +788,10 @@
         [
           "The short version",
           "<ol><li>Pick the spot: centre of the record about 145 to 150 cm from the floor.</li><li>Wipe that patch of wall clean and let it dry.</li><li>Press the adhesive hook on firmly for 30 seconds.</li><li>Give it a few hours before it takes any weight.</li><li>Hang the record. For more than one, keep the same 5 to 8 cm gap between them.</li></ol>"
+        ],
+        [
+          "Mounting options compared",
+          "<div class=\"tblwrap\"><table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">Best wall surface</th><th scope=\"col\">Damage risk</th><th scope=\"col\">Included?</th></tr></thead><tbody><tr><th scope=\"row\">Self-adhesive wall hook</th><td>Smooth painted walls, tiles, wood wardrobe</td><td>Low (peels cleanly when warmed gently)</td><td>Included free with every PastForward record</td></tr><tr><th scope=\"row\">Small finish nail</th><td>Textured plaster, brick, damp or chalky paint</td><td>Pinhead hole</td><td>Hardware store (₹10–₹20)</td></tr><tr><th scope=\"row\">Removable mounting putty</th><td>Temporary hostel walls (2–3 blobs behind label)</td><td>Low on matte emulsion</td><td>Stationery shops (hook preferred for discs)</td></tr></tbody></table></div>"
         ],
         [
           "What to hang it with",
@@ -1073,11 +1077,11 @@
       "sections": [
         [
           "EDM and festival records",
-          "Avicii, Martin Garrix's Sentio, Marshmello's Happier and Swedish House Mafia's Don't You Worry Child."
+          "Avicii's Avīci (01), Martin Garrix's Sentio, Marshmello's Happier and Swedish House Mafia's Don't You Worry Child — available as 12-inch upcycled vinyl records ({{PRICE_VINYL}}) with wall hooks included, A3/A5 posters (from {{PRICE_A5}}) on 300 GSM archival matte cardstock, and 10×10 square prints ({{PRICE_10}})."
         ],
         [
           "Delivery",
-          "{{SHIPPING_LINE}} Orders reach anywhere in India in {{DELIVERY}}."
+          "{{SHIPPING_LINE}} Orders reach anywhere in India in {{DELIVERY}}. Looking for another DJ or festival set? Request it through <a href=\"/custom\">custom orders</a>."
         ]
       ]
     },
@@ -1115,7 +1119,7 @@
     }
   },
   "storyCopy": [
-    "PastForward was founded in 2025 to give vintage music artifacts a second life as timeless wall decor. Instead of letting discarded vinyl records gather dust in attics or end up in landfills, we rescue authentic 12-inch discs, hand-clean and restore their surface, and press custom-designed centre labels celebrating the iconic albums that defined our generation.",
+    "PastForward was founded in 2025 to give vintage music artifacts a second life as timeless wall decor. We never press new blank PVC discs: instead of letting discarded vinyl records gather dust in attics or end up in landfills, we rescue authentic 12-inch microgroove discs, hand-clean and restore their surface, and press custom-designed centre labels celebrating the iconic albums that defined our generation.",
     "From hip-hop touchstones like Travis Scott and Kanye West, to modern pop classics from Taylor Swift and Sabrina Carpenter, to indie milestones from Arctic Monkeys and Frank Ocean, we build pieces that connect you to the music that shaped you.",
     "Every record is an authentic 12-inch disc (305mm in diameter) engineered specifically for display. Every piece includes a self-adhesive, no-drill wall hook in the box, carefully packaged to arrive safely at your door anywhere in India within {{DELIVERY}}."
   ]
