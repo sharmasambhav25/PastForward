@@ -480,6 +480,7 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream); min-he
   
 }
 .acc{border-bottom:1px solid var(--border)}
+.acc__h{margin:0;font:inherit}
 .acc button{width:100%; background:none; border:0; padding:16px 0; display:flex; justify-content:space-between;
   align-items:center; cursor:pointer;
   transition:opacity var(--d-micro) var(--e-ui)}
@@ -1066,18 +1067,9 @@ html[data-light] #corners{color:rgba(22,19,20,.6); text-shadow:0 1px 10px rgba(2
   }
 }
 
-/* ---------- preloader ---------- */
-#pre{position:fixed; inset:0; z-index:990; background:#050405; display:grid;
-  place-items:center; transition:opacity 360ms var(--e-out-expo),visibility 360ms}
-#pre.is-out{opacity:0; visibility:hidden}
-#pre .pre__mark{width:min(340px,54vw); opacity:0; animation:preIn 900ms var(--e-out-expo) 120ms forwards}
-#pre .pre__n{position:absolute; left:var(--gutter); bottom:4vh; font-family:var(--shout);
-  font-size:clamp(4rem,17vw,15rem); line-height:.8; color:rgba(243,239,232,.1);
-  font-variant-numeric:tabular-nums}
-#pre .pre__bar{position:absolute; left:0; top:0; height:2px; background:var(--oxblood); width:0}
-#pre .pre__cap{position:absolute; right:var(--gutter); bottom:calc(4vh + 10px)}
-@keyframes preIn{to{opacity:1}}
-@media(prefers-reduced-motion:reduce){#pre{display:none}}
+/* ---------- preloader: bypassed for instant paint ---------- */
+#pre{display:none}
+#boot, .js #boot{display:none}
 
 /* ---------- misc v2 ---------- */
 
@@ -2014,13 +2006,8 @@ html{touch-action:manipulation; -webkit-text-size-adjust:100%}
    states only what src/site.json says is true.
    ============================================================ */
 
-/* ---- before the app boots: the mark on black, painted by the HTML itself ---- */
-#boot{display:none}
-.js #boot{position:fixed; inset:0; z-index:989; background:#050405; display:grid; place-items:center;
-  transition:opacity 380ms var(--e-out-expo)}
-.js #boot img{width:min(340px,54vw); height:auto}
-#boot.is-out{opacity:0; pointer-events:none}
-#pre.pre--warm .pre__mark{opacity:1; animation:none}   /* the mark is already on screen; don't fade it in twice */
+/* ---- preloader overlay bypassed so initial HTML / #main renders immediately ---- */
+#boot,.js #boot{display:none}
 
 /* ---- the page as plain HTML, for anything that reads it without running scripts ---- */
 #pf-seo{max-width:880px; margin:0 auto; padding:48px 24px 64px; line-height:1.7}
@@ -3722,3 +3709,5 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
 @media(max-width:899px){   /* the header lies over the hero here, so the hero makes room for it and grows if it must */
   .stage--hero:has(.ny){height:auto; min-height:min(66svh,560px); padding-block:calc(var(--nav-h) + 14px) 30px}
 }
+.ftr__legal{flex-wrap:wrap; row-gap:8px}
+.ftr__legal a{white-space:nowrap}

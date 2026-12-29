@@ -126,11 +126,14 @@ function pfStart() {
       try { if (window.__pfClarity) window.__pfClarity(); } catch (e) {}
     }, { timeout: 1500 });
   };
-  // the page is ready to be seen once it has rendered and its type has arrived (capped, never a hang)
-  // type is preloaded and swaps in; a phone on a slow line should not sit behind the curtain waiting for it
-  const fonts = document.fonts && document.fonts.ready ? within(document.fonts.ready, isPhone() ? 350 : 1200) : Promise.resolve();
-  const rendered = (home && !isPhone() ? within(gl, 3500) : Promise.resolve()).then(first);
-  initPre(Promise.all([rendered, fonts]));
+  // Render immediately without blocking FCP/LCP on webfont download or below-the-fold WebGL
+  first();
+  initPre();
+  gl.then(ok => {
+    if (!ok) return;
+    if (typeof window.__attachCrate === 'function') window.__attachCrate();
+    if (typeof window.__attachRipple === 'function') window.__attachRipple();
+  });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pfStart);
 else pfStart();

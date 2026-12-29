@@ -89,6 +89,55 @@ const CONFIRM = (what) => `<span data-confirm title="${esc(what)}">[CONFIRM]</sp
 const CAT = window.__CATALOGUE__;
 const P = CAT.products, FMT = CAT.formats, COLS = CAT.collections, COUNTS = CAT.counts;
 const bySlug = Object.fromEntries(P.map(p => [p.slug, p]));
+(() => {
+  const el = document.getElementById('pf-route-data');
+  if (!el) return;
+  try {
+    const d = JSON.parse(el.textContent || '{}');
+    if (d.artistPages) SITE.artistPages = Object.assign(SITE.artistPages || {}, d.artistPages);
+    if (d.landing) SITE.landing = Object.assign(SITE.landing || {}, d.landing);
+    if (d.collectionCopy) SITE.collectionCopy = Object.assign(SITE.collectionCopy || {}, d.collectionCopy);
+    if (d.customCopy) SITE.customCopy = d.customCopy;
+  } catch (e) {}
+})();
+let pagesState = window.__PAGES_URL__ ? 'idle' : 'ready';
+let pagesPromise = null;
+function loadRoutePages() {
+  if (!window.__PAGES_URL__ || pagesState === 'ready' || pagesState === 'failed') return Promise.resolve();
+  if (!pagesPromise) {
+    pagesPromise = fetch(window.__PAGES_URL__)
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(d => {
+        if (d.artistPages) SITE.artistPages = Object.assign(SITE.artistPages || {}, d.artistPages);
+        if (d.landing) SITE.landing = Object.assign(SITE.landing || {}, d.landing);
+        if (d.collectionCopy) SITE.collectionCopy = Object.assign(SITE.collectionCopy || {}, d.collectionCopy);
+        if (d.customCopy) SITE.customCopy = d.customCopy;
+        pagesState = 'ready';
+      })
+      .catch(() => { pagesState = 'failed'; });
+  }
+  return pagesPromise;
+}
+function needsRoutePages(path) {
+  if (!window.__PAGES_URL__ || pagesState !== 'idle') return false;
+  const seg = path.split('/').filter(Boolean);
+  if (seg[0] === 'artist') return !((SITE.artistPages || {})[seg[1]]) && !!((SITE.artistMeta || {})[seg[1]]);
+  if (seg[0] === 'collections') {
+    const slug = (seg[1] === '3-am' ? 'three-am' : seg[1]) || 'the-classics';
+    return !((SITE.collectionCopy || {})[slug]);
+  }
+  if (seg[0] === 'custom') return !(SITE.customCopy && (SITE.customCopy.sections || SITE.customCopy.faq));
+  return seg.length === 1 && !((SITE.landing || {})[path]) && !!((SITE.landingMeta || {})[path]);
+}
+function prodBlurb(p, f) {
+  if (p && p.blurbs && p.blurbs[f]) return p.blurbs[f];
+  const m = FMT[f]; if (!m) return '';
+  const alb = p.album === '[CONFIRM]' ? null : p.album;
+  const n = alb ? `${alb} by ${p.artist}` : p.artist;
+  if (f === 'vinyl') return `A real 12-inch record that already had a life, cleaned up, with ${n} printed on the centre label. Made to hang, not to play. A wall hook comes in the box.`;
+  const art = /^[aeiou]/i.test(m.label || '') ? 'an' : 'a';
+  return `${n} as ${art} ${m.label}, ${m.size}. Printed to order.`;
+}
 /* the paid vinyl stand (a clear desk or shelf easel, "holder" in the code): an add-on, not a catalogue piece. It lives in bySlug and FMT so the crate,
    checkout and WhatsApp order can carry it, but stays out of P and out of any loop over FMT, so no
    grid, search or format picker lists it. Not the free wall hook that comes with every record. */
@@ -667,43 +716,12 @@ function grooveField() {
   if (el) el.style.backgroundImage = enc(svg(46, 60, 9.4, .8, .085)) + ',' + enc(svg(34, 90, 12, .7, .06));
 }
 
-/* ---------- preloader: black, the mark, and a very large counter ----------
-   Home only, once per visit. It used to run a fixed 1.5s whatever the connection; now the
-   counter tracks real readiness (fonts, the hero) and leaves as soon as the page can be seen,
-   with a short floor so it still reads as an entrance rather than a flash. Every other page
-   (a product someone tapped through to from an ad) opens straight onto its content. */
-function initPre(ready) {
+/* ---------- preloader: immediately cleared so the first paint lands directly on #main ---------- */
+function initPre() {
   const boot = document.getElementById('boot');
-  const done = () => { if (boot) { boot.classList.add('is-out'); setTimeout(() => boot.remove(), 420); } };
-  let seen = false;
-  try { seen = sessionStorage.getItem('pf_pre') === '1'; sessionStorage.setItem('pf_pre', '1'); } catch (e) {}
-  const home = isHome();
-  if (RM() || seen || !home || location.search.includes('nopre')) { Promise.resolve(ready).then(done, done); return; }
-  const el = document.createElement('div');
-  el.id = 'pre'; if (boot) el.className = 'pre--warm';
-  el.innerHTML = `<div class="pre__bar"></div>
-    <img class="pre__mark" src="${window.__WORDMARK__}" alt="">
-    <div class="pre__n num">00</div>
-    <div class="pre__cap mono-xs dim">DESIGNED FROM MEMORY, MADE FOR NOW</div>`;
-  document.body.appendChild(el);
   if (boot) boot.remove();
-  const n = el.querySelector('.pre__n'), bar = el.querySelector('.pre__bar');
-  const t0 = performance.now(), MIN = 420, CAP = 3000, OUT = 180;
-  let readyAt = 0, from = 0, v = 0;
-  const onReady = () => { readyAt = performance.now(); from = v; };
-  Promise.resolve(ready).then(onReady, onReady);
-  (function tick(t) {
-    const age = t - t0;
-    if (!readyAt && age > CAP) onReady();                      // never a hang
-    // creeps toward 90 while the page gets ready, then runs out to 100 in a fixed quarter second.
-    // Both are clocked in time, not frames, so a slow device finishes as promptly as a fast one.
-    const k = readyAt ? Math.min(1, (t - readyAt) / OUT) : 0;
-    v = readyAt ? from + (100 - from) * k : 90 * (1 - Math.exp(-age / 700));
-    n.textContent = String(Math.round(v)).padStart(2, '0');
-    bar.style.width = v.toFixed(1) + '%';
-    if (k >= 1 && age >= MIN) { el.classList.add('is-out'); setTimeout(() => el.remove(), 420); }
-    else requestAnimationFrame(tick);
-  })(t0);
+  const pre = document.getElementById('pre');
+  if (pre) pre.remove();
 }
 
 /* ---------- sound: procedural, reactive, off by default, and it stays off unless asked.
@@ -830,8 +848,10 @@ function popularLinks() {
   const top = new Set(['Travis Scott', 'Karan Aujla', 'Diljit Dosanjh', 'Taylor Swift', 'The Weeknd',
                        'Frank Ocean', 'Billie Eilish', 'Lana Del Rey', 'Kanye West', 'AP Dhillon', 'Anuv Jain',
                        'Arctic Monkeys', 'Pink Floyd', 'Coldplay', 'Drake']);
-  const landing = Object.entries(SITE.landing || {}).map(([u, L]) => [L.h1.replace(/\.$/, ''), u]);
-  const artists = Object.entries(SITE.artistPages || {})
+  const landSrc = Object.assign({}, SITE.landingMeta || {}, SITE.landing || {});
+  const artSrc = Object.assign({}, SITE.artistMeta || {}, SITE.artistPages || {});
+  const landing = Object.entries(landSrc).map(([u, L]) => [L.h1.replace(/\.$/, ''), u]);
+  const artists = Object.entries(artSrc)
     .filter(([s, A]) => top.has(A.name) || (A.items && A.items.length >= 2))
     .map(([s, A]) => [A.name, '/artist/' + s]);
   return landing.concat(artists);
@@ -849,8 +869,8 @@ function footerHTML() {
         ${wave('', 'width:120px;height:36px;opacity:.6')}
       </div>
       <div><p class="lbl">Shop</p>
-        <a href="/vinyl">Vinyls</a><a href="/posters/a3">A3 posters</a><a href="/posters/a5">A5 posters</a>
-        <a href="/posters/10x10">10×10 prints</a><a href="/custom">Custom vinyls</a></div>
+        <a href="/vinyl">Vinyls</a><a href="/vinyl-by-artist">Artists</a><a href="/posters/a3">A3 posters</a><a href="/posters/a5">A5 posters</a>
+        <a href="/posters/10x10">10×10 prints</a><a href="/bundles">Bundles</a><a href="/make-your-wall">Make your wall</a><a href="/custom">Custom vinyls</a></div>
       <div><p class="lbl">Help</p>
         <a href="/faq">Questions</a><a href="/policies/shipping">Shipping</a><a href="/policies/returns">Returns</a>
         <a href="/contact">Contact</a><a href="/story">Our story</a></div>
@@ -864,7 +884,8 @@ function footerHTML() {
       <span>© 2026 PastForward · estd 2025</span>
       <a href="${IG_URL}" target="_blank" rel="noopener">@${esc(SITE.instagram)}</a>
       <span class="ftr__legal">
-        <a href="/policies/privacy">Privacy</a><a href="/policies/terms">Terms</a></span>
+        <a href="/policies/privacy">Privacy</a><a href="/policies/terms">Terms</a>
+        <a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a><a href="/pricing.md">pricing.md</a></span>
     </div></div></footer>`;
 }
 
@@ -1171,7 +1192,10 @@ const Track = (() => {
     })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     window.fbq('init', id);
   }
-  const fire = (name, data) => { if (id && window.fbq) { try { window.fbq('track', name, data); } catch (e) {} } };
+  const fire = (name, data) => {
+    if (id && window.fbq) { try { window.fbq('track', name, data); } catch (e) {} }
+    if (PROD && typeof window.clarity === 'function') { try { window.clarity('event', name); } catch (e) {} }
+  };
   const vid = v => String((window.__SHOPIFY_VARIANTS__ || {})[v.sku] || v.sku);
   /* Shopify analytics: the same events a Shopify theme sends, so Shopify Admin's sessions, reports and
      Live View count visitors here, not only those who reach checkout. Visitor and visit ids live in
@@ -1384,7 +1408,7 @@ function updatePageSEO({ title, description, canonical, ogImage, noindex }) {
 let firstRender = true;
 /* Photos come as a ladder of sizes in WebP and AVIF (window.__PHOTO_SETS__, made by the build).
    Each <img> becomes a <picture>: the browser takes AVIF if it can, and from the ladder the lightest
-   copy that covers 1.5× the screen (sizes="150vw"), so nothing ever looks softer than the screen.
+   copy that covers the space the photo is drawn in (the `sizes` below), so nothing looks softer than the screen.
    picture{display:contents} keeps the layout exactly as it was with the bare <img>. */
 function withPhotoSets(html) {
   const sets = window.__PHOTO_SETS__;
@@ -1392,8 +1416,14 @@ function withPhotoSets(html) {
   return html.replace(/<img\b[^>]*>/g, tag => {
     const m = tag.match(/\ssrc="([^"]+)"/), set = m && sets[m[1]];
     if (!set || /\ssrcset=/.test(tag)) return tag;
-    const img = tag.replace(/^<img\b/, `<img srcset="${set.webp}" sizes="150vw"`);
-    return set.avif ? `<picture class="pic"><source type="image/avif" srcset="${set.avif}" sizes="150vw">${img}</picture>` : img;
+    const sz = /\bclass="[^"]*\b(?:stage__fg|stage__bg)\b/.test(tag) ? '100vw'
+      : /\bclass="[^"]*\b(?:hbanner__img|posters-hero__img)\b/.test(tag) ? '(max-width:767px) 170vw, 100vw'   // a wide photo cropped to a tall phone frame is drawn wider than the screen
+      : /\bclass="[^"]*\b(?:card__img|ag__img)\b/.test(tag) ? '(max-width:767px) 48vw, 24vw'
+      : /\bclass="[^"]*\bcratebar__th\b/.test(tag) ? '120px'
+      : /\bclass="[^"]*\b(?:shot|beat|cat__img)\b/.test(tag) ? '(max-width:767px) 92vw, 45vw'
+      : '(max-width:767px) 100vw, 50vw';
+    const img = tag.replace(/^<img\b/, `<img srcset="${set.webp}" sizes="${sz}"`);
+    return set.avif ? `<picture class="pic"><source type="image/avif" srcset="${set.avif}" sizes="${sz}">${img}</picture>` : img;
   });
 }
 function render(opt = {}) {
@@ -1444,14 +1474,14 @@ function render(opt = {}) {
     out = viewCatalog('collections', c.slug, params);
     m = c.seo || m; canonical = ORIGIN + '/collections/' + c.slug;
   }
-  else if (seg[0] === 'artist' && (SITE.artistPages || {})[seg[1]]) {
-    const A = SITE.artistPages[seg[1]];
+  else if (seg[0] === 'artist' && ((SITE.artistPages || {})[seg[1]] || (SITE.artistMeta || {})[seg[1]])) {
+    const A = (SITE.artistPages || {})[seg[1]] || (SITE.artistMeta || {})[seg[1]];
     out = viewCatalog('landing', A, params);
     m = A; canonical = ORIGIN + '/artist/' + seg[1];
     const p0 = bySlug[A.items[0]]; if (p0) ogImage = imgSrc(primary(p0).image, true);
   }
-  else if (seg.length === 1 && (SITE.landing || {})[path]) {
-    const L = SITE.landing[path];
+  else if (seg.length === 1 && ((SITE.landing || {})[path] || (SITE.landingMeta || {})[path])) {
+    const L = (SITE.landing || {})[path] || (SITE.landingMeta || {})[path];
     out = viewCatalog('landing', L, params);
     m = L;
     const p0 = bySlug[L.items[0]]; if (p0) ogImage = imgSrc(primary(p0).image, true);
@@ -1517,6 +1547,11 @@ const SCROLLS = new Map();   // page address -> where you'd scrolled to, so Back
 try { history.scrollRestoration = 'manual'; } catch (e) {}
 const here = () => location.pathname + location.search + location.hash;
 function onRoute(opt = {}) {
+  const { path } = parseHash();
+  if (!opt._pagesTried && needsRoutePages(path)) {
+    loadRoutePages().then(() => onRoute({ ...opt, _pagesTried: true }));
+    return;
+  }
   if (opt.restoreY != null) {
     const y = opt.restoreY; render({ quiet: true });
     // pages grow as images settle: place it now, then again once the grid has drawn
@@ -1529,7 +1564,15 @@ function onRoute(opt = {}) {
   /* a page change dissolves: the old page fades as the new one rises, and the header stays put
      (View Transitions). Browsers without it, or with reduced motion, get the plain swap. */
   const viaVT = document.startViewTransition && !RM() && !firstRender;
-  if (viaVT) { try { document.startViewTransition(turn); return; } catch (e) {} }
+  if (viaVT) {
+    try {
+      const vt = document.startViewTransition(turn);
+      if (vt && vt.finished) vt.finished.catch(() => {});
+      if (vt && vt.ready) vt.ready.catch(() => {});
+      if (vt && vt.updateCallbackDone) vt.updateCallbackDone.catch(() => {});
+      return;
+    } catch (e) {}
+  }
   turn();
 }
 /* navigate(to)                      a new page: history entry, scroll to top, entrance
@@ -1571,7 +1614,7 @@ addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a[href^="/"], a[href^="#/"]');
   if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
   const href = a.getAttribute('href');
-  if (href.startsWith('//') || /\.(?:html?|xml|txt|webp|png|jpe?g|gif|svg|pdf|json|css|js|ico|woff2?|ttf|mp4)$/i.test(href.split(/[?#]/)[0])) return;
+  if (href.startsWith('//') || /\.(?:html?|xml|txt|md|webp|png|jpe?g|gif|svg|pdf|json|css|js|ico|woff2?|ttf|mp4)$/i.test(href.split(/[?#]/)[0])) return;
   e.preventDefault(); navigate(href);
 });
 document.addEventListener('click', e => {
