@@ -287,6 +287,12 @@ for path, L in SITE.get('landing', {}).items():
         L['updatedLabel'] = f"Last updated {_d.day} {_d.strftime('%B %Y')}"
 
 CAT_JSON = json.dumps(CAT, ensure_ascii=False, separators=(',', ':'))
+ARTIST_META = {k: {fk: v[fk] for fk in ('name', 'title', 'desc', 'h1', 'sub', 'items', 'cardFormats') if fk in v} for k, v in ARTIST_PAGES.items()}
+LANDING_META = {k: {fk: v[fk] for fk in ('title', 'desc', 'h1', 'sub', 'formats', 'maxPrice', 'artists', 'cardFormats', 'items', 'copyFirst', 'shopHeading', 'published', 'updated', 'updatedLabel') if fk in v} for k, v in SITE.get('landing', {}).items()}
+SITE_BOOT = {**SITE, 'artistPages': {}, 'artistMeta': ARTIST_META, 'landing': {}, 'landingMeta': LANDING_META, 'collectionCopy': {}, 'customCopy': {}}
+CAT_BOOT = {**CAT, 'products': [{k: v for k, v in p.items() if k != 'blurbs'} for p in P]}
+CAT_BOOT_JSON = json.dumps(CAT_BOOT, ensure_ascii=False, separators=(',', ':'))
+PAGES_DATA = {'artistPages': SITE['artistPages'], 'landing': SITE.get('landing', {}), 'collectionCopy': SITE.get('collectionCopy', {}), 'customCopy': SITE.get('customCopy', {})}
 
 # ------------------------------------------------------------------ fonts
 FONT_FACES = [
@@ -354,9 +360,11 @@ def vinyl3d_source(three_url):
 THREE_DATA = 'data:text/javascript;base64,' + base64.b64encode(read(f'{ROOT}/vendor/three.module.min.js', 'rb')).decode()
 
 # ------------------------------------------------------------------ JS payload
-def js_payload(*, img_data=None, base=None, base_lg=None, photos=None, wordmark=None, extra=None):
-    parts = [f'window.__SITE__ = {json.dumps(SITE, ensure_ascii=False, separators=(",", ":"))};',
-             f'window.__CATALOGUE__ = {CAT_JSON};',
+def js_payload(*, img_data=None, base=None, base_lg=None, photos=None, wordmark=None, extra=None, lite=False):
+    site_obj = SITE_BOOT if lite else SITE
+    cat_str = CAT_BOOT_JSON if lite else CAT_JSON
+    parts = [f'window.__SITE__ = {json.dumps(site_obj, ensure_ascii=False, separators=(",", ":"))};',
+             f'window.__CATALOGUE__ = {cat_str};',
              f'window.__SHOPIFY_VARIANTS__ = {json.dumps(SHOPIFY_VARIANTS, separators=(",", ":"))};',
              f'window.__WORDMARK__ = {json.dumps(wordmark or WORDMARK_DATA)};',
              f'window.__PHOTOS__ = {json.dumps(photos if photos is not None else PHOTOS_DATA)};']
@@ -692,9 +700,9 @@ def page(*, title, desc, canonical, og_image, body, ld, noindex=False, head=''):
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="PastForward for AI assistants">
+<link rel="alternate" type="text/markdown" href="/llms-full.txt" title="PastForward Full Catalogue">
+<link rel="alternate" type="text/markdown" href="/pricing.md" title="PastForward Pricing">
 {preload}
-<link rel="preload" href="/photos/keys/round-black-up.webp" as="image">
-<link rel="preload" href="/photos/keys/pill-alu-up.webp" as="image">
 <link rel="preload" href="/photos/wordmark-900.webp" as="image" media="(max-width:767px)" fetchpriority="high">
 <link rel="preload" href="/photos/wordmark.webp" as="image" media="(min-width:768px)" fetchpriority="high">
 {head}<link rel="stylesheet" href="{ASSET_CSS}">
@@ -707,14 +715,50 @@ def page(*, title, desc, canonical, og_image, body, ld, noindex=False, head=''):
 
 # ---- photos sized for every screen, in two formats
 # For each photo the build makes a ladder of widths (PHOTO_STEPS) in WebP and AVIF, saved at
-# near-lossless quality. The page tells the browser each photo may fill 1.5× the screen width
-# (sizes="150vw"), so every device picks the lightest copy that is still 1.5× sharper than its
-# screen. AVIF is used where the browser supports it; others get WebP. A copy is only kept when
+# near-lossless quality. The page tells the browser each photo may fill 1.5x the screen width (`sizes`, set in
+# withPhotoSets in core.js), so every device picks a copy that is still 1.5x sharper than its screen. AVIF is used where the browser supports it; others get WebP. A copy is only kept when
 # it is lighter than the file the browser would otherwise take. Copies are cached in .photocache.
 PHOTO_STEPS = (640, 960, 1280, 1600, 1920, 2400)
+def _webp_width(path):
+    data = read(path, 'rb')[:40]
+    if len(data) < 30 or data[:4] != b'RIFF' or data[8:12] != b'WEBP':
+        return None
+    ck = data[12:16]
+    if ck == b'VP8X':
+        return 1 + (data[24] | (data[25] << 8) | (data[26] << 16))
+    if ck == b'VP8 ':
+        return int.from_bytes(data[26:28], 'little') & 0x3fff
+    if ck == b'VP8L':
+        b = int.from_bytes(data[21:25], 'little')
+        return (b & 0x3fff) + 1
+    return None
+
 def photo_sizes(k, path):
-    from PIL import Image
     import hashlib
+    try:
+        from PIL import Image
+    except ImportError:
+        legacy = os.path.join(ROOT, '.photocache', '_legacy')
+        if not os.path.isdir(legacy):
+            return None
+        w0 = _webp_width(path)
+        webp_l, avif_l = [], []
+        for fn in sorted(os.listdir(legacy)):
+            m = re.match(rf'^{re.escape(k)}-(\d+)\.(webp|avif)$', fn)
+            if m:
+                w, ext = int(m.group(1)), m.group(2)
+                shutil.copy2(os.path.join(legacy, fn), os.path.join(DOCS, 'photos', fn))
+                (webp_l if ext == 'webp' else avif_l).append((w, f'/photos/{fn} {w}w'))
+        if w0:
+            webp_l.append((w0, f'/photos/{k}.webp {w0}w'))
+        webp_l = sorted(dict(webp_l).items())
+        avif_l = sorted(dict(avif_l).items())
+        out = {}
+        if len(webp_l) >= 2:
+            out['webp'] = ', '.join(u for _, u in webp_l)
+        if avif_l and (not w0 or any(w >= w0 for w, _ in avif_l)):
+            out['avif'] = ', '.join(u for _, u in avif_l)
+        return out or None
     key = hashlib.sha1(read(path, 'rb')).hexdigest()[:12]
     cache = os.path.join(ROOT, '.photocache')
     os.makedirs(cache, exist_ok=True)
@@ -769,6 +813,8 @@ def build_wall_data():
     """wall-app/data.js and wall-app/pimg/: every catalogue design in every format it is sold in."""
     FMTS = ('vinyl', 'poster-a3', 'poster-a5', 'print-10')
     pimg = f'{ROOT}/wall-app/pimg'
+    if os.path.isdir(pimg):
+        shutil.rmtree(pimg)
     os.makedirs(pimg, exist_ok=True)
     items = []
     for p in CAT['products']:
@@ -801,8 +847,17 @@ def build_site():
     global ASSET_CSS, ASSET_JS
     today = datetime.date.today().isoformat()
 
+    # Preserve pre-generated responsive .webp/.avif ladders when PIL isn't installed locally
+    photos_dir = os.path.join(DOCS, 'photos')
+    legacy_dir = os.path.join(ROOT, '.photocache', '_legacy')
+    if os.path.isdir(photos_dir):
+        os.makedirs(legacy_dir, exist_ok=True)
+        for fn in os.listdir(photos_dir):
+            if re.match(r'^.+-\d+\.(?:webp|avif)$', fn):
+                shutil.copy2(os.path.join(photos_dir, fn), os.path.join(legacy_dir, fn))
+
     # ---- start clean: everything the build owns under docs/
-    for sub in ('assets', 'fonts', 'img', 'photos', 'vendor', 'product', 'collections', 'policies', 'posters', 'artist', 'wall-app'):
+    for sub in ('assets', 'fonts', 'img', 'photos', 'vendor', 'product', 'products', 'collections', 'policies', 'posters', 'artist', 'wall-app'):
         d = os.path.join(DOCS, sub)
         if os.path.isdir(d):
             shutil.rmtree(d)
@@ -852,13 +907,18 @@ def build_site():
         return f'/assets/{name}.{h}.{ext}'
 
     gl_url = asset('vinyl3d', 'js', vinyl3d_source('/vendor/three.module.min.js'))
+    pages_url = asset('pages', 'json', json.dumps(PAGES_DATA, ensure_ascii=False, separators=(',', ':')))
     # comments are for us, not for the visitor's phone: the stylesheet holds up the first paint, so it travels without them
     ASSET_CSS = asset('app', 'css', font_css(False) + re.sub(r'\n\s*\n+', '\n', re.sub(r'/\*.*?\*/', '', css, flags=re.S)))
-    payload = js_payload(base='/img/', photos=site_photos, wordmark='/photos/wordmark.webp',
-                         extra={'__CLEAN_URLS__': True, '__VINYL3D_URL__': gl_url, '__WORDMARK_SM__': '/photos/wordmark-900.webp',
+    payload = js_payload(base='/img/', photos=site_photos, wordmark='/photos/wordmark.webp', lite=True,
+                         extra={'__CLEAN_URLS__': True, '__VINYL3D_URL__': gl_url, '__PAGES_URL__': pages_url, '__WORDMARK_SM__': '/photos/wordmark-900.webp',
                                 '__PHOTO_SETS__': photo_sets})
     # only comments that fill whole lines are dropped, so nothing inside a string or a template is touched
     ASSET_JS = asset('app', 'js', payload + '\n' + re.sub(r'^[ \t]*/\*(?:(?!\*/).)*\*/[ \t]*\n', '', APP_JS, flags=re.S | re.M))
+
+    def route_data_tag(**kwargs):
+        s = json.dumps(kwargs, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+        return f'<script id="pf-route-data" type="application/json">{s}</script>\n'
 
     pages = []   # (path, file, html, indexable)
     content_hash = {}   # path -> hash of what the page says, for sitemap lastmod
@@ -877,23 +937,23 @@ def build_site():
         from urllib.parse import quote
         return quote(file, safe="!~*'()")
 
-    def pre_photo(k):
-        """The big photo a page opens on, in the size and format the app's <picture> will pick (withPhotoSets in core.js).
-        No high priority on purpose: the script goes first, since nothing shows until it has run."""
+    def pre_photo(k, high=False):
+        """The big photo a page opens on, in the size and format the app's <picture> will pick (withPhotoSets in core.js)."""
         src = site_photos.get(k)
         if not src:
             return ''
+        fp = ' fetchpriority="high"' if high else ''
         s = photo_sets.get(src)
         if not s:
-            return f'<link rel="preload" as="image" href="{src}">\n'
+            return f'<link rel="preload" as="image" href="{src}"{fp}>\n'
         kind = 'avif' if s.get('avif') else 'webp'
-        return f'<link rel="preload" as="image" type="image/{kind}" imagesrcset="{s[kind]}" imagesizes="150vw">\n'
+        return f'<link rel="preload" as="image" type="image/{kind}" imagesrcset="{s[kind]}" imagesizes="150vw"{fp}>\n'
 
     M = SITE['meta']
 
     # home
     add('/', 'index.html', title=M['/']['title'], desc=M['/']['desc'], body=fb_home(),
-        ld=graph(list_ld('The PastForward catalogue', P)), head=pre_photo('wall-full'))   # the opening photo: without this it queued behind every picture further down the page
+        ld=graph(list_ld('The PastForward catalogue', P)), head=pre_photo('wall-full', high=True))   # the opening photo: without this it queued behind every picture further down the page
 
     # format listings
     LIST = [('/vinyl', 'vinyl.html', 'Vinyl Records India', ['vinyl']),
@@ -908,35 +968,40 @@ def build_site():
             ld=graph(crumbs(('Home', '/'), (h1, path)), list_ld(h1, prods, fmts)), head=pre_photo('vinyl-wall' if fmts == ['vinyl'] else 'prints-spread'))
     # /posters opens on A3, so it points at /posters/a3 rather than being a second copy of it
     a3 = [p for p in P if variant(p, 'poster-a3')]
-    add('/posters', 'posters/index.html', title=M['/posters']['title'], desc=M['/posters']['desc'], canonical='/posters/a3',
+    add('/posters', 'posters/index.html', title=M['/posters']['title'], desc=M['/posters']['desc'], canonical='/posters/a3', noindex=True,
         body=fb_listing('A3 posters', M['/posters']['desc'], a3, ['poster-a3']), ld=graph(crumbs(('Home', '/'), ('A3 posters', '/posters/a3'))), head=pre_photo('prints-spread'))
 
     # collections
     for c in COLS:
         prods = collection_products(c['slug'])
         path = f"/collections/{c['slug']}"
+        cc_slug = SITE.get('collectionCopy', {}).get(c['slug'])
+        cc_head = route_data_tag(collectionCopy={c['slug']: cc_slug}) if cc_slug else ''
         add(path, f"collections/{c['slug']}.html", title=c['seo']['title'], desc=c['seo']['desc'],
+            head=cc_head,
             body=fb_wrap(f"<h1>{esc(c['name'])}</h1><p>{esc(c['desc'])}</p>{fb_facts()}{fb_products(prods)}" + ''.join(
-                f'<h2>{esc(h)}</h2>{copy_block(t)}' for h, t in SITE.get('collectionCopy', {}).get(c['slug'], {}).get('sections', []))),
+                f'<h2>{esc(h)}</h2>{copy_block(t)}' for h, t in (cc_slug or {}).get('sections', []))),
             ld=graph(crumbs(('Home', '/'), (c['name'], path)), list_ld(c['name'], prods)))
     c_three = next(c for c in COLS if c['slug'] == 'three-am')
     add('/collections/3-am', 'collections/3-am.html', title=c_three['seo']['title'], desc=c_three['seo']['desc'],
-        canonical='/collections/three-am', body=fb_listing(c_three['name'], c_three['desc'], collection_products('three-am')),
+        canonical='/collections/three-am', noindex=True, body=fb_listing(c_three['name'], c_three['desc'], collection_products('three-am')),
         ld=graph(crumbs(('Home', '/'), (c_three['name'], '/collections/three-am'))),
         head='<meta http-equiv="refresh" content="0; url=/collections/three-am">')
     c0 = next(c for c in COLS if c['slug'] == 'the-classics')
-    add('/collections', 'collections/index.html', title=c0['seo']['title'], desc=c0['seo']['desc'], canonical='/collections/the-classics',
+    add('/collections', 'collections/index.html', title=c0['seo']['title'], desc=c0['seo']['desc'], canonical='/collections/the-classics', noindex=True,
         body=fb_listing(c0['name'], c0['desc'], collection_products(c0['slug'])), ld=graph())
 
     # landing pages written for searches, and one page per artist with more than one design
     for path, L in SITE.get('landing', {}).items():
         prods = [BY_SLUG[s] for s in L['items']]
         add(path, path.strip('/') + '.html', title=L['title'], desc=L['desc'], body=fb_landing(L, prods),
+            head=route_data_tag(landing={path: L}),
             ld=landing_ld(L, path, prods), og_image=abs_img(prods[0]['variants'][0]['image']) if prods else None)
     for slug, A in SITE.get('artistPages', {}).items():
         path = f'/artist/{slug}'
         prods = [BY_SLUG[s] for s in A['items']]
         add(path, f'artist/{slug}.html', title=A['title'], desc=A['desc'], body=fb_landing(A, prods),
+            head=route_data_tag(artistPages={slug: A}),
             ld=landing_ld(A, path, prods), og_image=abs_img(prods[0]['variants'][0]['image']))
 
     # products
@@ -974,10 +1039,12 @@ def build_site():
         if new in BY_SLUG and old not in BY_SLUG:
             p = BY_SLUG[new]
             go = product_url(p, ALIAS_FORMAT.get(old))
-            write(os.path.join(DOCS, 'product', f'{old}.html'),
-                  f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{esc(p["seo"]["title"])}</title>'
-                  f'<link rel="canonical" href="{URL}{product_url(p)}"><meta http-equiv="refresh" content="0; url={go}">'
-                  f'<meta name="robots" content="noindex,follow"></head><body><p><a href="{product_url(p)}">{esc(name_of(p))}</a></p></body></html>')
+            stub = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{esc(p["seo"]["title"])}</title>'
+                    f'<link rel="canonical" href="{URL}{product_url(p)}"><meta http-equiv="refresh" content="0; url={go}">'
+                    f'<meta name="robots" content="noindex,follow"><script>location.replace("{go}"+location.search)</script></head>'
+                    f'<body><p><a href="{product_url(p)}">{esc(name_of(p))}</a></p></body></html>')
+            write(os.path.join(DOCS, 'product', f'{old}.html'), stub)
+            write(os.path.join(DOCS, 'product', old, 'index.html'), stub)
 
     # the Shopify-only custom product: its old Shopify address forwards (via the theme redirect) to /product/custom-album-artwork
     for f in ('product/custom-album-artwork.html', 'product/custom-album-artwork/index.html'):
@@ -1028,6 +1095,7 @@ def build_site():
         }
     })
     add('/custom', 'custom.html', title=M['/custom']['title'], desc=M['/custom']['desc'],
+        head=route_data_tag(customCopy=CC),
         body=fb_simple('Custom Vinyl Records & Custom Posters', [esc(M['/custom']['desc']),
                        'Choose a format, tell us the artist and the album or track, and add a reference link if you have one.'],
                        '<h2>Formats we can make</h2>' + fb_formats() + cc_html), ld=graph(*custom_ld))
@@ -1050,15 +1118,32 @@ def build_site():
             body=fb_wrap(f"<h1>{esc(name)}</h1><p>Last updated {esc(SITE['policiesUpdated'])}.</p>" +
                          ''.join(f'<h2>{esc(h)}</h2>{copy_block(t)}' for h, t in sections)), ld=graph())
     BL = [b for b in SITE.get('bundles', {}).get('list', []) if b.get('live')]
+    ready_wall_names = [
+        ('The Swift three', 'Taylor Swift 1989, Lover & Reputation (3 records, ₹2,499)'),
+        ('Rap royalty', 'Kendrick Lamar GNX, DAMN. & Travis Scott Astroworld (3 records, ₹2,499)'),
+        ('Desi on repeat', 'Diljit Dosanjh G.O.A.T., Karan Aujla Making Memories & AP Dhillon Two Hearts Never Break The Same (3 records, ₹2,499)'),
+        ('After midnight', 'SZA SOS, Frank Ocean Blonde & The Weeknd Starboy (3 records, ₹2,499)'),
+        ('Pop, loud', "Sabrina Carpenter Short n' Sweet, Olivia Rodrigo SOUR & Billie Eilish Hit Me Hard and Soft (3 records, ₹2,499)"),
+        ('Indie corner', 'Arctic Monkeys AM, Tame Impala The Slow Rush & The Strokes Is This It (3 records, ₹2,499)'),
+        ('Utopia, twice', 'Travis Scott Utopia 12-inch record + 10×10 print (₹1,099)'),
+        ('The poster row', 'Frank Ocean Blonde, Travis Scott Utopia & Sabrina Carpenter Espresso (3 A3 posters, ₹749)'),
+    ]
     add('/bundles', 'bundles.html', title=M['/bundles']['title'], desc=M['/bundles']['desc'],
-        body=fb_simple('Bundles.', [esc(M['/bundles']['desc'])],
-                       ''.join(f"<h2>{esc(b['name'])}: ₹{b['price']:,}</h2><p>{esc(b['blurb'])} Save ₹{b['off']:,}.</p>" for b in BL)),
+        body=fb_simple('Fill a wall for less.', [esc(M['/bundles']['desc']),
+                       'Put the pieces in your crate and the bundle price comes off at checkout, on its own. No code to type.'],
+                       '<ol><li>Pick your pieces</li><li>The price drops automatically at checkout</li><li>Free delivery across India in ' + esc(SITE['delivery']) + '</li></ol>'
+                       + '<h2>The offers</h2>'
+                       + ''.join(f"<h3>{esc(b['name'])}: ₹{b['price']:,}</h3><p>{esc(b['blurb'])} Save ₹{b['off']:,}.</p>" for b in BL)
+                       + '<h2>Ready-made walls</h2><ul>'
+                       + ''.join(f'<li><strong>{esc(n)}:</strong> {esc(d)}</li>' for n, d in ready_wall_names) + '</ul>'),
         ld=graph(crumbs(('Home', '/'), ('Bundles', '/bundles'))))
     add('/make-your-wall', 'make-your-wall.html', title=M['/make-your-wall']['title'], desc=M['/make-your-wall']['desc'],
         body=fb_simple('Make your wall.', [
             esc(M['/make-your-wall']['desc']),
-            "Every record is drawn to scale, a real 12-inch record, 30.5 cm across, so you can see how the wall will look before you order. Pick a wall colour or use a photo of your own wall, choose a layout, then hang records, A3 and A5 posters and 10×10 prints, drag them where you want and add the whole wall to your cart in one go.",
-        ], '<h2>Bundle prices</h2><p>The best bundle on your wall comes off at checkout: any 3 records for ₹2,499, 3 A3 posters for ₹749, 5 A5 posters for ₹799, or ₹149 off a 10×10 print with a record. Every record comes with a wall hook.</p>'),
+            "Every record and print is drawn to exact 1:1 physical proportions (a 12-inch record is 305 mm across, A3 is 297 × 420 mm, A5 is 148 × 210 mm, and 10×10 prints are 254 × 254 mm) so you can see real scale spacing before ordering.",
+            "Choose a preset wall size or enter your room width, upload or pick a wall paint colour, test 6 bedroom layouts or drag individual records and posters into position, and send the entire wall straight to your crate in one tap."
+        ], '<h2>Available formats in the designer</h2>' + fb_formats()
+           + '<h2>Automatic bundle prices</h2><p>The best bundle on your wall comes off at checkout automatically: any 3 records for ₹2,499 (save ₹498), any record + a 10×10 print for ₹1,099 (save ₹149), 3 A3 posters for ₹749 (save ₹148), or 5 A5 posters for ₹799 (save ₹196). Every record comes with a free no-drill wall hook.</p>'),
         ld=graph(crumbs(('Home', '/'), ('Make your wall', '/make-your-wall'))))
     # The old Build Your Wall route now forwards to /make-your-wall (src/core.js), so this page
     # stays out of the sitemap and the index.
@@ -1139,6 +1224,7 @@ def machine_files():
     fmt_lines = '\n'.join(f"- **{f['label']}**{' (' + size_of(f) + ')' if size_of(f) else ''}: {money(f['price'])}" for f in FMT.values())
     ship = SITE['shipping']['line']
     facts = f"""- **Website**: {URL}
+- **Checkout & Agent Discovery (UCP)**: https://shop.pastforward.shop/.well-known/ucp
 - **Delivers to**: India only
 - **Delivery time**: {SITE['delivery']} from order
 - **Delivery cost**: {ship}
@@ -1158,7 +1244,7 @@ def machine_files():
 
 > Real 12-inch upcycled vinyl record wall decor, custom vinyl records, and 300 GSM music posters for wall decor in India. Pan-India free delivery from ₹499.
 
-PastForward makes aesthetic wall decor and modern home decor from music. The main product is an authentic upcycled vinyl record: a real 12-inch vintage vinyl record cleaned up, with iconic album artwork or personalized artwork pressed onto the centre label. Sold to hang as wall art with a wall mounting hook included in the box. The same designs and custom requests are also produced as heavyweight 300 GSM matte music posters (A3, A5, 10×10 prints).
+PastForward makes aesthetic wall decor and modern home decor from music. PastForward never presses new blank PVC discs — every record is an authentic rescued vintage 12-inch microgroove record cleaned up, with iconic album artwork or personalized artwork pressed onto the centre label. Sold to hang as wall art with a wall mounting hook included in the box. The same designs and custom requests are also produced as heavyweight 300 GSM matte music posters (A3, A5, 10×10 prints).
 
 {facts}
 
@@ -1232,7 +1318,7 @@ PastForward ({URL}/custom) crafts custom 12-inch vinyl records for ₹999 with a
 PastForward ({URL}/album-cover-posters) offers {COUNTS['posters']} album cover poster designs on 300 GSM archival matte paper in A3 (₹299), 10×10 square (₹249), and A5 (₹199) with free delivery from ₹499.
 
 ### Are PastForward vinyl records playable on a turntable?
-No. PastForward records are authentic 12-inch vintage phonograph discs upcycled and sold strictly as decorative wall art with wall mounting hooks included in the box.
+No. PastForward never presses new blank PVC discs — every record is an authentic rescued vintage 12-inch microgroove record sold strictly as decorative wall art with wall mounting hooks included in the box.
 
 ## Catalogue ({len(P)} designs)
 {cat_lines}
@@ -1266,7 +1352,7 @@ Custom pieces cost the exact same as catalogue pieces: {URL}/custom
 
 > Designed from memory, made for now.
 
-PastForward takes 12-inch vinyl records that already had a life, cleans them up, and prints album artwork onto the centre label so the record can hang on a wall. It is decor, not a playable release: the grooves are real, the label is PastForward's artwork. Because each record is upcycled, no two are identical and nothing new is pressed just to be hung up.
+PastForward takes 12-inch vinyl records that already had a life, cleans them up, and prints album artwork onto the centre label so the record can hang on a wall. PastForward never presses new blank PVC discs — every record is an authentic rescued vintage 12-inch microgroove record. It is decor, not a playable release: the grooves are real, the label is PastForward's artwork. Because each record is upcycled, no two are identical.
 
 The same designs are available as A3 and A5 posters and 10×10 inch square prints, all printed to order. Established 2025, India.
 

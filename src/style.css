@@ -480,6 +480,7 @@ select.sort{appearance:none; -webkit-appearance:none; color:var(--cream); min-he
   
 }
 .acc{border-bottom:1px solid var(--border)}
+.acc__h{margin:0;font:inherit}
 .acc button{width:100%; background:none; border:0; padding:16px 0; display:flex; justify-content:space-between;
   align-items:center; cursor:pointer;
   transition:opacity var(--d-micro) var(--e-ui)}
@@ -3722,3 +3723,5 @@ body.on-makewall .wallfab, body.on-makewall .wafab{display:none}
 @media(max-width:899px){   /* the header lies over the hero here, so the hero makes room for it and grows if it must */
   .stage--hero:has(.ny){height:auto; min-height:min(66svh,560px); padding-block:calc(var(--nav-h) + 14px) 30px}
 }
+.ftr__legal{flex-wrap:wrap; row-gap:8px}
+.ftr__legal a{white-space:nowrap}

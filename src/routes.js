@@ -159,7 +159,7 @@ function viewHome() {
     <h2 class="d-s">Formats and sizes</h2>
     <div class="spec" style="margin:14px 0 34px">${Object.values(FMT).map(f => `<div>${esc(f.label)}${customSize(f) ? ' · ' + esc(customSize(f)) : ''} <span class="num" style="float:right;color:var(--cream)">${money(f.price)}</span></div>`).join('')}</div>
     <h2 class="d-s" style="margin-bottom:14px">Questions</h2>
-    ${(SITE.faq || []).slice(0, 6).map(([q, a]) => `<div class="acc"><button aria-expanded="false">${esc(q)} <span>+</span></button>
+    ${(SITE.faq || []).slice(0, 6).map(([q, a]) => `<div class="acc"><h3 class="acc__h"><button aria-expanded="false">${esc(q)} <span>+</span></button></h3>
       <div class="panel"><div class="panel__in">${a}</div></div></div>`).join('')}
     <p class="dim" style="margin-top:18px"><a href="/faq">All questions</a></p>
   </section>
@@ -335,7 +335,7 @@ function formatsHTML() {
     <i class="fmts__plus fmts__plus--bl" aria-hidden="true"></i><i class="fmts__plus fmts__plus--br" aria-hidden="true"></i>
     <div class="fmts__in">
       <div class="cap fmts__cap">EVERYTHING · POSTERS &amp; PRINTS · <span data-fn>01</span> / ${String(S.length).padStart(2, '0')}</div>
-      <div class="fmts__titles">${S.map((x, i) => `<h2 class="fmts__t${i === 0 ? ' is-on' : ''}"${i ? ' aria-hidden="true"' : ''}>${esc(x.t)}</h2>`).join('')}</div>
+      <div class="fmts__titles">${S.map((x, i) => `<p class="fmts__t${i === 0 ? ' is-on' : ''}"${i ? ' aria-hidden="true"' : ''}>${esc(x.t)}</p>`).join('')}</div>
       <div class="fmts__strip">
         <button class="fmts__arr fmts__arr--prev" type="button" data-fp aria-label="Previous design"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button class="fmts__arr fmts__arr--next" type="button" data-fx aria-label="Next design"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -669,7 +669,7 @@ function vinylTabsHTML(active, list) {
   const counts = new Map();
   withVinyl.forEach(p => counts.set(p.artist, (counts.get(p.artist) || 0) + 1));
   const TOP = ['The Weeknd', 'Travis Scott', 'Taylor Swift', 'Billie Eilish'];
-  const pages = SITE.artistPages || {};
+  const pages = Object.assign({}, SITE.artistMeta || {}, SITE.artistPages || {});
   const rank = a => TOP.includes(a) ? TOP.indexOf(a) : TOP.length;   // best-selling artists lead
   const arts = [...counts.keys()].filter(a => pages[artistSlug(a)])
     .sort((a, b) => (rank(a) - rank(b)) || (counts.get(b) - counts.get(a)) || a.localeCompare(b))
@@ -927,16 +927,17 @@ function viewCatalog(category, subType, params) {
     </div>${category === 'vinyl' && subType === 'artists' ? allArtistsHTML() : ''}${landing && !landing.copyFirst ? landingCopyHTML(landing) : ''}${category === 'collections' && (SITE.collectionCopy || {})[subType] ? landingCopyHTML(SITE.collectionCopy[subType]) : ''}</div>`;
 }
 function allArtistsHTML() {
-  const a = Object.entries(SITE.artistPages || {}).sort((x, y) => x[1].name.localeCompare(y[1].name));
+  const a = Object.entries(Object.assign({}, SITE.artistMeta || {}, SITE.artistPages || {})).sort((x, y) => x[1].name.localeCompare(y[1].name));
   return a.length ? `<nav class="lcopy allart" aria-label="Every artist"><h2 class="d-s">Every artist</h2>
     <p class="dim">${a.map(([k, v]) => `<a href="/artist/${k}">${esc(v.name)}</a>`).join(' · ')}</p></nav>` : '';
 }
 /* a paragraph, unless the text brings its own blocks (a table, a list). Same rule as copy_block() in build.py */
 const copyBlock = t => /<(table|ol|ul|p)\b/.test(t) ? `<div class="dim lcopy__block">${t}</div>` : `<p class="dim">${t}</p>`;
 function landingCopyHTML(L) {
+  if (!L || (!(L.sections && L.sections.length) && !(L.faq && L.faq.length))) return '';
   // guides (copyFirst) read top to bottom above the pieces; shop pages keep their words under the grid
   const secs = (L.sections || []).map(([h, t]) => `<div><h2 class="d-s">${esc(h)}</h2>${copyBlock(t)}</div>`).join('');
-  const faq = (L.faq || []).map(([q, a]) => `<div><h3 class="body-l">${esc(q)}</h3><p class="dim">${a}</p></div>`).join('');
+  const faq = (L.faq || []).map(([q, a]) => `<div><h3 class="body-l">${esc(q)}</h3>${copyBlock(a)}</div>`).join('');
   return `<section class="lcopy${L.copyFirst ? ' lcopy--guide' : ''}">
     ${L.updatedLabel ? `<p class="mono-xs dim lcopy__date">${esc(L.updatedLabel)}</p>` : ''}
     ${secs ? `<div class="lcopy__grid">${secs}</div>` : ''}
@@ -1033,11 +1034,11 @@ function viewProduct(p, params) {
         </div>
       </div>
       <div class="pdp__info">
-        <div class="card__artist">${(SITE.artistPages || {})[artistSlug(p.artist)] ? `<a href="/artist/${artistSlug(p.artist)}">${esc(p.artist)}</a>` : esc(p.artist)}</div>
+        <div class="card__artist">${((SITE.artistPages || {})[artistSlug(p.artist)] || (SITE.artistMeta || {})[artistSlug(p.artist)]) ? `<a href="/artist/${artistSlug(p.artist)}">${esc(p.artist)}</a>` : esc(p.artist)}</div>
         <h1 class="pdp__h">${albumOf(p)}</h1>
         <div class="num" id="pdpprice" style="font-size:1.3rem">${priceHTML(v.format, v.price)}${v.confirmPrice ? ' ' + CONFIRM('Price for this format not set yet') : ''}</div>
         <div id="pdpbundle">${pdpBundleHTML(p, sel)}</div>
-        <p class="pdp__blurb" id="pdpblurb">${esc((p.blurbs || {})[sel] || '')}</p>
+        <p class="pdp__blurb" id="pdpblurb">${esc(prodBlurb(p, sel))}</p>
 
         <div class="fmt" style="margin-top:28px">
           ${Object.entries(FMT).map(([k, f]) => {
@@ -1098,7 +1099,7 @@ function viewProduct(p, params) {
 }
 function moreLinksHTML(p, col) {
   const more = P.filter(x => x.slug !== p.slug && x.artist === p.artist);
-  const hasPage = (SITE.artistPages || {})[artistSlug(p.artist)];
+  const hasPage = (SITE.artistPages || {})[artistSlug(p.artist)] || (SITE.artistMeta || {})[artistSlug(p.artist)];
   if (!more.length && !hasPage && !col) return '';
   return `<nav class="pdp__more dim" aria-label="More like this">
     ${more.length ? `<h2 class="mono-xs">More from ${esc(p.artist)}</h2><p>${more.map(x => `<a href="/product/${x.slug}">${esc(albumText(x))}</a>`).join(' · ')}</p>` : ''}
@@ -1363,7 +1364,7 @@ function viewFaq() {
   return `<div class="wrap sec col-720" style="padding-top:calc(var(--nav-h) + 64px)">
     <h1 class="d-l">Questions.</h1>
     <p class="body-l dim" style="margin:16px 0 40px">The short answers. Anything else, <a href="/contact" style="color:var(--ember)">ask us</a>.</p>
-    ${(SITE.faq || []).map(([q, a]) => `<div class="acc"><button aria-expanded="false">${esc(q)} <span>+</span></button>
+    ${(SITE.faq || []).map(([q, a]) => `<div class="acc"><h2 class="acc__h"><button aria-expanded="false">${esc(q)} <span>+</span></button></h2>
       <div class="panel"><div class="panel__in">${a}</div></div></div>`).join('')}</div>`;
 }
 function viewContact() {
@@ -1462,8 +1463,9 @@ window.__mount = function (seg, params) {
     mountHome();
     mountCrateCss();
     mountFormats();
-    const crate = mountCrateSection(onUnmount);
-    if (crate) {
+    const attachCrate = () => {
+      const crate = mountCrateSection(onUnmount);
+      if (!crate) return;
       // the first CRATE_SCROLL records slide past as you scroll through the pinned section
       const root = document.getElementById('crate');
       const onCrate = () => {
@@ -1475,10 +1477,15 @@ window.__mount = function (seg, params) {
       const prev = window.__onScroll;
       window.__onScroll = y => { if (prev) prev(y); onCrate(); };
       onCrate();
+    };
+    attachCrate();
+    if (!window.mountCrate && !isPhone() && fastGL()) {
+      window.__attachCrate = attachCrate;
+      onUnmount(() => { window.__attachCrate = null; });
     }
   }
   if (page === 'vinyl' || page === 'vinyl-by-artist' || page === 'posters' || page === 'shop' || page === 'collections'
-      || page === 'artist' || (SITE.landing || {})['/' + page]) mountCatalog(seg, params);
+      || page === 'artist' || (SITE.landing || {})['/' + page] || (SITE.landingMeta || {})['/' + page]) mountCatalog(seg, params);
   if (page === 'product') mountProduct(bySlug[seg[1]], params);
   if (page === 'collections') mountCollection();
   if (page === 'search') mountSearchPage();
@@ -1550,10 +1557,10 @@ function mountAccordions() {
   $$('.acc button').forEach(b => {
     if (b.__b) return; b.__b = 1;
     b.addEventListener('click', () => {
-      const panel = b.nextElementSibling, open = b.getAttribute('aria-expanded') === 'true';
-      $$('.acc button').forEach(o => { if (o !== b) { o.setAttribute('aria-expanded', 'false'); o.nextElementSibling.style.height = '0px'; const s = $('span', o); if (s) s.textContent = '+'; } });
+      const panel = b.closest('.acc').querySelector('.panel'), open = b.getAttribute('aria-expanded') === 'true';
+      $$('.acc button').forEach(o => { if (o !== b) { o.setAttribute('aria-expanded', 'false'); const op = o.closest('.acc').querySelector('.panel'); if (op) op.style.height = '0px'; const s = $('span', o); if (s) s.textContent = '+'; } });
       b.setAttribute('aria-expanded', String(!open));
-      panel.style.height = open ? '0px' : panel.firstElementChild.offsetHeight + 'px';
+      if (panel) panel.style.height = open ? '0px' : panel.firstElementChild.offsetHeight + 'px';
       const s = $('span', b); if (s) s.textContent = open ? '+' : '−';
     });
   });
@@ -2010,7 +2017,10 @@ function mountProduct(p, params) {
     if (!img || !window.mountImageRipple || isPhone() || !fastGL()) return;
     try { rippleCleanup = window.mountImageRipple(img); } catch (e) { rippleCleanup = null; }
   };
-  if (!RM()) mountRipple();
+  if (!RM()) {
+    if (window.mountImageRipple) mountRipple();
+    else { window.__attachRipple = mountRipple; onUnmount(() => { if (window.__attachRipple === mountRipple) window.__attachRipple = null; }); }
+  }
   // the buttons carry the amount for the chosen format and quantity
   const setAmt = () => { const v = variant(p, sel); $$('[data-amt]').forEach(el => { el.textContent = money(v.price * qty); }); };
   // the thumb row only shows pictures of the chosen format; one picture alone needs no row
@@ -2022,7 +2032,10 @@ function mountProduct(p, params) {
     const v = variant(p, f);
     if (f === 'vinyl') Sound.needleDrop(); else Sound.tick();
     $('#stagemedia').innerHTML = stageMedia(p, f);
-    if (!RM()) mountRipple();
+    if (!RM()) {
+    if (window.mountImageRipple) mountRipple();
+    else { window.__attachRipple = mountRipple; onUnmount(() => { if (window.__attachRipple === mountRipple) window.__attachRipple = null; }); }
+  }
     $('#pdpprice').innerHTML = priceHTML(v.format, v.price) + (v.confirmPrice ? ' ' + CONFIRM('Price for this format not set yet') : '');
     const bf = $('#barfmt'); if (bf) bf.textContent = FMT[f].label;
     const cr = $('#pdpcrumb'); if (cr) { cr.textContent = f === 'vinyl' ? 'Vinyls' : 'Posters'; cr.setAttribute('href', f === 'vinyl' ? '/vinyl' : '/posters'); }
@@ -2030,7 +2043,7 @@ function mountProduct(p, params) {
     $('#whatyouget').innerHTML = f === 'vinyl' ? 'Upcycled 12-inch record, printed centre label'
       : FMT[f].label + ', printed to order on 300 GSM paper';
     const hn = $('#hangnote'); if (hn) hn.textContent = f === 'vinyl' ? 'Free no-drill wall hook included' : 'Ready for your wall';
-    const bl = $('#pdpblurb'); if (bl) bl.textContent = (p.blurbs || {})[f] || '';
+    const bl = $('#pdpblurb'); if (bl) bl.textContent = prodBlurb(p, f);
     const as = $('#pdpassure'); if (as) as.innerHTML = assureHTML(f);
     const pb = $('#pdpbundle'); if (pb) pb.innerHTML = pdpBundleHTML(p, f);
     const sd = $('#pdpstand'); if (sd) sd.innerHTML = f === 'vinyl' ? pdpHolderHTML() : '';

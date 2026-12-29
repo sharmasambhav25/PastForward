@@ -89,6 +89,55 @@ const CONFIRM = (what) => `<span data-confirm title="${esc(what)}">[CONFIRM]</sp
 const CAT = window.__CATALOGUE__;
 const P = CAT.products, FMT = CAT.formats, COLS = CAT.collections, COUNTS = CAT.counts;
 const bySlug = Object.fromEntries(P.map(p => [p.slug, p]));
+(() => {
+  const el = document.getElementById('pf-route-data');
+  if (!el) return;
+  try {
+    const d = JSON.parse(el.textContent || '{}');
+    if (d.artistPages) SITE.artistPages = Object.assign(SITE.artistPages || {}, d.artistPages);
+    if (d.landing) SITE.landing = Object.assign(SITE.landing || {}, d.landing);
+    if (d.collectionCopy) SITE.collectionCopy = Object.assign(SITE.collectionCopy || {}, d.collectionCopy);
+    if (d.customCopy) SITE.customCopy = d.customCopy;
+  } catch (e) {}
+})();
+let pagesState = window.__PAGES_URL__ ? 'idle' : 'ready';
+let pagesPromise = null;
+function loadRoutePages() {
+  if (!window.__PAGES_URL__ || pagesState === 'ready' || pagesState === 'failed') return Promise.resolve();
+  if (!pagesPromise) {
+    pagesPromise = fetch(window.__PAGES_URL__)
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(d => {
+        if (d.artistPages) SITE.artistPages = Object.assign(SITE.artistPages || {}, d.artistPages);
+        if (d.landing) SITE.landing = Object.assign(SITE.landing || {}, d.landing);
+        if (d.collectionCopy) SITE.collectionCopy = Object.assign(SITE.collectionCopy || {}, d.collectionCopy);
+        if (d.customCopy) SITE.customCopy = d.customCopy;
+        pagesState = 'ready';
+      })
+      .catch(() => { pagesState = 'failed'; });
+  }
+  return pagesPromise;
+}
+function needsRoutePages(path) {
+  if (!window.__PAGES_URL__ || pagesState !== 'idle') return false;
+  const seg = path.split('/').filter(Boolean);
+  if (seg[0] === 'artist') return !((SITE.artistPages || {})[seg[1]]) && !!((SITE.artistMeta || {})[seg[1]]);
+  if (seg[0] === 'collections') {
+    const slug = (seg[1] === '3-am' ? 'three-am' : seg[1]) || 'the-classics';
+    return !((SITE.collectionCopy || {})[slug]);
+  }
+  if (seg[0] === 'custom') return !(SITE.customCopy && (SITE.customCopy.sections || SITE.customCopy.faq));
+  return seg.length === 1 && !((SITE.landing || {})[path]) && !!((SITE.landingMeta || {})[path]);
+}
+function prodBlurb(p, f) {
+  if (p && p.blurbs && p.blurbs[f]) return p.blurbs[f];
+  const m = FMT[f]; if (!m) return '';
+  const alb = p.album === '[CONFIRM]' ? null : p.album;
+  const n = alb ? `${alb} by ${p.artist}` : p.artist;
+  if (f === 'vinyl') return `A real 12-inch record that already had a life, cleaned up, with ${n} printed on the centre label. Made to hang, not to play. A wall hook comes in the box.`;
+  const art = /^[aeiou]/i.test(m.label || '') ? 'an' : 'a';
+  return `${n} as ${art} ${m.label}, ${m.size}. Printed to order.`;
+}
 /* the paid vinyl stand (a clear desk or shelf easel, "holder" in the code): an add-on, not a catalogue piece. It lives in bySlug and FMT so the crate,
    checkout and WhatsApp order can carry it, but stays out of P and out of any loop over FMT, so no
    grid, search or format picker lists it. Not the free wall hook that comes with every record. */
@@ -830,8 +879,10 @@ function popularLinks() {
   const top = new Set(['Travis Scott', 'Karan Aujla', 'Diljit Dosanjh', 'Taylor Swift', 'The Weeknd',
                        'Frank Ocean', 'Billie Eilish', 'Lana Del Rey', 'Kanye West', 'AP Dhillon', 'Anuv Jain',
                        'Arctic Monkeys', 'Pink Floyd', 'Coldplay', 'Drake']);
-  const landing = Object.entries(SITE.landing || {}).map(([u, L]) => [L.h1.replace(/\.$/, ''), u]);
-  const artists = Object.entries(SITE.artistPages || {})
+  const landSrc = Object.assign({}, SITE.landingMeta || {}, SITE.landing || {});
+  const artSrc = Object.assign({}, SITE.artistMeta || {}, SITE.artistPages || {});
+  const landing = Object.entries(landSrc).map(([u, L]) => [L.h1.replace(/\.$/, ''), u]);
+  const artists = Object.entries(artSrc)
     .filter(([s, A]) => top.has(A.name) || (A.items && A.items.length >= 2))
     .map(([s, A]) => [A.name, '/artist/' + s]);
   return landing.concat(artists);
@@ -849,8 +900,8 @@ function footerHTML() {
         ${wave('', 'width:120px;height:36px;opacity:.6')}
       </div>
       <div><p class="lbl">Shop</p>
-        <a href="/vinyl">Vinyls</a><a href="/posters/a3">A3 posters</a><a href="/posters/a5">A5 posters</a>
-        <a href="/posters/10x10">10×10 prints</a><a href="/custom">Custom vinyls</a></div>
+        <a href="/vinyl">Vinyls</a><a href="/vinyl-by-artist">Artists</a><a href="/posters/a3">A3 posters</a><a href="/posters/a5">A5 posters</a>
+        <a href="/posters/10x10">10×10 prints</a><a href="/bundles">Bundles</a><a href="/make-your-wall">Make your wall</a><a href="/custom">Custom vinyls</a></div>
       <div><p class="lbl">Help</p>
         <a href="/faq">Questions</a><a href="/policies/shipping">Shipping</a><a href="/policies/returns">Returns</a>
         <a href="/contact">Contact</a><a href="/story">Our story</a></div>
@@ -864,7 +915,8 @@ function footerHTML() {
       <span>© 2026 PastForward · estd 2025</span>
       <a href="${IG_URL}" target="_blank" rel="noopener">@${esc(SITE.instagram)}</a>
       <span class="ftr__legal">
-        <a href="/policies/privacy">Privacy</a><a href="/policies/terms">Terms</a></span>
+        <a href="/policies/privacy">Privacy</a><a href="/policies/terms">Terms</a>
+        <a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a><a href="/pricing.md">pricing.md</a></span>
     </div></div></footer>`;
 }
 
@@ -1171,7 +1223,10 @@ const Track = (() => {
     })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     window.fbq('init', id);
   }
-  const fire = (name, data) => { if (id && window.fbq) { try { window.fbq('track', name, data); } catch (e) {} } };
+  const fire = (name, data) => {
+    if (id && window.fbq) { try { window.fbq('track', name, data); } catch (e) {} }
+    if (PROD && typeof window.clarity === 'function') { try { window.clarity('event', name); } catch (e) {} }
+  };
   const vid = v => String((window.__SHOPIFY_VARIANTS__ || {})[v.sku] || v.sku);
   /* Shopify analytics: the same events a Shopify theme sends, so Shopify Admin's sessions, reports and
      Live View count visitors here, not only those who reach checkout. Visitor and visit ids live in
@@ -1392,8 +1447,10 @@ function withPhotoSets(html) {
   return html.replace(/<img\b[^>]*>/g, tag => {
     const m = tag.match(/\ssrc="([^"]+)"/), set = m && sets[m[1]];
     if (!set || /\ssrcset=/.test(tag)) return tag;
-    const img = tag.replace(/^<img\b/, `<img srcset="${set.webp}" sizes="150vw"`);
-    return set.avif ? `<picture class="pic"><source type="image/avif" srcset="${set.avif}" sizes="150vw">${img}</picture>` : img;
+    // a wide photo cropped to a tall phone frame is drawn wider than the screen, so it asks for a little more
+    const sz = /\bclass="[^"]*\b(?:hbanner__img|posters-hero__img)\b/.test(tag) ? '(max-width:767px) 170vw, 150vw' : '150vw';
+    const img = tag.replace(/^<img\b/, `<img srcset="${set.webp}" sizes="${sz}"`);
+    return set.avif ? `<picture class="pic"><source type="image/avif" srcset="${set.avif}" sizes="${sz}">${img}</picture>` : img;
   });
 }
 function render(opt = {}) {
@@ -1444,14 +1501,14 @@ function render(opt = {}) {
     out = viewCatalog('collections', c.slug, params);
     m = c.seo || m; canonical = ORIGIN + '/collections/' + c.slug;
   }
-  else if (seg[0] === 'artist' && (SITE.artistPages || {})[seg[1]]) {
-    const A = SITE.artistPages[seg[1]];
+  else if (seg[0] === 'artist' && ((SITE.artistPages || {})[seg[1]] || (SITE.artistMeta || {})[seg[1]])) {
+    const A = (SITE.artistPages || {})[seg[1]] || (SITE.artistMeta || {})[seg[1]];
     out = viewCatalog('landing', A, params);
     m = A; canonical = ORIGIN + '/artist/' + seg[1];
     const p0 = bySlug[A.items[0]]; if (p0) ogImage = imgSrc(primary(p0).image, true);
   }
-  else if (seg.length === 1 && (SITE.landing || {})[path]) {
-    const L = SITE.landing[path];
+  else if (seg.length === 1 && ((SITE.landing || {})[path] || (SITE.landingMeta || {})[path])) {
+    const L = (SITE.landing || {})[path] || (SITE.landingMeta || {})[path];
     out = viewCatalog('landing', L, params);
     m = L;
     const p0 = bySlug[L.items[0]]; if (p0) ogImage = imgSrc(primary(p0).image, true);
@@ -1517,6 +1574,11 @@ const SCROLLS = new Map();   // page address -> where you'd scrolled to, so Back
 try { history.scrollRestoration = 'manual'; } catch (e) {}
 const here = () => location.pathname + location.search + location.hash;
 function onRoute(opt = {}) {
+  const { path } = parseHash();
+  if (!opt._pagesTried && needsRoutePages(path)) {
+    loadRoutePages().then(() => onRoute({ ...opt, _pagesTried: true }));
+    return;
+  }
   if (opt.restoreY != null) {
     const y = opt.restoreY; render({ quiet: true });
     // pages grow as images settle: place it now, then again once the grid has drawn
@@ -1529,7 +1591,15 @@ function onRoute(opt = {}) {
   /* a page change dissolves: the old page fades as the new one rises, and the header stays put
      (View Transitions). Browsers without it, or with reduced motion, get the plain swap. */
   const viaVT = document.startViewTransition && !RM() && !firstRender;
-  if (viaVT) { try { document.startViewTransition(turn); return; } catch (e) {} }
+  if (viaVT) {
+    try {
+      const vt = document.startViewTransition(turn);
+      if (vt && vt.finished) vt.finished.catch(() => {});
+      if (vt && vt.ready) vt.ready.catch(() => {});
+      if (vt && vt.updateCallbackDone) vt.updateCallbackDone.catch(() => {});
+      return;
+    } catch (e) {}
+  }
   turn();
 }
 /* navigate(to)                      a new page: history entry, scroll to top, entrance
@@ -1571,7 +1641,7 @@ addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a[href^="/"], a[href^="#/"]');
   if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
   const href = a.getAttribute('href');
-  if (href.startsWith('//') || /\.(?:html?|xml|txt|webp|png|jpe?g|gif|svg|pdf|json|css|js|ico|woff2?|ttf|mp4)$/i.test(href.split(/[?#]/)[0])) return;
+  if (href.startsWith('//') || /\.(?:html?|xml|txt|md|webp|png|jpe?g|gif|svg|pdf|json|css|js|ico|woff2?|ttf|mp4)$/i.test(href.split(/[?#]/)[0])) return;
   e.preventDefault(); navigate(href);
 });
 document.addEventListener('click', e => {

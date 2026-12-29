@@ -131,6 +131,12 @@ function pfStart() {
   const fonts = document.fonts && document.fonts.ready ? within(document.fonts.ready, isPhone() ? 350 : 1200) : Promise.resolve();
   const rendered = (home && !isPhone() ? within(gl, 3500) : Promise.resolve()).then(first);
   initPre(Promise.all([rendered, fonts]));
+  // if the 3D arrives after the page has drawn, it is added then
+  gl.then(ok => {
+    if (!ok) return;
+    if (typeof window.__attachCrate === 'function') window.__attachCrate();
+    if (typeof window.__attachRipple === 'function') window.__attachRipple();
+  });
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pfStart);
 else pfStart();
