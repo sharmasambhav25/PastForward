@@ -48,7 +48,7 @@ def money(n):
 
 # ------------------------------------------------------------------ sources
 css = read(f'{SRC}/style.css')
-JS_ORDER = ['shopifyanalytics.js', 'core.js', 'ripple.js', 'vinyllabel.js', 'albumscrub.js', 'liquid.js', 'wallpaper.js', 'keys.js', 'sweep.js', 'dial.js', 'routes.js', 'boot.js']
+JS_ORDER = ['shopifyanalytics.js', 'core.js', 'ripple.js', 'vinyllabel.js', 'albumscrub.js', 'liquid.js', 'wallpaper.js', 'keys.js', 'sweep.js', 'dial.js', 'newyear.js', 'routes.js', 'boot.js']
 js_src = {n: read(f'{SRC}/{n}') for n in JS_ORDER}
 js_src['sweep.js'] = js_src['sweep.js'].replace('__SWEEP_LABELS__', ','.join(sorted(f[:-5] for f in os.listdir(f'{ROOT}/brand/scene/labels') if f.endswith('.webp'))))
 

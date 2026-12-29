@@ -119,8 +119,9 @@ function viewHome() {
        photograph of the real wall. Straight out of the brand's own ads. -->
   <section class="stage stage--hero" data-section="WALL DECOR">
     <div class="stage__img"><img class="stage__bg" src="${photo('wall-full')}" alt="" aria-hidden="true" decoding="async"><img class="stage__fg" src="${photo('wall-full')}" alt="A PastForward wall" fetchpriority="high"></div>
+    ${nyOn() ? nyRoomHTML() : ''}
     <div class="stage__in">
-      ${lockup('Classic', 'Vinyl Records', 'Wall Decor')}
+      ${nyOn() ? nyHeroHTML() : lockup('Classic', 'Vinyl Records', 'Wall Decor')}
       <div style="text-align:center;margin-top:24px">
         ${ctaShop('Shop vinyls', '/vinyl')}
       </div>
@@ -128,6 +129,8 @@ function viewHome() {
   </section>
 
   ${homeCatsHTML()}
+
+  ${nyOn() ? nyMonthsHTML() : ''}
 
   ${bestHTML(8)}
 
@@ -1558,6 +1561,7 @@ function mountAccordions() {
 
 function mountHome() {
   mountDial();
+  mountNewYear();
   // the hero photo is what people tap first; it opens the records instead of doing nothing
   const hero = $('.stage--hero');
   if (hero) { hero.style.cursor = 'pointer'; hero.addEventListener('click', e => { if (!e.target.closest('a,button')) navigate('/vinyl'); }); }

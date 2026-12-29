@@ -89,6 +89,28 @@
   "mrp": {
     "vinyl": 1299
   },
+  "newYear": {
+    "_note": "The New Year home page (src/newyear.js). It shows while `on` is true and until `until`; the countdown runs to `midnight`. Times are India time. `record` is the nought in the year. Each month: name, product slug (must have a vinyl), a few words.",
+    "on": true,
+    "year": 2027,
+    "midnight": "2027-01-01T00:00:00+05:30",
+    "until": "2027-01-07T00:00:00+05:30",
+    "record": "the-weeknd-after-hours",
+    "months": [
+      ["January", "justin-bieber-changes", "For the resolutions"],
+      ["February", "taylor-swift-lover", "Valentine's, sorted"],
+      ["March", "coldplay-music-of-the-spheres", "Holi colours"],
+      ["April", "diljit-dosanjh-goat", "Baisakhi, loud"],
+      ["May", "harry-styles-harrys-house", "Too hot to go out"],
+      ["June", "lana-del-rey-ultraviolence", "Peak sun"],
+      ["July", "prateek-kuhad-coldmess", "Rain on the window"],
+      ["August", "the-beatles-members", "Friendship Day"],
+      ["September", "kanye-west-graduation", "The month it came out"],
+      ["October", "stranger-things-season-4", "Halloween"],
+      ["November", "taylor-swift-reputation", "Ten years old this month"],
+      ["December", "the-weeknd-after-hours", "One last party"]
+    ]
+  },
   "forms": {
     "_note": "Paste a form endpoint that accepts a JSON POST (Formspree, Web3Forms, a Google Apps Script web app). While this is empty the newsletter box is replaced by an Instagram follow button and the contact form opens WhatsApp or email, so nothing a visitor types is ever silently dropped.",
     "endpoint": ""
