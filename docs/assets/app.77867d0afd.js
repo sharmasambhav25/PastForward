@@ -670,11 +670,38 @@ function grooveField() {
   if (el) el.style.backgroundImage = enc(svg(46, 60, 9.4, .8, .085)) + ',' + enc(svg(34, 90, 12, .7, .06));
 }
 
-function initPre() {
+function initPre(ready) {
   const boot = document.getElementById('boot');
+  const done = () => { if (boot) { boot.classList.add('is-out'); setTimeout(() => boot.remove(), 420); } };
+  let seen = false;
+  try { seen = sessionStorage.getItem('pf_pre') === '1'; sessionStorage.setItem('pf_pre', '1'); } catch (e) {}
+  const home = isHome();
+  if (RM() || seen || !home || location.search.includes('nopre')) { Promise.resolve(ready).then(done, done); return; }
+  const el = document.createElement('div');
+  el.id = 'pre'; if (boot) el.className = 'pre--warm';
+  el.innerHTML = `<div class="pre__bar"></div>
+    <img class="pre__mark" src="${window.__WORDMARK__}" alt="">
+    <div class="pre__n num">00</div>
+    <div class="pre__cap mono-xs dim">DESIGNED FROM MEMORY, MADE FOR NOW</div>`;
+  document.body.appendChild(el);
   if (boot) boot.remove();
-  const pre = document.getElementById('pre');
-  if (pre) pre.remove();
+  const n = el.querySelector('.pre__n'), bar = el.querySelector('.pre__bar');
+  const t0 = performance.now(), MIN = 420, CAP = 3000, OUT = 180;
+  let readyAt = 0, from = 0, v = 0;
+  const onReady = () => { readyAt = performance.now(); from = v; };
+  Promise.resolve(ready).then(onReady, onReady);
+  (function tick(t) {
+    const age = t - t0;
+    if (!readyAt && age > CAP) onReady();                      // never a hang
+    // creeps toward 90 while the page gets ready, then runs out to 100 in a fixed quarter second.
+    // Both are clocked in time, not frames, so a slow device finishes as promptly as a fast one.
+    const k = readyAt ? Math.min(1, (t - readyAt) / OUT) : 0;
+    v = readyAt ? from + (100 - from) * k : 90 * (1 - Math.exp(-age / 700));
+    n.textContent = String(Math.round(v)).padStart(2, '0');
+    bar.style.width = v.toFixed(1) + '%';
+    if (k >= 1 && age >= MIN) { el.classList.add('is-out'); setTimeout(() => el.remove(), 420); }
+    else requestAnimationFrame(tick);
+  })(t0);
 }
 
 const Sound = (() => {
@@ -1305,12 +1332,8 @@ function withPhotoSets(html) {
   return html.replace(/<img\b[^>]*>/g, tag => {
     const m = tag.match(/\ssrc="([^"]+)"/), set = m && sets[m[1]];
     if (!set || /\ssrcset=/.test(tag)) return tag;
-    const sz = /\bclass="[^"]*\b(?:stage__fg|stage__bg)\b/.test(tag) ? '100vw'
-      : /\bclass="[^"]*\b(?:hbanner__img|posters-hero__img)\b/.test(tag) ? '(max-width:767px) 170vw, 100vw'   // a wide photo cropped to a tall phone frame is drawn wider than the screen
-      : /\bclass="[^"]*\b(?:card__img|ag__img)\b/.test(tag) ? '(max-width:767px) 48vw, 24vw'
-      : /\bclass="[^"]*\bcratebar__th\b/.test(tag) ? '120px'
-      : /\bclass="[^"]*\b(?:shot|beat|cat__img)\b/.test(tag) ? '(max-width:767px) 92vw, 45vw'
-      : '(max-width:767px) 100vw, 50vw';
+    // a wide photo cropped to a tall phone frame is drawn wider than the screen, so it asks for a little more
+    const sz = /\bclass="[^"]*\b(?:hbanner__img|posters-hero__img)\b/.test(tag) ? '(max-width:767px) 170vw, 150vw' : '150vw';
     const img = tag.replace(/^<img\b/, `<img srcset="${set.webp}" sizes="${sz}"`);
     return set.avif ? `<picture class="pic"><source type="image/avif" srcset="${set.avif}" sizes="${sz}">${img}</picture>` : img;
   });
@@ -5702,9 +5725,12 @@ function pfStart() {
       try { if (window.__pfClarity) window.__pfClarity(); } catch (e) {}
     }, { timeout: 1500 });
   };
-  // Render immediately without blocking FCP/LCP on webfont download or below-the-fold WebGL
-  first();
-  initPre();
+  // the page is ready to be seen once it has rendered and its type has arrived (capped, never a hang)
+  // type is preloaded and swaps in; a phone on a slow line should not sit behind the curtain waiting for it
+  const fonts = document.fonts && document.fonts.ready ? within(document.fonts.ready, isPhone() ? 350 : 1200) : Promise.resolve();
+  const rendered = (home && !isPhone() ? within(gl, 3500) : Promise.resolve()).then(first);
+  initPre(Promise.all([rendered, fonts]));
+  // if the 3D arrives after the page has drawn, it is added then
   gl.then(ok => {
     if (!ok) return;
     if (typeof window.__attachCrate === 'function') window.__attachCrate();

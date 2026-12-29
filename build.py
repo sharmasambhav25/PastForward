@@ -703,17 +703,20 @@ def page(*, title, desc, canonical, og_image, body, ld, noindex=False, head=''):
 <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="PastForward Full Catalogue">
 <link rel="alternate" type="text/markdown" href="/pricing.md" title="PastForward Pricing">
 {preload}
+<link rel="preload" href="/photos/wordmark-900.webp" as="image" media="(max-width:767px)" fetchpriority="high">
+<link rel="preload" href="/photos/wordmark.webp" as="image" media="(min-width:768px)" fetchpriority="high">
 {head}<link rel="stylesheet" href="{ASSET_CSS}">
 <script type="application/ld+json" id="route-schema">{ld}</script>
 <script src="{ASSET_JS}" defer fetchpriority="high"></script>
 </head><body>
+<div id="boot" aria-hidden="true"><picture><source media="(max-width:767px)" srcset="/photos/wordmark-900.webp"><img src="/photos/wordmark.webp" alt="" width="1400" height="167"></picture></div>
 {body}
 </body></html>'''
 
 # ---- photos sized for every screen, in two formats
 # For each photo the build makes a ladder of widths (PHOTO_STEPS) in WebP and AVIF, saved at
-# near-lossless quality. The page tells the browser how wide each photo is drawn (`sizes`, set in
-# withPhotoSets in core.js), so every device picks the lightest copy that is still sharp there. AVIF is used where the browser supports it; others get WebP. A copy is only kept when
+# near-lossless quality. The page tells the browser each photo may fill 1.5x the screen width (`sizes`, set in
+# withPhotoSets in core.js), so every device picks a copy that is still 1.5x sharper than its screen. AVIF is used where the browser supports it; others get WebP. A copy is only kept when
 # it is lighter than the file the browser would otherwise take. Copies are cached in .photocache.
 PHOTO_STEPS = (640, 960, 1280, 1600, 1920, 2400)
 def _webp_width(path):
@@ -944,7 +947,7 @@ def build_site():
         if not s:
             return f'<link rel="preload" as="image" href="{src}"{fp}>\n'
         kind = 'avif' if s.get('avif') else 'webp'
-        return f'<link rel="preload" as="image" type="image/{kind}" imagesrcset="{s[kind]}" imagesizes="100vw"{fp}>\n'
+        return f'<link rel="preload" as="image" type="image/{kind}" imagesrcset="{s[kind]}" imagesizes="150vw"{fp}>\n'
 
     M = SITE['meta']
 
