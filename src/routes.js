@@ -134,7 +134,7 @@ function viewHome() {
 
   ${bestHTML(8)}
 
-  ${nyOn() ? nyMonthsHTML() : ''}
+  ${nyOn() ? nySkyHTML(true) + nyMonthsHTML() : ''}
 
   ${dialHTML()}
 
@@ -186,7 +186,7 @@ function bestHTML(n = 8) {
   return `
   <section class="best sec ground hm" data-section="BESTSELLERS">
     <div class="wrap">
-      ${secRow('Bestsellers', '/vinyl', 'Every record ' + money(FMT.vinyl.price))}
+      ${secRow('Bestsellers', '/vinyl', 'Every record ' + money(FMT.vinyl.price), 's-gold')}
       <div class="grid best__grid">${list.map(p => cardHTML(p, 'vinyl')).join('')}</div>
       <div class="hm__more"><a class="btn btn--secondary" href="/vinyl"><span class="btn__mag">See all ${COUNTS.vinyl} records</span></a></div>
     </div>
@@ -195,8 +195,8 @@ function bestHTML(n = 8) {
 
 /* ---- Home building blocks (clean pass, Nov 2026): a heading row with "View all", a row of
    category tiles, a sideways rail of cards, and a full-width photo that introduces a category. ---- */
-function secRow(title, href, sub) {
-  return `<div class="secrow"><div><h2 class="secrow__h">${title}</h2>${sub ? `<p class="secrow__sub">${sub}</p>` : ''}</div>
+function secRow(title, href, sub, pic) {
+  return `<div class="secrow${pic ? ' secrow--pic' : ''}">${pic ? icon3d(pic, 60) : ''}<div><h2 class="secrow__h">${title}</h2>${sub ? `<p class="secrow__sub">${sub}</p>` : ''}</div>
     ${href ? `<a class="secrow__all" href="${href}">View all</a>` : ''}</div>`;
 }
 function homePicks(formats, n) {
@@ -211,7 +211,7 @@ function railHTML(title, href, cards, sub) {
   if (!cards.length) return '';
   return `
   <section class="sec ground hm hm--rail" data-section="${title.toUpperCase()}">
-    <div class="wrap">${secRow(title, href, sub)}</div>
+    <div class="wrap">${secRow(title, href, sub, href.startsWith('/posters') ? 's-posters' : '')}</div>
     <div class="hrail__nav" aria-hidden="true"><button type="button" data-rail="-1" tabindex="-1">←</button><button type="button" data-rail="1" tabindex="-1">→</button></div>
     <div class="hrail" tabindex="0" aria-label="${title}">${cards.join('')}
       <a class="hrail__end" href="${href}"><span>View all<br>${title.toLowerCase()}</span><i aria-hidden="true">→</i></a></div>

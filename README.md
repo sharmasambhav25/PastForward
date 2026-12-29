@@ -56,7 +56,10 @@ GitHub Pages publishes `docs/` a minute or two after the push. The checks need N
 | `src/dial.js` | The hi-fi dial on the home page: turn it and the records under it change collection. Its picture is `brand/dial.webp`. |
 | `src/newyear.js` | The New Year home: the hero with its countdown, "Your first record" (the turntable and the share card) and the twelve-months row. The line each record gives is `newYear.first` in `src/site.json`. |
 | `src/nyglass.js` | Lights the mirror year and the mirror ball live (WebGL) from the surfaces in `brand/newyear/year-*.webp`. Without a graphics chip the page shows `year-still.webp` instead. |
-| `brand/newyear/` | Its pictures, modelled in Blender. Sources: `pastforward-3d/newyear/` on Sambhav's Mac (`scenes/run.sh`, then `scenes/ship.py`). |
+| `src/nysky.js` | The fireworks engine (WebGL): rockets, willows, peonies, a sparkler ring, and records whose cover is drawn in sparks. |
+| `src/nyparty.js` | Where the season shows across the site: the tappable sky over the hi-fi skyline, the ornaments, the burst when a bundle comes on, midnight. |
+| `brand/icons/` | Small 3D pictures for the promises and section heads. Not seasonal: they stay. |
+| `brand/newyear/` | Its pictures, modelled in Blender. Sources: `pastforward-3d/newyear/` on Sambhav's Mac (`scenes/run.sh`, then `scenes/ship.py` and `ship2.py`). |
 | `src/boot.js` | Start-up: what loads first and what waits. |
 | `src/style.css` | All styling. |
 | `src/vinyl3d.js`, `vinylcrate.js`, `liquid.js`, `wallpaper.js`, `ripple.js` | The WebGL pieces. |

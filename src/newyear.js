@@ -38,7 +38,7 @@ function nyMonthsHTML() {
   if (rows.length < 12) return '';
   return `
   <section class="sec ground hm hm--rail nymonths" data-section="THE YEAR AHEAD">
-    <div class="wrap">${secRow('Twelve months, twelve records', '/vinyl', 'One for every page of the ' + esc(NY.year) + ' calendar')}</div>
+    <div class="wrap">${secRow('Twelve months, twelve records', '/vinyl', 'One for every page of the ' + esc(NY.year) + ' calendar', 's-clock')}</div>
     <div class="hrail__nav" aria-hidden="true"><button type="button" data-rail="-1" tabindex="-1">←</button><button type="button" data-rail="1" tabindex="-1">→</button></div>
     <div class="hrail" tabindex="0" aria-label="A record for every month">${rows.map(([m, p, why]) =>
       `<div class="nymonth"><p class="nymonth__t"><img src="${nyPic('m-' + m.toLowerCase())}" alt="" width="72" height="72" loading="lazy" decoding="async"><span><b>${esc(m)}</b><span>${esc(why)}</span></span></p>${cardHTML(p, 'vinyl')}</div>`).join('')}</div>
@@ -102,7 +102,7 @@ function mountFirst() {
     art.src = src(p); deck.classList.remove('is-fast'); want = calm ? 0 : 200;            // 33⅓ turns a minute
     if (!calm) await wait(520);
     if (!alive) return; deck.classList.add('is-down'); if (!calm) await wait(760);
-    if (!alive) return; Sound.needleDrop();
+    if (!alive) return; Sound.needleDrop(); nyRing($('.nyfirst__rec', root), { fit: 1.02, life: 1.7 });
     ask.hidden = true; got.hidden = false; got.innerHTML = nyGotHTML(p); root.classList.remove('is-busy'); root.classList.add('is-got'); busy = false;
     const n = $('.nyfirst__name', got); if (n && n.focus) n.focus({ preventScroll: true });
     if (!calm) [...got.children].forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: i * 70, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
