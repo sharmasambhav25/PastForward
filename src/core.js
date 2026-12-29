@@ -915,8 +915,7 @@ function footerHTML() {
       <span>© 2026 PastForward · estd 2025</span>
       <a href="${IG_URL}" target="_blank" rel="noopener">@${esc(SITE.instagram)}</a>
       <span class="ftr__legal">
-        <a href="/policies/privacy">Privacy</a><a href="/policies/terms">Terms</a>
-        <a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a><a href="/pricing.md">pricing.md</a></span>
+        <a href="/policies/privacy">Privacy</a><a href="/policies/terms">Terms</a></span>
     </div></div></footer>`;
 }
 
