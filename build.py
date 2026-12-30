@@ -489,10 +489,14 @@ def shipping_ld(price=None):
 MERCHANT_RETURN_POLICY = {
     '@type': 'MerchantReturnPolicy',
     'applicableCountry': 'IN',
+    'returnPolicyCountry': 'IN',
     'returnPolicyCategory': 'https://schema.org/MerchantReturnFiniteReturnWindow',
     'merchantReturnDays': 7,
+    'itemCondition': 'https://schema.org/DamagedCondition',
     'returnMethod': 'https://schema.org/ReturnByMail',
-    'returnFees': 'https://schema.org/FreeReturn'
+    'returnFees': 'https://schema.org/FreeReturn',
+    'itemDefectReturnFees': 'https://schema.org/FreeReturn',
+    'refundType': ['https://schema.org/ExchangeRefund', 'https://schema.org/FullRefund']
 }
 
 def product_ld(p):
