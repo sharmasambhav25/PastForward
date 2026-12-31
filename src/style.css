@@ -2114,6 +2114,13 @@ html{touch-action:manipulation; -webkit-text-size-adjust:100%}
 
 /* ---------- pages written for search (/vinyl-record-wall-decor, /artist/…): the words under the grid */
 .lcopy{margin-top:88px; padding-top:40px; border-top:1px solid var(--border)}
+.lcopy__pics{display:grid; gap:16px; grid-template-columns:minmax(0,1fr); margin:0 0 32px}
+@media(min-width:640px){.lcopy__pics{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+.lcopy__pic{margin:0}
+.lcopy__pic img{width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; display:block; border:1px solid var(--border)}
+.lcopy__pic figcaption{margin-top:8px; color:var(--muted); font-size:var(--fs-12)}
+.lcopy__links{margin:32px 0 0; color:var(--muted); line-height:1.7}
+.lcopy__links a{color:var(--cream); text-decoration:underline; text-underline-offset:3px}
 .lcopy__grid{display:grid; gap:36px; grid-template-columns:minmax(0,1fr)}
 @media(min-width:768px){.lcopy__grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:48px}}
 .lcopy__grid h2{margin:0 0 12px}

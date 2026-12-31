@@ -171,8 +171,8 @@ def join_words(xs):
 
 TITLE_MAX, DESC_MIN, DESC_MAX = 60, 100, 160   # what Google shows before it cuts a title or description short
 def fit(options, limit):
-    """The first wording that fits; the shortest one if none does."""
-    return next((o for o in options if len(o) <= limit), min(options, key=len))
+    """The first wording that fits (measured as emitted HTML); the shortest one if none does."""
+    return next((o for o in options if len(esc(o)) <= limit), min(options, key=lambda o: len(esc(o))))
 
 def product_seo(p):
     """Titles lead with the words people search: artist, album, then what it is."""
@@ -209,6 +209,24 @@ def featured_order(ps):
 
 # ---- artist pages: a hub for every artist in the catalogue. Titles and headings use the words people
 # search ("travis scott posters"), and each page lists its own albums and formats, so no two read alike.
+# ---- artist pages: a hub for every artist in the catalogue. Titles and headings use the words people
+# search ("travis scott posters"), and each page lists its own albums and formats, so no two read alike.
+ARTIST_COPY = {
+    'Diljit Dosanjh': 'Display G.O.A.T. as a real 12-inch upcycled vinyl record (₹999) or pair Don (A3 poster, ₹299) alongside Karan Aujla and AP Dhillon for a Punjabi wall set. Want Diljit albums like MoonChild Era or Ghost on a poster or record? Use custom orders.',
+    'Pink Floyd': 'The Dark Side of the Moon (1973) comes in every format — 12-inch upcycled vinyl (₹999), A3 (₹299), 10×10 square print (₹249), and A5 (₹199). Pair the record with the 10×10 print for ₹1,099, or request Wish You Were Here, Animals, or The Wall through custom orders.',
+    'Frank Ocean': 'Blonde is available as a 12-inch upcycled vinyl record (₹999), A3 poster (₹299), and A5 print (₹199) — ideal for minimalist late-night walls next to The Weeknd or Lana Del Rey. Want Channel Orange or Nostalgia, Ultra? Request either through custom orders.',
+    'Karan Aujla': 'At Peace and Making Memories are pressed onto real 12-inch upcycled vinyl records (₹999 each, or combine any 3 records for ₹2,499). Want Karan Aujla posters (A3/A5) or another album like Four Me or Way Ahead? Request them on custom orders.',
+    'Anuv Jain': 'Alag Aasman is available as a ready-to-hang 12-inch upcycled vinyl record (₹999) with a no-drill wall hook in the box. Pair it with Prateek Kuhad or AP Dhillon for an Indian indie wall, or request Baarishein, Husn, or Jo Tum Mere Ho through custom orders.',
+    'AP Dhillon': 'Two Hearts Never Break the Same comes on a real 12-inch upcycled vinyl record (₹999, wall hook included). Mix it into a 3-record bundle (₹2,499) with Diljit Dosanjh and Karan Aujla, or request Brown Munde or Hidden Gems as a poster or vinyl via custom orders.',
+    'Taylor Swift': 'Build a multi-era wall with 1989, Lover, Reputation, and The Tortured Poets Department across 12-inch records (₹999), A3 posters (₹299), 10×10 square prints (₹249), and A5 desk prints (₹199). Combine any 3 records for ₹2,499 or 3 A3 posters for ₹749 — or request Folklore, Evermore, Midnights, or Red custom.',
+    'Travis Scott': 'Shop Utopia across all four formats (12-inch vinyl, A3, A5, and 10×10 square) alongside Astroworld and Rodeo vinyl records (₹999 each, or 3 records for ₹2,499). Pair the Utopia vinyl and 10×10 print together for ₹1,099, or request Birds in the Trap through custom orders.',
+    'Olivia Rodrigo': 'SOUR comes as an authentic 12-inch upcycled vinyl record (₹999) and GUTS / Bad Idea Right comes as an A3 poster (₹299). Hang them side by side or order any SOUR track or GUTS cover in another size via custom orders.',
+    'The Weeknd': 'After Hours (vinyl, A3, A5) and Starboy (12-inch vinyl) anchor late-night bedroom and studio walls. Pair three records for ₹2,499, or request Dawn FM, House of Balloons, or Trilogy through custom orders.',
+    'Billie Eilish': 'Shop Hit Me Hard and Soft, Happier Than Ever, and Bad Guy across 12-inch vinyl records and 300 GSM matte posters (from ₹199). Any 3 vinyls drop to ₹2,499 automatically at checkout.',
+    'Sabrina Carpenter': 'Short n\u2019 Sweet comes on a 12-inch upcycled vinyl record (₹999) and Espresso comes in A3 (₹299), 10×10 (₹249), and A5 (₹199) 300 GSM prints — ideal for mixing round discs and square sleeves on one wall.',
+    'Arctic Monkeys': 'AM comes on a real 12-inch upcycled vinyl record (₹999) with its waveform centre label and free no-drill wall hook. Request Favourite Worst Nightmare, Tranquility Base, or The Car through custom orders.',
+    'Kendrick Lamar': 'GNX and DAMN. come on real 12-inch upcycled vinyl records (₹999 each). Pair them with Travis Scott or Kanye West in a 3-record bundle (₹2,499), or request To Pimp a Butterfly or good kid, m.A.A.d city via custom orders.',
+}
 FMT_WORD = {'vinyl': 'vinyl record', 'poster-a3': 'A3 poster', 'poster-a5': 'A5 poster', 'print-10': '10×10 print'}
 ARTIST_PAGES = {}
 _artists = sorted({p['artist'] for p in P}, key=str.lower)
@@ -240,11 +258,19 @@ for name in _artists:
         if other != name and any(t in tags for q in P if q['artist'] == other for t in q['tags']):
             kin.append(other)
     kin = kin[:6]
+    from urllib.parse import quote as _q
+    custom_href = f"/custom?artist={_q(name)}"
     sections = [[f"Every {name} piece", ' '.join(lines)],
                 ["Which format to pick",
-                 ("A real upcycled 12-inch record with the cover on the centre label is the statement piece, made to hang, not to play, with a wall hook in the box. " if has_vinyl else '') +
-                 ("A3 posters fill a wall, A5 posters suit a desk or shelf, and the 10×10 print keeps the album's square shape. " if has_poster else '') +
-                 f"{SITE['shipping']['line']} Delivery takes {SITE['delivery']}."]]
+                 ("A real upcycled 12-inch record with the cover on the centre label is the statement piece, made to hang, not to play, with a wall hook in the box (<a href=\"/how-to-hang-vinyl-records-on-a-wall\">wall mounting guide</a>). " if has_vinyl else '') +
+                 ("A3 posters fill a wall, A5 posters suit a desk or shelf, and the 10×10 print keeps the album's square shape (<a href=\"/poster-size-guide\">poster size guide</a>). " if has_poster else '') +
+                 f"Save on multiples on <a href=\"/bundles\">bundles</a> (any 3 records ₹2,499, any 3 A3 posters ₹749). {SITE['shipping']['line']} Delivery takes {SITE['delivery']}."]]
+    if name in ARTIST_COPY:
+        sections.append([f"Styling {name} on your wall",
+                         f"{esc(ARTIST_COPY[name])} <a href=\"{custom_href}\">Order a custom {esc(name)} piece</a>."])
+    else:
+        sections.append([f"Want another {name} album",
+                         f"Looking for a specific {esc(name)} album, song, or tracklist not shown here? Request it at the same catalogue price on <a href=\"{custom_href}\">custom orders</a>."])
     if kin:
         sections.append([f"If you like {name}",
                          ', '.join(f"<a href=\"/artist/{slugify(k)}\">{esc(k)}</a>" for k in kin) + '.'])
@@ -254,7 +280,7 @@ for name in _artists:
     artist_desc = fit([f"{name} {kind}: {album_list}.{tail}{extra}", f"{name} {kind}: {album_list}.{tail}", f"{name} {kind}: {len(ps)} designs.{tail}"], DESC_MAX)
     ARTIST_PAGES[slugify(name)] = {
         'name': name,
-        'title': fit([f"{title_core} | PastForward", f"{title_core.replace(' in India', '')} | PastForward", title_core], TITLE_MAX),
+        'title': fit([f"{title_core} | PastForward", f"{title_core.replace(' in India', '')} | PastForward", title_core, f"{name} Wall Art | PastForward"], TITLE_MAX),
         'desc': artist_desc,
         'h1': h1,
         'sub': f"{album_list}. From {money(lo)}, delivered across India.",
@@ -265,6 +291,8 @@ for name in _artists:
             [f"Is the {name} vinyl a real record?" if has_vinyl else f"What sizes do the {name} posters come in?",
              "Yes. It's a real 12-inch record that already had a life, cleaned up, with the album art on the centre label. It's sold to hang, not to play." if has_vinyl
              else "A3 (297 × 420mm), A5 (148 × 210mm) and a 10×10 inch square, depending on the album."],
+            [f"Can I get another {name} album made custom?",
+             f"Yes. Any {name} album, song, or Spotify cover not listed above can be ordered at standard prices via <a href=\"{custom_href}\">custom orders</a>."],
             [f"How long does a {name} order take to arrive?",
              f"{SITE['delivery']} anywhere in India. If it arrives damaged, we replace it."],
         ],
@@ -288,7 +316,7 @@ for path, L in SITE.get('landing', {}).items():
 
 CAT_JSON = json.dumps(CAT, ensure_ascii=False, separators=(',', ':'))
 ARTIST_META = {k: {fk: v[fk] for fk in ('name', 'title', 'desc', 'h1', 'sub', 'items', 'cardFormats') if fk in v} for k, v in ARTIST_PAGES.items()}
-LANDING_META = {k: {fk: v[fk] for fk in ('title', 'desc', 'h1', 'sub', 'formats', 'maxPrice', 'artists', 'cardFormats', 'items', 'copyFirst', 'shopHeading', 'published', 'updated', 'updatedLabel') if fk in v} for k, v in SITE.get('landing', {}).items()}
+LANDING_META = {k: {fk: v[fk] for fk in ('title', 'desc', 'h1', 'sub', 'formats', 'maxPrice', 'artists', 'cardFormats', 'items', 'copyFirst', 'shopHeading', 'published', 'updated', 'updatedLabel', 'photos') if fk in v} for k, v in SITE.get('landing', {}).items()}
 SITE_BOOT = {**SITE, 'artistPages': {}, 'artistMeta': ARTIST_META, 'landing': {}, 'landingMeta': LANDING_META, 'collectionCopy': {}, 'customCopy': {}}
 CAT_BOOT = {**CAT, 'products': [{k: v for k, v in p.items() if k != 'blurbs'} for p in P]}
 CAT_BOOT_JSON = json.dumps(CAT_BOOT, ensure_ascii=False, separators=(',', ':'))
@@ -499,12 +527,22 @@ MERCHANT_RETURN_POLICY = {
     'refundType': ['https://schema.org/ExchangeRefund', 'https://schema.org/FullRefund']
 }
 
+def schema_sku(sku):
+    """Google Merchant listings caps structured-data sku at 50 chars; checkout keeps the full Shopify SKU."""
+    if len(sku) <= 50:
+        return sku
+    return (sku.replace('THE-DARK-SIDE-OF-THE-MOON-1973', 'DSOTM-1973')
+               .replace('THE-TORTURED-POETS-DEPARTMENT', 'TTPD')
+               .replace('TWO-HEARTS-NEVER-BREAK-THE-SAME', 'TWO-HEARTS')
+               .replace('FINE-LINE-WATERMELON-SUGAR', 'FINE-LINE-WS'))[:50].rstrip('-')
+
 def product_ld(p):
     offers = []
     variants_ld = []
     prices = [v['price'] for v in p['variants']]
     for v in p['variants']:
-        o = {'@type': 'Offer', 'name': v['label'], 'sku': v['sku'], 'price': v['price'], 'priceCurrency': 'INR',
+        ld_sku = schema_sku(v['sku'])
+        o = {'@type': 'Offer', 'name': v['label'], 'sku': ld_sku, 'price': v['price'], 'priceCurrency': 'INR',
              'availability': 'https://schema.org/InStock', 'url': URL + product_url(p, v['format']),
              'seller': {'@id': URL + '/#organization'},
              'hasMerchantReturnPolicy': MERCHANT_RETURN_POLICY}
@@ -518,7 +556,7 @@ def product_ld(p):
             '@type': 'Product',
             '@id': URL + product_url(p, v['format']) + '#variant',
             'name': f"{name_of(p)} — {v['label']}",
-            'sku': v['sku'],
+            'sku': ld_sku,
             'image': abs_img(v['image']),
             'description': p['blurbs'].get(v['format']) or p['blurbs'][p['variants'][0]['format']],
             'brand': {'@type': 'Brand', 'name': 'PastForward'},
@@ -573,6 +611,7 @@ def popular_links():
 
 def fb_nav():
     return '<nav><p>' + ' · '.join(f'<a href="{u}">{esc(n)}</a>' for n, u in NAV) + '</p><p>' + \
+        ' · '.join(f'<a href="/collections/{c["slug"]}">{esc(c["name"])}</a>' for c in COLS) + '</p><p>' + \
         ' · '.join(f'<a href="{u}">{esc(n)}</a>' for n, u in popular_links()) + '</p><p>' + \
         ' · '.join(f'<a href="/policies/{k}">{esc(v[0])}</a>' for k, v in SITE['policies'].items()) + '</p></nav>'
 
@@ -583,9 +622,16 @@ def fb_facts():
 def fb_products(products, fmts=None):
     rows = []
     for p in products:
-        f = next((v['format'] for v in p['variants'] if v['format'] in fmts), None) if fmts else None
-        rows.append(f'<li><a href="{product_url(p, f)}">{esc(name_of(p))}</a> — '
-                    f"{'from ' if (not fmts and len(p['variants']) > 1) else ''}{money(from_price(p, fmts))}</li>")
+        vs = [v for v in p['variants'] if not fmts or v['format'] in fmts]
+        if not vs:
+            continue
+        if len(vs) == 1:
+            v = vs[0]
+            rows.append(f'<li><a href="{product_url(p, v["format"])}">{esc(name_of(p))}</a> — {esc(v["label"])} {money(v["price"])}</li>')
+        else:
+            lo = min(v['price'] for v in vs)
+            labels = ', '.join(v['label'] for v in vs)
+            rows.append(f'<li><a href="{product_url(p)}">{esc(name_of(p))}</a> — from {money(lo)} ({esc(labels)})</li>')
     return '<ul>' + ''.join(rows) + '</ul>'
 
 def fb_formats():
@@ -599,6 +645,8 @@ def fb_home():
     faq = ''.join('<h3>%s</h3><div>%s</div>' % (esc(q), site_links(a)) for q, a in SITE['faq'])
     return fb_wrap('<h1>PastForward — upcycled vinyl records and music wall art</h1>'
                    + '<p>' + esc(HOME_META['desc']) + '</p>' + fb_facts()
+                   + '<figure><img src="/photos/wall-full.webp" alt="PastForward upcycled 12-inch vinyl records and music posters on a wall"></figure>'
+                   + '<h2>Guides &amp; categories</h2><p><a href="/vinyl-record-wall-decor">Vinyl record wall decor</a> · <a href="/album-cover-posters">Album cover posters</a> · <a href="/how-to-hang-vinyl-records-on-a-wall">How to hang vinyl records on a wall</a> · <a href="/poster-size-guide">Poster size guide</a> · <a href="/rap-posters">Rap posters</a> · <a href="/custom">Custom vinyl records</a></p>'
                    + '<h2>What we make</h2>' + fb_formats()
                    + '<h2>The catalogue</h2>' + fb_products(P)
                    + '<h2>Questions</h2>' + faq)
@@ -613,6 +661,8 @@ def fb_product(p):
     lead_v = p['variants'][0]
     lead_blurb = (p.get('blurbs') or {}).get(lead_v['format']) or f"{name_of(p)} wall art by PastForward."
     alb = album_of(p)
+    has_vinyl = any(v['format'] == 'vinyl' for v in p['variants'])
+    has_poster = any(v['format'] != 'vinyl' for v in p['variants'])
     out = [f"<h1>{esc(name_of(p))}</h1>", f"<p>{esc(lead_blurb)}</p>"]
     if alb:
         out.append(f"<p>Original music wall art for <strong>{esc(alb)}</strong> by <strong>{esc(p['artist'])}</strong>, produced to order by PastForward.</p>")
@@ -624,17 +674,25 @@ def fb_product(p):
         if v['format'] == 'vinyl':
             fmt_desc = " — Upcycled authentic 12-inch record (⌀305mm), custom-printed centre label, self-adhesive no-drill wall hook included in the box."
         elif v['format'] == 'poster-a3':
-            fmt_desc = " — Statement A3 art print (297 × 420mm) on premium 300 GSM matte archival stock."
+            fmt_desc = " — Statement A3 art print (297 × 420mm) on 300 GSM matte archival stock."
         elif v['format'] == 'poster-a5':
-            fmt_desc = " — Compact A5 art print (148 × 210mm) on premium 300 GSM matte stock, ideal for desks and gallery shelves."
+            fmt_desc = " — Compact A5 art print (148 × 210mm) on 300 GSM matte stock, ideal for desks and gallery shelves."
         elif v['format'] == 'print-10':
             fmt_desc = " — 10×10 inch square print (254 × 254mm) preserving 1:1 original vinyl album sleeve proportions."
         out.append(f"<li><a href=\"{product_url(p, v['format'])}\">{esc(v['label'])}</a>"
                    f"{' (' + esc(size_of(v)) + ')' if size_of(v) else ''} — {money(v['price'])}{fmt_desc}</li>")
     out.append('</ul>' + fb_facts())
+    guide_links = []
+    if has_vinyl:
+        guide_links.append('<a href="/how-to-hang-vinyl-records-on-a-wall">How to hang vinyl records on a wall</a>')
+        guide_links.append('<a href="/vinyl-record-wall-decor">vinyl record wall decor</a>')
+    if has_poster:
+        guide_links.append('<a href="/poster-size-guide">poster size guide</a>')
+        guide_links.append('<a href="/album-cover-posters">album cover posters</a>')
     out.append('<h2>Specifications &amp; Care</h2><p>'
-               + ('Every vinyl piece is made using a real upcycled 12-inch vinyl record that had a previous life, restored and fitted with custom-designed album artwork. Made to hang, not to play. A wall mounting hook is provided in every box. ' if any(v['format'] == 'vinyl' for v in p['variants']) else '')
-               + 'Printed works use archival-grade pigment ink on heavyweight 300 GSM paper. To maintain vibrant colors, display out of direct sunlight and wipe gently with a dry microfibre cloth.</p>')
+               + ('Every vinyl piece is made using a real upcycled 12-inch vinyl record that had a previous life, restored and fitted with custom-designed album artwork. Made to hang, not to play. A wall mounting hook is provided in every box. ' if has_vinyl else '')
+               + 'Printed works use archival-grade pigment ink on heavyweight 300 GSM paper. To maintain vibrant colors, display out of direct sunlight and wipe gently with a dry microfibre cloth.'
+               + (f" See our {' and '.join(guide_links)}." if guide_links else '') + '</p>')
     out.append('<h2>Shipping &amp; Damaged Delivery Guarantee</h2><p>'
                + f"Every piece is printed and assembled when you order. Delivered across India within {SITE['delivery']}. {SITE['shipping']['label']}. {TOKENS['DAMAGE_LINE']} See our <a href=\"/policies/shipping\">shipping policy</a> and <a href=\"/policies/returns\">returns policy</a>.</p>")
     if more:
@@ -645,11 +703,16 @@ def fb_product(p):
         out.append(f"<h2>Also in <a href=\"/collections/{col['slug']}\">{esc(col['name'])}</a></h2>{fb_products(also)}")
     return fb_wrap(''.join(out))
 
+def fb_photos(L):
+    ps = L.get('photos') or []
+    return ''.join(f'<figure><img src="/photos/{esc(k)}.webp" alt="{esc(alt)}"><figcaption>{esc(alt)}</figcaption></figure>' for k, alt in ps)
+
 def fb_landing(L, products):
     fmts = L.get('formats') or L.get('cardFormats') or None
+    pics = fb_photos(L)
     copy = ''.join(f'<h2>{esc(h)}</h2>{copy_block(t)}' for h, t in L.get('sections', []))
     faq = ''.join(f'<h3>{esc(q)}</h3><p>{site_links(a)}</p>' for q, a in L.get('faq', []))
-    words = copy + (f'<h2>Questions</h2>{faq}' if faq else '')
+    words = pics + copy + (f'<h2>Questions</h2>{faq}' if faq else '')
     if L.get('copyFirst'):   # guides: the answer first, then the pieces
         return fb_wrap(f"<h1>{esc(L['h1'].rstrip('.'))}</h1><p>{esc(L['sub'])}</p><p><time datetime=\"{L.get('updated', L.get('published', '2026-11-24'))}\">{L['updatedLabel']}</time></p>{words}"
                        f"<h2>{esc(L.get('shopHeading') or 'The pieces')}</h2>{fb_products(products, fmts)}{fb_facts()}")
@@ -976,14 +1039,19 @@ def build_site():
         ld=graph(list_ld('The PastForward catalogue', P)), head=pre_photo('wall-full', high=True))   # the opening photo: without this it queued behind every picture further down the page
 
     # format listings
-    LIST = [('/vinyl', 'vinyl.html', 'Vinyl Records India', ['vinyl']),
-            ('/vinyl-by-artist', 'vinyl-by-artist.html', 'Vinyl Records by Artist', ['vinyl']),
-            ('/posters/a3', 'posters/a3.html', 'A3 Music Posters for Wall', ['poster-a3']),
-            ('/posters/a5', 'posters/a5.html', 'A5 posters', ['poster-a5']),
-            ('/posters/10x10', 'posters/10x10.html', '10×10 prints', ['print-10'])]
-    for path, file, h1, fmts in LIST:
+    LIST = [('/vinyl', 'vinyl.html', 'Vinyl Records India', ['vinyl'],
+             '<p>Looking for room styling, framed vs unframed records, or mounting instructions? Read our <a href="/vinyl-record-wall-decor">vinyl record wall decor guide</a>, <a href="/how-to-hang-vinyl-records-on-a-wall">how to hang vinyl records on a wall</a>, or request any missing album on <a href="/custom">custom orders</a>.</p>'),
+            ('/vinyl-by-artist', 'vinyl-by-artist.html', 'Vinyl Records by Artist', ['vinyl'], ''),
+            ('/posters/a3', 'posters/a3.html', 'A3 Music Posters for Wall', ['poster-a3'],
+             '<p>Compare A3, A5 and 10×10 formats in our <a href="/poster-size-guide">poster size guide</a>, browse <a href="/album-cover-posters">album cover posters</a>, or explore <a href="/rap-posters">rap posters</a> and <a href="/posters-for-bedroom">posters for your bedroom</a>.</p>'),
+            ('/posters/a5', 'posters/a5.html', 'A5 posters', ['poster-a5'],
+             '<p>Compact 148 × 210mm prints for desks, study corners, mirror collages and hostel rooms. Compare sizes in our <a href="/poster-size-guide">poster size guide</a> or see <a href="/gifts-under-500">gifts under ₹500</a>.</p>'),
+            ('/posters/10x10', 'posters/10x10.html', '10×10 prints', ['print-10'],
+             '<p>Square 254 × 254mm prints that keep album covers uncropped. Compare sizes in our <a href="/poster-size-guide">poster size guide</a> or browse <a href="/album-cover-posters">album cover posters</a>.</p>')]
+    for path, file, h1, fmts, list_extra in LIST:
         prods = [p for p in P if any(v['format'] in fmts for v in p['variants'])]
-        extra = ('<h2>Every artist</h2><p>' + ' · '.join(f'<a href="/artist/{k}">{esc(a["name"])}</a>' for k, a in sorted(SITE['artistPages'].items(), key=lambda x: x[1]['name'].lower())) + '</p>') if path == '/vinyl-by-artist' else ''
+        extra = ('<h2>Every artist</h2><p>' + ' · '.join(f'<a href="/artist/{k}">{esc(a["name"])}</a>' for k, a in sorted(SITE['artistPages'].items(), key=lambda x: x[1]['name'].lower())) + '</p>'
+                 + '<p>See our <a href="/vinyl-record-wall-decor">vinyl record wall decor</a> guide and <a href="/how-to-hang-vinyl-records-on-a-wall">how to hang vinyl records on a wall</a>.</p>') if path == '/vinyl-by-artist' else list_extra
         add(path, file, title=M[path]['title'], desc=M[path]['desc'], body=fb_listing(h1, M[path]['desc'], prods, fmts, extra),
             ld=graph(crumbs(('Home', '/'), (h1, path)), list_ld(h1, prods, fmts)), head=pre_photo('vinyl-wall' if fmts == ['vinyl'] else 'prints-spread'))
     # /posters opens on A3, so it points at /posters/a3 rather than being a second copy of it
@@ -1117,7 +1185,10 @@ def build_site():
     add('/custom', 'custom.html', title=M['/custom']['title'], desc=M['/custom']['desc'],
         head=route_data_tag(customCopy=CC),
         body=fb_simple('Custom Vinyl Records & Custom Posters', [esc(M['/custom']['desc']),
-                       'Choose a format, tell us the artist and the album or track, and add a reference link if you have one.'],
+                       'Choose a format, tell us the artist and the album or track, and add a reference link or image if you have one. Delivered across India in 7–10 days with UPI, cards, net banking, and cash on delivery.'],
+                       '<figure><img src="/photos/record-in-hand.webp" alt="Custom 12-inch upcycled vinyl record with printed centre label held in hand"><figcaption>Real 12-inch upcycled record with custom centre label artwork</figcaption></figure>'
+                       '<figure><img src="/photos/printer.webp" alt="Custom music artwork printing to order in India"><figcaption>Printed and assembled to order</figcaption></figure>'
+                       '<ol><li>Tell us the artist, album, Spotify link or upload your photo</li><li>Pay ₹999 for a vinyl record (or ₹199–₹299 for a poster) via UPI, card or cash on delivery</li><li>We make it to order and deliver across India in 7–10 days</li></ol>'
                        '<h2>Formats we can make</h2>' + fb_formats() + cc_html), ld=graph(*custom_ld))
     add('/story', 'story.html', title=M['/story']['title'], desc=M['/story']['desc'],
         body=fb_simple('A record you don\'t play.', [
@@ -1242,6 +1313,9 @@ def build_site():
 
 def machine_files():
     fmt_lines = '\n'.join(f"- **{f['label']}**{' (' + size_of(f) + ')' if size_of(f) else ''}: {money(f['price'])}" for f in FMT.values())
+    hld = SITE.get('holder') or {}
+    addon_line = f"\n- **{hld['name']}** (optional desk/shelf add-on, 11.5 cm clear acrylic): {money(hld['price'])} (every record already includes a free self-adhesive wall hook in the box)" if hld.get('live') else ''
+    fmt_lines_with_addon = fmt_lines + addon_line
     ship = SITE['shipping']['line']
     facts = f"""- **Website**: {URL}
 - **Checkout & Agent Discovery (UCP)**: https://shop.pastforward.shop/.well-known/ucp
@@ -1280,15 +1354,17 @@ PastForward makes aesthetic wall decor and modern home decor from music. PastFor
 - **URL**: {URL}/vinyl and {URL}/vinyl-record-wall-decor
 - **Playability clarification**: PastForward sells authentic vintage 12-inch vinyl records repurposed as decorative wall art, hung on the wall with included hooks. Grooves are 100% authentic vintage vinyl. Not intended for turntable audio playback.
 - **Why buyers choose PastForward**: Real vinyl presence without the ₹5,000–₹15,000+ turntable player cost.
+- **How to hang**: {URL}/how-to-hang-vinyl-records-on-a-wall
 
 ### Posters for Wall & Modern Music Home Decor
 - **URL**: {URL}/album-cover-posters and {URL}/music-wall-decor
 - **Paper quality**: 300 GSM gallery-grade matte art cardstock, glare-free, non-curling.
 - **Sizes**: A3 (297 × 420mm), 10×10 inch square (254 × 254mm), A5 (148 × 210mm).
 - **Catalogue**: {COUNTS['designs']} designs: {COUNTS['vinyls']} vinyl records, {COUNTS['posters']} poster and print designs.
+- **Rap & Hip-Hop Posters**: {URL}/rap-posters
 
 ## Formats and prices
-{fmt_lines}
+{fmt_lines_with_addon}
 
 ## Bundles and deals
 {bundle_lines}
@@ -1296,9 +1372,11 @@ PastForward makes aesthetic wall decor and modern home decor from music. PastFor
 ## Pages
 - [Vinyls Catalog]({URL}/vinyl)
 - [Vinyl Record Wall Decor Guide]({URL}/vinyl-record-wall-decor)
+- [How to Hang Vinyl Records on a Wall]({URL}/how-to-hang-vinyl-records-on-a-wall)
 - [Custom Vinyl Records & Custom Posters]({URL}/custom)
 - [Album Cover Posters & Posters for Wall]({URL}/album-cover-posters)
 - [Music Wall Decor & Home Decor]({URL}/music-wall-decor)
+- [Rap & Hip-Hop Posters]({URL}/rap-posters)
 - [A3 posters]({URL}/posters/a3) · [A5 posters]({URL}/posters/a5) · [10×10 prints]({URL}/posters/10x10)
 - [Bundles]({URL}/bundles)
 - [Questions]({URL}/faq)
@@ -1322,7 +1400,7 @@ PastForward makes aesthetic wall decor and modern home decor from music. PastFor
 {facts}
 
 ## Formats and prices
-{fmt_lines}
+{fmt_lines_with_addon}
 
 ## Bundles and deals
 {bundle_lines}
@@ -1353,7 +1431,8 @@ Prices in Indian rupees (INR). Every design in a format costs the same.
 ## Single Formats
 | Format | Size | Price |
 |---|---|---|
-""" + '\n'.join(f"| {f['label']} | {size_of(f) or '—'} | {money(f['price'])} |" for f in FMT.values()) + f"""
+""" + '\n'.join(f"| {f['label']} | {size_of(f) or '—'} | {money(f['price'])} |" for f in FMT.values()) + (
+f"\n| {hld['name']} (optional desk/shelf add-on) | 11.5 cm clear acrylic | {money(hld['price'])} |" if hld.get('live') else '') + f"""
 
 ## Custom Orders
 Custom pieces cost the exact same as catalogue pieces: {URL}/custom
