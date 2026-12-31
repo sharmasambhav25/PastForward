@@ -216,7 +216,7 @@
     },
     "/posters/a5": {
       "title": "A5 Music Posters & Desk Prints India, {{PRICE_A5}} | PastForward",
-      "desc": "A5 album posters (148 × 210mm) on 300 GSM matte card, for desks, hostel rooms and gallery walls. {{PRICE_A5}} each or any 5 for ₹799. Delivered across India."
+      "desc": "Compact A5 album posters (148 × 210mm) on 300 GSM matte card for desks, mirror collages and hostel walls. {{PRICE_A5}} each or 5 for ₹799. Pan-India delivery."
     },
     "/posters/10x10": {
       "title": "10×10 Album Cover Prints India, {{PRICE_10}} | PastForward",
@@ -224,7 +224,7 @@
     },
     "/custom": {
       "title": "Custom Vinyl Records India, Any Album {{PRICE_VINYL}} | PastForward",
-      "desc": "Any album, song, playlist or photo on the label of a real 12-inch record, made to hang ({{PRICE_VINYL}}). Also as posters and prints from {{PRICE_A5}}. Made in India."
+      "desc": "Personalized custom vinyl records ({{PRICE_VINYL}}) and 300 GSM posters from {{PRICE_A5}} in India. Any album, Spotify playlist or photo. Free delivery & COD."
     },
     "/story": {
       "title": "Our Story | PastForward",
@@ -503,29 +503,37 @@
   "landing": {
     "_note": "Pages written for what people type into Google. Each one is a filtered view of the catalogue plus a few honest paragraphs. Only state what the rest of this file backs up. `formats` limits the products; `maxPrice` keeps only formats at or under that price.",
     "/vinyl-record-wall-decor": {
+      "copyFirst": true,
+      "shopHeading": "Upcycled 12-inch vinyl records",
+      "published": "2026-11-24",
+      "updated": "2026-12-31",
+      "photos": [
+        ["vinyl-wall", "Real 12-inch upcycled vinyl records hung on a gallery wall"],
+        ["handling", "Upcycled 12-inch vinyl record with printed centre label"]
+      ],
       "title": "Vinyl Record Wall Decor India, Real Records | PastForward",
-      "desc": "Real 12-inch records, cleaned up, with album art on the centre label. {{PRICE_VINYL}} each or 3 for ₹2,499, wall hook in the box. Free delivery from ₹499.",
+      "desc": "Real 12-inch upcycled vinyl records for wall decor ({{PRICE_VINYL}} each or 3 for ₹2,499). Wall hook in the box, free delivery from ₹499 & cash on delivery.",
       "h1": "Vinyl record wall decor.",
-      "sub": "Real 12-inch records, made to hang. The album you love sits in the centre label. Wall hook in the box.",
+      "sub": "Real 12-inch old records given a second life, made to hang. Any album on the centre label, wall hook in the box.",
       "formats": [
         "vinyl"
       ],
       "sections": [
         [
           "Real records, never newly pressed blank PVC",
-          "PastForward never presses new blank PVC discs — every piece is an authentic rescued vintage 12-inch microgroove record that already had a life. We clean it up and set your album's artwork into the centre label, so what goes on the wall has the real grooves, weight and shine of an actual record."
+          "PastForward never presses new blank PVC discs — every piece is an authentic rescued vintage 12-inch microgroove record that already had a life. We clean it up and set your album's artwork into the centre label, so what goes on the wall has the real grooves, weight and shine of an old vinyl record."
         ],
         [
-          "How it hangs",
-          "A self-adhesive wall hook comes in the box, so there's no drilling. Stick the hook up, hang the record. One record works above a desk or bed; three or more in a row turn a plain wall into a feature wall."
+          "Upcycled vinyl vs blank discs and framed art",
+          "<div class=\"tblwrap\"><table><thead><tr><th scope=\"col\">Option</th><th scope=\"col\">Material</th><th scope=\"col\">Typical India price</th><th scope=\"col\">How it hangs</th></tr></thead><tbody><tr><th scope=\"row\">PastForward upcycled record</th><td>Rescued 12-inch vintage vinyl with microgrooves</td><td>{{PRICE_VINYL}} (3 for ₹2,499)</td><td>Free no-drill wall hook in the box (or ₹199 desk stand)</td></tr><tr><th scope=\"row\">Newly pressed blank PVC</th><td>Smooth new plastic replica disc</td><td>₹1,300–₹1,600</td><td>Adhesive hook or separate mount</td></tr><tr><th scope=\"row\">Framed vinyl art / paper print</th><td>Paper print inside glass/acrylic frame</td><td>₹500–₹1,500</td><td>Nail/screw required for frame weight; glass glare</td></tr></tbody></table></div>"
         ],
         [
-          "Price and delivery",
-          "{{PRICE_VINYL}} a record. {{SHIPPING_LINE}} It reaches you in {{DELIVERY}}, and if it arrives damaged we replace it."
+          "Old vinyl records for decoration vs framed vinyl art",
+          "Framed vinyl art hides the record's grooves behind reflective glass and adds shipping weight. Hanging the 12-inch disc directly on a wall keeps the real groove texture catching room light, and every record comes with a self-adhesive wall hook (see <a href=\"/how-to-hang-vinyl-records-on-a-wall\">how to hang vinyl records on a wall</a>)."
         ],
         [
-          "Explore the catalogue or request custom",
-          "Browse over 65 iconic albums in our <a href=\"/vinyl\">vinyl records collection</a>, or turn any song, playlist, or personal photo into a piece of music history through <a href=\"/custom\">custom vinyl records</a>."
+          "Price, bundles and custom albums",
+          "{{PRICE_VINYL}} a record, or any 3 records for ₹2,499 on <a href=\"/bundles\">bundles</a>. {{SHIPPING_LINE}} It reaches you in {{DELIVERY}} with COD available, and if it arrives damaged we replace it. Browse the full <a href=\"/vinyl\">vinyl catalogue</a> or request any unlisted album through <a href=\"/custom\">custom vinyl records</a>."
         ]
       ],
       "faq": [
@@ -538,8 +546,8 @@
           "Traditional playable vinyl records in India typically cost ₹3,000–₹15,000+ and require turntable hardware. PastForward rescues authentic vintage 12-inch phonograph records and permanently presses album art into their center labels for {{PRICE_VINYL}}, designed specifically to hang as durable music wall decor with included mounting hooks."
         ],
         [
-          "How big is it?",
-          "A standard 12-inch record, about 305mm across."
+          "How do I mount vinyl records on a wall without drilling?",
+          "Every record includes a self-adhesive wall hook for smooth painted walls, tiles or wood. Press for 30 seconds, let it set, and hang. Read our step-by-step <a href=\"/how-to-hang-vinyl-records-on-a-wall\">vinyl wall hanging guide</a> for concrete walls and spacing."
         ],
         [
           "Can you make a record for an album that isn't listed?",
@@ -579,8 +587,16 @@
       ]
     },
     "/album-cover-posters": {
+      "copyFirst": true,
+      "shopHeading": "Album cover posters and square prints",
+      "published": "2026-11-24",
+      "updated": "2026-12-31",
+      "photos": [
+        ["poster-wall", "Album cover posters hung on a bedroom wall"],
+        ["prints-spread", "300 GSM matte album cover posters in A3, A5 and 10×10 sizes"]
+      ],
       "title": "Album Cover Posters India: A3, A5 & 10×10 | PastForward",
-      "desc": "Album cover posters on 300 GSM matte card: A3 ({{PRICE_A3}}), A5 ({{PRICE_A5}}) and 10×10 prints ({{PRICE_10}}). Any 3 A3 for ₹749. Free delivery from ₹499.",
+      "desc": "Album cover posters & prints in India on 300 GSM matte card: A3 ({{PRICE_A3}}), A5 ({{PRICE_A5}}) & 10×10 ({{PRICE_10}}). Any 3 A3 for ₹749. Free delivery from ₹499.",
       "h1": "Album Cover Posters & 300 GSM Music Prints.",
       "sub": "The covers you already know by heart, printed to order in A3, A5 and a 10×10 square.",
       "formats": [
@@ -590,18 +606,26 @@
       ],
       "sections": [
         [
-          "Three sizes for wall decor",
-          "A3 (297 × 420mm) for the main wall, A5 (148 × 210mm) for desks and shelves, and a 10×10 inch square that keeps the album's original shape. {{PRICE_A3}}, {{PRICE_A5}} and {{PRICE_10}}."
+          "Three sizes for music walls",
+          "Pick <a href=\"/posters/a3\">A3 posters</a> (297 × 420mm, {{PRICE_A3}}) for main bedroom walls, <a href=\"/posters/a5\">A5 prints</a> (148 × 210mm, {{PRICE_A5}}) for desks and shelves, or <a href=\"/posters/10x10\">10×10 square prints</a> (254 × 254mm, {{PRICE_10}}) to keep the album cover uncropped. See exact dimensions in our <a href=\"/poster-size-guide\">poster size guide</a>."
         ],
         [
-          "Printed to order on 300 GSM cardstock",
-          "Each poster is printed when you order it on heavyweight 300 GSM gallery-grade matte artboard that prevents reflections and curling, then packed flat and sent. {{SHIPPING_LINE}} Delivery takes {{DELIVERY}}."
+          "300 GSM matte card vs thin paper and plaques",
+          "Every poster is printed to order on 300 GSM gallery-grade matte artboard rather than thin 150 GSM rolled sheets, so it stays flat without curling and avoids tube-light glare. Packed flat and delivered across India in {{DELIVERY}}. {{SHIPPING_LINE}}"
+        ],
+        [
+          "Framed album covers and mounting options",
+          "Prints arrive unframed so you can mount them straight on the wall with poster strips or putty, or drop an A3 print directly into any standard 29.7 × 42 cm Indian A3 frame without custom cutting. Read <a href=\"/best-music-posters-india\">how to choose music posters in India</a> and <a href=\"/posters-for-bedroom\">bedroom poster layouts</a>."
         ]
       ],
       "faq": [
         [
+          "Do the album cover posters fit standard frames in India?",
+          "Yes. Our A3 posters are exact ISO A3 (297 × 420mm) and A5 posters are exact ISO A5 (148 × 210mm), so they fit off-the-shelf frames cleanly. Our 10×10 prints are 254 × 254mm square."
+        ],
+        [
           "Can I get a poster of an album you don't list?",
-          "Yes, through <a href=\"/custom\">custom orders</a>."
+          "Yes, through <a href=\"/custom\">custom orders</a> at the same price ({{PRICE_A3}} A3, {{PRICE_10}} 10×10, {{PRICE_A5}} A5)."
         ],
         [
           "What if it arrives bent or damaged?",
@@ -686,8 +710,11 @@
       "faq": []
     },
     "/rap-posters": {
-      "title": "Rap Posters & Rapper Posters India | PastForward",
-      "desc": "Rap posters and records: Travis Scott, Eminem, Kendrick Lamar, Kanye West, Drake, Karan Aujla and more. A5 {{PRICE_A5}}, A3 {{PRICE_A3}}, records {{PRICE_VINYL}}.",
+      "photos": [
+        ["wall-white", "Rap album posters and vinyl records arranged on a bedroom wall"]
+      ],
+      "title": "Rap Posters & Hip-Hop Wall Art India | PastForward",
+      "desc": "Rap posters and vinyl records in India: Travis Scott, Kendrick Lamar, Kanye West, Eminem, Drake & Karan Aujla. A5 {{PRICE_A5}}, A3 {{PRICE_A3}}, records {{PRICE_VINYL}}.",
       "h1": "Rap posters.",
       "sub": "Travis Scott, Eminem, Post Malone, Kanye, Drake and desi hip-hop, as posters, prints and records.",
       "formats": [],
@@ -714,22 +741,30 @@
       ],
       "sections": [
         [
-          "Rap and hip-hop album covers",
-          "Travis Scott's Utopia and Rodeo, Kanye's Graduation, Eminem's The Death of Slim Shady, Post Malone's Sunflower, Juice WRLD's Goodbye & Good Riddance, plus Karan Aujla's At Peace from closer to home. Pick a cover, then the format."
+          "Western rap and desi hip-hop covers",
+          "Build a wall around Travis Scott's Utopia and Rodeo, Kanye's Graduation, Eminem's The Death of Slim Shady, Kendrick Lamar's GNX and DAMN., Post Malone's Sunflower, Juice WRLD's Goodbye & Good Riddance, or Punjabi hip-hop from Karan Aujla and Diljit Dosanjh. Explore <a href=\"/collections/drop-zone\">The Drop Zone</a> and <a href=\"/collections/desi-lineage\">Desi Lineage</a>."
         ],
         [
-          "Sizes and prices",
-          "A3 posters (297 × 420mm) are {{PRICE_A3}}, A5 posters {{PRICE_A5}}, 10×10 prints {{PRICE_10}}, and a real upcycled 12-inch record with the cover on the label is {{PRICE_VINYL}}. Not every album comes in every format."
+          "Sizes, paper stock and vinyls",
+          "A3 posters (297 × 420mm, {{PRICE_A3}}) and A5 posters (148 × 210mm, {{PRICE_A5}}) are printed on heavyweight 300 GSM matte card; 10×10 prints ({{PRICE_10}}) keep square sleeve proportions; and 12-inch upcycled vinyl records ({{PRICE_VINYL}}) include a wall hook in the box. Compare sizes in our <a href=\"/poster-size-guide\">poster size guide</a>."
         ],
         [
-          "Delivery",
-          "{{SHIPPING_LINE}} Orders reach anywhere in India in {{DELIVERY}}."
+          "Bundles and wall layouts",
+          "Pick any 3 A3 rap posters for ₹749 (save ₹148), 5 A5 prints for ₹799, or 3 vinyl records for ₹2,499 automatically on <a href=\"/bundles\">bundles</a>. See <a href=\"/poster-wall-ideas-for-bedroom\">bedroom poster wall ideas</a> for row and grid spacing. {{SHIPPING_LINE}} Delivery takes {{DELIVERY}} with COD available."
         ]
       ],
       "faq": [
         [
           "Can I get a rapper or album you don't list?",
-          "Yes, through <a href=\"/custom\">custom orders</a>."
+          "Yes. Request any artist, album, mixtape or track through <a href=\"/custom\">custom orders</a> at the same price."
+        ],
+        [
+          "Which rap albums come as posters vs vinyl records?",
+          "Utopia, The Death of Slim Shady, Sunflower and Tickets to My Downfall come in poster and print sizes (from {{PRICE_A5}}), while albums like Astroworld, Rodeo, Graduation, GNX and DAMN. come as 12-inch upcycled vinyl records ({{PRICE_VINYL}}). Any album can also be ordered in any size on <a href=\"/custom\">custom orders</a>."
+        ],
+        [
+          "How much do rap posters cost with shipping in India?",
+          "A5 posters are {{PRICE_A5}}, 10×10 prints {{PRICE_10}}, A3 posters {{PRICE_A3}}, and any 3 A3 posters are ₹749. {{SHIPPING_LINE}}"
         ]
       ]
     },
@@ -868,54 +903,66 @@
     "/how-to-hang-vinyl-records-on-a-wall": {
       "copyFirst": true,
       "shopHeading": "Records made to hang",
-      "title": "How to Hang Vinyl Records Without Drilling | PastForward",
-      "desc": "How to hang vinyl records on a wall without drilling: adhesive hooks (included), height (145–150 cm), 5–8 cm spacing, 3 layouts and heat care.",
+      "photos": [
+        ["vinyl-wall", "Three 12-inch PastForward vinyl records mounted evenly on a wall"],
+        ["record-in-hand", "Real 12-inch upcycled vinyl record held in hand showing microgrooves and centre label"]
+      ],
+      "title": "How to Hang Vinyl Records on a Wall (No-Drill Guide)",
+      "desc": "How to hang and mount vinyl records on a wall: no-drill adhesive hooks, nails, painted vs concrete walls, 145–150 cm height, 5–8 cm spacing & 3 layouts.",
       "h1": "How to hang vinyl records on a wall.",
-      "sub": "Hooks, height, spacing and layouts, from the people who make records to hang.",
+      "sub": "Hooks, Command strips, nails, height, spacing and layouts for Indian walls, from the people who make records to hang.",
       "formats": [
         "vinyl"
       ],
       "sections": [
         [
           "The short version",
-          "<ol><li>Pick the spot: centre of the record about 145 to 150 cm from the floor.</li><li>Wipe that patch of wall clean and let it dry.</li><li>Press the adhesive hook on firmly for 30 seconds.</li><li>Give it a few hours before it takes any weight.</li><li>Hang the record. For more than one, keep the same 5 to 8 cm gap between them.</li></ol>"
+          "<ol><li>Pick the spot: centre of the record about 145 to 150 cm from the floor.</li><li>Wipe that patch of wall clean and let it dry completely.</li><li>Press the adhesive hook (included with every PastForward record) firmly for 30 seconds.</li><li>Wait 4–6 hours before hanging the weight so the adhesive bonds.</li><li>Hang the record. For rows or grids, keep the same 5 to 8 cm gap between discs.</li></ol>"
         ],
         [
           "Mounting options compared",
-          "<div class=\"tblwrap\"><table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">Best wall surface</th><th scope=\"col\">Damage risk</th><th scope=\"col\">Included?</th></tr></thead><tbody><tr><th scope=\"row\">Self-adhesive wall hook</th><td>Smooth painted walls, tiles, wood wardrobe</td><td>Low (peels cleanly when warmed gently)</td><td>Included free with every PastForward record</td></tr><tr><th scope=\"row\">Small finish nail</th><td>Textured plaster, brick, damp or chalky paint</td><td>Pinhead hole</td><td>Hardware store (₹10–₹20)</td></tr><tr><th scope=\"row\">Removable mounting putty</th><td>Temporary hostel walls (2–3 blobs behind label)</td><td>Low on matte emulsion</td><td>Stationery shops (hook preferred for discs)</td></tr></tbody></table></div>"
+          "<div class=\"tblwrap\"><table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">Best wall surface</th><th scope=\"col\">Paint / wall mark</th><th scope=\"col\">Included?</th></tr></thead><tbody><tr><th scope=\"row\">Self-adhesive wall hook</th><td>Smooth painted walls, tiles, wood wardrobe</td><td>Low (warm gently before peeling)</td><td>Included free with every PastForward record</td></tr><tr><th scope=\"row\">Command strips / wall mounts</th><td>Matte emulsion or laminate panels</td><td>Low when pulled straight down</td><td>Hardware / stationery stores</td></tr><tr><th scope=\"row\">Small finish nail or L-hook</th><td>Indian concrete, brick, textured plaster, damp walls</td><td>Pinhead hole</td><td>Hardware store (₹10–₹20)</td></tr><tr><th scope=\"row\">Removable mounting putty</th><td>Temporary hostel walls (3–4 dots behind label)</td><td>Low on matte paint; test a corner first</td><td>Stationery shops (hooks hold better long-term)</td></tr></tbody></table></div>"
         ],
         [
-          "What to hang it with",
-          "A 12-inch record weighs roughly 120 to 180 grams, so it needs very little. A small nail or a screw with a wall plug, or a removable adhesive hook rated well above that weight, will hold one. Every PastForward record comes with a wall hook in the box."
+          "Painted plaster vs concrete and brick walls",
+          "A 12-inch record weighs roughly 120 to 180 grams, so it needs very little support. On smooth painted walls, wood, or hostel cupboards, the included self-adhesive hook holds easily without drilling. On rough limewash, damp monsoon walls, exposed brick, or solid concrete where adhesives lose grip, tap in a small finish nail or L-hook instead. Browse <a href=\"/vinyl-record-wall-decor\">vinyl record wall decor</a> or the <a href=\"/vinyl\">full vinyl catalogue</a>."
         ],
         [
-          "How high",
-          "Put the centre of the record, or the centre of a group of records, at roughly eye level: about 145 to 150 cm from the floor. Above a bed or sofa, leave about 20 to 25 cm between the furniture and the bottom of the lowest record."
+          "Hanging bare vinyl discs vs vinyl sleeves and frames",
+          "To hang a bare 12-inch record (like our upcycled display discs), use the centre spindle hole on an adhesive hook or finish nail, or rest the bottom edge on two small pins so it sits flush. To hang an album inside a cardboard sleeve or square frame, use J-shaped wall ledges or a pair of L-hooks underneath so the sleeve corners do not bend."
         ],
         [
-          "How far apart",
-          "Records are about 30.5 cm across. Leave 5 to 8 cm between them so each one reads as its own piece. Use the same gap everywhere and the wall looks planned."
+          "How high and how far apart",
+          "Put the centre of the record (or the middle of a grid) at eye level, roughly 145 to 150 cm from the floor. Above a bed or sofa, leave 20 to 25 cm between the headboard and the bottom edge. Each 12-inch disc is about 30.5 cm across — leave 5 to 8 cm between neighbouring records so every album reads cleanly."
         ],
         [
           "Three layouts that work",
-          "A straight row of three above a bed or desk. A grid of four or nine for a feature wall, measured out with paper circles taped up first. Or a loose diagonal climbing a staircase wall, keeping the gap between records the same."
+          "A straight row of three above a bed or desk (mix any 3 records for ₹2,499 on <a href=\"/bundles\">bundles</a>). A 2×2 or 3×3 grid measured out with paper circles taped up first. Or pair a 12-inch record beside an <a href=\"/album-cover-posters\">A3 or 10×10 print</a> — or test spacing to scale in <a href=\"/make-your-wall\">Make your wall</a>."
         ],
         [
-          "Keeping them flat",
-          "Vinyl softens with heat. Keep records off walls that get direct afternoon sun or sit right next to a heater or kitchen stove, and the label print stays brighter too."
+          "Keeping records flat",
+          "Vinyl softens with heat. Keep records off walls that get direct afternoon sun or sit right next to a heater or kitchen stove, and wipe gently with a dry cloth. Want an unlisted album for your wall? Use <a href=\"/custom\">custom orders</a>."
         ]
       ],
       "faq": [
         [
-          "Can I hang a record without drilling?",
-          "Yes. A removable adhesive hook rated for a few hundred grams holds a single record on a smooth painted wall."
+          "Can I hang vinyl records on a wall without drilling or ruining paint?",
+          "Yes. On smooth painted walls, wood, or tiles, a self-adhesive hook or Command strip rated for at least 500 grams holds a 120–180g record cleanly. When taking it down, warm the adhesive slightly with a hairdryer and peel slowly along the wall."
         ],
         [
-          "Will a hung record still play?",
-          "Ours are made to hang, not to play. The album art is set into the centre label."
+          "Should I use adhesive hooks, Command strips, or nails to mount records?",
+          "Use the included adhesive hook on smooth painted surfaces or hostel cupboards. Switch to a thin finish nail or L-hook on textured concrete, brick, chalky distemper, or humid walls."
+        ],
+        [
+          "How can I stand a vinyl record on a desk instead of a wall?",
+          "You can use a clear acrylic desk easel (our optional <a href=\"/vinyl\">clear vinyl stand</a> is ₹199) on a study desk or bookshelf."
+        ],
+        [
+          "Will a hung PastForward record still play?",
+          "Ours are made to hang, not to play. The grooves are authentic vintage vinyl, and the album art is set into the centre label."
         ]
       ],
-      "updated": "2026-12-28"
+      "updated": "2026-12-31"
     },
     "/poster-wall-ideas-for-bedroom": {
       "copyFirst": true,
@@ -970,9 +1017,9 @@
     },
     "/gifts-under-500": {
       "title": "Gifts Under ₹500 for Music Lovers in India | PastForward",
-      "desc": "Secret Santa and Christmas gifts under ₹500 for music lovers in India: A5 posters ({{PRICE_A5}}), 10×10 prints ({{PRICE_10}}) and A3 posters ({{PRICE_A3}}). Delivered in {{DELIVERY}}.",
+      "desc": "Gifts under ₹500 for music fans in India: A5 prints ({{PRICE_A5}}) for desks and mirror collages, 10×10 prints ({{PRICE_10}}) and A3 posters ({{PRICE_A3}}). Ships in {{DELIVERY}}.",
       "h1": "Gifts under ₹500.",
-      "sub": "Their favourite album as a poster or a print. Good for Secret Santa, a birthday or a just-because.",
+      "sub": "Their favourite album as a compact A5 print, 10×10 square or A3 poster. Good for Secret Santa, birthdays, desks and mirror collages.",
       "formats": [
         "poster-a3",
         "poster-a5",
@@ -1055,26 +1102,34 @@
     "_note": "Words under the custom order form, written for searches like 'custom vinyl records' and 'custom posters'. Same shape as a landing page.",
     "sections": [
       [
-        "Custom vinyl records & custom vinyls: real 12-inch upcycled records",
-        "Looking for custom vinyl records or custom vinyls in India? Name any artist, album, mixtape, personal Spotify playlist, or upload your own artwork, and we set it into the centre label of an authentic 12-inch upcycled vinyl record. Handcrafted for music lovers who want unique vinyl record wall decor. It costs {{PRICE_VINYL}}, with a self-adhesive, no-drill wall hook included in the box."
+        "Custom vinyl records: real 12-inch upcycled discs",
+        "Looking for personalized custom vinyl records in India? Name any artist, album, mixtape, personal Spotify playlist, or upload your own photo, and we press it into the centre label of an authentic 12-inch upcycled vinyl record. Every custom vinyl costs {{PRICE_VINYL}}, with a self-adhesive no-drill wall hook in the box (see <a href=\"/how-to-hang-vinyl-records-on-a-wall\">how to hang vinyl records on a wall</a>)."
+      ],
+      [
+        "What people make custom",
+        "Couples order custom vinyl records with their anniversary photo or song; friends gift a custom Spotify playlist or indie mixtape cover; fans request unreleased tracks or regional albums not yet in our <a href=\"/vinyl\">main catalogue</a>. Because every piece is made to order, custom costs the exact same as regular pieces."
       ],
       [
         "Custom posters for wall: A3, A5 & 10×10 square art prints",
-        "The same custom order works across every poster format: a statement A3 poster ({{PRICE_A3}}), a compact A5 poster ({{PRICE_A5}}), or a 1:1 vinyl sleeve proportion 10×10 square print ({{PRICE_10}}). All custom posters are printed on heavyweight 300 GSM gallery-grade matte art cardstock with glare-free pigment inks. Mix and match formats to build your music wall."
+        "The same personalized order works across every poster format: an A3 poster ({{PRICE_A3}}), a compact A5 poster ({{PRICE_A5}}), or a square 10×10 print ({{PRICE_10}}). Printed on 300 GSM matte art cardstock with glare-free pigment inks. Compare dimensions in the <a href=\"/poster-size-guide\">poster size guide</a>."
       ],
       [
-        "How custom vinyl and custom poster orders work in India",
-        "Choose your format and submit your request above. Once you've paid, your order is carefully pressed or printed, packed in protective unbendable mailers, and delivered across India. {{SHIPPING_LINE}}"
+        "How personalized vinyl orders work in India",
+        "Choose your format and submit your album, track or image above. Pay via UPI, card, net banking or cash on delivery. Your piece is printed, packed in an unbendable mailer, and delivered anywhere in India in {{DELIVERY}}. {{SHIPPING_LINE}}"
       ]
     ],
     "faq": [
       [
+        "Can you get custom vinyl records made in India for a single song or personal photo?",
+        "Yes. Tell us the artist, album or song name, share a Spotify link, or upload your own photo in the form above. We press it onto the centre label of a genuine 12-inch upcycled vinyl record for {{PRICE_VINYL}}, with no extra customization fee."
+      ],
+      [
         "How do custom vinyl records and custom posters work?",
-        "For custom vinyl records, we take authentic vintage 12-inch vinyl records, restore their surface, and press high-definition custom album art directly onto the centre label, complete with a wall hook. For custom posters, we reproduce your requested album art or personal photo on 300 GSM matte art paper in A3, A5, or 10×10 sizes."
+        "For custom vinyl records, we clean an authentic vintage 12-inch vinyl record and press high-definition custom artwork onto its centre label, complete with a wall hook in the box. For custom posters, we print your requested album art or photo on 300 GSM matte card in A3, A5, or 10×10 sizes."
       ],
       [
         "Are custom vinyl records playable on a turntable?",
-        "No. Like every record we make, our custom vinyls are designed to hang as wall decor, not to play on a turntable. The authentic vintage vinyl grooves are 100% real, but they are made and sold as music wall decor."
+        "No. Like every record we make, custom vinyl records are designed to hang as wall decor, not to play on a turntable. The vintage vinyl grooves are real, and the centre label holds your custom artwork."
       ],
       [
         "Can I order custom posters or vinyl for Spotify playlists or unreleased music?",
@@ -1082,11 +1137,11 @@
       ],
       [
         "What paper and materials are used for custom posters and vinyls?",
-        "Custom vinyl records use authentic 12-inch reclaimed phonograph discs (⌀305mm) with printed centre labels and a self-adhesive wall hook in the box. Custom posters use heavy 300 GSM archival matte artboard that prevents curling and reflections."
+        "Custom vinyl records use authentic 12-inch reclaimed phonograph discs (⌀305mm) with printed centre labels and a self-adhesive wall hook in the box. Custom posters use heavy 300 GSM matte artboard that prevents curling and reflections."
       ],
       [
         "Where can I buy custom vinyl records and custom posters in India?",
-        "PastForward hand-crafts and delivers custom vinyl records and custom posters across India with free shipping on orders from ₹499 and 7–10 day delivery."
+        "PastForward crafts and delivers personalized vinyl records and custom posters across India with free delivery from ₹499, 7–10 day delivery, and cash on delivery."
       ],
       [
         "Can you add custom text, anniversary dates, or personalized messages?",
@@ -1108,11 +1163,11 @@
       "sections": [
         [
           "Punjabi, Hindi and desi hip-hop on your wall",
-          "Diljit Dosanjh's Don and G.O.A.T., AP Dhillon's Two Hearts Never Break the Same, Karan Aujla's At Peace and Making Memories, Anuv Jain's Alag Aasman and Prateek Kuhad's cold/mess."
+          "Shop <a href=\"/artist/diljit-dosanjh\">Diljit Dosanjh</a> (Don & G.O.A.T.), <a href=\"/artist/ap-dhillon\">AP Dhillon</a> (Two Hearts Never Break the Same), <a href=\"/artist/karan-aujla\">Karan Aujla</a> (At Peace & Making Memories), <a href=\"/artist/anuv-jain\">Anuv Jain</a> (Alag Aasman) and <a href=\"/artist/prateek-kuhad\">Prateek Kuhad</a> (cold/mess). See more hip-hop covers on <a href=\"/rap-posters\">rap posters</a>."
         ],
         [
-          "Delivery",
-          "{{SHIPPING_LINE}} Orders reach anywhere in India in {{DELIVERY}}. Want an Indian album we don't list? Use <a href=\"/custom\">custom orders</a>."
+          "Bundles and delivery",
+          "Combine any 3 Desi Lineage vinyl records for ₹2,499 on <a href=\"/bundles\">bundles</a> (save ₹498). {{SHIPPING_LINE}} Orders reach anywhere in India in {{DELIVERY}}. Want an Indian album we don't list? Use <a href=\"/custom\">custom orders</a>."
         ]
       ]
     },
@@ -1144,11 +1199,11 @@
       "sections": [
         [
           "K-pop posters and records",
-          "BLACKPINK's The Album, Rosé's APT., Jennie's Mantra, Lisa's Rockstar, NewJeans' Super Shy and RM's Indigo, as upcycled records, posters and prints."
+          "BLACKPINK's The Album, Rosé's APT., Jennie's Mantra, Lisa's Rockstar, NewJeans' Super Shy and RM's Indigo, as 12-inch upcycled vinyl records ({{PRICE_VINYL}}), 300 GSM A3/A5 posters (from {{PRICE_A5}}) and 10×10 square prints ({{PRICE_10}}). Compare sizes in our <a href=\"/poster-size-guide\">poster size guide</a>."
         ],
         [
-          "Delivery",
-          "{{SHIPPING_LINE}} Orders reach anywhere in India in {{DELIVERY}}. Want another K-pop album? Use <a href=\"/custom\">custom orders</a>."
+          "Bundles and delivery",
+          "Mix any 3 records for ₹2,499 or 3 A3 posters for ₹749 on <a href=\"/bundles\">bundles</a>. {{SHIPPING_LINE}} Orders reach anywhere in India in {{DELIVERY}}. Want another K-pop album or photocard-sized A5? Use <a href=\"/custom\">custom orders</a>."
         ]
       ]
     },
@@ -1156,11 +1211,11 @@
       "sections": [
         [
           "Late-night records",
-          "The Weeknd's After Hours, Frank Ocean's Blonde, Lana Del Rey's Ultraviolence and Bluebird, Billie Eilish and Juice WRLD's Goodbye & Good Riddance."
+          "<a href=\"/artist/the-weeknd\">The Weeknd</a>'s After Hours and Starboy, <a href=\"/artist/frank-ocean\">Frank Ocean</a>'s Blonde, <a href=\"/artist/lana-del-rey\">Lana Del Rey</a>'s Born to Die, Ultraviolence and Bluebird, <a href=\"/artist/billie-eilish\">Billie Eilish</a>, <a href=\"/artist/sza\">SZA</a>, <a href=\"/artist/tame-impala\">Tame Impala</a> and Juice WRLD."
         ],
         [
-          "Delivery",
-          "{{SHIPPING_LINE}} Orders reach anywhere in India in {{DELIVERY}}."
+          "Bundles and delivery",
+          "Pick any 3 late-night vinyl records for ₹2,499 on <a href=\"/bundles\">bundles</a>, or learn <a href=\"/how-to-hang-vinyl-records-on-a-wall\">how to hang vinyl records on a wall</a>. {{SHIPPING_LINE}} Orders reach anywhere in India in {{DELIVERY}}."
         ]
       ]
     },

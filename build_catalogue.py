@@ -152,7 +152,7 @@ COLLECTIONS = [
     ('the-classics', 'The Classics', 'Records that were on a wall before you were born.',
      ['Pink Floyd','Nirvana','Queen','The Beatles',"Guns N' Roses",'Billy Joel','ABBA','The Strokes','Arctic Monkeys','Buckethead']),
     ('pop-canon', 'Pop Canon', 'The choruses everyone in the room already knows.',
-     ['Taylor Swift','Billie Eilish','Sabrina Carpenter','Ariana Grande','Dua Lipa','Harry Styles','Olivia Rodrigo','Post Malone','Charlie Puth','Charli XCX','Justin Bieber','Coldplay','Ed Sheeran']),
+     ['Taylor Swift','Billie Eilish','Sabrina Carpenter','Ariana Grande','Dua Lipa','Harry Styles','Olivia Rodrigo','Post Malone','Charlie Puth','Charli XCX','Justin Bieber','Coldplay','Ed Sheeran','Maroon 5']),
     ('k-wave', 'K-Wave', 'Sleeve art built to be looked at, not just heard.',
      ['BLACKPINK','Jennie','Lisa','Rosé','NewJeans','RM']),
     ('drop-zone', 'The Drop Zone', 'Rap covers that were always meant to be posters.',

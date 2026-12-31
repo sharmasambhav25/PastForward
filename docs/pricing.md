@@ -9,6 +9,7 @@ Prices in Indian rupees (INR). Every design in a format costs the same.
 | A3 poster | 297 × 420mm | ₹299 |
 | A5 poster | 148 × 210mm | ₹199 |
 | 10×10 print | 254 × 254mm | ₹249 |
+| Clear vinyl stand (optional desk/shelf add-on) | 11.5 cm clear acrylic | ₹199 |
 
 ## Custom Orders
 Custom pieces cost the exact same as catalogue pieces: https://pastforward.shop/custom

@@ -163,7 +163,7 @@ function viewHome() {
     <h2 class="d-s" style="margin-bottom:14px">Questions</h2>
     ${(SITE.faq || []).slice(0, 6).map(([q, a]) => `<div class="acc"><h3 class="acc__h"><button aria-expanded="false">${esc(q)} <span>+</span></button></h3>
       <div class="panel"><div class="panel__in">${a}</div></div></div>`).join('')}
-    <p class="dim" style="margin-top:18px"><a href="/faq">All questions</a></p>
+    <p class="dim" style="margin-top:18px"><a href="/faq">All questions</a> · <a href="/vinyl-record-wall-decor">Vinyl record wall decor</a> · <a href="/album-cover-posters">Album cover posters</a> · <a href="/how-to-hang-vinyl-records-on-a-wall">How to hang vinyl records on a wall</a> · <a href="/poster-size-guide">Poster size guide</a> · <a href="/rap-posters">Rap posters</a> · <a href="/custom">Custom vinyls</a></p>
   </section>
 
   <!-- 12 ============ THE DROP ============ -->
@@ -926,7 +926,12 @@ function viewCatalog(category, subType, params) {
             <p class="body-s dim" style="margin:8px 0 20px">Loosen a filter.</p>
             <button class="btn btn--secondary" data-clear><span class="btn__mag">Clear all</span></button></div>`}
       </div>
-    </div>${category === 'vinyl' && subType === 'artists' ? allArtistsHTML() : ''}${landing && !landing.copyFirst ? landingCopyHTML(landing) : ''}${category === 'collections' && (SITE.collectionCopy || {})[subType] ? landingCopyHTML(SITE.collectionCopy[subType]) : ''}</div>`;
+    </div>${category === 'vinyl' && subType === 'artists' ? allArtistsHTML() : ''}${catalogGuidesHTML(category)}${landing && !landing.copyFirst ? landingCopyHTML(landing) : ''}${category === 'collections' && (SITE.collectionCopy || {})[subType] ? landingCopyHTML(SITE.collectionCopy[subType]) : ''}</div>`;
+}
+function catalogGuidesHTML(category) {
+  if (category === 'vinyl') return `<p class="lcopy__links body-s">Guides: <a href="/vinyl-record-wall-decor">Vinyl record wall decor</a> · <a href="/how-to-hang-vinyl-records-on-a-wall">How to hang vinyl records on a wall</a> · <a href="/bundles">3-record bundle (₹2,499)</a> · <a href="/custom">Order a custom vinyl</a></p>`;
+  if (category === 'posters') return `<p class="lcopy__links body-s">Guides: <a href="/album-cover-posters">Album cover posters</a> · <a href="/poster-size-guide">Poster size guide (A3, A5 &amp; 10×10)</a> · <a href="/best-music-posters-india">Best music posters in India</a> · <a href="/rap-posters">Rap posters</a> · <a href="/posters-for-bedroom">Bedroom wall layouts</a></p>`;
+  return '';
 }
 function allArtistsHTML() {
   const a = Object.entries(Object.assign({}, SITE.artistMeta || {}, SITE.artistPages || {})).sort((x, y) => x[1].name.localeCompare(y[1].name));
@@ -937,11 +942,13 @@ function allArtistsHTML() {
 const copyBlock = t => /<(table|ol|ul|p)\b/.test(t) ? `<div class="dim lcopy__block">${t}</div>` : `<p class="dim">${t}</p>`;
 function landingCopyHTML(L) {
   if (!L || (!(L.sections && L.sections.length) && !(L.faq && L.faq.length))) return '';
+  const pics = (L.photos || []).map(([k, alt]) => photo(k) ? `<figure class="lcopy__pic"><img src="${photo(k)}" alt="${esc(alt)}" loading="lazy" decoding="async"><figcaption>${esc(alt)}</figcaption></figure>` : '').join('');
   // guides (copyFirst) read top to bottom above the pieces; shop pages keep their words under the grid
   const secs = (L.sections || []).map(([h, t]) => `<div><h2 class="d-s">${esc(h)}</h2>${copyBlock(t)}</div>`).join('');
   const faq = (L.faq || []).map(([q, a]) => `<div><h3 class="body-l">${esc(q)}</h3>${copyBlock(a)}</div>`).join('');
   return `<section class="lcopy${L.copyFirst ? ' lcopy--guide' : ''}">
     ${L.updatedLabel ? `<p class="mono-xs dim lcopy__date">${esc(L.updatedLabel)}</p>` : ''}
+    ${pics ? `<div class="lcopy__pics">${pics}</div>` : ''}
     ${secs ? `<div class="lcopy__grid">${secs}</div>` : ''}
     ${faq ? `<div class="lcopy__faq"><h2 class="mono-xs dim">Questions</h2>${faq}</div>` : ''}
   </section>`;
@@ -1074,7 +1081,7 @@ function viewProduct(p, params) {
           <div class="acc"><button aria-expanded="false">Shipping &amp; returns <span>+</span></button>
             <div class="panel"><div class="panel__in">Delivered in ${DELIVERY} anywhere in India${SHIP.free && !SHIP.freeFrom ? ', and delivery is free' : ''}.${SHIP.free && SHIP.freeFrom ? ' ' + esc(SHIP.line) : ''} If it arrives damaged or isn't what you ordered, send us a photo within 7 days of delivery, on WhatsApp or by email, and we'll replace it, or refund you if we can't. Full details in <a href="/policies/shipping">shipping</a> and <a href="/policies/returns">returns</a>.</div></div></div>
           <div class="acc" id="hangacc" ${sel === 'vinyl' ? '' : 'hidden'}><button aria-expanded="false">How it hangs <span>+</span></button>
-            <div class="panel"><div class="panel__in">Every record comes with a self-adhesive wall hook, so there's no drilling and no nails. Wipe the spot clean and dry, press the hook on firmly for 30 seconds, and give it a few hours before you hang the record. It holds best on smooth painted walls. On textured, damp or freshly painted walls, use a small nail instead.</div></div></div>
+            <div class="panel"><div class="panel__in">Every record comes with a self-adhesive wall hook, so there's no drilling and no nails. Wipe the spot clean and dry, press the hook on firmly for 30 seconds, and give it a few hours before you hang the record. It holds best on smooth painted walls. On textured, damp or freshly painted walls, use a small nail instead. <a href="/how-to-hang-vinyl-records-on-a-wall">Full vinyl wall mounting guide</a>.</div></div></div>
           <div class="acc"><button aria-expanded="false">Care <span>+</span></button>
             <div class="panel"><div class="panel__in">Wipe with a dry cloth. Keep it out of direct sunlight — same as the original.</div></div></div>
         </div>
@@ -1084,7 +1091,7 @@ function viewProduct(p, params) {
     <section class="sec" data-section="SCALE">
       <div class="secrow"><div><h2 class="secrow__h">How big it actually is</h2></div></div>
       <div class="scaleview" id="scaleview">${scaleSVG(sel)}</div>
-      <p class="dim" style="margin-top:14px;font-size:.9rem">A 12-inch record is 30.5 centimetres across. Wider than most keyboards.</p>
+      <p class="dim" style="margin-top:14px;font-size:.9rem">A 12-inch record is 30.5 centimetres across. Wider than most keyboards. See <a href="/how-to-hang-vinyl-records-on-a-wall" style="color:var(--cream);text-decoration:underline;text-underline-offset:3px">how to hang vinyl records on a wall</a> or compare formats in our <a href="/poster-size-guide" style="color:var(--cream);text-decoration:underline;text-underline-offset:3px">poster size guide</a>.</p>
     </section>
 
     <section class="sec" style="padding-top:0">
@@ -1164,6 +1171,7 @@ function viewCustom() {
         <h1 class="d-l" style="max-width:22ch">Custom Vinyl Records &amp; Custom Posters</h1>
         <p class="cprice"><b class="num">${money(defaultFormat.price)}</b> for a 12-inch record${SHIP.free && (!SHIP.freeFrom || defaultFormat.price >= SHIP.freeFrom) ? ', delivered free' : ''}. Posters from <span class="num">${money(FMT['poster-a5'].price)}</span>.</p>
         <p class="body-l dim measure" style="margin-top:14px">Not in the catalogue? Say the word. Turn any artist, album, playlist or personal artwork into custom vinyl records, or custom posters (A3, A5, 10×10). Hand-crafted and delivered across India in ${DELIVERY}.</p>
+        ${trustLineHTML('trustline--pdp', 'Custom centre label, wall hook included')}
       </div>
       <div class="cprev">
         <div class="cprev__rec"><img src="${photo('disc')}" alt="" aria-hidden="true"><div id="customlabel"></div></div>
@@ -1227,8 +1235,12 @@ function viewCustom() {
         <figure class="shot offright" style="margin:0 0 8px">
           <img src="${photo('printer')}" alt="Artwork printing to order" loading="lazy">
           <figcaption class="mono-xs dim">EVERY ORDER IS PRINTED TO ORDER</figcaption></figure>
+        <figure class="shot offright" style="margin:24px 0 8px">
+          <img src="${photo('record-in-hand')}" alt="Custom 12-inch upcycled vinyl record held in hand" loading="lazy">
+          <figcaption class="mono-xs dim">REAL 12-INCH UPCYCLED RECORD</figcaption></figure>
         <p class="lbl mono dim" style="margin:26px 0 14px">Formats we can make</p>
         <div class="spec">${Object.values(FMT).map(f => `<div>${esc(f.label)}${customSize(f) ? ' · ' + esc(customSize(f)) : ''} <span class="num" style="float:right;color:var(--cream)">${money(f.price)}</span></div>`).join('')}</div>
+        <p class="body-s dim" style="margin-top:18px"><a href="/how-to-hang-vinyl-records-on-a-wall" style="color:var(--cream);text-decoration:underline;text-underline-offset:3px">How to hang vinyl records on a wall</a> · <a href="/poster-size-guide" style="color:var(--cream);text-decoration:underline;text-underline-offset:3px">Poster size guide</a></p>
       </aside>
     </div></div>`;
 }
