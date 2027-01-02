@@ -75,13 +75,13 @@
     ]
   },
   "holder": {
-    "_note": "The paid vinyl stand: a clear acrylic easel for a desk or shelf (11.5cm tall, 3mm acrylic). An optional add-on, NOT the free wall hook that comes in every record's box, and it does not go on a wall. Offered on record pages and in the crate. The price must match Shopify (SKU PF-VINYL-HOLDER). Set live:false to stop offering it.",
+    "_note": "The paid vinyl stand: a black foldable stand for a desk or shelf (ABS plastic, 10 x 10 cm). An optional add-on, NOT the free wall hook that comes in every record's box, and it does not go on a wall. Offered on record pages and in the crate. The price must match Shopify (SKU PF-VINYL-HOLDER). Set live:false to stop offering it.",
     "live": true,
     "slug": "vinyl-holder",
     "sku": "PF-VINYL-HOLDER",
-    "name": "Clear vinyl stand",
+    "name": "Vinyl stand",
     "price": 199,
-    "use": "Stands one 12-inch record up on a desk or shelf. Clear acrylic, 11.5 cm tall.",
+    "use": "Stands one 12-inch record up on a desk or shelf. Black, foldable, 10 × 10 cm.",
     "ask": "Want to stand it on a desk or shelf?",
     "freeShort": "For your wall, a free hook is in the box.",
     "free": "Hanging it on a wall? You don't need this. A free wall hook is already in the box."
@@ -305,7 +305,7 @@
     ],
     [
       "What's the difference between the wall hook and the vinyl stand?",
-      "The wall hook is free, comes in the box with every record, and is all you need to hang it on a wall. The clear vinyl stand is an optional add-on, ₹199 for one, for standing a record up on a desk or shelf instead. It's clear acrylic, 11.5 cm tall, holds one 12-inch record, and doesn't attach to the wall."
+      "The wall hook is free, comes in the box with every record, and is all you need to hang it on a wall. The vinyl stand is an optional add-on, ₹199 for one, for standing a record up on a desk or shelf instead. It's black, foldable and 10 × 10 cm, holds one 12-inch record, and doesn't attach to the wall."
     ],
     [
       "How long does delivery take?",
@@ -955,7 +955,7 @@
         ],
         [
           "How can I stand a vinyl record on a desk instead of a wall?",
-          "You can use a clear acrylic desk easel (our optional <a href=\"/vinyl\">clear vinyl stand</a> is ₹199) on a study desk or bookshelf."
+          "You can use a desk stand (our optional <a href=\"/vinyl\">black foldable vinyl stand</a> is ₹199) on a study desk or bookshelf."
         ],
         [
           "Will a hung PastForward record still play?",

@@ -2169,7 +2169,7 @@ function mountProduct(p, params) {
   });
   $('#baradd').addEventListener('click', add);
   const std = $('#pdpstand');
-  if (std) std.addEventListener('click', e => { if (e.target.closest('[data-standpic]')) openZoom(photo('vinyl-stand'), 'A record standing in the clear vinyl stand'); });
+  if (std) std.addEventListener('click', e => { if (e.target.closest('[data-standpic]')) openZoom(photo('vinyl-stand-black'), 'The black foldable vinyl stand'); });
   const pbw = $('#pdpbundle');
   if (pbw) pbw.addEventListener('click', e => { const b = e.target.closest('[data-addpair]'); if (b) { const [r, s] = b.dataset.addpair.split('|'); addMany([wallLine(r, 'vinyl'), wallLine(s, 'print-10')], b); } });
   const buy = $('#pdpbuy');
@@ -2622,7 +2622,7 @@ function askStand(goods, n, done) {
   const h = SITE.holder, d = document.createElement('dialog');
   d.className = 'ask'; d.setAttribute('aria-labelledby', 'askh');
   d.innerHTML = `<button class="ask__x" type="button" data-askx aria-label="Close">×</button>
-    <div class="ask__pics"><img src="${photo('vinyl-stand')}" alt="A record standing in the clear vinyl stand"><img src="${photo('vinyl-stand-solo')}" alt="The clear vinyl stand on its own"></div>
+    <div class="ask__pics"><img src="${photo('vinyl-stand-black')}" alt="The black foldable vinyl stand"></div>
     <h2 class="ask__h" id="askh" tabindex="-1" autofocus>${esc(h.ask)}</h2>
     <p class="ask__p">Add a ${esc(h.name.toLowerCase())} for <b class="num">${money(h.price)}</b>. ${esc(h.use)}</p>
     <p class="ask__free">${ICON_CHECK}<span>${esc(h.free)}</span></p>

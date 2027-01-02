@@ -141,13 +141,13 @@ function prodBlurb(p, f) {
   const art = /^[aeiou]/i.test(m.label || '') ? 'an' : 'a';
   return `${n} as ${art} ${m.label}, ${m.size}. Printed to order.`;
 }
-/* the paid vinyl stand (a clear desk or shelf easel, "holder" in the code): an add-on, not a catalogue piece. It lives in bySlug and FMT so the crate,
+/* the paid vinyl stand (a black foldable desk or shelf stand, "holder" in the code): an add-on, not a catalogue piece. It lives in bySlug and FMT so the crate,
    checkout and WhatsApp order can carry it, but stays out of P and out of any loop over FMT, so no
    grid, search or format picker lists it. Not the free wall hook that comes with every record. */
 const HOLDER = (() => {
   const h = SITE.holder; if (!h || !(window.__SHOPIFY_VARIANTS__ || {})[h.sku]) return null;
   const p = { slug: h.slug, artist: 'Add-on, sold separately', album: h.name, tags: [], accessory: true,
-    variants: [{ format: 'holder', label: '1 piece', size: '', price: h.price, sku: h.sku, image: (window.__PHOTOS__ || {})['vinyl-stand-sm'] || '' }] };
+    variants: [{ format: 'holder', label: '1 piece', size: '', price: h.price, sku: h.sku, image: (window.__PHOTOS__ || {})['vinyl-stand-black-sm'] || '' }] };
   bySlug[p.slug] = p;
   Object.defineProperty(FMT, 'holder', { value: { label: h.name, size: '', price: h.price }, enumerable: false });
   return p;

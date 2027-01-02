@@ -1314,7 +1314,7 @@ def build_site():
 def machine_files():
     fmt_lines = '\n'.join(f"- **{f['label']}**{' (' + size_of(f) + ')' if size_of(f) else ''}: {money(f['price'])}" for f in FMT.values())
     hld = SITE.get('holder') or {}
-    addon_line = f"\n- **{hld['name']}** (optional desk/shelf add-on, 11.5 cm clear acrylic): {money(hld['price'])} (every record already includes a free self-adhesive wall hook in the box)" if hld.get('live') else ''
+    addon_line = f"\n- **{hld['name']}** (optional desk/shelf add-on, black, foldable, 10 × 10 cm): {money(hld['price'])} (every record already includes a free self-adhesive wall hook in the box)" if hld.get('live') else ''
     fmt_lines_with_addon = fmt_lines + addon_line
     ship = SITE['shipping']['line']
     facts = f"""- **Website**: {URL}
@@ -1432,7 +1432,7 @@ Prices in Indian rupees (INR). Every design in a format costs the same.
 | Format | Size | Price |
 |---|---|---|
 """ + '\n'.join(f"| {f['label']} | {size_of(f) or '—'} | {money(f['price'])} |" for f in FMT.values()) + (
-f"\n| {hld['name']} (optional desk/shelf add-on) | 11.5 cm clear acrylic | {money(hld['price'])} |" if hld.get('live') else '') + f"""
+f"\n| {hld['name']} (optional desk/shelf add-on) | 10 × 10 cm, black, foldable | {money(hld['price'])} |" if hld.get('live') else '') + f"""
 
 ## Custom Orders
 Custom pieces cost the exact same as catalogue pieces: {URL}/custom
