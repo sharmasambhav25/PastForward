@@ -55,6 +55,8 @@ js_src['sweep.js'] = js_src['sweep.js'].replace('__SWEEP_LABELS__', ','.join(sor
 CAT = json.loads(read(f'{ROOT}/catalogue.json'))
 SHOPIFY_VARIANTS = json.loads(read(f'{ROOT}/shopify_variants.json'))   # SKU -> Shopify variant id
 RAW_SITE = json.loads(read(f'{SRC}/site.json'))
+REVIEWS_PATH = os.path.join(SRC, 'reviews.json')
+RAW_REVIEWS = json.loads(read(REVIEWS_PATH)) if os.path.exists(REVIEWS_PATH) else {}
 
 P = CAT['products']
 for _p in P:   # the same artist filed under two names (site.json "artistAlias")
@@ -114,6 +116,58 @@ def expand(o):
     return o
 
 SITE = expand(RAW_SITE)
+
+def build_reviews_data(raw):
+    items = []
+    for r in (raw.get('reviews') or []):
+        if not isinstance(r, dict):
+            continue
+        try:
+            rating = int(round(float(r.get('rating', 0))))
+        except (TypeError, ValueError):
+            continue
+        if rating < 1 or rating > 5:
+            continue
+        title = str(r.get('title') or '').strip()
+        body = str(r.get('body') or '').strip()
+        photos = [p for p in (r.get('photos') or []) if isinstance(p, dict) and p.get('url')]
+        if not body and not title and not photos:
+            continue
+        slug = str(r.get('slug') or '').strip() or None
+        item = {
+            'id': str(r.get('id') or ''),
+            'scope': 'product' if slug else 'store',
+            'rating': rating,
+            'author': str(r.get('author') or '').strip() or 'Verified buyer',
+            'verified': bool(r.get('verified')),
+            'date': str(r.get('date') or '').strip(),
+            'title': title,
+            'body': body,
+        }
+        if slug:
+            item['slug'] = slug
+            if r.get('productTitle'):
+                item['productTitle'] = str(r['productTitle']).strip()
+        if photos:
+            item['photos'] = [{'thumb': p.get('thumb') or p['url'], 'url': p['url']} for p in photos]
+        items.append(item)
+    by_slug = {}
+    for item in items:
+        s = item.get('slug')
+        if not s:
+            continue
+        by_slug.setdefault(s, []).append(item)
+    avg = lambda xs: round(sum(x['rating'] for x in xs) / len(xs), 1) if xs else 0
+    return {
+        'syncedAt': raw.get('syncedAt'),
+        'shopDomain': raw.get('shopDomain') or SITE.get('reviews', {}).get('shopDomain') or '6gzxdq-ae.myshopify.com',
+        'store': {'count': len(items), 'rating': avg(items)},
+        'bySlug': {k: {'count': len(v), 'rating': avg(v), 'reviews': v} for k, v in by_slug.items()},
+        'reviews': items,
+    }
+
+REVIEWS = build_reviews_data(RAW_REVIEWS)
+REV_MIN = max(1, int((SITE.get('reviews') or {}).get('minReviewsForSummary') or 1))
 # blocked artists ship as hashes, never as names: [length, FNV-1a hash] of the normalised name.
 # The page hashes each same-length slice of what it checks (blockKey + fnv1a in core.js and wall-app/app.js).
 def block_key(s):
@@ -404,6 +458,7 @@ def js_payload(*, img_data=None, base=None, base_lg=None, photos=None, wordmark=
     parts = [f'window.__SITE__ = {json.dumps(site_obj, ensure_ascii=False, separators=(",", ":"))};',
              f'window.__CATALOGUE__ = {cat_str};',
              f'window.__SHOPIFY_VARIANTS__ = {json.dumps(SHOPIFY_VARIANTS, separators=(",", ":"))};',
+             f'window.__REVIEWS__ = {json.dumps(REVIEWS, ensure_ascii=False, separators=(",", ":"))};',
              f'window.__WORDMARK__ = {json.dumps(wordmark or WORDMARK_DATA)};',
              f'window.__PHOTOS__ = {json.dumps(photos if photos is not None else PHOTOS_DATA)};']
     if img_data is not None:
@@ -536,6 +591,39 @@ def schema_sku(sku):
                .replace('TWO-HEARTS-NEVER-BREAK-THE-SAME', 'TWO-HEARTS')
                .replace('FINE-LINE-WATERMELON-SUGAR', 'FINE-LINE-WS'))[:50].rstrip('-')
 
+def review_ld_fields(slug):
+    bucket = REVIEWS['bySlug'].get(slug)
+    if not bucket or bucket['count'] < REV_MIN:
+        return {}
+    revs = []
+    for r in bucket['reviews'][:10]:
+        item = {
+            '@type': 'Review',
+            'author': {'@type': 'Person', 'name': r['author']},
+            'reviewRating': {
+                '@type': 'Rating',
+                'ratingValue': r['rating'],
+                'bestRating': 5,
+                'worstRating': 1,
+            },
+        }
+        if r.get('date'):
+            item['datePublished'] = r['date']
+        body = ' '.join(x for x in (r.get('title'), r.get('body')) if x).strip()
+        if body:
+            item['reviewBody'] = body
+        revs.append(item)
+    return {
+        'aggregateRating': {
+            '@type': 'AggregateRating',
+            'ratingValue': bucket['rating'],
+            'reviewCount': bucket['count'],
+            'bestRating': 5,
+            'worstRating': 1,
+        },
+        'review': revs,
+    }
+
 def product_ld(p):
     offers = []
     variants_ld = []
@@ -569,8 +657,9 @@ def product_ld(p):
         var_prod['size'] = size_of(v) or size_of(FMT.get(v['format'], {})) or f"One size ({v['label']})"
         variants_ld.append(var_prod)
 
+    rev_extra = review_ld_fields(p['slug'])
     if len(variants_ld) == 1:   # sold in one format: a plain product, not a group of one
-        return {**variants_ld[0], '@id': URL + product_url(p) + '#product', 'url': URL + product_url(p)}
+        return {**variants_ld[0], '@id': URL + product_url(p) + '#product', 'url': URL + product_url(p), **rev_extra}
     group_name = f"{name_of(p)} — {join_words(list(dict.fromkeys(KIND[v['format']] for v in p['variants'])))}"
     return {'@type': 'ProductGroup', '@id': URL + product_url(p) + '#productgroup', 'name': group_name,
             'productGroupID': f"pf-{p['slug']}",
@@ -583,7 +672,8 @@ def product_ld(p):
             'offers': {
                 '@type': 'AggregateOffer', 'priceCurrency': 'INR', 'lowPrice': min(prices), 'highPrice': max(prices),
                 'offerCount': len(offers), 'availability': 'https://schema.org/InStock', 'offers': offers},
-            'hasVariant': variants_ld}
+            'hasVariant': variants_ld,
+            **rev_extra}
 
 def list_ld(name, products, fmts=None):
     return {'@type': 'ItemList', 'name': name, 'numberOfItems': len(products), 'itemListElement': [
@@ -641,13 +731,42 @@ def fb_formats():
 def fb_wrap(inner):
     return f'<div id="pf-seo"><p><a href="/">PastForward</a></p>{inner}{fb_nav()}</div>'
 
+def fb_reviews(slug=None, heading='Customer reviews', limit=6):
+    rev_cfg = SITE.get('reviews') or {}
+    if slug:
+        bucket = REVIEWS['bySlug'].get(slug)
+        if bucket and bucket['count'] >= REV_MIN:
+            revs = bucket['reviews'][:limit]
+            summary = f"{bucket['rating']} out of 5 from {bucket['count']} verified {'review' if bucket['count'] == 1 else 'reviews'}"
+        elif rev_cfg.get('showStoreFallbackOnProduct', True) and REVIEWS['store']['count'] >= REV_MIN:
+            revs = REVIEWS['reviews'][:limit]
+            heading = 'Verified reviews across PastForward'
+            summary = f"{REVIEWS['store']['rating']} out of 5 from {REVIEWS['store']['count']} verified {'review' if REVIEWS['store']['count'] == 1 else 'reviews'}"
+        else:
+            return ''
+    else:
+        if REVIEWS['store']['count'] < REV_MIN:
+            return ''
+        revs = REVIEWS['reviews'][:limit]
+        summary = f"{REVIEWS['store']['rating']} out of 5 from {REVIEWS['store']['count']} verified {'review' if REVIEWS['store']['count'] == 1 else 'reviews'}"
+    rows = []
+    for r in revs:
+        pics = ''.join(f'<img src="{esc(ph["url"])}" alt="Customer wall photo from {esc(r["author"])}">' for ph in (r.get('photos') or [])[:2])
+        item_note = f' ({esc(r["productTitle"])})' if not slug and r.get('productTitle') else ''
+        title_html = f'<strong>{esc(r["title"])}</strong> — ' if r.get('title') else ''
+        rows.append(f'<li><p>{r["rating"]}/5 · {esc(r["author"])}{item_note}{" · Verified buyer" if r.get("verified") else ""}{" · " + esc(r["date"]) if r.get("date") else ""}</p>'
+                    f'<p>{title_html}{esc(r.get("body") or "")}</p>{pics}</li>')
+    return f'<h2>{esc(heading)}</h2><p>{esc(summary)}.</p><ul>{"".join(rows)}</ul>'
+
 def fb_home():
     faq = ''.join('<h3>%s</h3><div>%s</div>' % (esc(q), site_links(a)) for q, a in SITE['faq'])
+    revs_html = fb_reviews(None, 'What buyers say') if (SITE.get('reviews') or {}).get('showStoreReviewsOnHome', True) else ''
     return fb_wrap('<h1>PastForward — upcycled vinyl records and music wall art</h1>'
                    + '<p>' + esc(HOME_META['desc']) + '</p>' + fb_facts()
                    + '<figure><img src="/photos/wall-full.webp" alt="PastForward upcycled 12-inch vinyl records and music posters on a wall"></figure>'
                    + '<h2>Guides &amp; categories</h2><p><a href="/vinyl-record-wall-decor">Vinyl record wall decor</a> · <a href="/album-cover-posters">Album cover posters</a> · <a href="/how-to-hang-vinyl-records-on-a-wall">How to hang vinyl records on a wall</a> · <a href="/poster-size-guide">Poster size guide</a> · <a href="/rap-posters">Rap posters</a> · <a href="/custom">Custom vinyl records</a></p>'
                    + '<h2>What we make</h2>' + fb_formats()
+                   + revs_html
                    + '<h2>The catalogue</h2>' + fb_products(P)
                    + '<h2>Questions</h2>' + faq)
 
@@ -695,6 +814,9 @@ def fb_product(p):
                + (f" See our {' and '.join(guide_links)}." if guide_links else '') + '</p>')
     out.append('<h2>Shipping &amp; Damaged Delivery Guarantee</h2><p>'
                + f"Every piece is printed and assembled when you order. Delivered across India within {SITE['delivery']}. {SITE['shipping']['label']}. {TOKENS['DAMAGE_LINE']} See our <a href=\"/policies/shipping\">shipping policy</a> and <a href=\"/policies/returns\">returns policy</a>.</p>")
+    rev_block = fb_reviews(p['slug'], f"Reviews for {name_of(p)}")
+    if rev_block:
+        out.append(rev_block)
     if more:
         out.append(f"<h2>More from {esc(p['artist'])}</h2>{fb_products(more)}")
     if slugify(p['artist']) in SITE['artistPages']:
@@ -1180,7 +1302,8 @@ def build_site():
             'offerCount': len(custom_prod_offers),
             'availability': 'https://schema.org/InStock',
             'offers': custom_prod_offers
-        }
+        },
+        **review_ld_fields('custom')
     })
     add('/custom', 'custom.html', title=M['/custom']['title'], desc=M['/custom']['desc'],
         head=route_data_tag(customCopy=CC),
@@ -1189,7 +1312,7 @@ def build_site():
                        '<figure><img src="/photos/record-in-hand.webp" alt="Custom 12-inch upcycled vinyl record with printed centre label held in hand"><figcaption>Real 12-inch upcycled record with custom centre label artwork</figcaption></figure>'
                        '<figure><img src="/photos/printer.webp" alt="Custom music artwork printing to order in India"><figcaption>Printed and assembled to order</figcaption></figure>'
                        '<ol><li>Tell us the artist, album, Spotify link or upload your photo</li><li>Pay ₹999 for a vinyl record (or ₹199–₹299 for a poster) via UPI, card or cash on delivery</li><li>We make it to order and deliver across India in 7–10 days</li></ol>'
-                       '<h2>Formats we can make</h2>' + fb_formats() + cc_html), ld=graph(*custom_ld))
+                       '<h2>Formats we can make</h2>' + fb_formats() + fb_reviews('custom', 'Custom order reviews') + cc_html), ld=graph(*custom_ld))
     add('/story', 'story.html', title=M['/story']['title'], desc=M['/story']['desc'],
         body=fb_simple('A record you don\'t play.', [
             "A real 12-inch record that already had a life, pulled from a crate, cleaned up, and given the album that actually means something to you at its centre. Hung, not spun. It's the loudest thing in the room and it never makes a sound.",

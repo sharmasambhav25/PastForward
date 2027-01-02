@@ -191,7 +191,16 @@
     "_shopifyNote": "Sends page views, product views and add-to-carts to Shopify analytics (Headless channel storefront 'Past Forward Headless'), so Shopify Admin sessions, reports and Live View count visits to this site. Empty shopifyShopId turns it off.",
     "shopifyShopId": "75152949292",
     "shopifyStorefrontId": "422853",
-    "shopifyDomain": "shop.pastforward.shop"
+    "shopifyDomain": "shop.pastforward.shop",
+    "shopifyMyshopifyDomain": "6gzxdq-ae.myshopify.com"
+  },
+  "reviews": {
+    "_note": "Customer reviews synced from Judge.me into src/reviews.json via `node sync_reviews.js`. Empty (0 reviews) stays completely hidden across the site and schema. Do not invent reviews.",
+    "provider": "judge.me",
+    "shopDomain": "6gzxdq-ae.myshopify.com",
+    "minReviewsForSummary": 1,
+    "showStoreReviewsOnHome": true,
+    "showStoreFallbackOnProduct": true
   },
   "meta": {
     "/": {

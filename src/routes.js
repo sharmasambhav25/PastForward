@@ -146,6 +146,8 @@ function viewHome() {
 
   ${formatsHTML()}
 
+  ${reviewsSectionHTML({ id: 'homereviews', cls: 'sec ground', limit: 6 })}
+
   <!-- THE CUT / MARQUEE: two lines of typography running opposite ways -->
   <section data-section="THE OBJECT" style="padding-block:clamp(34px,6vw,74px);position:relative;overflow:hidden">
     ${col('r', 'col--soft col--mask')}
@@ -1045,6 +1047,7 @@ function viewProduct(p, params) {
       <div class="pdp__info">
         <div class="card__artist">${((SITE.artistPages || {})[artistSlug(p.artist)] || (SITE.artistMeta || {})[artistSlug(p.artist)]) ? `<a href="/artist/${artistSlug(p.artist)}">${esc(p.artist)}</a>` : esc(p.artist)}</div>
         <h1 class="pdp__h">${albumOf(p)}</h1>
+        ${pdpRatingPillHTML(p.slug)}
         <div class="num" id="pdpprice" style="font-size:1.3rem">${priceHTML(v.format, v.price)}${v.confirmPrice ? ' ' + CONFIRM('Price for this format not set yet') : ''}</div>
         <div id="pdpbundle">${pdpBundleHTML(p, sel)}</div>
         <p class="pdp__blurb" id="pdpblurb">${esc(prodBlurb(p, sel))}</p>
@@ -1093,6 +1096,8 @@ function viewProduct(p, params) {
       <div class="scaleview" id="scaleview">${scaleSVG(sel)}</div>
       <p class="dim" style="margin-top:14px;font-size:.9rem">A 12-inch record is 30.5 centimetres across. Wider than most keyboards. See <a href="/how-to-hang-vinyl-records-on-a-wall" style="color:var(--cream);text-decoration:underline;text-underline-offset:3px">how to hang vinyl records on a wall</a> or compare formats in our <a href="/poster-size-guide" style="color:var(--cream);text-decoration:underline;text-underline-offset:3px">poster size guide</a>.</p>
     </section>
+
+    ${reviewsSectionHTML({ slug: p.slug, id: 'pdpreviews', cls: 'sec revs--pdp', nowrap: true, limit: 6 })}
 
     <section class="sec" style="padding-top:0">
       ${secRow('You may also like', col ? '/collections/' + col.slug : '/vinyl')}
@@ -1242,7 +1247,9 @@ function viewCustom() {
         <div class="spec">${Object.values(FMT).map(f => `<div>${esc(f.label)}${customSize(f) ? ' · ' + esc(customSize(f)) : ''} <span class="num" style="float:right;color:var(--cream)">${money(f.price)}</span></div>`).join('')}</div>
         <p class="body-s dim" style="margin-top:18px"><a href="/how-to-hang-vinyl-records-on-a-wall" style="color:var(--cream);text-decoration:underline;text-underline-offset:3px">How to hang vinyl records on a wall</a> · <a href="/poster-size-guide" style="color:var(--cream);text-decoration:underline;text-underline-offset:3px">Poster size guide</a></p>
       </aside>
-    </div></div>`;
+    </div>
+    ${reviewsSectionHTML({ slug: 'custom', id: 'customreviews', heading: 'Custom order reviews', cls: 'sec revs--custom', nowrap: true, limit: 6 })}
+    </div>`;
 }
 function mountCustom() {
   const host = $('#customlabel');
@@ -1437,14 +1444,22 @@ function viewCart() {
 }
 function viewWall() {
   const ratios = [1, .707, .617, 1, .707, .617, 1, .707];
+  const photoRevs = (REVIEWS.reviews || []).filter(r => r.photos && r.photos.length);
+  const slots = ratios.map((r, i) => {
+    const rev = photoRevs[i];
+    if (!rev) return `<div class="emptyframe" style="aspect-ratio:${r}">AWAITING WALL №${i + 1}</div>`;
+    const ph = rev.photos[0], label = `${rev.author}${rev.productTitle ? ' · ' + rev.productTitle : ''}`;
+    const prodHref = rev.slug === 'custom' ? '/custom' : rev.slug ? '/product/' + rev.slug : '';
+    return `<article class="wallshot"><button type="button" class="wallshot__pic" data-revphoto="${esc(ph.url)}" data-revalt="${esc(label)}"><img src="${esc(ph.thumb || ph.url)}" alt="${esc(label)}" loading="lazy" decoding="async"></button><div class="wallshot__cap"><span class="mono-xs">${esc(rev.author)}</span>${prodHref && rev.productTitle ? `<a class="mono-xs dim" href="${prodHref}">${esc(rev.productTitle)}</a>` : ''}</div></article>`;
+  });
   return `<div class="wrap sec" style="padding-top:calc(var(--nav-h) + 64px)">
     <h1 class="d-l">Send us a wall.</h1>
     <p class="body-l dim measure" style="margin:16px 0 40px">Tag @pastforward.shop or send us a photo — the good ones go up here.</p>
     </div>
     ${bleed('wall-white', 'OURS, TO START — THE STAND, 2025', 'Ours, to start.')}
     <div class="wrap" style="padding-top:56px">
-    <div class="grid">${ratios.map((r, i) => `<div class="emptyframe" style="aspect-ratio:${r}">AWAITING WALL №${i + 1}</div>`).join('')}</div>
-    <p class="mono-xs dim" style="margin-top:32px">This page is empty on purpose. Nothing here is a stock photo.</p></div>`;
+    <div class="grid">${slots.join('')}</div>
+    <p class="mono-xs dim" style="margin-top:32px">${photoRevs.length ? 'Photos from verified buyers. Nothing here is a stock photo.' : 'This page is empty on purpose. Nothing here is a stock photo.'}</p></div>`;
 }
 /* Policy copy lives in src/site.json > policies (drafted from PastForward's answers, Nov 2026). */
 function viewPolicy(slug) {
@@ -1511,7 +1526,20 @@ window.__mount = function (seg, params) {
   if (page === 'bundles') mountBundles();
   mountAccordions();
   mountMarquees();
+  mountReviews();
 };
+
+function mountReviews() {
+  $$('[data-revjump]').forEach(a => a.addEventListener('click', e => {
+    const t = document.getElementById('pdpreviews');
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: RM() ? 'auto' : 'smooth', block: 'start' });
+  }));
+  $$('[data-revphoto]').forEach(b => b.addEventListener('click', () => {
+    openZoom(b.dataset.revphoto, b.dataset.revalt || 'Customer wall photo');
+  }));
+}
 
 function mountStory() {
   const host = document.getElementById('beat3rec');

@@ -88,6 +88,71 @@ function waOrderText(lines, total) {
 const waOrderHTML = (attr, label = 'Or order on WhatsApp') => SITE.whatsapp ? `<a class="waorder" ${attr} href="${waLink('Hi PastForward, I\'d like to order ')}" target="_blank" rel="noopener">${esc(label)}</a>` : '';
 const payLine = () => `${ICON_LOCK}<span>Secure checkout · ${esc(SITE.payments)}${SITE.cod ? ' · Cash on delivery' : ''}</span>`;
 const CONFIRM = (what) => `<span data-confirm title="${esc(what)}">[CONFIRM]</span>`;
+const REVIEWS = window.__REVIEWS__ || { store: { count: 0, rating: 0 }, bySlug: {}, reviews: [] };
+const reviewCfg = () => SITE.reviews || {};
+const revMin = () => Math.max(1, Number(reviewCfg().minReviewsForSummary || 1));
+const STAR_PATH = 'M12 2.4l2.9 6.1 6.7.9-4.9 4.7 1.2 6.7L12 17.6l-5.9 3.2 1.2-6.7L2.4 9.4l6.7-.9z';
+function starsHTML(rating, size = 14) {
+  const n = Math.max(0, Math.min(5, Math.round(Number(rating) || 0)));
+  const icons = Array.from({ length: 5 }, (_, i) =>
+    `<svg class="revstar${i < n ? ' is-on' : ''}" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><path d="${STAR_PATH}"/></svg>`
+  ).join('');
+  return `<span class="revstars" role="img" aria-label="${Number(rating).toFixed(1)} out of 5 stars">${icons}</span>`;
+}
+function reviewDate(d) {
+  if (!d) return '';
+  const dt = new Date(d + 'T00:00:00');
+  return Number.isNaN(dt.getTime()) ? esc(d) : dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+function pdpRatingPillHTML(slug) {
+  const b = (REVIEWS.bySlug || {})[slug];
+  if (!b || b.count < revMin()) return '';
+  return `<a class="revpill" href="#pdpreviews" data-revjump>${starsHTML(b.rating, 14)}<span class="num revpill__score">${Number(b.rating).toFixed(1)}</span><span class="dim revpill__count">${b.count} ${b.count === 1 ? 'review' : 'reviews'}</span></a>`;
+}
+function reviewCardHTML(r, opts = {}) {
+  const pics = (r.photos || []).slice(0, 3);
+  const prodHref = r.slug === 'custom' ? '/custom' : r.slug ? '/product/' + r.slug : '';
+  return `<article class="revcard" data-review>
+    <div class="revcard__top">${starsHTML(r.rating, 14)}${r.date ? `<span class="revcard__date mono-xs dim">${reviewDate(r.date)}</span>` : ''}</div>
+    ${r.title ? `<h3 class="revcard__h">${esc(r.title)}</h3>` : ''}
+    ${r.body ? `<p class="revcard__body">${esc(r.body)}</p>` : ''}
+    ${pics.length ? `<div class="revphotos">${pics.map(ph => `<button type="button" class="revphoto" data-revphoto="${esc(ph.url)}" data-revalt="Customer wall photo from ${esc(r.author)}"><img src="${esc(ph.thumb || ph.url)}" alt="Customer wall photo from ${esc(r.author)}" loading="lazy" decoding="async"></button>`).join('')}</div>` : ''}
+    <div class="revcard__foot">
+      <div class="revcard__who"><span class="revcard__author">${esc(r.author)}</span>${r.verified ? `<span class="revcard__ver">${ICON_CHECK}<span>Verified buyer</span></span>` : ''}</div>
+      ${opts.showProduct ? (prodHref && r.productTitle ? `<a class="revcard__prod mono-xs" href="${prodHref}">${esc(r.productTitle)}</a>` : `<span class="revcard__prod mono-xs dim">Store review</span>`) : ''}
+    </div>
+  </article>`;
+}
+function reviewsSectionHTML(opts = {}) {
+  const cfg = reviewCfg(), min = revMin(), store = REVIEWS.store || { count: 0, rating: 0 };
+  let items = [], rating = 0, count = 0, heading = opts.heading || 'Customer reviews', sub = opts.sub || '', showProduct = !!opts.showProduct;
+  if (opts.slug) {
+    const b = (REVIEWS.bySlug || {})[opts.slug];
+    if (b && b.count >= min) {
+      items = b.reviews || []; rating = b.rating; count = b.count; showProduct = false;
+    } else if (cfg.showStoreFallbackOnProduct !== false && store.count >= min) {
+      items = REVIEWS.reviews || []; rating = store.rating; count = store.count; showProduct = true;
+      heading = 'Verified reviews across PastForward';
+      sub = 'From buyers across our records, posters and delivery';
+    } else {
+      return '';
+    }
+  } else {
+    if (cfg.showStoreReviewsOnHome === false || store.count < min) return '';
+    items = REVIEWS.reviews || []; rating = store.rating; count = store.count; showProduct = true;
+    heading = opts.heading || 'What buyers say';
+    sub = opts.sub || 'Verified ratings across our records, posters and delivery';
+  }
+  const shown = items.slice(0, opts.limit || 6);
+  if (!shown.length) return '';
+  const gridCls = shown.length === 1 ? 'revgrid revgrid--1' : shown.length === 2 ? 'revgrid revgrid--2' : 'revgrid';
+  const body = `<div class="revhead">
+      <div><h2 class="secrow__h">${esc(heading)}</h2>${sub ? `<p class="secrow__sub">${esc(sub)}</p>` : ''}</div>
+      <div class="revsummary">${starsHTML(rating, 16)}<b class="num revsummary__score">${Number(rating).toFixed(1)}</b><span class="mono-xs dim">${count} ${count === 1 ? 'review' : 'reviews'}</span></div>
+    </div>
+    <div class="${gridCls}">${shown.map(r => reviewCardHTML(r, { showProduct })).join('')}</div>`;
+  return `<section class="revs ${opts.cls || ''}"${opts.id ? ` id="${esc(opts.id)}"` : ''} data-section="REVIEWS">${opts.nowrap ? body : `<div class="wrap">${body}</div>`}</section>`;
+}
 
 const CAT = window.__CATALOGUE__;
 const P = CAT.products, FMT = CAT.formats, COLS = CAT.collections, COUNTS = CAT.counts;
